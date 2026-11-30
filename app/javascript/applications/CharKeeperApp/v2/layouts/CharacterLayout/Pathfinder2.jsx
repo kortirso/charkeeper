@@ -1,6 +1,7 @@
 import { createMemo } from 'solid-js';
 
-import { Character, Pathfinder2General, Pathfinder2Combat } from '../../layouts';
+import { Notes } from '../../components';
+import { Character, Pathfinder2General, Pathfinder2Combat, Pathfinder2Equipment } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -41,14 +42,11 @@ export const Pathfinder2 = (props) => {
     { id: 'combat', label: i18n().combat, component: Pathfinder2Combat },
     { id: 'feats', label: i18n().feats },
     { id: 'spells', label: i18n().spells },
-    { id: 'equipment', label: i18n().equipment },
-    { id: 'notes', label: i18n().notes }
+    { id: 'equipment', label: i18n().equipment, component: Pathfinder2Equipment },
+    { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
   return (
-    <Character
-      character={props.character}
-      tabs={tabs()}
-    />
+    <Character character={props.character} tabs={tabs()} />
   );
 }

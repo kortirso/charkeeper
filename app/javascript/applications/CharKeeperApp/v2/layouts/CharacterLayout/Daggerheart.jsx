@@ -1,6 +1,7 @@
 import { createMemo } from 'solid-js';
 
-import { Character, DaggerheartGeneral, DaggerheartCombat } from '../../layouts';
+import { Notes } from '../../components';
+import { Character, DaggerheartGeneral, DaggerheartCombat, DaggerheartEquipment } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -41,8 +42,8 @@ export const Daggerheart = (props) => {
     { id: 'combat', label: i18n().combat, component: DaggerheartCombat },
     { id: 'traits', label: i18n().traits },
     { id: 'domains', label: i18n().domains },
-    { id: 'equipment', label: i18n().equipment },
-    { id: 'notes', label: i18n().notes }
+    { id: 'equipment', label: i18n().equipment, component: DaggerheartEquipment },
+    { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
   return (

@@ -8,3 +8,5 @@ export * from './substances/navigation/LayoutNavButtonSortable';
 export * from './substances/overlays/Sheet';
 
 export * from './substances/character/Avatar';
+export * from './substances/equipment/Equipment';
+export * from './substances/notes/Notes';

@@ -3,7 +3,7 @@ import { Dynamic } from 'solid-js/web';
 import { createWindowSize } from '@solid-primitives/resize-observer';
 
 import { useAppLocale, useAppState } from '../../context';
-import { localize, apiRequest, options } from '../../helpers';
+import { localize, apiRequest, options, performResponse } from '../../helpers';
 
 const TRANSLATION = {
   en: {
@@ -48,13 +48,23 @@ export const Character = (props) => {
     if (!props.character?.id) return;
     if (character() && props.character?.id === character().id) return;
 
-    fetchCharacterRequest(appState.accessToken, props.character.id).then((data) => {
+    fetchCharacterRequest(appState.accessToken, props.character.id).then((data) => { // eslint-disable-line solid/reactivity
       batch(() => {
         if (data.character) setCharacter(data.character);
         setActiveTab(isDesktop() ? props.tabs[1]?.id : 'general');
       });
     });
   });
+
+  const reloadCharacter = async () => {
+    const result = await fetchCharacterRequest(appState.accessToken, character().id);
+    performResponse(
+      result,
+      function() {
+        setCharacter(result.character)
+      }
+    );
+  }
 
   const renderGeneral = (avatar) => (
     <Show when={character()} fallback={<div class="loading">{i18n().loading}</div>}>
@@ -82,7 +92,7 @@ export const Character = (props) => {
             when={activeTab() === 'general'}
             fallback={
               <Show when={selectedTab()?.component}>
-                <Dynamic component={selectedTab().component} character={character()} />
+                <Dynamic component={selectedTab().component} character={character()} onReloadCharacter={reloadCharacter} />
               </Show>
             }
           >

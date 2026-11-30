@@ -121,7 +121,7 @@
 }
 
 #content-body-right {
-  @apply min-h-0 min-w-0 p-4 flex flex-col flex-1 overflow-y-auto overscroll-contain bg-canvas;
+  @apply min-h-0 min-w-0 p-0 xl:p-4 flex flex-col flex-1 overflow-y-auto overscroll-contain bg-canvas;
 }
 
 .character-general-pane {
@@ -145,7 +145,7 @@
 }
 
 .character-tab-content {
-  @apply min-h-0 flex flex-1 flex-col;
+  @apply flex flex-1 flex-col;
 }
 
 .loading {
@@ -213,7 +213,7 @@
 }
 
 .character-stat {
-  @apply rounded-xl bg-canvas p-2;
+  @apply flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl bg-canvas p-2 text-center;
 }
 
 .character-stat-section {
@@ -236,10 +236,6 @@
   @apply grid-cols-3;
 }
 
-.character-stat {
-  @apply flex min-h-20 flex-col items-center justify-center gap-2 text-center;
-}
-
 .character-stat strong {
   @apply text-lg font-medium;
 }
@@ -258,8 +254,144 @@
   }
 
   .character-tab-content {
-    @apply p-4;
+    @apply bg-surface p-4;
   }
+}
+
+.textarea {
+  @apply w-full resize-y rounded-lg border border-border bg-surface px-3 py-2 text-base text-foreground outline-none;
+  @apply placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/20 md:text-sm;
+}
+
+.form-actions {
+  @apply flex justify-end gap-2;
+}
+
+.form-actions-split {
+  @apply justify-between;
+}
+
+.empty-state {
+  @apply rounded-xl border border-dashed border-border p-5 text-center text-sm text-muted;
+}
+
+.notes, .equipment {
+  @apply flex min-h-0 flex-1 flex-col gap-2;
+}
+
+.notes-add, .equipment-add {
+  @apply w-full sm:w-fit;
+}
+
+.notes-list {
+  @apply flex flex-col gap-2;
+}
+
+.note-card, .equipment-storage, .equipment-group {
+  @apply rounded-xl sm:border border-border bg-surface-raised sm:p-4;
+}
+
+.note-card-header, .equipment-item, .equipment-catalog-item, .equipment-toolbar {
+  @apply flex items-center justify-between gap-3;
+}
+
+.note-title {
+  @apply min-w-0 flex-1 cursor-pointer text-left font-medium text-foreground hover:text-accent;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.markdown-content {
+  @apply mt-3 text-sm leading-6 text-foreground;
+}
+
+.markdown-content > * + * {
+  @apply mt-2;
+}
+
+.markdown-content ul, .markdown-content ol {
+  @apply pl-5;
+}
+
+.markdown-content ul {
+  @apply list-disc;
+}
+
+.markdown-content ol {
+  @apply list-decimal;
+}
+
+.note-form {
+  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.equipment-storages, .equipment-catalog, .equipment-catalog-list, .equipment-items {
+  @apply flex flex-col gap-2;
+}
+
+.equipment-storage h2, .equipment-group h2 {
+  @apply font-medium text-foreground mb-2;
+}
+
+.equipment-catalog-list {
+  @apply mt-2;
+}
+
+.equipment-item, .equipment-catalog-item {
+  @apply min-h-12 rounded-lg bg-canvas p-2;
+}
+
+.equipment-item > div:first-child, .equipment-catalog-item > div:first-child {
+  @apply flex min-w-0 flex-col;
+}
+
+.equipment-item small, .equipment-catalog-item small {
+  @apply truncate text-xs text-muted;
+}
+
+.equipment-item-meta {
+  @apply flex shrink-0 items-center gap-2 text-xs text-muted justify-between sm:justify-end;
+}
+
+.equipment-toolbar {
+  @apply items-end;
+}
+
+.equipment-category-list {
+  @apply grid grid-cols-6 gap-2 sm:grid-cols-12;
+}
+
+.equipment-category, .equipment-quick-action {
+  @apply flex cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.equipment-category {
+  @apply relative min-h-10;
+}
+
+.equipment-category-label {
+  @apply absolute bottom-0.5 right-1 text-[9px] font-semibold leading-none;
+}
+
+.equipment-category.active {
+  @apply border-accent bg-accent-soft text-accent;
+}
+
+.equipment-quick-actions {
+  @apply flex items-center gap-1;
+}
+
+.equipment-quick-action {
+  @apply size-8 shrink-0;
+}
+
+.equipment-sheet-content {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.equipment-state-grid {
+  @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
 }
 
 #content-nav {
@@ -324,16 +456,8 @@
   @apply text-xs text-foreground;
 }
 
-.field-hint, .field-error {
-  @apply text-xs;
-}
-
 .field-hint {
-  @apply text-muted;
-}
-
-.field-error {
-  @apply text-danger;
+  @apply text-xs text-muted;
 }
 
 .input, .select-trigger {
@@ -538,10 +662,10 @@
 }
 
 .collection-item-avatar {
-  @apply size-16 h-16 rounded;
+  @apply size-16 rounded;
 }
 
-.character-item.dragging {
+.collection-item.dragging {
   @apply opacity-50 z-10;
 }
 
