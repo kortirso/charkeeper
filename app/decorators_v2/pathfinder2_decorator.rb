@@ -531,7 +531,7 @@ class Pathfinder2Decorator < ApplicationDecoratorV2
     result.merge(used_count: feature.used_count)
   end
 
-  def feature_payload(feature) # rubocop: disable Metrics/AbcSize
+  def feature_payload(feature) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength
     {
       id: feature.id,
       slug: feature.feat.slug || feature.id,
@@ -548,7 +548,10 @@ class Pathfinder2Decorator < ApplicationDecoratorV2
       continious: feature.feat.continious,
       price: feature.feat.price,
       info: feature.feat.info,
-      modifiers: feature.feat.continious && !feature.active ? nil : transform_modifiers(feature.feat.modifiers)
+      modifiers: feature.feat.continious && !feature.active ? nil : transform_modifiers(feature.feat.modifiers),
+      tags: feature.feat.origin_values&.index_with do |key|
+        catch_missing_i18n(key) { I18n.t("tags.pathfinder.general.#{key}") }
+      end
     }.compact
   end
 

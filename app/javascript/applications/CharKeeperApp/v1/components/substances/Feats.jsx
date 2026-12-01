@@ -450,6 +450,15 @@ export const Feats = (props) => {
                   }
                 >
                   <div class="flex flex-col gap-2">
+                    <Show when={feature().tags && Object.keys(feature().tags).length > 0}>
+                      <div class="weapon-tags !mt-0">
+                        <For each={Object.values(feature().tags)}>
+                          {(value) =>
+                            <p class="tag">{value}</p>
+                          }
+                        </For>
+                      </div>
+                    </Show>
                     <Show when={feature().tokens !== undefined}>{renderTokens(feature())}</Show>
                     <div
                       class="feat-markdown"
