@@ -402,7 +402,8 @@ en:
         description: "CharKeeper - create and manage your characters and homebrews for various tabletop roleplaying games D&D, Daggerheart, DC20, Pathfinder, Fate, Fallout, mobile application available."
         title: Build and play TTRPG characters without character sheets
         title2: Pathfinder 2e, Daggerheart, D&D, Cosmere RPG and 6 more systems
-        dashboard_link: Characters
+        dashboard_link: Dashboard
+        dashboard_link_v2: Dashboard V2 (Beta)
         homebrews_link: Homebrews
         description3: Since January 23, 2026, Charkeeper runs on 2 separate servers as 2 independent applications. You can switch between servers, but adding/updating/deleting any data will only change on the current server. The mobile application can also be switched to use a more suitable server.
         switch_ru: Switch to RU
