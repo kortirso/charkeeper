@@ -26,12 +26,19 @@ module BotContextV2
 
         def attr_check(arguments)
           values = rolls(arguments)
+          result_rolls = [
+            values.dig(0, :rolls, 0),
+            values.dig(1, :rolls, 0),
+            values&.dig(2, :rolls, 0),
+            *values[3].map { |item| item.dig(:rolls, 0) }
+          ].compact
+
           {
-            rolls: [values.dig(0, :rolls, 0), values.dig(1, :rolls, 0), values&.dig(2, :rolls, 0)].compact,
-            total: values[3],
+            rolls: result_rolls,
+            total: values[4],
             status: status(values.dig(0, :total), values.dig(1, :total)),
-            advantage: values[4],
-            bonus: values[5]
+            advantage: values[5],
+            bonus: values[6]
           }
         end
 
@@ -40,14 +47,18 @@ module BotContextV2
           hope_check = roll_command.call(arguments: [values[:hope_dice] || 'd12'])[:result]
           fear_check = roll_command.call(arguments: [values[:fear_dice] || 'd12'])[:result]
           adv_check = advantage_check(values)
+          additional_checks = Array(values[:dices]).filter_map do |dice|
+            roll_command.call(arguments: [dice])[:result]
+          end
 
           total =
             hope_check[:total] +
             fear_check[:total] +
             (values[:adv].to_i.positive? ? adv_check&.dig(:total).to_i : (adv_check&.dig(:total).to_i * -1)) +
+            additional_checks.sum { |item| item[:total] } +
             values[:bonus].to_i
 
-          [hope_check, fear_check, adv_check, total, values[:adv].to_i, values[:bonus].to_i]
+          [hope_check, fear_check, adv_check, additional_checks, total, values[:adv].to_i, values[:bonus].to_i]
         end
 
         def advantage_check(values)

@@ -1,7 +1,7 @@
 import { For } from 'solid-js';
 
 export const RollModeControl = (props) => (
-  <div class="roll-mode-control" role="group" aria-label={props.label}>
+  <div class="roll-mode-control" classList={{ 'two-options': props.options.length === 2 }} role="group" aria-label={props.label}>
     <For each={props.options}>
       {(option) =>
         <button

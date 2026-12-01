@@ -17,10 +17,15 @@ export const buildPathfinder2Command = ({ baseCommand, bonus, mode }) => {
 export const buildDaggerheartCommand = ({ baseCommand, bonus, dice, mode }) => {
   const command = [baseCommand, advantageOption(mode), modifierOption(bonus)];
 
-  if (dice.hopeDice !== 'd12') command.push(`--hopeDice ${dice.hopeDice}`);
-  if (dice.fearDice !== 'd12') command.push(`--fearDice ${dice.fearDice}`);
+  command.push(`--hopeDice ${dice.hopeDice}`);
+  command.push(`--fearDice ${dice.fearDice}`);
   if (mode === 'advantage' && dice.advantageDice !== 'd6') command.push(`--advDice ${dice.advantageDice}`);
   if (mode === 'disadvantage' && dice.disadvantageDice !== 'd6') command.push(`--disDice ${dice.disadvantageDice}`);
+  if (dice.additionalDice.length > 0) command.push(`--dices ${dice.additionalDice.map((die) => die.toLowerCase()).join(',')}`);
 
   return command.filter(Boolean).join(' ');
+};
+
+export const buildCustomRollCommand = ({ command = '/roll', dice, modifier }) => {
+  return [command, ...dice.map((die) => die.toLowerCase()), modifier || null].filter(Boolean).join(' ');
 };

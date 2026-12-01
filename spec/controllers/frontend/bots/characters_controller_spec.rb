@@ -219,6 +219,18 @@ describe Frontend::Bots::CharactersController do
               expect(response.parsed_body.dig(:result, 0, :result, :rolls, 2, 0)).to eq('d8')
             end
           end
+
+          context 'with additional dice' do
+            let(:values) { ['/check attr empty --hopeDice d12 --fearDice d12 --dices d6,d8'] }
+
+            it 'includes additional dice in rolls and total', :aggregate_failures do
+              request
+
+              result = response.parsed_body.dig(:result, 0, :result)
+              expect(result[:rolls].map(&:first)).to eq(%w[d12 d12 d6 d8])
+              expect(result[:total]).to eq(result[:rolls].sum { |roll| roll[1] })
+            end
+          end
         end
 
         context 'for pathfinder2 checks' do

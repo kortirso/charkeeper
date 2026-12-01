@@ -3,25 +3,32 @@ import { createWindowSize } from '@solid-primitives/resize-observer';
 import { DragDropProvider } from '@dnd-kit/solid';
 
 import { ContentLayout, NewCharacterForm, Pathfinder2, Daggerheart } from '../layouts';
-import { Button, createSheet, LayoutNavButtonSortable } from '../components';
+import { Button, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
 import { useAppLocale, useAppState } from '../context';
+import { DiceIcon } from '../assets';
 import { localize, apiRequest, options } from '../helpers';
 
 const TRANSLATION = {
   en: {
+    closeRoll: 'Close roll panel',
     createCharacter: 'Create character',
+    customRoll: 'Dice',
     noCharacters: 'You do not have any characters yet. Create one to start playing.',
     moreCharacters: 'You can create more characters without any limitations.',
     level: 'Level'
   },
   ru: {
+    closeRoll: 'Закрыть панель броска',
     createCharacter: 'Создать персонажа',
+    customRoll: 'Кубы',
     noCharacters: 'У вас пока нет персонажей. Создайте первого, чтобы начать игру.',
     moreCharacters: 'Вы можете добавить еще персонажей без каких-либо ограничений.',
     level: 'Уровень'
   },
   es: {
+    closeRoll: 'Cerrar panel de tirada',
     createCharacter: 'Crear personaje',
+    customRoll: 'Dados',
     noCharacters: 'Todavía no tienes personajes. Crea uno para empezar a jugar.',
     moreCharacters: 'Puedes crear más personajes sin ninguna limitación.',
     level: 'Nivel'
@@ -49,6 +56,7 @@ export const CharactersLayout = (props) => {
   const size = createWindowSize();
   const [locale] = useAppLocale();
   const [appState] = useAppState();
+  const { openRoll, Roll } = createRoll();
   const { Sheet, openSheet, closeSheet } = createSheet();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
@@ -106,6 +114,21 @@ export const CharactersLayout = (props) => {
     closeSheet();
   }
 
+  const openCustomRoll = () => {
+    if (currentCharacter()?.provider === 'daggerheart') {
+      openRoll({
+        provider: 'daggerheart',
+        command: '/check attr empty',
+        title: i18n().customRoll,
+        bonus: 0,
+        initialType: 'simple'
+      });
+      return;
+    }
+
+    openRoll({ provider: 'custom', title: i18n().customRoll });
+  };
+
   return (
     <ContentLayout
       currentTab="characters"
@@ -113,6 +136,18 @@ export const CharactersLayout = (props) => {
       onChangeCharacter={setCurrentCharacter}
       characters={characters()}
       characterId={currentCharacter()?.id}
+      headerActions={
+        <button
+          type="button"
+          class="content-header-roll-trigger"
+          aria-label={i18n().customRoll}
+          title={i18n().customRoll}
+          onClick={openCustomRoll}
+        >
+          <DiceIcon type="D20" size={20} />
+          <span>{i18n().customRoll}</span>
+        </button>
+      }
     >
       <div id="content-body">
         <Switch>
@@ -177,6 +212,7 @@ export const CharactersLayout = (props) => {
         <Sheet title={i18n().createCharacter}>
           <NewCharacterForm onCancel={closeSheet} onAddCharacter={addCharacter} />
         </Sheet>
+        <Roll character={currentCharacter()} closeLabel={i18n().closeRoll} />
       </div>
     </ContentLayout>
   );

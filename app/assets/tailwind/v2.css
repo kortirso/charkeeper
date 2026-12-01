@@ -108,6 +108,19 @@
   @apply flex flex-1 md:flex-none pr-2 items-center min-w-60;
 }
 
+.content-header-actions {
+  @apply ml-auto flex items-center pr-2;
+}
+
+.content-header-roll-trigger {
+  @apply flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm text-foreground;
+  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.content-header-roll-trigger span {
+  @apply hidden md:inline;
+}
+
 #content {
   @apply min-h-0 min-w-0 flex-1 flex flex-col md:flex-row-reverse overflow-hidden;
 }
@@ -262,7 +275,7 @@
 }
 
 .roll-composer {
-  @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4;
+  @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4 pb-20 md:pb-4;
 }
 
 .roll-tray {
@@ -270,7 +283,7 @@
 }
 
 .roll-die {
-  @apply flex w-[64px] shrink-0 flex-col items-center gap-1 border-0 bg-transparent p-0 text-muted;
+  @apply flex shrink-0 flex-col items-center gap-1 border-0 bg-transparent p-0 text-muted;
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-100;
 }
 
@@ -283,15 +296,11 @@
 }
 
 .roll-die-visual {
-  @apply relative flex size-[72px] items-center justify-center;
+  @apply relative flex size-[48px] items-center justify-center;
 }
 
 .roll-die-visual strong {
-  @apply absolute text-lg font-medium text-white drop-shadow;
-}
-
-.roll-die small {
-  @apply max-w-16 break-all text-center text-[10px] leading-tight;
+  @apply absolute font-medium text-white drop-shadow;
 }
 
 .roll-tray-modifier {
@@ -330,6 +339,10 @@
   @apply grid grid-cols-3 gap-1 rounded-xl bg-canvas p-1;
 }
 
+.roll-mode-control.two-options {
+  @apply grid-cols-2;
+}
+
 .roll-mode-option {
   @apply min-h-10 cursor-pointer rounded-lg px-2 py-2 text-sm text-muted;
   @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
@@ -352,12 +365,24 @@
   @apply grid grid-cols-1 gap-3 rounded-xl border border-border bg-canvas p-3 sm:grid-cols-2;
 }
 
-.roll-error {
-  @apply text-sm text-danger;
-}
-
 .roll-submit {
   @apply mt-auto w-full;
+}
+
+.custom-roll-empty {
+  @apply py-5 text-sm text-muted;
+}
+
+.custom-roll-picker {
+  @apply flex flex-col gap-2;
+}
+
+.custom-roll-picker legend {
+  @apply text-xs text-foreground;
+}
+
+.custom-roll-picker > div {
+  @apply flex flex-wrap gap-2 rounded-xl bg-canvas p-3;
 }
 
 @media (max-width: 1279px) {

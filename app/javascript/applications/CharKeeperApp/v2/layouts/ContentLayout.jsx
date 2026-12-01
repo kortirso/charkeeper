@@ -60,6 +60,9 @@ export const ContentLayout = (props) => {
             />
           </div>
         </Show>
+        <Show when={props.headerActions}>
+          <div class="content-header-actions">{props.headerActions}</div>
+        </Show>
       </div>
       <div id="content">
         {safeChildren()}

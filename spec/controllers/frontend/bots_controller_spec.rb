@@ -30,6 +30,29 @@ describe Frontend::BotsController do
           expect(response).to have_http_status :ok
         end
       end
+
+      context 'for structured roll params' do
+        let(:request) { post :create, params: { values: ['/roll d6 2'], charkeeper_access_token: access_token } }
+
+        it 'returns structured result', :aggregate_failures do
+          request
+
+          result = response.parsed_body.dig('result', 0, 'result')
+          expect(result['rolls'].map(&:first)).to eq(%w[d6 2])
+          expect(result['total']).to be_between(3, 8)
+          expect(response).to have_http_status :ok
+        end
+      end
+
+      context 'for a structured character command' do
+        let(:request) { post :create, params: { values: ['/check attr empty'], charkeeper_access_token: access_token } }
+
+        it 'returns an invalid command error' do
+          request
+
+          expect(response.parsed_body.dig('result', 0, 'errors')).to eq(['Invalid command'])
+        end
+      end
     end
   end
 end

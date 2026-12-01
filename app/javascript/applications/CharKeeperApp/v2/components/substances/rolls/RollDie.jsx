@@ -6,6 +6,7 @@ export const RollDie = (props) => (
     class="roll-die"
     classList={{ discarded: props.discarded, rerollable: Boolean(props.onReroll) }}
     disabled={props.disabled}
+    aria-label={props.ariaLabel}
     title={props.title}
     onClick={(event) => props.onReroll?.(event)}
   >

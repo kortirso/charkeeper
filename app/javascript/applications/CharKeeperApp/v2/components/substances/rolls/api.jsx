@@ -6,3 +6,12 @@ export const createCharacterRollRequest = async (accessToken, characterId, comma
     options: options('POST', accessToken, { values: [command] })
   });
 }
+
+export const createRollRequest = async (accessToken, characterId, command) => {
+  if (characterId) return await createCharacterRollRequest(accessToken, characterId, command);
+
+  return await apiRequest({
+    url: '/frontend/bots.json',
+    options: options('POST', accessToken, { values: [command] })
+  });
+}

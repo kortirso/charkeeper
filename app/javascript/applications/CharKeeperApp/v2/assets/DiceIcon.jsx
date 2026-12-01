@@ -7,7 +7,7 @@ import { D10 } from './dices/D10';
 import { D12 } from './dices/D12';
 import { D20 } from './dices/D20';
 
-const DICE = { D4, D6, D8, D10, D12, D20 };
+const DICE = { D4, D6, D8, D10, D12, D20, D100: D20 };
 
 export const DiceIcon = (props) => (
   <Dynamic

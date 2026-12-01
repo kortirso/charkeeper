@@ -1,4 +1,4 @@
-import { createContext, createEffect, useContext } from 'solid-js';
+import { createContext, createEffect, onMount, useContext } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
 import { readFromCache, writeToCache } from '../helpers';
@@ -8,11 +8,15 @@ const AppStateContext = createContext();
 const CHARKEEPER_ACCESS_TOKEN = 'CharKeeperAccessToken';
 const COLOR_SCHEMA = 'ColorSchema';
 const SHOW_NAVIGATION = 'ShowNavigation';
+const COLOR_SCHEMAS = ['light', 'dark'];
+
+const normalizeColorSchema = (value) => COLOR_SCHEMAS.includes(value) ? value : 'light';
 
 export const StateProvider = (props) => {
+  const initialColorSchema = props.colorSchema; // eslint-disable-line solid/reactivity
   const [appState, setAppState] = createStore({
     accessToken: props.accessToken, // eslint-disable-line solid/reactivity
-    colorSchema: props.colorSchema || readFromCache(COLOR_SCHEMA) || 'light', // eslint-disable-line solid/reactivity
+    colorSchema: normalizeColorSchema(initialColorSchema),
     colorTheme: props.colorTheme || 'crimson', // eslint-disable-line solid/reactivity
     providerLocales: props.providerLocales || {}, // eslint-disable-line solid/reactivity
     isAdmin: props.isAdmin || false, // eslint-disable-line solid/reactivity
@@ -42,6 +46,15 @@ export const StateProvider = (props) => {
 
     setAppState({ ...appState, accessToken: stateValue, initialized: true });
   }
+
+  const readColorSchemaFromCache = async () => {
+    if (initialColorSchema) return;
+
+    const stateValue = await readFromCache(COLOR_SCHEMA);
+    setAppState('colorSchema', normalizeColorSchema(stateValue));
+  }
+
+  onMount(readColorSchemaFromCache);
 
   createEffect(() => {
     if (appState.accessToken !== undefined) return;

@@ -14,10 +14,12 @@ export const createRoll = () => {
   };
 
   const Roll = (props) => (
-    <Show when={scenario()}>
-      <Sheet title={scenario().title} closeLabel={props.closeLabel} class="roll-sheet">
-        <RollComposer character={props.character} scenario={scenario()} />
-      </Sheet>
+    <Show when={scenario()} keyed>
+      {(currentScenario) =>
+        <Sheet title={currentScenario.title} closeLabel={props.closeLabel} class="roll-sheet">
+          <RollComposer character={props.character} scenario={currentScenario} />
+        </Sheet>
+      }
     </Show>
   );
 

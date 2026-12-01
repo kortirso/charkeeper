@@ -1,6 +1,7 @@
 import { Match, Switch } from 'solid-js';
 
 import { DaggerheartRoll } from './providers/DaggerheartRoll';
+import { CustomRoll } from './providers/CustomRoll';
 import { Pathfinder2Roll } from './providers/Pathfinder2Roll';
 
 export const RollComposer = (props) => (
@@ -10,6 +11,9 @@ export const RollComposer = (props) => (
     </Match>
     <Match when={props.scenario.provider === 'daggerheart'}>
       <DaggerheartRoll character={props.character} scenario={props.scenario} />
+    </Match>
+    <Match when={props.scenario.provider === 'custom'}>
+      <CustomRoll character={props.character} />
     </Match>
   </Switch>
 );
