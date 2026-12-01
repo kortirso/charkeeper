@@ -9,15 +9,18 @@ import config from '../../../data/daggerheart.json';
 const TRANSLATION = {
   en: {
     level: 'Level',
-    characteristics: 'Traits'
+    characteristics: 'Traits',
+    rollHint: 'Select to roll'
   },
   ru: {
     level: 'Уровень',
-    characteristics: 'Характеристики'
+    characteristics: 'Характеристики',
+    rollHint: 'Нажмите для броска'
   },
   es: {
     level: 'Nivel',
-    characteristics: 'Rasgos'
+    characteristics: 'Rasgos',
+    rollHint: 'Selecciona para tirar'
   }
 }
 
@@ -45,19 +48,28 @@ export const DaggerheartGeneral = (props) => {
         <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
       </header>
       <div class="character-stat-section">
-        <h2>{i18n().characteristics}</h2>
+        <div class="character-stat-heading"><h2>{i18n().characteristics}</h2><span>{i18n().rollHint}</span></div>
         <div class="character-stat-grid character-stat-grid-six">
           <For each={Object.entries(config.traits).map(([key, values]) => [key, localize(values.shortName, currentLocale())])}>
             {([slug, name]) =>
-              <div class="character-stat">
+              <button
+                type="button"
+                class="character-stat character-stat-rollable"
+                onClick={() => props.onOpenRoll({
+                  provider: 'daggerheart',
+                  command: `/check attr ${slug}`,
+                  title: localize(config.traits[slug].name, currentLocale()),
+                  bonus: traits()[slug]
+                })}
+              >
                 <div class="character-stat-title">
                   <Show when={props.character.spellcast_traits[0] === slug}>
-                    <Star width="16" height="16" />
+                    <Star size="16" />
                   </Show>
                   <p>{name}</p>
                 </div>
                 <strong>{signed(traits()[slug])}</strong>
-              </div>
+              </button>
             }
           </For>
         </div>

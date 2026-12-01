@@ -37,11 +37,9 @@ module BotContextV2
 
         def rolls(arguments) # rubocop: disable Metrics/AbcSize
           values = BotContextV2::Commands::Parsers::MakeCheck.new.call(arguments: arguments) # { adv: 1, bonus: 1 }
-
           hope_check = roll_command.call(arguments: [values[:hope_dice] || 'd12'])[:result]
           fear_check = roll_command.call(arguments: [values[:fear_dice] || 'd12'])[:result]
-          adv_check = roll_command.call(arguments: [values[:adv_dice] || 'd6'])[:result] if values[:adv].to_i.positive?
-          adv_check = roll_command.call(arguments: ['d6'])[:result] if values[:adv].to_i.negative?
+          adv_check = advantage_check(values)
 
           total =
             hope_check[:total] +
@@ -50,6 +48,13 @@ module BotContextV2
             values[:bonus].to_i
 
           [hope_check, fear_check, adv_check, total, values[:adv].to_i, values[:bonus].to_i]
+        end
+
+        def advantage_check(values)
+          return roll_command.call(arguments: [values[:adv_dice] || 'd6'])[:result] if values[:adv].to_i.positive?
+          return roll_command.call(arguments: [values[:dis_dice] || 'd6'])[:result] if values[:adv].to_i.negative?
+
+          nil
         end
 
         def status(hope_value, fear_value)

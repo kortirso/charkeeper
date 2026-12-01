@@ -12,6 +12,7 @@ const TRANSLATION = {
     armorClass: 'AC',
     abilities: 'Abilities',
     savingThrows: 'Saving throws',
+    rollHint: 'Select to roll',
     level: 'Level'
   },
   ru: {
@@ -19,6 +20,7 @@ const TRANSLATION = {
     armorClass: 'КБ',
     abilities: 'Характеристики',
     savingThrows: 'Спасброски',
+    rollHint: 'Нажмите для броска',
     level: 'Уровень'
   },
   es: {
@@ -26,6 +28,7 @@ const TRANSLATION = {
     armorClass: 'CA',
     abilities: 'Características',
     savingThrows: 'Tiradas de salvación',
+    rollHint: 'Selecciona para tirar',
     level: 'Nivel'
   }
 }
@@ -48,19 +51,28 @@ export const Pathfinder2General = (props) => {
         <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
       </header>
       <div class="character-stat-section">
-        <h2>{i18n().abilities}</h2>
+        <div class="character-stat-heading"><h2>{i18n().abilities}</h2><span>{i18n().rollHint}</span></div>
         <div class="character-stat-grid character-stat-grid-six">
           <For each={Object.entries(config.abilities).map(([key, values]) => [key, localize(values.shortName, locale())])}>
             {([slug, name]) =>
-              <div class="character-stat">
+              <button
+                type="button"
+                class="character-stat character-stat-rollable"
+                onClick={() => props.onOpenRoll({
+                  provider: 'pathfinder2',
+                  command: `/check attr ${slug}`,
+                  title: localize(config.abilities[slug].name, locale()),
+                  bonus: abilities()[slug]
+                })}
+              >
                 <div class="character-stat-title">
                   <Show when={props.character.main_ability === slug}>
-                    <Star width="16" height="16" />
+                    <Star size="16" />
                   </Show>
                   <p>{name}</p>
                 </div>
                 <strong>{signed(abilities()[slug])}</strong>
-              </div>
+              </button>
             }
           </For>
         </div>
@@ -70,10 +82,19 @@ export const Pathfinder2General = (props) => {
         <div class="character-stat-grid character-stat-grid-three">
           <For each={Object.entries(config.savingThrows).map(([key, values]) => [key, localize(values.name, locale())])}>
             {([slug, name]) =>
-              <div class="character-stat">
+              <button
+                type="button"
+                class="character-stat character-stat-rollable"
+                onClick={() => props.onOpenRoll({
+                  provider: 'pathfinder2',
+                  command: `/check save ${slug}`,
+                  title: name,
+                  bonus: saves()[slug]
+                })}
+              >
                 <div class="character-stat-title"><span>{name}</span></div>
                 <strong>{signed(saves()[slug])}</strong>
-              </div>
+              </button>
             }
           </For>
         </div>

@@ -2,22 +2,26 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { Dynamic } from 'solid-js/web';
 import { createWindowSize } from '@solid-primitives/resize-observer';
 
+import { createRoll } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { localize, apiRequest, options, performResponse } from '../../helpers';
 
 const TRANSLATION = {
   en: {
     general: 'General',
+    close: 'Close roll panel',
     loading: 'Loading character…',
     loadError: 'Could not load character data.'
   },
   ru: {
     general: 'Общее',
+    close: 'Закрыть панель броска',
     loading: 'Загружаем персонажа…',
     loadError: 'Не удалось загрузить данные персонажа.'
   },
   es: {
     general: 'General',
+    close: 'Cerrar panel de tirada',
     loading: 'Cargando personaje…',
     loadError: 'No se pudieron cargar los datos del personaje.'
   }
@@ -37,6 +41,7 @@ export const Character = (props) => {
   const size = createWindowSize();
   const [locale] = useAppLocale();
   const [appState] = useAppState();
+  const { openRoll, Roll } = createRoll();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
   const isDesktop = () => size.width >= 1280;
@@ -68,7 +73,7 @@ export const Character = (props) => {
 
   const renderGeneral = (avatar) => (
     <Show when={character()} fallback={<div class="loading">{i18n().loading}</div>}>
-      <Dynamic component={props.tabs[0].component} character={character()} avatar={avatar} />
+      <Dynamic component={props.tabs[0].component} character={character()} avatar={avatar} onOpenRoll={openRoll} />
     </Show>
   );
 
@@ -92,7 +97,7 @@ export const Character = (props) => {
             when={activeTab() === 'general'}
             fallback={
               <Show when={selectedTab()?.component}>
-                <Dynamic component={selectedTab().component} character={character()} onReloadCharacter={reloadCharacter} />
+                <Dynamic component={selectedTab().component} character={character()} onReloadCharacter={reloadCharacter} onOpenRoll={openRoll} />
               </Show>
             }
           >
@@ -100,6 +105,7 @@ export const Character = (props) => {
           </Show>
         </div>
       </div>
+      <Roll character={character()} closeLabel={i18n().close} />
     </>
   );
 }

@@ -9,6 +9,7 @@ module BotContextV2
           parser = OptionParser.new do |act|
             act.on('--adv [TEXT]', Integer) { |text=0| result[:adv] = text.to_i }
             act.on('--advDice [TEXT]', String) { |text| result[:adv_dice] = text }
+            act.on('--disDice [TEXT]', String) { |text| result[:dis_dice] = text }
             act.on('--hopeDice [TEXT]', String) { |text| result[:hope_dice] = text }
             act.on('--fearDice [TEXT]', String) { |text| result[:fear_dice] = text }
             act.on('--dis [TEXT]', Integer) { |text=0| result[:adv] = text.to_i * -1 }

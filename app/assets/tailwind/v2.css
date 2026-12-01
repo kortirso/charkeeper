@@ -224,6 +224,14 @@
   @apply text-xs uppercase tracking-widest;
 }
 
+.character-stat-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.character-stat-heading span {
+  @apply text-xs text-muted;
+}
+
 .character-stat-grid {
   @apply grid gap-2;
 }
@@ -242,6 +250,114 @@
 
 .character-stat-title {
   @apply flex items-center gap-2 text-sm text-muted;
+}
+
+.character-stat-rollable {
+  @apply w-full cursor-pointer text-foreground transition-colors;
+  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.roll-sheet .sheet-content {
+  @apply overflow-visible;
+}
+
+.roll-composer {
+  @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4;
+}
+
+.roll-tray {
+  @apply flex flex-wrap items-center justify-start gap-3 rounded-xl bg-canvas p-4;
+}
+
+.roll-die {
+  @apply flex w-[64px] shrink-0 flex-col items-center gap-1 border-0 bg-transparent p-0 text-muted;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-100;
+}
+
+.roll-die.rerollable {
+  @apply cursor-pointer hover:text-foreground;
+}
+
+.roll-die.discarded {
+  @apply opacity-40;
+}
+
+.roll-die-visual {
+  @apply relative flex size-[72px] items-center justify-center;
+}
+
+.roll-die-visual strong {
+  @apply absolute text-lg font-medium text-white drop-shadow;
+}
+
+.roll-die small {
+  @apply max-w-16 break-all text-center text-[10px] leading-tight;
+}
+
+.roll-tray-modifier {
+  @apply text-xl text-foreground;
+}
+
+.roll-tray-total-box {
+  @apply flex-1 flex justify-end;
+}
+
+.roll-tray-total {
+  @apply flex min-w-24 flex-col items-center rounded-xl border border-border bg-surface-raised px-4 py-2;
+}
+
+.roll-tray-total small {
+  @apply text-xs text-muted;
+}
+
+.roll-tray-total strong {
+  @apply text-2xl font-medium text-foreground;
+}
+
+.roll-tray-total span {
+  @apply mt-1 rounded-md bg-canvas px-2 py-1 text-center text-xs text-foreground;
+}
+
+.roll-tray-total span.critical, .roll-tray-total span.hope {
+  @apply bg-success/10 text-success;
+}
+
+.roll-tray-total span.fear {
+  @apply bg-danger/10 text-danger;
+}
+
+.roll-mode-control {
+  @apply grid grid-cols-3 gap-1 rounded-xl bg-canvas p-1;
+}
+
+.roll-mode-option {
+  @apply min-h-10 cursor-pointer rounded-lg px-2 py-2 text-sm text-muted;
+  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.roll-mode-option.active {
+  @apply bg-surface text-foreground shadow-sm;
+}
+
+.roll-settings-toggle {
+  @apply flex min-h-10 cursor-pointer items-center justify-between rounded-lg text-left text-sm text-foreground;
+  @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.roll-settings-toggle span {
+  @apply text-xl text-muted;
+}
+
+.roll-dice-settings {
+  @apply grid grid-cols-1 gap-3 rounded-xl border border-border bg-canvas p-3 sm:grid-cols-2;
+}
+
+.roll-error {
+  @apply text-sm text-danger;
+}
+
+.roll-submit {
+  @apply mt-auto w-full;
 }
 
 @media (max-width: 1279px) {
@@ -662,7 +778,7 @@
 }
 
 .collection-item-avatar {
-  @apply size-16 rounded;
+  @apply w-16 rounded;
 }
 
 .collection-item.dragging {

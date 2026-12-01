@@ -7,6 +7,7 @@ export * from './Campaigns';
 export * from './ChevronRight';
 export * from './DragHandle';
 export * from './Drink';
+export * from './DiceIcon';
 export * from './Edit';
 export * from './Hands';
 export * from './Homebrew';

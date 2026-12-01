@@ -209,6 +209,16 @@ describe Frontend::Bots::CharactersController do
               expect(response).to have_http_status :ok
             end
           end
+
+          context 'with custom disadvantage die' do
+            let(:values) { ['/check attr presence --dis 1 --disDice d8'] }
+
+            it 'uses the selected die' do
+              request
+
+              expect(response.parsed_body.dig(:result, 0, :result, :rolls, 2, 0)).to eq('d8')
+            end
+          end
         end
 
         context 'for pathfinder2 checks' do
