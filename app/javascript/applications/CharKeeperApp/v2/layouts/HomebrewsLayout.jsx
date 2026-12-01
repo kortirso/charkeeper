@@ -99,7 +99,7 @@ export const HomebrewsLayout = (props) => {
           </div>
         </Show>
         <Show when={size.width >= 1280 || activeTab()}>
-          <div id="content-body-right">
+          <div id="content-body-right" class="with-padding">
             <Show when={size.width < 1280}>
               <BackToListButton onClick={() => setActiveTab(undefined)} />
             </Show>

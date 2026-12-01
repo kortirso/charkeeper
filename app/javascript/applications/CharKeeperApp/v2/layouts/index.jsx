@@ -21,6 +21,39 @@ export * from './CharacterLayout/Daggerheart/General';
 export * from './CharacterLayout/Daggerheart/Combat';
 export * from './CharacterLayout/Daggerheart/Equipment';
 
+export * from './CharacterLayout/Identity';
+
+export * from './CharacterLayout/Dnd5';
+export * from './CharacterLayout/Dnd5/General';
+export * from './CharacterLayout/Dnd5/Equipment';
+
+export * from './CharacterLayout/Dnd2024';
+export * from './CharacterLayout/Dnd2024/General';
+export * from './CharacterLayout/Dnd2024/Equipment';
+
+export * from './CharacterLayout/Fallout';
+export * from './CharacterLayout/Fallout/General';
+export * from './CharacterLayout/Fallout/Equipment';
+
+export * from './CharacterLayout/Dc20';
+export * from './CharacterLayout/Dc20/General';
+export * from './CharacterLayout/Dc20/Equipment';
+
+export * from './CharacterLayout/Nimble';
+export * from './CharacterLayout/Nimble/General';
+export * from './CharacterLayout/Nimble/Equipment';
+
+export * from './CharacterLayout/Cosmere';
+export * from './CharacterLayout/Cosmere/General';
+export * from './CharacterLayout/Cosmere/Equipment';
+
+export * from './CharacterLayout/Cthulhu7';
+export * from './CharacterLayout/Cthulhu7/General';
+export * from './CharacterLayout/Cthulhu7/Equipment';
+
+export * from './CharacterLayout/Fate';
+export * from './CharacterLayout/Fate/General';
+
 export * from './SettingsLayout/MainSettingsLayout';
 export * from './SettingsLayout/PasswordSettingsLayout';
 export * from './SettingsLayout/LanguagesLayout';

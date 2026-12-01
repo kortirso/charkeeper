@@ -2,11 +2,17 @@ import { createMemo, createSignal, createEffect, Switch, Match, Show, For } from
 import { createWindowSize } from '@solid-primitives/resize-observer';
 import { DragDropProvider } from '@dnd-kit/solid';
 
-import { ContentLayout, NewCharacterForm, Pathfinder2, Daggerheart } from '../layouts';
+import {
+  ContentLayout, NewCharacterForm, Pathfinder2, Daggerheart, Dnd5, Dnd2024, Fallout, Dc20, Nimble, Cosmere, Cthulhu7, Fate
+} from '../layouts';
 import { Button, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
 import { useAppLocale, useAppState } from '../context';
 import { DiceIcon } from '../assets';
 import { localize, apiRequest, options } from '../helpers';
+import dnd5Config from '../data/dnd5.json';
+import dc20Config from '../data/dc20.json';
+import falloutConfig from '../data/fallout.json';
+import nimbleConfig from '../data/nimble.json';
 
 const TRANSLATION = {
   en: {
@@ -96,17 +102,44 @@ export const CharactersLayout = (props) => {
   }
 
   const description = (character) => {
+    if (character.provider === 'dnd5') {
+      const race = dnd5Config.races[character.race];
+      const name = race?.subraces?.[character.subrace]?.name || race?.name;
+      return name ? localize(name, locale()) : undefined;
+    }
+    if (character.provider === 'dnd2024') return character.legacy ? character.names?.legacy_name : character.names?.species_name;
     if (character.provider === 'pathfinder2') return character.names.race_name;
     if (character.provider === 'daggerheart') return character.names.ancestry_name;
+    if (character.provider === 'fallout') {
+      const name = falloutConfig.origins[character.origin]?.name;
+      return name ? localize(name, locale()) : undefined;
+    }
+    if (character.provider === 'dc20') {
+      return character.ancestries?.map((ancestry) => dc20Config.ancestries[ancestry]?.name)
+        .filter(Boolean).map((name) => localize(name, locale())).join(' · ');
+    }
+    if (['nimble', 'cosmere'].includes(character.provider)) return character.names?.ancestry_name;
   };
 
   const additional = (character) => {
+    let classNames = [];
+
+    if (character.provider === 'dnd5') {
+      classNames = Object.keys(character.classes || {}).map((item) => dnd5Config.classes[item]?.name)
+        .filter(Boolean).map((name) => localize(name, locale()));
+    }
+    if (character.provider === 'dnd2024') classNames = character.names?.class_names || [];
     if (character.provider === 'pathfinder2') {
-      return [character.names.class_name, `${i18n().level} ${character.level}`].filter(Boolean).join(' · ');
+      classNames = [character.names.class_name];
     }
     if (character.provider === 'daggerheart') {
-      return [...Object.keys(character.names.subclass_names), `${i18n().level} ${character.level}`].filter(Boolean).join(' · ');
+      classNames = Object.keys(character.names.subclass_names);
     }
+    if (character.provider === 'dc20') classNames = [dc20Config.classes[character.main_class]?.name].filter(Boolean).map((name) => localize(name, locale()));
+    if (character.provider === 'nimble') classNames = [nimbleConfig.classes[character.main_class]?.name].filter(Boolean).map((name) => localize(name, locale()));
+    if (character.provider === 'cosmere') classNames = [character.names?.setting_name];
+
+    return [...classNames, character.level && `${i18n().level} ${character.level}`].filter(Boolean).join(' · ');
   };
 
   const addCharacter = (character) => {
@@ -205,6 +238,30 @@ export const CharactersLayout = (props) => {
               </Match>
               <Match when={currentCharacter().provider === 'daggerheart'}>
                 <Daggerheart character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'dnd5'}>
+                <Dnd5 character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'dnd2024'}>
+                <Dnd2024 character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'fallout'}>
+                <Fallout character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'dc20'}>
+                <Dc20 character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'nimble'}>
+                <Nimble character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'cosmere'}>
+                <Cosmere character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'cthulhu7'}>
+                <Cthulhu7 character={currentCharacter()} />
+              </Match>
+              <Match when={currentCharacter().provider === 'fate'}>
+                <Fate character={currentCharacter()} />
               </Match>
             </Switch>
           </Match>

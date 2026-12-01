@@ -137,6 +137,10 @@
   @apply min-h-0 min-w-0 p-0 xl:p-4 flex flex-col flex-1 overflow-y-auto overscroll-contain bg-canvas;
 }
 
+#content-body-right.with-padding {
+  @apply p-4;
+}
+
 .character-general-pane {
   @apply bg-surface;
 }
