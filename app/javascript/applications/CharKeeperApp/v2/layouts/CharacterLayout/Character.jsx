@@ -73,7 +73,14 @@ export const Character = (props) => {
 
   const renderGeneral = (avatar) => (
     <Show when={character()} fallback={<div class="loading">{i18n().loading}</div>}>
-      <Dynamic component={props.tabs[0].component} character={character()} avatar={avatar} onOpenRoll={openRoll} />
+      <Dynamic
+        component={props.tabs[0].component}
+        character={character()}
+        avatar={avatar}
+        onOpenRoll={openRoll}
+        onReloadCharacter={reloadCharacter}
+        onReplaceCharacter={setCharacter}
+      />
     </Show>
   );
 

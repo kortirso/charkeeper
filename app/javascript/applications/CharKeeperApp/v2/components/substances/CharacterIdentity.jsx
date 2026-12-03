@@ -32,6 +32,7 @@ export const CharacterIdentity = (props) => {
         <CharacterAvatar avatar={props.avatar} />
         <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
       </header>
+      {props.children}
     </section>
   );
 };

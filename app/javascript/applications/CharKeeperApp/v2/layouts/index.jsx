@@ -21,8 +21,6 @@ export * from './CharacterLayout/Daggerheart/General';
 export * from './CharacterLayout/Daggerheart/Combat';
 export * from './CharacterLayout/Daggerheart/Equipment';
 
-export * from './CharacterLayout/Identity';
-
 export * from './CharacterLayout/Dnd5';
 export * from './CharacterLayout/Dnd5/General';
 export * from './CharacterLayout/Dnd5/Equipment';

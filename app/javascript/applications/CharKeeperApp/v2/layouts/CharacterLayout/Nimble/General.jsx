@@ -1,17 +1,49 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterIdentity } from '../../../layouts';
+import { CharacterAttributes, CharacterIdentity } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/nimble.json';
 
+const TRANSLATION = {
+  en: {
+    abilities: 'Attributes'
+  },
+  ru: {
+    abilities: 'Характеристики'
+  },
+  es: {
+    abilities: 'Características'
+  }
+};
+
 export const NimbleGeneral = (props) => {
   const [locale] = useAppLocale();
 
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
   const additional = createMemo(() => {
     const name = config.classes[props.character.main_class]?.name;
     return name ? localize(name, locale()) : undefined;
   });
+  const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
+    slug,
+    name: localize(values.name, locale())
+  })));
 
-  return <CharacterIdentity {...props} description={props.character.names?.ancestry_name} additional={additional()} />;
+  return (
+    <CharacterIdentity {...props} description={props.character.names?.ancestry_name} additional={additional()}>
+      <CharacterAttributes
+        character={props.character}
+        title={i18n().abilities}
+        items={items()}
+        values={props.character.abilities || {}}
+        displayValues={props.character.modified_abilities || {}}
+        field="abilities"
+        gridClass="character-stat-grid-four"
+        canDecrease={(value) => value > -1}
+        canIncrease={(value) => value < 7}
+        onSaved={props.onReplaceCharacter}
+      />
+    </CharacterIdentity>
+  );
 };

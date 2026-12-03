@@ -1,9 +1,8 @@
-import { createMemo, For, Show } from 'solid-js';
+import { createMemo } from 'solid-js';
 
-import { CharacterAvatar } from '../../../components';
+import { CharacterAttributes, CharacterAvatar } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
-import { Star } from '../../../assets';
 import config from '../../../data/daggerheart.json';
 
 const TRANSLATION = {
@@ -24,8 +23,6 @@ const TRANSLATION = {
   }
 }
 
-const signed = (value) => value > 0 ? `+${value}` : value ?? '—';
-
 export const DaggerheartGeneral = (props) => {
   const [locale] = useAppLocale();
   const [appState] = useAppState();
@@ -39,6 +36,10 @@ export const DaggerheartGeneral = (props) => {
   });
 
   const traits = () => props.character.modified_traits || {};
+  const traitItems = createMemo(() => Object.entries(config.traits).map(([slug, values]) => ({
+    slug,
+    name: localize(values.shortName, currentLocale())
+  })));
   const subtitle = () => [props.character.names?.ancestry_name, props.character.names?.community_name, props.character.level && `${i18n().level} ${props.character.level}`].filter(Boolean).join(' · ');
 
   return (
@@ -47,33 +48,24 @@ export const DaggerheartGeneral = (props) => {
         <CharacterAvatar avatar={props.avatar} />
         <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
       </header>
-      <div class="character-stat-section">
-        <div class="character-stat-heading"><h2>{i18n().characteristics}</h2><span>{i18n().rollHint}</span></div>
-        <div class="character-stat-grid character-stat-grid-six">
-          <For each={Object.entries(config.traits).map(([key, values]) => [key, localize(values.shortName, currentLocale())])}>
-            {([slug, name]) =>
-              <button
-                type="button"
-                class="character-stat character-stat-rollable"
-                onClick={() => props.onOpenRoll({
-                  provider: 'daggerheart',
-                  command: `/check attr ${slug}`,
-                  title: localize(config.traits[slug].name, currentLocale()),
-                  bonus: traits()[slug]
-                })}
-              >
-                <div class="character-stat-title">
-                  <Show when={props.character.spellcast_traits[0] === slug}>
-                    <Star size="16" />
-                  </Show>
-                  <p>{name}</p>
-                </div>
-                <strong>{signed(traits()[slug])}</strong>
-              </button>
-            }
-          </For>
-        </div>
-      </div>
+      <CharacterAttributes
+        character={props.character}
+        title={i18n().characteristics}
+        hint={i18n().rollHint}
+        items={traitItems()}
+        values={props.character.traits || {}}
+        displayValues={traits()}
+        field="traits"
+        primarySlug={props.character.spellcast_traits?.[0]}
+        scenarioFor={(slug) => ({
+          provider: 'daggerheart',
+          command: `/check attr ${slug}`,
+          title: localize(config.traits[slug].name, currentLocale()),
+          bonus: traits()[slug]
+        })}
+        onOpenRoll={props.onOpenRoll}
+        onSaved={props.onReplaceCharacter}
+      />
     </section>
   );
 }

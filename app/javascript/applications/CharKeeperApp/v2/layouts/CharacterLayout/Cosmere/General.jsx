@@ -1,9 +1,61 @@
-import { CharacterIdentity } from '../../../layouts';
+import { createMemo } from 'solid-js';
 
-export const CosmereGeneral = (props) => (
-  <CharacterIdentity
-    {...props}
-    description={props.character.names?.ancestry_name}
-    additional={props.character.names?.setting_name}
-  />
-);
+import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { useAppLocale } from '../../../context';
+import { localize } from '../../../helpers';
+import config from '../../../data/cosmere.json';
+
+const TRANSLATION = {
+  en: {
+    abilities: 'Attributes',
+    attributePoints: 'Attribute points left'
+  },
+  ru: {
+    abilities: 'Характеристики',
+    attributePoints: 'Осталось очков характеристик'
+  },
+  es: {
+    abilities: 'Características',
+    attributePoints: 'Puntos de atributo restantes'
+  }
+};
+
+export const CosmereGeneral = (props) => {
+  const [locale] = useAppLocale();
+
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+  const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
+    slug,
+    name: localize(values.shortName, locale())
+  })));
+  const pointsLeft = (draft) => {
+    const initial = Object.values(props.character.abilities || {}).reduce((sum, value) => sum + value, 0);
+    const current = Object.values(draft).reduce((sum, value) => sum + value, 0);
+    return props.character.attribute_points - (current - initial);
+  };
+
+  return (
+    <CharacterIdentity
+      {...props}
+      description={props.character.names?.ancestry_name}
+      additional={props.character.names?.setting_name}
+    >
+      <CharacterAttributes
+        character={props.character}
+        title={i18n().abilities}
+        items={items()}
+        values={props.character.abilities || {}}
+        displayValues={props.character.modified_abilities || {}}
+        field="abilities"
+        editorNotice={(draft) => `${i18n().attributePoints}: ${pointsLeft(draft)}`}
+        canDecrease={(value) => value > 0}
+        canIncrease={(value, slug, draft) => {
+          const belowMaximum = props.character.level !== 1 || value < props.character.max_abilities?.[slug];
+          return belowMaximum && pointsLeft(draft) > 0;
+        }}
+        buildPayload={(draft) => ({ abilities: draft, attribute_points: pointsLeft(draft) })}
+        onSaved={props.onReplaceCharacter}
+      />
+    </CharacterIdentity>
+  );
+};

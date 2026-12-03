@@ -245,7 +245,7 @@
   @apply flex items-center justify-between gap-3;
 }
 
-.character-stat-heading span {
+.character-stat-heading .character-stat-heading-hint {
   @apply text-xs text-muted;
 }
 
@@ -261,12 +261,114 @@
   @apply grid-cols-3;
 }
 
+.character-stat-grid-four {
+  @apply grid-cols-2 sm:grid-cols-4;
+}
+
+.character-stat-grid-eight {
+  @apply grid-cols-2 sm:grid-cols-4;
+}
+
+.character-stat-grid-derived {
+  @apply grid-cols-1 sm:grid-cols-3;
+}
+
 .character-stat strong {
-  @apply text-lg font-medium;
+  @apply text-xl font-medium;
 }
 
 .character-stat-title {
   @apply flex items-center gap-2 text-sm text-muted;
+}
+
+.character-stat-heading > div:first-child {
+  @apply flex flex-col gap-1;
+}
+
+.character-stat-edit-actions {
+  @apply flex items-center gap-1;
+}
+
+.character-attribute-card {
+  @apply relative min-w-0 overflow-hidden p-0;
+}
+
+.character-attribute-card.character-attribute-card-editing {
+  @apply p-2;
+}
+
+.character-attribute-check {
+  @apply relative flex min-h-20 w-full flex-1 flex-col items-center justify-center gap-1 rounded-xl p-2 text-foreground;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.character-attribute-check:disabled, .character-attribute-save:disabled, .character-stat-grid-derived button:disabled {
+  @apply cursor-default;
+}
+
+.character-attribute-check small {
+  @apply text-xs text-muted;
+}
+
+.character-attribute-save {
+  @apply flex min-h-9 w-full items-center justify-between border-t border-border px-2 text-xs text-muted;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus;
+}
+
+.character-attribute-save strong {
+  @apply text-sm text-foreground;
+}
+
+.character-attribute-half-step {
+  @apply absolute bottom-1.5 right-1.5 text-accent;
+}
+
+.character-attribute-edit-value {
+  @apply flex items-center justify-center gap-1 text-foreground;
+}
+
+.character-attribute-edit-value span {
+  @apply text-accent;
+}
+
+.character-attribute-details {
+  @apply text-xs text-muted;
+}
+
+.character-attribute-controls {
+  @apply flex items-center gap-2;
+}
+
+.character-attribute-controls button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.character-attribute-input {
+  @apply px-1 text-center;
+}
+
+.character-attribute-quick-values {
+  @apply grid w-full grid-cols-5 gap-1 px-1;
+}
+
+.character-attribute-quick-values button {
+  @apply min-h-7 cursor-pointer rounded-md border border-border bg-surface px-0.5 text-[10px] text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-30;
+}
+
+.character-attribute-quick-values button.active {
+  @apply border-accent bg-accent-soft text-accent;
+}
+
+.character-stat-editor-notice {
+  @apply rounded-lg bg-accent-soft px-3 py-2 text-sm text-foreground;
+}
+
+.character-stat-error {
+  @apply text-sm text-danger;
 }
 
 .character-stat-rollable {

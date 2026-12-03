@@ -1,3 +1,69 @@
-import { CharacterIdentity } from '../../../layouts';
+import { createMemo } from 'solid-js';
 
-export const Cthulhu7General = (props) => <CharacterIdentity {...props} />;
+import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { useAppLocale } from '../../../context';
+import { localize } from '../../../helpers';
+import config from '../../../data/cthulhu7.json';
+
+const TRANSLATION = {
+  en: {
+    abilities: 'Characteristics',
+    standardValuesLeft: 'Standard values left'
+  },
+  ru: {
+    abilities: 'Характеристики',
+    standardValuesLeft: 'Осталось стандартных значений'
+  },
+  es: {
+    abilities: 'Características',
+    standardValuesLeft: 'Valores estándar restantes'
+  }
+};
+
+const STANDARD_VALUES = [40, 50, 60, 70, 80];
+const STANDARD_VALUE_LIMITS = {
+  40: 1,
+  50: 3,
+  60: 2,
+  70: 1,
+  80: 1
+};
+
+export const Cthulhu7General = (props) => {
+  const [locale] = useAppLocale();
+
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+  const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
+    slug,
+    name: localize(values.name, locale())
+  })));
+  const standardValueCount = (draft, value, ignoredSlug) => Object.entries(draft)
+    .filter(([slug, currentValue]) => slug !== ignoredSlug && Number(currentValue) === value)
+    .length;
+  const standardValuesLeft = (draft) => STANDARD_VALUES
+    .map((value) => `${value} × ${Math.max(STANDARD_VALUE_LIMITS[value] - standardValueCount(draft, value), 0)}`)
+    .join(' · ');
+
+  return (
+    <CharacterIdentity {...props}>
+      <CharacterAttributes
+        character={props.character}
+        title={i18n().abilities}
+        items={items()}
+        values={props.character.abilities || {}}
+        displayValues={props.character.abilities || {}}
+        field="abilities"
+        gridClass="character-stat-grid-eight"
+        inputMode
+        detailsFor={(slug) => `${Math.trunc(props.character.abilities[slug] / 2)} / ${Math.trunc(props.character.abilities[slug] / 5)}`}
+        editorNotice={(draft) => `${i18n().standardValuesLeft}: ${standardValuesLeft(draft)}`}
+        quickValues={STANDARD_VALUES}
+        canSelectQuickValue={(value, slug, draft) => (
+          Number(draft[slug]) === value || standardValueCount(draft, value, slug) < STANDARD_VALUE_LIMITS[value]
+        )}
+        formatValue={(value) => value ?? '—'}
+        onSaved={props.onReplaceCharacter}
+      />
+    </CharacterIdentity>
+  );
+};

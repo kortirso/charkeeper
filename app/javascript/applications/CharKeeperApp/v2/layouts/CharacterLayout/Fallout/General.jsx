@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterIdentity } from '../../../layouts';
+import { CharacterIdentity } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/fallout.json';
