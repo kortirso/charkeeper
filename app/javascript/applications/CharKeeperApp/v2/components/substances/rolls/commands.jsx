@@ -10,8 +10,9 @@ const advantageOption = (mode, count = 1) => {
   return null;
 };
 
-export const buildD20Command = ({ baseCommand, bonus, mode, count }) => {
-  return [baseCommand, advantageOption(mode, count), modifierOption(bonus)].filter(Boolean).join(' ');
+export const buildD20Command = ({ baseCommand, bonus, mode, count, helpDie }) => {
+  const help = helpDie ? `--help ${helpDie.toLowerCase()}` : null;
+  return [baseCommand, advantageOption(mode, count), modifierOption(bonus), help].filter(Boolean).join(' ');
 };
 
 export const buildCthulhuCommand = ({ baseCommand, dc, mode, count }) => {

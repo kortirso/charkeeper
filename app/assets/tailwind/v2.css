@@ -692,6 +692,161 @@
   @apply flex min-h-0 flex-1 flex-col gap-2;
 }
 
+.combat {
+  @apply flex min-h-0 flex-1 flex-col gap-4;
+}
+
+.combat-distance-controls {
+  @apply flex w-full flex-col items-end gap-2;
+}
+
+.combat-distance-toggle {
+  @apply flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.combat-distance-settings {
+  @apply w-full sm:max-w-xs;
+}
+
+.combat-group {
+  @apply flex flex-col gap-2;
+}
+
+.combat-group > h2 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.combat-list {
+  @apply grid grid-cols-1 gap-2;
+}
+
+.combat-attack {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.combat-attack-heading {
+  @apply flex items-start justify-between gap-3;
+}
+
+.combat-attack-title {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.combat-attack-actions {
+  @apply flex shrink-0 flex-wrap justify-end gap-2;
+}
+
+.combat-attack-heading strong {
+  @apply text-foreground;
+}
+
+.combat-attack-heading small {
+  @apply text-xs text-muted;
+}
+
+.combat-roll {
+  @apply flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-border bg-canvas px-3 text-accent;
+  @apply hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.combat-roll span {
+  @apply font-medium;
+}
+
+.combat-attack-stats {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.combat-attack-stats > span, .combat-attack-stats > button {
+  @apply flex min-h-10 items-center gap-2 rounded-lg bg-canvas px-3 text-sm text-foreground;
+}
+
+.combat-attack-stats > span {
+  @apply flex-col items-start justify-center gap-0;
+}
+
+.combat-attack-stats small {
+  @apply text-[10px] uppercase tracking-wide text-muted;
+}
+
+.combat-attack-stats > button {
+  @apply cursor-pointer text-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.combat-tags {
+  @apply relative flex flex-wrap gap-1.5;
+}
+
+.combat-tags button {
+  @apply cursor-pointer rounded-md bg-accent-soft px-2 py-1 text-xs text-accent;
+  @apply hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.combat-description {
+  @apply text-xs leading-5 text-muted;
+}
+
+.attack-roll {
+  @apply flex min-h-0 flex-1 flex-col overflow-y-auto;
+}
+
+.attack-roll-step {
+  @apply flex flex-col border-b border-border last:border-b-0;
+}
+
+.attack-roll-step > h3 {
+  @apply px-4 pt-4 text-sm font-medium text-foreground;
+}
+
+.attack-roll-step .roll-composer {
+  @apply min-h-fit overflow-visible pb-5;
+}
+
+.attack-roll-policy {
+  @apply border-b border-border px-4 py-3;
+}
+
+.attack-roll-action {
+  @apply sticky bottom-0 mt-auto border-t border-border bg-surface p-4;
+}
+
+.damage-critical-inline {
+  @apply flex min-w-20 flex-col items-center rounded-xl border border-warning/40 bg-warning/10 px-3 py-2;
+}
+
+.damage-critical-inline small {
+  @apply text-xs text-warning;
+}
+
+.damage-critical-inline strong {
+  @apply text-2xl font-medium text-warning;
+}
+
+.combat-tag-popover {
+  @apply absolute left-0 top-[calc(100%+0.5rem)] z-20 flex w-full max-w-md flex-col gap-2 rounded-lg border border-border bg-surface-raised p-3 shadow-xl;
+}
+
+.combat-tag-popover > div {
+  @apply flex items-start justify-between gap-3 text-sm text-foreground;
+}
+
+.combat-tag-popover > div button {
+  @apply cursor-pointer bg-transparent p-0 text-xl leading-none text-muted hover:text-foreground;
+}
+
+.combat-tag-popover p {
+  @apply text-xs leading-5 text-muted;
+}
+
+.fallout-roll-result, .fallout-damage-result {
+  @apply ml-auto flex flex-col rounded-lg bg-surface-raised px-3 py-2 text-sm text-foreground;
+}
+
+.fallout-roll-result span, .fallout-damage-result span {
+  @apply text-xs text-muted;
+}
+
 .notes-add, .equipment-add {
   @apply w-full sm:w-fit;
 }

@@ -105,7 +105,13 @@ export const Character = (props) => {
             when={activeTab() === 'general'}
             fallback={
               <Show when={selectedTab()?.component}>
-                <Dynamic component={selectedTab().component} character={character()} onReloadCharacter={reloadCharacter} onOpenRoll={openRoll} />
+                <Dynamic
+                  component={selectedTab().component}
+                  character={character()}
+                  onReloadCharacter={reloadCharacter}
+                  onOpenRoll={openRoll}
+                  {...selectedTab().props}
+                />
               </Show>
             }
           >

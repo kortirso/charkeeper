@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
 import { PlotDieSymbol } from '../../../../assets';
 import { Button, Input } from '../../../../components';
@@ -166,6 +166,8 @@ export const CosmereRoll = (props) => {
     setPending(false);
   };
 
+  onMount(() => props.onReady?.(performRoll));
+
   return (
     <div class="roll-composer">
       <section class="roll-tray">
@@ -214,7 +216,9 @@ export const CosmereRoll = (props) => {
         value={situationalBonus()}
         onInput={(value) => { setSituationalBonus(Number(value)); resetResult(); }}
       />
-      <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
+      <Show when={!props.embedded}>
+        <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
+      </Show>
     </div>
   );
 };

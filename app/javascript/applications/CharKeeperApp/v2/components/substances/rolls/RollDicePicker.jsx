@@ -8,7 +8,7 @@ export const RollDicePicker = (props) => (
   <fieldset class="custom-roll-picker">
     <legend>{props.label}</legend>
     <div>
-      <For each={DICE_TYPES}>
+      <For each={props.types || DICE_TYPES}>
         {(type) =>
           <RollDie
             size={48}

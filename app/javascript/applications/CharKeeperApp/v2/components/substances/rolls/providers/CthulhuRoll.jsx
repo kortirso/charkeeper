@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
 import { Button, Input } from '../../../../components';
 import { useAppLocale, useAppState } from '../../../../context';
@@ -149,6 +149,8 @@ export const CthulhuRoll = (props) => {
     setPending(false);
   };
 
+  onMount(() => props.onReady?.(performRoll));
+
   const tensLabel = (value) => value === 10 ? '00' : `${value}0`;
   const unitsLabel = (value) => value === 10 ? 0 : value;
 
@@ -224,7 +226,9 @@ export const CthulhuRoll = (props) => {
           onInput={(value) => { setTargetValue(value); resetResult(); }}
         />
       </Show>
-      <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
+      <Show when={!props.embedded}>
+        <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
+      </Show>
     </div>
   );
 };

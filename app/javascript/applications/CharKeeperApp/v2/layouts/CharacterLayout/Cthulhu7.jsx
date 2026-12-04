@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { Notes } from '../../components';
+import { Combat, Notes } from '../../components';
 import { Character, Cthulhu7Equipment, Cthulhu7General } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
@@ -8,16 +8,19 @@ import { localize } from '../../helpers';
 const TRANSLATION = {
   en: {
     general: 'General',
+    combat: 'Combat',
     equipment: 'Equipment',
     notes: 'Notes'
   },
   ru: {
     general: 'Основное',
+    combat: 'Сражение',
     equipment: 'Экипировка',
     notes: 'Заметки'
   },
   es: {
     general: 'General',
+    combat: 'Combate',
     equipment: 'Equipo',
     notes: 'Notas'
   }
@@ -30,6 +33,7 @@ export const Cthulhu7 = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Cthulhu7General },
+    { id: 'combat', label: i18n().combat, component: Combat },
     { id: 'equipment', label: i18n().equipment, component: Cthulhu7Equipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

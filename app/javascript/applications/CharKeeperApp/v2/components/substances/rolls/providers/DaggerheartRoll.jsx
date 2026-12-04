@@ -210,12 +210,16 @@ export const DaggerheartRoll = (props) => {
       : buildCustomRollCommand({ dice: additionalDice(), modifier: totalBonus() });
     const rollResult = await requestRoll(command);
     if (rollResult) {
-      setResult(isSpecial() ? rollResult : {
+      const nextResult = isSpecial() ? rollResult : {
         ...rollResult,
         rolls: rollResult.rolls.filter((roll) => String(roll[0]).toLowerCase().includes('d'))
-      });
+      };
+      setResult(nextResult);
+      setPending(false);
+      return nextResult;
     }
     setPending(false);
+    return undefined;
   };
 
   const rerollDie = async (index) => {
@@ -227,6 +231,8 @@ export const DaggerheartRoll = (props) => {
     }
     setPending(false);
   };
+
+  onMount(() => props.onReady?.(performRoll));
 
   const previewDice = () => {
     const preview = [];
@@ -317,7 +323,9 @@ export const DaggerheartRoll = (props) => {
           </div>
         </Show>
       </Show>
-      <Button class="roll-submit" disabled={pending() || (!isSpecial() && additionalDice().length === 0)} onClick={performRoll}>{i18n().roll}</Button>
+      <Show when={!props.embedded}>
+        <Button class="roll-submit" disabled={pending() || (!isSpecial() && additionalDice().length === 0)} onClick={performRoll}>{i18n().roll}</Button>
+      </Show>
     </div>
   );
 };
