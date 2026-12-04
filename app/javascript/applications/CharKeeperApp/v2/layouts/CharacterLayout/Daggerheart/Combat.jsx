@@ -41,7 +41,11 @@ export const DaggerheartCombat = (props) => {
   return (
     <section class="character-general">
       <div class="character-track-grid">
-        <For each={tracks()}>{([label, maximum, marked]) => <div class="character-vital-card"><span>{label}</span><strong>{marked ?? '—'} / {maximum ?? '—'}</strong></div>}</For>
+        <For each={tracks()}>
+          {([label, maximum, marked]) =>
+            <div class="character-vital-card"><span>{label}</span><strong>{marked ?? '—'} / {maximum ?? '—'}</strong></div>
+          }
+        </For>
         <div class="character-vital-card"><span>{i18n().evasion}</span><strong>{props.character.evasion ?? '—'}</strong></div>
         <div class="character-vital-card"><span>{i18n().armor}</span><strong>{props.character.armor_score ?? '—'}</strong></div>
       </div>

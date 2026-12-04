@@ -27,6 +27,7 @@ export const Dc20 = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Dc20General },
     { id: 'equipment', label: i18n().equipment, component: Dc20Equipment },

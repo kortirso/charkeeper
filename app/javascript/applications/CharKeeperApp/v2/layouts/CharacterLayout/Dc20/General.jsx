@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, Dc20Skills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -36,19 +36,23 @@ export const Dc20General = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const description = createMemo(() => props.character.ancestries
     ?.map((ancestry) => config.ancestries[ancestry]?.name)
     .filter(Boolean)
     .map((name) => localize(name, locale()))
     .join(' · '));
+
   const additional = createMemo(() => {
     const name = config.classes[props.character.main_class]?.name;
     return name ? localize(name, locale()) : undefined;
   });
+
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.name, locale())
   })));
+
   const pointsLeft = (draft) => {
     const initial = Object.values(props.character.abilities || {}).reduce((sum, value) => sum + value, 0);
     const current = Object.values(draft).reduce((sum, value) => sum + value, 0);
@@ -122,6 +126,7 @@ export const Dc20General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <Dc20Skills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
 };

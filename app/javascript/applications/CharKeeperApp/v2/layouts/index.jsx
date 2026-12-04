@@ -8,6 +8,8 @@ export * from './SettingsLayout';
 export * from './CharactersLayout/NewCharacterForm';
 export * from './CharactersLayout/NewCharacterForms/Pathfinder2Form';
 export * from './CharactersLayout/NewCharacterForms/DaggerheartForm';
+export * from './CharactersLayout/NewCharacterForms/CthulhuForm';
+export * from './CharactersLayout/NewCharacterForms/FateForm';
 
 export * from './CharacterLayout/Character';
 

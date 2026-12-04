@@ -41,6 +41,7 @@ export const FalloutEquipment = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const filters = createMemo(() => [
     { id: 'melee-weapons', icon: 'melee', title: i18n().meleeWeapons, callback: (item) => item.kind?.includes('melee_weapons') },
     { id: 'small-guns', icon: 'ranged', title: i18n().smallGuns, callback: (item) => item.kind?.includes('small_guns') },

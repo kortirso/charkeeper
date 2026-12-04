@@ -29,6 +29,7 @@ export const Dc20Equipment = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const filters = createMemo(() => [
     { id: 'weapons', icon: 'melee', title: i18n().weapons, callback: (item) => item.kind?.includes('weapon') },
     { id: 'armor', icon: 'armor', title: i18n().armor, callback: (item) => item.kind?.includes('armor') },

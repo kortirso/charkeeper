@@ -12,5 +12,9 @@ export * from './substances/character/Attributes';
 export * from './substances/equipment/Equipment';
 export * from './substances/notes/Notes';
 export * from './substances/rolls';
+export * from './substances/skills/Skills';
+export * from './substances/skills/Dc20Skills';
+export * from './substances/skills/CthulhuSkills';
+export * from './substances/skills/FateSkills';
 
 export * from './substances/CharacterIdentity';

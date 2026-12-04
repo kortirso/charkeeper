@@ -1,6 +1,6 @@
 import { createEffect, createSignal, createMemo, Switch, Match, batch } from 'solid-js';
 
-import { Pathfinder2Form, DaggerheartForm } from '../../layouts';
+import { Pathfinder2Form, DaggerheartForm, CthulhuForm, FateForm } from '../../layouts';
 import { Button, Select } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { isSuccessResponse, localize, apiRequest, options, performResponse } from '../../helpers';
@@ -105,7 +105,7 @@ export const NewCharacterForm = (props) => {
       <div class="new-character-form-content">
         <Select
           label={i18n().system}
-          options={{ pathfinder2: 'Pathfinder 2', daggerheart: 'Daggerheart' }}
+          options={{ pathfinder2: 'Pathfinder 2', daggerheart: 'Daggerheart', fate: 'Fate', cthulhu7: 'Call of Cthulhu 7' }}
           onSelect={changePlatform}
           value={platform()}
         />
@@ -115,6 +115,12 @@ export const NewCharacterForm = (props) => {
           </Match>
           <Match when={platform() === 'daggerheart'}>
             <DaggerheartForm homebrews={homebrews()} onChangeData={setPlatformData} />
+          </Match>
+          <Match when={platform() === 'fate'}>
+            <FateForm onChangeData={setPlatformData} />
+          </Match>
+          <Match when={platform() === 'cthulhu7'}>
+            <CthulhuForm onChangeData={setPlatformData} />
           </Match>
         </Switch>
       </div>

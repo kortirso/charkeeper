@@ -112,10 +112,10 @@
     }
   },
   "abilities": {
-    "str": { "name": { "en": "Strength", "ru": "Сила" } },
-    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость" } },
-    "int": { "name": { "en": "Intelligence", "ru": "Интеллект" } },
-    "wil": { "name": { "en": "Will", "ru": "Воля" } }
+    "str": { "name": { "en": "Strength", "ru": "Сила" }, "shortName": { "en": "STR", "ru": "СИЛ" } },
+    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость" }, "shortName": { "en": "DEX", "ru": "ЛОВ" } },
+    "int": { "name": { "en": "Intelligence", "ru": "Интеллект" }, "shortName": { "en": "INT", "ru": "ИНТ" } },
+    "wil": { "name": { "en": "Will", "ru": "Воля" }, "shortName": { "en": "WIL", "ru": "ВОЛ" } }
   },
   "languages": {
     "common": { "name": { "en": "Common", "ru": "Общий", "es": "Común" } },

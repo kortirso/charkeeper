@@ -27,6 +27,7 @@ export const Dnd5 = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Dnd5General },
     { id: 'equipment', label: i18n().equipment, component: Dnd5Equipment },

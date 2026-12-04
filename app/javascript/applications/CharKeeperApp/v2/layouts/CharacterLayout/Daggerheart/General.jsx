@@ -32,14 +32,17 @@ export const DaggerheartGeneral = (props) => {
   const currentLocale = createMemo(() => {
     const providerLocale = appState.providerLocales['daggerheart'];
     if (providerLocale && providerLocale.includes(`${locale()}-`)) return providerLocale;
+
     return locale();
   });
 
   const traits = () => props.character.modified_traits || {};
+
   const traitItems = createMemo(() => Object.entries(config.traits).map(([slug, values]) => ({
     slug,
     name: localize(values.shortName, currentLocale())
   })));
+
   const subtitle = () => [props.character.names?.ancestry_name, props.character.names?.community_name, props.character.level && `${i18n().level} ${props.character.level}`].filter(Boolean).join(' · ');
 
   return (

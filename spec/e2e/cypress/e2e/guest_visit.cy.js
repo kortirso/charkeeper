@@ -5,7 +5,7 @@ describe('Guest visit', () => {
   it('visit main pages as guest', () => {
     // Visit the application under test
     cy.visit('/')
-    cy.contains('Interactive character sheets for any tabletop games in one place')
+    cy.contains('Build and play TTRPG characters without character sheets')
     cy.contains('Cookie banner')
 
     // visiting main page after closing cookie banner
@@ -19,7 +19,7 @@ describe('Guest visit', () => {
 
     // visit unauthorized page
     cy.visit('/dashboard')
-    cy.contains('Interactive character sheets for any tabletop games in one place')
+    cy.contains('Sign in')
 
     // visit unexisting page
     cy.visit('/unexisting', { failOnStatusCode: false })

@@ -41,6 +41,7 @@ export const Dnd2024Equipment = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const filters = createMemo(() => [
     { id: 'items', icon: 'item', title: i18n().items, callback: (item) => item.kind === 'item' },
     { id: 'weapons', icon: 'melee', title: i18n().weapons, callback: (item) => item.kind?.includes('weapon') },

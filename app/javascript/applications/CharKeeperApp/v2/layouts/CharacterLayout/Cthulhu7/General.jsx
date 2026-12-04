@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CthulhuSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/cthulhu7.json';
@@ -33,13 +33,16 @@ export const Cthulhu7General = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.name, locale())
   })));
+
   const standardValueCount = (draft, value, ignoredSlug) => Object.entries(draft)
     .filter(([slug, currentValue]) => slug !== ignoredSlug && Number(currentValue) === value)
     .length;
+
   const standardValuesLeft = (draft) => STANDARD_VALUES
     .map((value) => `${value} × ${Math.max(STANDARD_VALUE_LIMITS[value] - standardValueCount(draft, value), 0)}`)
     .join(' · ');
@@ -71,6 +74,7 @@ export const Cthulhu7General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <CthulhuSkills character={props.character} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
 };

@@ -50,6 +50,7 @@ export const NimbleEquipment = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const filters = createMemo(() => [
     { id: 'melee-str', icon: 'melee', label: 'STR', title: i18n().meleeStrength, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'str' && item.info?.type === 'melee' },
     { id: 'melee-dex', icon: 'melee', label: 'DEX', title: i18n().meleeDexterity, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'dex' && item.info?.type === 'melee' },

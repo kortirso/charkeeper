@@ -12,6 +12,7 @@ export * from './Edit';
 export * from './Hands';
 export * from './Homebrew';
 export * from './LanguageSettings';
+export * from './LevelChevron';
 export * from './List';
 export * from './Logo';
 export * from './MainSettings';

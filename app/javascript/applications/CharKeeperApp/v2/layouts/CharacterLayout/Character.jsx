@@ -44,6 +44,7 @@ export const Character = (props) => {
   const { openRoll, Roll } = createRoll();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const isDesktop = () => size.width >= 1280;
 
   const visibleTabs = createMemo(() => isDesktop() ? props.tabs.filter((tab) => tab.id !== 'general') : props.tabs);

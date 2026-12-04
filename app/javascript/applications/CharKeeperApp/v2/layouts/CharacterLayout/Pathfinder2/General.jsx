@@ -1,6 +1,6 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterAttributes, CharacterAvatar } from '../../../components';
+import { CharacterAttributes, CharacterAvatar, CharacterSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/pathfinder2.json';
@@ -43,6 +43,7 @@ export const Pathfinder2General = (props) => {
     slug,
     name: localize(values.shortName, locale())
   })));
+
   const abilities = () => props.character.modified_abilities || {};
   const saves = () => props.character.saving_throws_value || {};
   const subtitle = () => [props.character.names?.race_name, props.character.names?.class_name, props.character.level && `${i18n().level} ${props.character.level}`].filter(Boolean).join(' · ');
@@ -96,6 +97,7 @@ export const Pathfinder2General = (props) => {
           </For>
         </div>
       </div>
+      <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </section>
   );
 }

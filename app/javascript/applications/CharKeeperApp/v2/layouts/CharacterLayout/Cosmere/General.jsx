@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/cosmere.json';
@@ -24,10 +24,12 @@ export const CosmereGeneral = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.shortName, locale())
   })));
+
   const pointsLeft = (draft) => {
     const initial = Object.values(props.character.abilities || {}).reduce((sum, value) => sum + value, 0);
     const current = Object.values(draft).reduce((sum, value) => sum + value, 0);
@@ -63,6 +65,7 @@ export const CosmereGeneral = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
 };

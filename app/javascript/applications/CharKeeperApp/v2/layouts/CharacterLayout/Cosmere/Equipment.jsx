@@ -32,6 +32,7 @@ export const CosmereEquipment = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const availableForSetting = (item) => !item.info?.only?.length || item.info.only.includes(props.character.setting);
   const filters = createMemo(() => [
     { id: 'light-weapons', icon: 'melee', title: i18n().lightWeapons, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'light_weaponry' && availableForSetting(item) },

@@ -376,6 +376,159 @@
   @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
+.character-skills-section {
+  @apply min-w-0;
+}
+
+.character-skills-grid {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.character-skill-group {
+  @apply flex flex-col gap-2;
+}
+
+.character-skill-group h3 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.character-skill {
+  @apply min-w-0 overflow-hidden rounded-xl border border-border bg-canvas;
+}
+
+.character-skill-trained {
+  @apply border-accent;
+}
+
+.character-skill-hidden {
+  @apply opacity-60;
+}
+
+.character-skill-roll {
+  @apply flex min-h-12 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-foreground transition-colors;
+  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:cursor-default disabled:opacity-70;
+}
+
+.character-skill-roll strong {
+  @apply ml-auto shrink-0 text-sm;
+}
+
+.character-skill-roll small {
+  @apply shrink-0 text-xs text-muted;
+}
+
+.character-skill-rank {
+  @apply flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-xs font-medium text-accent;
+}
+
+.character-skill-ability {
+  @apply w-8 shrink-0 truncate text-[10px] uppercase text-muted;
+}
+
+.character-skill-name {
+  @apply min-w-0 flex-1 truncate text-sm;
+}
+
+.character-skill-editor, .character-cthulhu-skill-editor {
+  @apply flex min-h-14 items-center gap-2 p-2;
+}
+
+.character-skill-editor > .field, .character-cthulhu-skill-editor > .field {
+  @apply min-w-0 flex-1;
+}
+
+.character-cthulhu-skill-editor > .field {
+  @apply max-w-20;
+}
+
+.character-skill-rank-controls {
+  @apply ml-auto flex shrink-0 items-center gap-2;
+}
+
+.character-skill-rank-controls > button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
+}
+
+.character-skill-rank-controls > strong {
+  @apply w-5 text-center text-sm;
+}
+
+.character-skill-add {
+  @apply flex flex-wrap items-end gap-2 rounded-xl border border-dashed border-border p-3;
+}
+
+.character-skill-add > .field {
+  @apply min-w-36 flex-1;
+}
+
+.character-skill-converters {
+  @apply grid grid-cols-1 gap-2;
+}
+
+.character-skill-converter {
+  @apply flex items-center justify-between gap-3 rounded-xl bg-accent-soft p-3;
+}
+
+.character-skill-converter > div {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.character-skill-converter strong {
+  @apply text-sm font-medium;
+}
+
+.character-skill-converter span, .character-skill-converter-warning {
+  @apply text-xs text-muted;
+}
+
+.character-skill-converter-static {
+  @apply justify-start;
+}
+
+.character-skill-converter-warning {
+  @apply px-1;
+}
+
+.fate-stunts {
+  @apply border-t border-border pt-4;
+}
+
+.fate-stunt {
+  @apply rounded-xl bg-canvas p-3;
+}
+
+.fate-stunt-heading {
+  @apply mb-2 flex items-center justify-between gap-2;
+}
+
+.fate-stunt-heading h4 {
+  @apply font-medium;
+}
+
+.fate-stunt-heading button {
+  @apply cursor-pointer rounded-lg bg-accent-soft px-3 py-1 text-sm text-accent;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.fate-stunt p {
+  @apply whitespace-pre-wrap text-sm text-muted;
+}
+
+.fate-stunt-editor {
+  @apply flex flex-col gap-2;
+}
+
+@media (max-width: 1279px) {
+  .character-skills-grid {
+    @apply grid-cols-1;
+  }
+
+  .character-cthulhu-skill-editor {
+    @apply flex-wrap;
+  }
+}
+
 .roll-sheet .sheet-content {
   @apply overflow-visible;
 }

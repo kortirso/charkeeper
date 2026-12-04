@@ -6,6 +6,7 @@ import { CustomRoll } from './providers/CustomRoll';
 import { CosmereRoll } from './providers/CosmereRoll';
 import { CthulhuRoll } from './providers/CthulhuRoll';
 import { D20Roll } from './providers/D20Roll';
+import { FateRoll } from './providers/FateRoll';
 
 export const RollComposer = (props) => (
   <Switch>
@@ -23,6 +24,9 @@ export const RollComposer = (props) => (
     </Match>
     <Match when={props.scenario.provider === 'cthulhu7'}>
       <CthulhuRoll character={props.character} scenario={props.scenario} />
+    </Match>
+    <Match when={props.scenario.provider === 'fate'}>
+      <FateRoll character={props.character} scenario={props.scenario} />
     </Match>
     <Match when={props.scenario.provider === 'custom'}>
       <CustomRoll character={props.character} />

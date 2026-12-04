@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dnd2024.json';
@@ -24,8 +24,10 @@ export const Dnd2024General = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const description = () => props.character.legacy ? props.character.names?.legacy_name : props.character.names?.species_name;
   const additional = () => props.character.names?.class_names?.join(' · ');
+
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.shortName, locale())
@@ -58,6 +60,7 @@ export const Dnd2024General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
 };
