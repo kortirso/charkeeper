@@ -54,6 +54,13 @@ export const CosmereGeneral = (props) => {
           return belowMaximum && pointsLeft(draft) > 0;
         }}
         buildPayload={(draft) => ({ abilities: draft, attribute_points: pointsLeft(draft) })}
+        scenarioFor={(slug) => ({
+          provider: 'cosmere',
+          command: `/check attr ${slug}`,
+          title: localize(config.abilities[slug].name, locale()),
+          bonus: props.character.modified_abilities?.[slug]
+        })}
+        onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
     </CharacterIdentity>

@@ -1,16 +1,28 @@
 import { Match, Switch } from 'solid-js';
 
+import { HeaderRoll } from './HeaderRoll';
 import { DaggerheartRoll } from './providers/DaggerheartRoll';
 import { CustomRoll } from './providers/CustomRoll';
-import { Pathfinder2Roll } from './providers/Pathfinder2Roll';
+import { CosmereRoll } from './providers/CosmereRoll';
+import { CthulhuRoll } from './providers/CthulhuRoll';
+import { D20Roll } from './providers/D20Roll';
 
 export const RollComposer = (props) => (
   <Switch>
-    <Match when={props.scenario.provider === 'pathfinder2'}>
-      <Pathfinder2Roll character={props.character} scenario={props.scenario} />
+    <Match when={props.scenario.provider === 'header'}>
+      <HeaderRoll character={props.character} scenario={props.scenario} />
+    </Match>
+    <Match when={['pathfinder2', 'dnd5', 'dnd2024', 'nimble', 'dc20'].includes(props.scenario.provider)}>
+      <D20Roll character={props.character} scenario={props.scenario} />
     </Match>
     <Match when={props.scenario.provider === 'daggerheart'}>
       <DaggerheartRoll character={props.character} scenario={props.scenario} />
+    </Match>
+    <Match when={props.scenario.provider === 'cosmere'}>
+      <CosmereRoll character={props.character} scenario={props.scenario} />
+    </Match>
+    <Match when={props.scenario.provider === 'cthulhu7'}>
+      <CthulhuRoll character={props.character} scenario={props.scenario} />
     </Match>
     <Match when={props.scenario.provider === 'custom'}>
       <CustomRoll character={props.character} />

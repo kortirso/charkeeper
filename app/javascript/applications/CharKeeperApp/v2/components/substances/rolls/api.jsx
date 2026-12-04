@@ -1,10 +1,14 @@
 import { apiRequest, options } from '../../../helpers';
 
-export const createCharacterRollRequest = async (accessToken, characterId, command) => {
+export const createCharacterRollsRequest = async (accessToken, characterId, commands) => {
   return await apiRequest({
     url: `/frontend/bots/characters/${characterId}.json`,
-    options: options('POST', accessToken, { values: [command] })
+    options: options('POST', accessToken, { values: commands })
   });
+}
+
+export const createCharacterRollRequest = async (accessToken, characterId, command) => {
+  return await createCharacterRollsRequest(accessToken, characterId, [command]);
 }
 
 export const createRollRequest = async (accessToken, characterId, command) => {

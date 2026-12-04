@@ -1,7 +1,7 @@
 export const D10 = (props) => (
   <svg
-    width={props.width || 24}
-    height={props.height || 24}
+    width={props.width || props.size || 24}
+    height={props.height || props.size || 24}
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 446.94 490.45"
   >

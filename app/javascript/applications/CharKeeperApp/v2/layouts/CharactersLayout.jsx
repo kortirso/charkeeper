@@ -148,18 +148,11 @@ export const CharactersLayout = (props) => {
   }
 
   const openCustomRoll = () => {
-    if (currentCharacter()?.provider === 'daggerheart') {
-      openRoll({
-        provider: 'daggerheart',
-        command: '/check attr empty',
-        title: i18n().customRoll,
-        bonus: 0,
-        initialType: 'simple'
-      });
-      return;
-    }
-
-    openRoll({ provider: 'custom', title: i18n().customRoll });
+    openRoll({
+      provider: 'header',
+      systemProvider: currentCharacter()?.provider,
+      title: i18n().customRoll
+    });
   };
 
   return (

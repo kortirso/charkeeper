@@ -42,6 +42,15 @@ export const NimbleGeneral = (props) => {
         gridClass="character-stat-grid-four"
         canDecrease={(value) => value > -1}
         canIncrease={(value) => value < 7}
+        scenarioFor={(slug) => ({
+          provider: 'nimble',
+          command: `/check save ${slug}`,
+          title: localize(config.abilities[slug].name, locale()),
+          bonus: props.character.modified_abilities?.[slug],
+          maxAdvantage: 10,
+          initialAdvantage: props.character.saves?.[0] === slug ? 1 : props.character.saves?.[1] === slug ? -1 : 0
+        })}
+        onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
     </CharacterIdentity>

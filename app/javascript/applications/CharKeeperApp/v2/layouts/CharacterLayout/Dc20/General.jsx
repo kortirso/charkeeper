@@ -1,7 +1,6 @@
 import { createMemo } from 'solid-js';
 
 import { CharacterAttributes, CharacterIdentity } from '../../../components';
-import {  } from '../../../layouts';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -71,11 +70,56 @@ export const Dc20General = (props) => {
         editorNotice={pointsLeft}
         canDecrease={(value) => value > -2}
         canIncrease={(value) => value < Math.floor(props.character.level / 5) + 3}
+        scenarioFor={(slug) => ({
+          provider: 'dc20',
+          command: `/check attr ${slug}`,
+          title: localize(config.abilities[slug].name, locale()),
+          bonus: props.character.modified_abilities?.[slug],
+          maxAdvantage: 10
+        })}
+        saveScenarioFor={(slug) => ({
+          provider: 'dc20',
+          command: `/check save ${slug}`,
+          title: `${i18n().save}: ${localize(config.abilities[slug].name, locale())}`,
+          bonus: props.character.attribute_saves?.[slug],
+          maxAdvantage: 10
+        })}
         derivedItems={[
-          { name: i18n().prime, value: props.character.modified_abilities?.prime },
-          { name: i18n().physicalSave, value: props.character.physical_save },
-          { name: i18n().mentalSave, value: props.character.mental_save }
+          {
+            name: i18n().prime,
+            value: props.character.modified_abilities?.prime,
+            scenario: {
+              provider: 'dc20',
+              command: '/check attr prime',
+              title: i18n().prime,
+              bonus: props.character.modified_abilities?.prime,
+              maxAdvantage: 10
+            }
+          },
+          {
+            name: i18n().physicalSave,
+            value: props.character.physical_save,
+            scenario: {
+              provider: 'dc20',
+              command: '/check attr physical_save',
+              title: i18n().physicalSave,
+              bonus: props.character.physical_save,
+              maxAdvantage: 10
+            }
+          },
+          {
+            name: i18n().mentalSave,
+            value: props.character.mental_save,
+            scenario: {
+              provider: 'dc20',
+              command: '/check attr mental_save',
+              title: i18n().mentalSave,
+              bonus: props.character.mental_save,
+              maxAdvantage: 10
+            }
+          }
         ]}
+        onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
     </CharacterIdentity>

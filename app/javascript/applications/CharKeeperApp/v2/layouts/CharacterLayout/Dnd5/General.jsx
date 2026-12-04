@@ -52,6 +52,19 @@ export const Dnd5General = (props) => {
         saveValues={props.character.save_dc || {}}
         saveLabel={i18n().save}
         field="abilities"
+        scenarioFor={(slug) => ({
+          provider: 'dnd5',
+          command: `/check attr ${slug}`,
+          title: localize(abilitiesConfig.abilities[slug].name, locale()),
+          bonus: props.character.modifiers?.[slug]
+        })}
+        saveScenarioFor={(slug) => ({
+          provider: 'dnd5',
+          command: `/check save ${slug}`,
+          title: `${i18n().save}: ${localize(abilitiesConfig.abilities[slug].name, locale())}`,
+          bonus: props.character.save_dc?.[slug]
+        })}
+        onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
     </CharacterIdentity>

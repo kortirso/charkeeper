@@ -62,6 +62,13 @@ export const Cthulhu7General = (props) => {
           Number(draft[slug]) === value || standardValueCount(draft, value, slug) < STANDARD_VALUE_LIMITS[value]
         )}
         formatValue={(value) => value ?? '—'}
+        scenarioFor={(slug) => ({
+          provider: 'cthulhu7',
+          command: `/check attr ${slug}`,
+          title: localize(config.abilities[slug].name, locale()),
+          dc: props.character.abilities?.[slug]
+        })}
+        onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
     </CharacterIdentity>

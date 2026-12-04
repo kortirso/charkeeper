@@ -4,14 +4,19 @@ const modifierOption = (value) => {
   return null;
 };
 
-const advantageOption = (mode) => {
-  if (mode === 'advantage') return '--adv 1';
-  if (mode === 'disadvantage') return '--dis 1';
+const advantageOption = (mode, count = 1) => {
+  if (mode === 'advantage') return `--adv ${count}`;
+  if (mode === 'disadvantage') return `--dis ${count}`;
   return null;
 };
 
-export const buildPathfinder2Command = ({ baseCommand, bonus, mode }) => {
-  return [baseCommand, advantageOption(mode), modifierOption(bonus)].filter(Boolean).join(' ');
+export const buildD20Command = ({ baseCommand, bonus, mode, count }) => {
+  return [baseCommand, advantageOption(mode, count), modifierOption(bonus)].filter(Boolean).join(' ');
+};
+
+export const buildCthulhuCommand = ({ baseCommand, dc, mode, count }) => {
+  const target = dc ? `--dc ${dc}` : null;
+  return [baseCommand, advantageOption(mode, count), target].filter(Boolean).join(' ');
 };
 
 export const buildDaggerheartCommand = ({ baseCommand, bonus, dice, mode }) => {

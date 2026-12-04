@@ -285,7 +285,9 @@ export const DaggerheartRoll = (props) => {
         </Show>
         <RollTotal result={result()} modifier={totalBonus()} label={i18n().result} statusLabel={statusLabel()} />
       </section>
-      <RollModeControl label={i18n().rollType} options={typeModes()} value={rollType()} onChange={changeRollType} />
+      <Show when={!props.scenario.lockType}>
+        <RollModeControl label={i18n().rollType} options={typeModes()} value={rollType()} onChange={changeRollType} />
+      </Show>
       <Show when={isSpecial()}>
         <RollModeControl label={i18n().advantageMode} options={advantageModes()} value={mode()} onChange={changeMode} />
       </Show>

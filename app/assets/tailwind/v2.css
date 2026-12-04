@@ -384,6 +384,10 @@
   @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4 pb-20 md:pb-4;
 }
 
+.roll-header-mode-control {
+  @apply shrink-0 px-4 pt-4;
+}
+
 .roll-tray {
   @apply flex flex-wrap items-center justify-start gap-3 rounded-xl bg-canvas p-4;
 }
@@ -407,6 +411,15 @@
 
 .roll-die-visual strong {
   @apply absolute font-medium text-white drop-shadow;
+}
+
+.plot-die-symbol {
+  @apply size-8 text-gray-700;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 .roll-tray-modifier {

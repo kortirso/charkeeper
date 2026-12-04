@@ -11,7 +11,7 @@ export const RollDie = (props) => (
     onClick={(event) => props.onReroll?.(event)}
   >
     <span class="roll-die-visual">
-      <DiceIcon type={props.type} size={props.size || 64} mode={props.mode} />
+      <DiceIcon type={props.type} size={props.size || 48} mode={props.mode} />
       <strong>{props.value ?? String(props.type).toUpperCase()}</strong>
     </span>
   </button>

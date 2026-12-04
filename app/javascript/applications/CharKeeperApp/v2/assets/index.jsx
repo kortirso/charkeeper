@@ -15,6 +15,7 @@ export * from './LanguageSettings';
 export * from './List';
 export * from './Logo';
 export * from './MainSettings';
+export * from './PlotDieSymbol';
 export * from './Spell';
 export * from './Star';
 export * from './Storage';
