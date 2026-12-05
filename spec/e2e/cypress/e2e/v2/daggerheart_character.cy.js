@@ -29,7 +29,7 @@ describe('Daggerheart character in v2', () => {
     selectRandomOption('Subclass');
 
     createCharacterAndOpenIt(characterName);
-    openEveryCharacterTab(['General', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
     editFirstAttribute();
     rollFrom('.character-attribute-check:not(:disabled)');

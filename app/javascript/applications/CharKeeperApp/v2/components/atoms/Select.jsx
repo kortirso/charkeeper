@@ -9,8 +9,8 @@ const normalizeOptions = (options) => {
 export const Select = (props) => {
   const [local, rest] = splitProps(props, [
     'class', 'classList', 'containerClass', 'containerClassList', 'disabled', 'dropdownClass', 'emptyText', 'id',
-    'label', 'labelClass', 'name', 'onChange', 'onSelect', 'optionClass', 'options', 'placeholder', 'searchable',
-    'searchPlaceholder', 'selectedValue', 'value'
+    'label', 'labelClass', 'maxSelected', 'multiple', 'name', 'onChange', 'onSelect', 'optionClass', 'options',
+    'placeholder', 'searchable', 'searchPlaceholder', 'selectedValue', 'value'
   ]);
 
   const [isOpen, setIsOpen] = createSignal(false);
@@ -21,6 +21,9 @@ export const Select = (props) => {
   const selectId = () => local.id || generatedId;
   const listboxId = () => `${selectId()}-listbox`;
   const selectedValue = () => local.value ?? local.selectedValue;
+  const selectedValues = () => local.multiple
+    ? (Array.isArray(selectedValue()) ? selectedValue() : [])
+    : [selectedValue()];
   const options = createMemo(() => normalizeOptions(local.options));
 
   const filteredOptions = createMemo(() => {
@@ -30,16 +33,21 @@ export const Select = (props) => {
     return options().filter((option) => String(option.label).toLocaleLowerCase().includes(query));
   });
 
-  const selectedOption = createMemo(() => options().find((option) => option.value === selectedValue()));
+  const selectedOptions = createMemo(() => options().filter((option) => selectedValues().includes(option.value)));
+  const selectedLabel = createMemo(() => selectedOptions().map((option) => option.label).join(', '));
+  const isSelected = (option) => selectedValues().includes(option.value);
+  const reachedSelectionLimit = () => local.multiple && local.maxSelected !== undefined
+    && selectedValues().length >= local.maxSelected;
+  const isOptionDisabled = (option) => option.disabled || (reachedSelectionLimit() && !isSelected(option));
 
   let root;
   let searchInput;
   let trigger;
 
-  const firstEnabledIndex = () => filteredOptions().findIndex((option) => !option.disabled);
+  const firstEnabledIndex = () => filteredOptions().findIndex((option) => !isOptionDisabled(option));
   const lastEnabledIndex = () => {
     for (let index = filteredOptions().length - 1; index >= 0; index -= 1) {
-      if (!filteredOptions()[index].disabled) return index;
+      if (!isOptionDisabled(filteredOptions()[index])) return index;
     }
 
     return -1;
@@ -50,7 +58,7 @@ export const Select = (props) => {
 
     setSearch('');
 
-    const selectedIndex = filteredOptions().findIndex((option) => option.value === selectedValue() && !option.disabled);
+    const selectedIndex = filteredOptions().findIndex((option) => isSelected(option) && !isOptionDisabled(option));
 
     setActiveIndex(selectedIndex >= 0 ? selectedIndex : firstEnabledIndex());
     setIsOpen(true);
@@ -67,7 +75,19 @@ export const Select = (props) => {
   const toggle = () => isOpen() ? close() : open();
 
   const selectOption = (option) => {
-    if (option.disabled) return;
+    if (isOptionDisabled(option)) return;
+
+    if (local.multiple) {
+      const values = isSelected(option)
+        ? selectedValues().filter((value) => value !== option.value)
+        : [...selectedValues(), option.value];
+
+      local.onChange?.(values, option);
+      local.onSelect?.(values, option);
+      setSearch('');
+      queueMicrotask(() => searchInput?.focus());
+      return;
+    }
 
     local.onChange?.(option.value, option);
     local.onSelect?.(option.value, option);
@@ -81,7 +101,7 @@ export const Select = (props) => {
 
     for (let step = 0; step < filteredOptions().length; step += 1) {
       index = (index + direction + filteredOptions().length) % filteredOptions().length;
-      if (!filteredOptions()[index].disabled) {
+      if (!isOptionDisabled(filteredOptions()[index])) {
         setActiveIndex(index);
         return;
       }
@@ -168,8 +188,8 @@ export const Select = (props) => {
               onClick={toggle}
               onKeyDown={onKeyDown}
             >
-              <span classList={{ 'select-placeholder': !selectedOption() }}>
-                {selectedOption()?.label || local.placeholder || '—'}
+              <span classList={{ 'select-placeholder': selectedOptions().length === 0 }}>
+                {selectedLabel() || local.placeholder || '—'}
               </span>
               <span class="select-chevron" aria-hidden="true" />
             </button>
@@ -192,7 +212,7 @@ export const Select = (props) => {
               aria-expanded="true"
               aria-haspopup="listbox"
               aria-activedescendant={activeIndex() >= 0 ? `${selectId()}-option-${activeIndex()}` : undefined}
-              placeholder={local.searchPlaceholder || selectedOption()?.label || local.placeholder || 'Search…'}
+              placeholder={local.searchPlaceholder || selectedLabel() || local.placeholder || 'Search…'}
               value={search()}
               onInput={onSearchInput}
               onKeyDown={onKeyDown}
@@ -201,7 +221,14 @@ export const Select = (props) => {
           </div>
         </Show>
         <Show when={local.name}>
-          <input type="hidden" name={local.name} value={selectedValue() ?? ''} />
+          <Show
+            when={local.multiple}
+            fallback={<input type="hidden" name={local.name} value={selectedValue() ?? ''} />}
+          >
+            <For each={selectedValues()}>
+              {(value) => <input type="hidden" name={local.name} value={value} />}
+            </For>
+          </Show>
         </Show>
         <Show when={isOpen()}>
           <div
@@ -209,6 +236,7 @@ export const Select = (props) => {
             class={['select-dropdown', local.dropdownClass].filter(Boolean).join(' ')}
             role="listbox"
             aria-label={local.label}
+            aria-multiselectable={local.multiple || undefined}
           >
             <Show when={filteredOptions().length > 0} fallback={<p class="select-empty">{local.emptyText || '—'}</p>}>
               <For each={filteredOptions()}>
@@ -217,19 +245,28 @@ export const Select = (props) => {
                     id={`${selectId()}-option-${index()}`}
                     class={[
                       'select-option',
-                      option.value === selectedValue() ? 'select-option-selected' : '',
+                      isSelected(option) ? 'select-option-selected' : '',
                       index() === activeIndex() ? 'select-option-active' : '',
                       local.optionClass
                     ].filter(Boolean).join(' ')}
                     type="button"
                     role="option"
-                    aria-selected={option.value === selectedValue()}
-                    disabled={option.disabled}
+                    aria-selected={isSelected(option)}
+                    disabled={isOptionDisabled(option)}
                     onClick={() => selectOption(option)}
                     onMouseEnter={() => setActiveIndex(index())}
                   >
-                    <span>{option.label}</span>
-                    <Show when={option.value === selectedValue()}>
+                    <span class="select-option-content">
+                      <Show when={local.multiple}>
+                        <span
+                          class="select-option-checkbox"
+                          classList={{ 'select-option-checkbox-checked': isSelected(option) }}
+                          aria-hidden="true"
+                        />
+                      </Show>
+                      <span>{option.label}</span>
+                    </span>
+                    <Show when={!local.multiple && isSelected(option)}>
                       <span class="select-option-check" aria-hidden="true">✓</span>
                     </Show>
                   </button>

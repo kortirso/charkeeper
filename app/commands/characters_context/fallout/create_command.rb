@@ -12,13 +12,14 @@ module CharactersContext
           required(:user).filled(type?: User)
           required(:name).filled(:string, max_size?: 50)
           required(:origin).filled(Origins)
+          optional(:skip_guide).filled(:bool)
         end
       end
 
       private
 
       def do_prepare(input)
-        input[:data] = build_fresh_character(input.slice(:origin).symbolize_keys)
+        input[:data] = build_fresh_character(input.slice(:origin, :skip_guide).symbolize_keys)
       end
 
       def do_persist(input)

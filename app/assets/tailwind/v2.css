@@ -1394,6 +1394,32 @@
   @apply text-accent;
 }
 
+.select-option-content {
+  @apply flex min-w-0 items-center gap-2.5;
+}
+
+.select-option-checkbox {
+  @apply flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface;
+}
+
+.select-option-checkbox::after {
+  content: '';
+  width: 0.35rem;
+  height: 0.65rem;
+  border-right: 2px solid var(--ck-v2-accent-foreground);
+  border-bottom: 2px solid var(--ck-v2-accent-foreground);
+  opacity: 0;
+  transform: translateY(-0.08rem) rotate(45deg);
+}
+
+.select-option-checkbox-checked {
+  @apply border-accent bg-accent;
+}
+
+.select-option-checkbox-checked::after {
+  opacity: 1;
+}
+
 .select-option:disabled {
   @apply cursor-not-allowed opacity-40;
 }
@@ -1462,6 +1488,79 @@
 
 .new-character-form-footer-action {
   @apply flex-1;
+}
+
+.dc20-ancestry-builder {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+}
+
+.dc20-ancestry-builder-header {
+  @apply flex items-center justify-between gap-3 text-sm text-foreground;
+}
+
+.dc20-ancestry-builder-header h3 {
+  @apply font-medium;
+}
+
+.dc20-ancestry-builder-header span, .dc20-ancestry-builder-state {
+  @apply text-xs text-muted;
+}
+
+.dc20-ancestry-groups {
+  @apply flex flex-col gap-2;
+}
+
+.dc20-ancestry-group {
+  @apply rounded-lg border border-border bg-surface;
+}
+
+.dc20-ancestry-group > summary {
+  @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-foreground;
+  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.dc20-ancestry-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dc20-ancestry-group-count {
+  @apply flex min-w-6 items-center justify-center rounded-full bg-accent-soft px-1.5 py-0.5 text-xs text-accent;
+}
+
+.dc20-ancestry-group-content {
+  @apply flex flex-col gap-3 border-t border-border p-3;
+}
+
+.dc20-ancestry-subgroup {
+  @apply flex flex-col gap-2;
+}
+
+.dc20-ancestry-subgroup h4 {
+  @apply text-xs font-medium text-muted;
+}
+
+.dc20-ancestry-feature {
+  @apply flex flex-col gap-1.5;
+}
+
+.dc20-ancestry-stepper {
+  @apply grid grid-cols-[auto_2rem_auto_1fr] items-center gap-2 text-sm text-foreground;
+}
+
+.dc20-ancestry-stepper > span:first-of-type {
+  @apply text-center tabular-nums;
+}
+
+.dc20-ancestry-stepper .button {
+  @apply size-8 min-h-0 p-0;
+}
+
+.dc20-ancestry-feature-description {
+  @apply pl-7 text-xs leading-5 text-muted;
+}
+
+.dc20-ancestry-feature-description > * + * {
+  @apply mt-1.5;
 }
 
 .collection-item {

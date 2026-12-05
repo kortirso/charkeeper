@@ -21,7 +21,7 @@ describe('Call of Cthulhu 7 character in v2', () => {
     });
 
     createCharacterAndOpenIt(characterName);
-    openEveryCharacterTab(['General', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
     editAttributeInputs([40, 50, 50, 50, 60, 60, 70, 80]);
     rollFrom('.character-attribute-check:not(:disabled)');

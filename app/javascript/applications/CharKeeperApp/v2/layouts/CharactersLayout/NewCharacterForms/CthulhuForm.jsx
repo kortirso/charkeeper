@@ -20,7 +20,7 @@ const TRANSLATION = {
   }
 }
 
-const CTHULHU_DEFAULT_FORM = { name: '' }
+const CTHULHU_DEFAULT_FORM = { name: '', skip_guide: true }
 
 export const CthulhuForm = (props) => {
   const [form, setForm] = createStore(CTHULHU_DEFAULT_FORM);

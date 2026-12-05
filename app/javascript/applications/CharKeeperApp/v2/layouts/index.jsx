@@ -10,6 +10,12 @@ export * from './CharactersLayout/NewCharacterForms/Pathfinder2Form';
 export * from './CharactersLayout/NewCharacterForms/DaggerheartForm';
 export * from './CharactersLayout/NewCharacterForms/CthulhuForm';
 export * from './CharactersLayout/NewCharacterForms/FateForm';
+export * from './CharactersLayout/NewCharacterForms/Dnd5Form';
+export * from './CharactersLayout/NewCharacterForms/Dnd2024Form';
+export * from './CharactersLayout/NewCharacterForms/NimbleForm';
+export * from './CharactersLayout/NewCharacterForms/Dc20Form';
+export * from './CharactersLayout/NewCharacterForms/CosmereForm';
+export * from './CharactersLayout/NewCharacterForms/FalloutForm';
 
 export * from './CharacterLayout/Character';
 

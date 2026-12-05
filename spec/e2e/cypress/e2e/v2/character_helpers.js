@@ -55,7 +55,7 @@ export const selectRandomEmptyOptions = () => {
   });
 };
 
-export const prepareV2CharacterTest = (provider, extraFactories = []) => {
+export const prepareV2CharacterTest = (provider, extraFactories = [], setup = undefined) => {
   const suffix = `${Date.now()}-${Cypress._.random(1000, 9999)}`;
   const username = `v2-${provider}-${suffix}`;
   const password = '12345qwert';
@@ -66,6 +66,12 @@ export const prepareV2CharacterTest = (provider, extraFactories = []) => {
     ['create', 'user', { username, password, locale: 'en' }],
     ...extraFactories
   ]);
+  if (setup) {
+    cy.appEval(`
+      user = User.find_by!(username: ${JSON.stringify(username)})
+      ${setup}
+    `);
+  }
 
   cy.visit('/');
   cy.get('body').then(($body) => {
@@ -332,7 +338,7 @@ export const watchFrontendErrors = () => {
 };
 
 export const createCharacterAndOpenIt = (name) => {
-  cy.intercept('POST', '/frontend/*/characters.json*').as('createCharacter');
+  cy.intercept('POST', /\/frontend\/(?:[^/]+\/characters|characters\/import)\.json(?:\?.*)?$/).as('createCharacter');
   cy.contains('[role="dialog"] button', exactText('Create character')).click();
   cy.wait('@createCharacter').its('response.statusCode').should('equal', 201);
   cy.get('[role="dialog"]').should('not.exist');

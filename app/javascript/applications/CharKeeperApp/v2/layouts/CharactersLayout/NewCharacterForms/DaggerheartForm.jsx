@@ -20,7 +20,6 @@ const TRANSLATION = {
     searchPlaceholder: 'Search…',
     secondaryFeature: 'Second ancestry feature',
     showHomebrew: 'Allow Homebrew options',
-    skipGuide: 'Skip new character hints',
     subclass: 'Subclass'
   },
   ru: {
@@ -36,7 +35,6 @@ const TRANSLATION = {
     searchPlaceholder: 'Поиск…',
     secondaryFeature: 'Вторая способность наследия',
     showHomebrew: 'Использовать варианты из Homebrews',
-    skipGuide: 'Пропустить подсказки для нового персонажа',
     subclass: 'Подкласс'
   },
   es: {
@@ -52,14 +50,13 @@ const TRANSLATION = {
     searchPlaceholder: 'Buscar…',
     secondaryFeature: 'Segunda característica de ascendencia',
     showHomebrew: 'Usar opciones de Homebrew',
-    skipGuide: 'Saltar las pistas de nuevos personajes',
     subclass: 'Subclase'
   }
 }
 
 const DAGGERHEART_DEFAULT_FORM = {
   name: '', heritage: undefined, heritage_name: '', heritage_features: [], main_feature: undefined,
-  secondary_feature: undefined, community: undefined, main_class: undefined, subclass: undefined, skip_guide: false
+  secondary_feature: undefined, community: undefined, main_class: undefined, subclass: undefined, skip_guide: true
 }
 
 export const DaggerheartForm = (props) => {
@@ -71,6 +68,7 @@ export const DaggerheartForm = (props) => {
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const providerHomebrews = createMemo(() => props.homebrews?.daggerheart || {});
   const currentLocale = createMemo(() => {
     const providerLocale = appState.providerLocales.daggerheart;
@@ -230,11 +228,6 @@ export const DaggerheartForm = (props) => {
           onSelect={(value) => changeForm({ subclass: value })}
         />
       </Show>
-      <Checkbox
-        checked={form.skip_guide}
-        label={i18n().skipGuide}
-        onChange={(checked) => changeForm({ skip_guide: checked })}
-      />
     </>
   );
 }

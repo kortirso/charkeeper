@@ -1,4 +1,5 @@
 import {
+  openEveryCharacterTab,
   prepareV2Dc20CharacterTest,
   watchFrontendErrors
 } from './character_helpers';
@@ -10,6 +11,9 @@ describe('DC20 character skills in v2', () => {
     const tradeName = `Trade ${Cypress._.random(100000, 999999)}`;
     prepareV2Dc20CharacterTest(characterName);
     const assertNoErrors = watchFrontendErrors();
+
+    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    cy.contains('.character-tab', /^General$/).click();
 
     cy.get('.character-skills-section').within(() => {
       cy.contains('.character-stat-heading button', /^Edit$/).click();
@@ -61,6 +65,9 @@ describe('DC20 character skills in v2', () => {
     const characterName = `DC20 maximum ${Cypress._.random(100000, 999999)}`;
     prepareV2Dc20CharacterTest(characterName, { level: 20 });
     const assertNoErrors = watchFrontendErrors();
+
+    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    cy.contains('.character-tab', /^General$/).click();
 
     cy.get('.character-skills-section').within(() => {
       cy.contains('.character-stat-heading button', /^Edit$/).click();
