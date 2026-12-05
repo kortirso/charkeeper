@@ -696,6 +696,263 @@
   @apply flex min-h-0 flex-1 flex-col gap-4;
 }
 
+.character-resources {
+  @apply flex flex-col gap-2;
+}
+
+.character-health-resources {
+  @apply flex flex-col gap-5;
+}
+
+.character-health-panel, .character-resource-section {
+  @apply flex flex-col gap-3;
+}
+
+.character-health-panel {
+  @apply rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.character-health-layout {
+  @apply grid grid-cols-[minmax(0,1fr)_8rem] gap-4;
+}
+
+.character-health-summary {
+  @apply flex min-w-0 flex-col gap-3;
+}
+
+.character-section-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.character-section-heading h2 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.character-section-heading > span {
+  @apply rounded-full bg-canvas px-2.5 py-1 text-xs text-muted;
+}
+
+.character-section-heading > span strong {
+  @apply font-medium text-foreground;
+}
+
+.character-health-value {
+  @apply flex items-baseline gap-1 text-muted;
+}
+
+.character-health-value strong {
+  @apply text-3xl font-semibold text-foreground;
+}
+
+.character-health-panel .character-health-track {
+  @apply mt-0 h-2;
+}
+
+.character-temporary-health {
+  @apply flex items-center justify-between gap-3 text-xs text-muted;
+}
+
+.character-temporary-health > div {
+  @apply flex items-center gap-2;
+}
+
+.character-temporary-health strong {
+  @apply min-w-5 text-center text-sm font-medium text-foreground;
+}
+
+.character-temporary-health button {
+  @apply flex size-7 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-base text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
+}
+
+.character-resource-grid {
+  @apply grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.character-resource-settings {
+  @apply flex flex-wrap items-center gap-4 rounded-xl bg-canvas px-3 py-2;
+}
+
+.character-resource {
+  @apply flex min-h-20 flex-col justify-center rounded-xl border border-border bg-surface-raised p-3;
+}
+
+.character-resource-heading {
+  @apply flex items-center justify-between gap-3 text-xs text-muted;
+}
+
+.character-resource-heading strong {
+  @apply text-sm font-medium text-foreground;
+}
+
+.character-resource-track {
+  @apply mt-3 h-1.5 overflow-hidden rounded-full bg-border;
+}
+
+.character-resource-track span {
+  @apply block h-full rounded-full bg-accent;
+}
+
+.character-resource-track span.danger {
+  @apply bg-danger;
+}
+
+.character-resource-track span.warning {
+  @apply bg-warning;
+}
+
+.character-resource small {
+  @apply mt-2 text-xs text-muted;
+}
+
+.character-resource.interactive {
+  @apply border-accent/30;
+}
+
+.character-resource-controls {
+  @apply mt-3 flex justify-end gap-2;
+}
+
+.character-resource-controls button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
+}
+
+.character-resource-slots-card {
+  @apply min-h-20;
+}
+
+.character-resource-slots {
+  @apply mt-3 flex flex-wrap gap-1.5;
+}
+
+.character-resource-slots button {
+  @apply size-5 cursor-pointer rounded border border-border bg-canvas;
+  @apply hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-default;
+}
+
+.character-resource-slots button.active {
+  @apply border-accent bg-accent;
+}
+
+.character-resource-slots button.disabled {
+  @apply border-border bg-border opacity-50;
+}
+
+.character-toggle-resource {
+  @apply flex-row items-center justify-between gap-3;
+}
+
+.character-toggle-resource > span, .character-die-resource > span {
+  @apply text-xs text-muted;
+}
+
+.character-toggle-resource > button {
+  @apply min-w-16 cursor-pointer rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.character-toggle-resource > button.active {
+  @apply border-accent bg-accent-soft text-accent;
+}
+
+.character-die-resource {
+  @apply gap-3;
+}
+
+.character-die-resource > div {
+  @apply flex items-center justify-center gap-2;
+}
+
+.character-die-resource > div > button:not(.character-die-toggle) {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
+}
+
+.character-die-toggle {
+  @apply flex min-w-20 cursor-pointer flex-col items-center rounded-lg border border-border bg-canvas px-3 py-1.5 text-lg text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.character-die-toggle small {
+  @apply text-[10px] uppercase tracking-wide;
+}
+
+.character-die-toggle.active {
+  @apply border-accent bg-accent-soft text-accent;
+}
+
+.character-resource-stats {
+  @apply flex flex-wrap gap-2;
+}
+
+.character-resource-stat {
+  @apply flex min-w-24 flex-1 items-center justify-between gap-3 rounded-xl bg-canvas px-3 py-2;
+}
+
+.character-resource-stat span {
+  @apply text-xs text-muted;
+}
+
+.character-resource-stat strong {
+  @apply text-lg font-medium text-foreground;
+}
+
+.character-resource-stat > button {
+  @apply flex w-full cursor-pointer items-center justify-between gap-3 text-left;
+  @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.character-resource-stat.interactive {
+  @apply border border-accent/30;
+}
+
+.character-health-actions {
+  @apply flex flex-col justify-center gap-2 rounded-xl bg-canvas p-2;
+}
+
+.character-health-actions .field {
+  @apply min-w-0;
+}
+
+.character-health-actions .input {
+  @apply text-center;
+}
+
+.character-health-actions .button {
+  @apply w-full;
+}
+
+.character-damage-thresholds {
+  @apply grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface-raised;
+}
+
+.character-damage-thresholds > div {
+  @apply flex min-w-0 flex-col items-center gap-1 border-r border-border p-3 text-center last:border-r-0;
+}
+
+.character-damage-thresholds span, .character-damage-thresholds small {
+  @apply text-xs text-muted;
+}
+
+.character-damage-thresholds strong {
+  @apply text-xl font-medium text-foreground;
+}
+
+@media (max-width: 639px) {
+  .character-health-layout {
+    @apply grid-cols-[minmax(0,1fr)_7rem] gap-2;
+  }
+
+  .character-health-panel {
+    @apply p-3;
+  }
+
+  .character-damage-thresholds > div {
+    @apply px-2;
+  }
+}
+
 .combat-distance-controls {
   @apply flex w-full flex-col items-end gap-2;
 }

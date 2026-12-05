@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Combat, Notes } from '../../components';
-import { Character, Pathfinder2General, Pathfinder2Equipment } from '../../layouts';
+import { Character, Pathfinder2General, Pathfinder2Equipment, Pathfinder2Resources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -33,7 +33,7 @@ export const Pathfinder2 = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Pathfinder2General },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { config: { rangeUnit: 'feet' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: Pathfinder2Resources, config: { rangeUnit: 'feet' } } },
     { id: 'equipment', label: i18n().equipment, component: Pathfinder2Equipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

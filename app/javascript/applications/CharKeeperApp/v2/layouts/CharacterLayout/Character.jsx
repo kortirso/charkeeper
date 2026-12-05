@@ -110,6 +110,7 @@ export const Character = (props) => {
                   character={character()}
                   onReloadCharacter={reloadCharacter}
                   onOpenRoll={openRoll}
+                  onReplaceCharacter={setCharacter}
                   {...selectedTab().props}
                 />
               </Show>

@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Combat, Notes } from '../../components';
-import { Character, FalloutEquipment, FalloutGeneral } from '../../layouts';
+import { Character, FalloutEquipment, FalloutGeneral, FalloutResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -33,7 +33,7 @@ export const Fallout = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: FalloutGeneral },
-    { id: 'combat', label: i18n().combat, component: Combat },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: FalloutResources } },
     { id: 'equipment', label: i18n().equipment, component: FalloutEquipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

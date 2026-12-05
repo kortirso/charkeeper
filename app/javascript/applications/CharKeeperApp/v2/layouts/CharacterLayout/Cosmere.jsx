@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Combat, Notes } from '../../components';
-import { Character, CosmereEquipment, CosmereGeneral } from '../../layouts';
+import { Character, CosmereEquipment, CosmereGeneral, CosmereResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -33,7 +33,7 @@ export const Cosmere = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: CosmereGeneral },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { config: { rangeUnit: 'feet' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: CosmereResources, config: { rangeUnit: 'feet' } } },
     { id: 'equipment', label: i18n().equipment, component: CosmereEquipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

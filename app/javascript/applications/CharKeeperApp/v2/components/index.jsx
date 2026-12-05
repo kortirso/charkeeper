@@ -9,6 +9,7 @@ export * from './substances/overlays/Sheet';
 
 export * from './substances/character/Avatar';
 export * from './substances/character/Attributes';
+export * from './substances/character/Resources';
 export * from './substances/equipment/Equipment';
 export * from './substances/combat/Combat';
 export * from './substances/notes/Notes';

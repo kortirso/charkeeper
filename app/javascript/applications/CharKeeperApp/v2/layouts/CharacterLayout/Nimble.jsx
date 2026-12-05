@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Combat, Notes } from '../../components';
-import { Character, NimbleEquipment, NimbleGeneral } from '../../layouts';
+import { Character, NimbleEquipment, NimbleGeneral, NimbleResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -33,7 +33,7 @@ export const Nimble = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: NimbleGeneral },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: NimbleResources, config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
     { id: 'equipment', label: i18n().equipment, component: NimbleEquipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

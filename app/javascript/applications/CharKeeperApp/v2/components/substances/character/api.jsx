@@ -6,3 +6,10 @@ export const updateCharacterAttributesRequest = async (accessToken, provider, id
     options: options('PATCH', accessToken, { character: payload })
   });
 };
+
+export const changeCharacterHealthRequest = async (accessToken, provider, id, value) => {
+  return await apiRequest({
+    url: `/frontend/${provider}/characters/${id}/health.json`,
+    options: options('POST', accessToken, { value })
+  });
+};

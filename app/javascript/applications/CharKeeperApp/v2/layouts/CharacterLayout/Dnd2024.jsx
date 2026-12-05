@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Combat, Notes } from '../../components';
-import { Character, Dnd2024Equipment, Dnd2024General } from '../../layouts';
+import { Character, Dnd2024Equipment, Dnd2024General, DndResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -33,7 +33,7 @@ export const Dnd2024 = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Dnd2024General },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { config: { rangeUnit: 'feet' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: DndResources, config: { rangeUnit: 'feet' } } },
     { id: 'equipment', label: i18n().equipment, component: Dnd2024Equipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

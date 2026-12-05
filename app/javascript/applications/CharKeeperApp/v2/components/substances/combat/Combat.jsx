@@ -1,4 +1,5 @@
 import { createMemo, createSignal, For, onMount, Show, batch } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 
 import { DiceIcon, Edit } from '../../../assets';
 import { Select } from '../../../components';
@@ -344,6 +345,15 @@ export const Combat = (props) => {
 
   return (
     <section class="combat">
+      <Show when={props.summary}>
+        <Dynamic
+          component={props.summary}
+          character={props.character}
+          onOpenRoll={props.onOpenRoll}
+          onReloadCharacter={props.onReloadCharacter}
+          onReplaceCharacter={props.onReplaceCharacter}
+        />
+      </Show>
       <Show when={attacks().length > 0} fallback={<div class="empty-state">{i18n().empty}</div>}>
         <Show when={supportsDistanceSettings()}>
           <div class="combat-distance-controls">
