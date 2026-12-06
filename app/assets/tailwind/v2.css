@@ -177,12 +177,47 @@
   @apply flex items-center gap-4;
 }
 
+.character-identity-content {
+  @apply min-w-0 flex-1;
+}
+
 .character-identity h1 {
   @apply text-lg;
 }
 
 .character-identity p {
   @apply mt-1 text-sm text-muted;
+}
+
+.character-settings-trigger {
+  @apply ml-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted;
+  @apply hover:bg-canvas hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.character-settings-form {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.character-settings-avatar-preview {
+  @apply flex justify-center rounded-xl bg-canvas p-4;
+}
+
+.character-settings-avatar-preview .character-avatar,
+.character-settings-avatar-preview .character-avatar > svg,
+.character-settings-avatar-preview .collection-item-avatar {
+  @apply size-24;
+}
+
+.character-settings-avatar-preview .collection-item-avatar {
+  @apply object-cover;
+}
+
+.character-settings-error {
+  @apply text-sm text-danger;
+}
+
+.character-settings-actions {
+  @apply mt-2 grid grid-cols-2 gap-3;
 }
 
 .character-vitals {

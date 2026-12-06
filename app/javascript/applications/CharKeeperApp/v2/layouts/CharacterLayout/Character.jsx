@@ -2,26 +2,32 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { Dynamic } from 'solid-js/web';
 import { createWindowSize } from '@solid-primitives/resize-observer';
 
-import { createRoll } from '../../components';
+import { CharacterSettings, createRoll, createSheet } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { localize, apiRequest, options, performResponse } from '../../helpers';
 
 const TRANSLATION = {
   en: {
     general: 'General',
+    settings: 'Character settings',
     close: 'Close roll panel',
+    closeSettings: 'Close character settings',
     loading: 'Loading character…',
     loadError: 'Could not load character data.'
   },
   ru: {
     general: 'Общее',
+    settings: 'Настройки персонажа',
     close: 'Закрыть панель броска',
+    closeSettings: 'Закрыть настройки персонажа',
     loading: 'Загружаем персонажа…',
     loadError: 'Не удалось загрузить данные персонажа.'
   },
   es: {
     general: 'General',
+    settings: 'Configuración del personaje',
     close: 'Cerrar panel de tirada',
+    closeSettings: 'Cerrar configuración del personaje',
     loading: 'Cargando personaje…',
     loadError: 'No se pudieron cargar los datos del personaje.'
   }
@@ -42,6 +48,7 @@ export const Character = (props) => {
   const [locale] = useAppLocale();
   const [appState] = useAppState();
   const { openRoll, Roll } = createRoll();
+  const { isOpen: settingsOpen, openSheet: openSettings, closeSheet: closeSettings, Sheet: SettingsSheet } = createSheet();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
@@ -77,13 +84,22 @@ export const Character = (props) => {
       <Dynamic
         component={props.tabs[0].component}
         character={character()}
-        avatar={avatar}
+        avatar={character()?.avatar || avatar}
         onOpenRoll={openRoll}
+        onOpenSettings={openSettings}
         onReloadCharacter={reloadCharacter}
         onReplaceCharacter={setCharacter}
       />
     </Show>
   );
+
+  const saveSettings = (updatedCharacter) => {
+    batch(() => {
+      setCharacter(updatedCharacter);
+      closeSettings();
+    });
+    props.onCharacterUpdated?.(updatedCharacter);
+  };
 
   return (
     <>
@@ -120,6 +136,11 @@ export const Character = (props) => {
           </Show>
         </div>
       </div>
+      <SettingsSheet title={i18n().settings} closeLabel={i18n().closeSettings}>
+        <Show when={settingsOpen() && character()}>
+          <CharacterSettings character={character()} onCancel={closeSettings} onSaved={saveSettings} />
+        </Show>
+      </SettingsSheet>
       <Roll character={character()} closeLabel={i18n().close} />
     </>
   );

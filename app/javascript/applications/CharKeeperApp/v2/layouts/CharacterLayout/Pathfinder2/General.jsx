@@ -1,6 +1,6 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterAttributes, CharacterAvatar, CharacterSkills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/pathfinder2.json';
@@ -46,14 +46,12 @@ export const Pathfinder2General = (props) => {
 
   const abilities = () => props.character.modified_abilities || {};
   const saves = () => props.character.saving_throws_value || {};
-  const subtitle = () => [props.character.names?.race_name, props.character.names?.class_name, props.character.level && `${i18n().level} ${props.character.level}`].filter(Boolean).join(' · ');
-
   return (
-    <section class="character-general">
-      <header class="character-identity">
-        <CharacterAvatar avatar={props.avatar} />
-        <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
-      </header>
+    <CharacterIdentity
+      {...props}
+      description={props.character.names?.race_name}
+      additional={props.character.names?.class_name}
+    >
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}
@@ -98,6 +96,6 @@ export const Pathfinder2General = (props) => {
         </div>
       </div>
       <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
-    </section>
+    </CharacterIdentity>
   );
 }

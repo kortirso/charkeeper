@@ -38,5 +38,5 @@ export const Dc20 = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} />;
+  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
 };

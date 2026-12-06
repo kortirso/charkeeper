@@ -1,4 +1,4 @@
-import { apiRequest, options } from '../../../helpers';
+import { apiRequest, formDataOptions, options } from '../../../helpers';
 
 export const updateCharacterAttributesRequest = async (accessToken, provider, id, payload) => {
   return await apiRequest({
@@ -13,3 +13,8 @@ export const changeCharacterHealthRequest = async (accessToken, provider, id, va
     options: options('POST', accessToken, { value })
   });
 };
+
+export const updateCharacterSettingsRequest = async (accessToken, provider, id, payload) => apiRequest({
+  url: `/frontend/${provider}/characters/${id}.json`,
+  options: formDataOptions('PATCH', accessToken, payload)
+});

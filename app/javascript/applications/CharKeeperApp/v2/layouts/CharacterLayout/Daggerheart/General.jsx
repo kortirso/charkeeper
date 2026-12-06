@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterAvatar } from '../../../components';
+import { CharacterAttributes, CharacterIdentity } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/daggerheart.json';
@@ -43,14 +43,12 @@ export const DaggerheartGeneral = (props) => {
     name: localize(values.shortName, currentLocale())
   })));
 
-  const subtitle = () => [props.character.names?.ancestry_name, props.character.names?.community_name, props.character.level && `${i18n().level} ${props.character.level}`].filter(Boolean).join(' · ');
-
   return (
-    <section class="character-general">
-      <header class="character-identity">
-        <CharacterAvatar avatar={props.avatar} />
-        <div><h1>{props.character.name}</h1><p>{subtitle()}</p></div>
-      </header>
+    <CharacterIdentity
+      {...props}
+      description={props.character.names?.ancestry_name}
+      additional={props.character.names?.community_name}
+    >
       <CharacterAttributes
         character={props.character}
         title={i18n().characteristics}
@@ -69,6 +67,6 @@ export const DaggerheartGeneral = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
-    </section>
+    </CharacterIdentity>
   );
 }

@@ -147,6 +147,15 @@ export const CharactersLayout = (props) => {
     closeSheet();
   }
 
+  const updateCharacterHead = (updatedCharacter) => {
+    const update = (character) => character && character.id === updatedCharacter.id
+      ? { ...character, name: updatedCharacter.name, avatar: updatedCharacter.avatar }
+      : character;
+
+    setCharacters((items) => items.map(update));
+    setCurrentCharacter((character) => update(character));
+  };
+
   const openCustomRoll = () => {
     openRoll({
       provider: 'header',
@@ -227,34 +236,34 @@ export const CharactersLayout = (props) => {
           <Match when={currentCharacter()}>
             <Switch>
               <Match when={currentCharacter().provider === 'pathfinder2'}>
-                <Pathfinder2 character={currentCharacter()} />
+                <Pathfinder2 character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'daggerheart'}>
-                <Daggerheart character={currentCharacter()} />
+                <Daggerheart character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'dnd5'}>
-                <Dnd5 character={currentCharacter()} />
+                <Dnd5 character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'dnd2024'}>
-                <Dnd2024 character={currentCharacter()} />
+                <Dnd2024 character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'fallout'}>
-                <Fallout character={currentCharacter()} />
+                <Fallout character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'dc20'}>
-                <Dc20 character={currentCharacter()} />
+                <Dc20 character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'nimble'}>
-                <Nimble character={currentCharacter()} />
+                <Nimble character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'cosmere'}>
-                <Cosmere character={currentCharacter()} />
+                <Cosmere character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'cthulhu7'}>
-                <Cthulhu7 character={currentCharacter()} />
+                <Cthulhu7 character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
               <Match when={currentCharacter().provider === 'fate'}>
-                <Fate character={currentCharacter()} />
+                <Fate character={currentCharacter()} onCharacterUpdated={updateCharacterHead} />
               </Match>
             </Switch>
           </Match>

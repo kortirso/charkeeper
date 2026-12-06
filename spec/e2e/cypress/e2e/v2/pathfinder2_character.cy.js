@@ -35,6 +35,24 @@ describe('Pathfinder 2 character in v2', () => {
     createCharacterAndOpenIt(characterName);
     openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
+
+    const updatedName = `${characterName} updated`;
+    cy.intercept('PATCH', '/frontend/pathfinder2/characters/*.json*').as('updateCharacterSettings');
+    cy.get('button[aria-label="Character settings"]').click();
+    cy.get('[role="dialog"][aria-label="Character settings"]').within(() => {
+      cy.contains('label', /^Avatar image$/).invoke('attr', 'for').then((inputId) => {
+        cy.get(`[id="${inputId}"]`).selectFile('../../app/assets/images/icon.png');
+      });
+      cy.contains('label', /^Character name$/).invoke('attr', 'for').then((inputId) => {
+        cy.get(`[id="${inputId}"]`).clear().type(updatedName);
+      });
+      cy.contains('button', /^Save changes$/).click();
+    });
+    cy.wait('@updateCharacterSettings').its('response.statusCode').should('equal', 200);
+    cy.get('[role="dialog"][aria-label="Character settings"]').should('not.exist');
+    cy.contains('.character-identity h1', new RegExp(`^${Cypress._.escapeRegExp(updatedName)}$`)).should('be.visible');
+    cy.get('.character-identity .character-avatar img').should('be.visible');
+
     editFirstAttribute();
     rollFrom('.character-attribute-check:not(:disabled)');
     rollFrom('.character-stat-grid-three .character-stat-rollable');
