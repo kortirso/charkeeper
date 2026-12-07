@@ -9,6 +9,8 @@ class FateDecorator < ApplicationDecoratorV2
     generate_basis
     return self if simple
 
+    @result['features'] = apply_features
+
     self
   end
 
@@ -88,5 +90,32 @@ class FateDecorator < ApplicationDecoratorV2
     when 1, 2 then 4
     else 6
     end
+  end
+
+  def apply_features
+    @character
+      .feats
+      .includes(:feat)
+      .order('feats.origin ASC, feats.created_at ASC')
+      .filter_map { |feature| feature_payload(feature) }
+  end
+
+  def feature_payload(feature)
+    {
+      id: feature.id,
+      slug: feature.feat.slug || feature.id,
+      kind: feature.feat.kind,
+      title: translate(feature.feat.title),
+      raw: translate(feature.feat.description),
+      description: update_feature_description(feature.feat),
+      origin: feature.feat.origin
+    }.compact
+  end
+
+  def update_feature_description(feat)
+    description = translate(feat.description)
+    return if description.blank?
+
+    markdown.call(value: description, version: @version)
   end
 end

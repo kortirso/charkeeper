@@ -45,6 +45,32 @@ describe Frontend::CharactersController do
           expect(response.parsed_body.dig('character', 'id')).to eq character.id
         end
 
+        context 'with a personal ability' do
+          let!(:personal_feat) {
+            create(
+              :feat,
+              :dnd5,
+              origin: Dnd5::Feat.origins.fetch('character'),
+              origin_value: character.id,
+              kind: 'static',
+              title: { en: 'Personal ability', ru: 'Personal ability' },
+              description: { en: 'Raw **Markdown**', ru: 'Raw **Markdown**' }
+            )
+          }
+
+          before { create :character_feat, character: character, feat: personal_feat, ready_to_use: true }
+
+          it 'returns raw Markdown for editing' do
+            get :show, params: { id: character.id, charkeeper_access_token: access_token }
+
+            personal_feature = response.parsed_body
+              .dig('character', 'features')
+              .find { |feature| feature['title'] == 'Personal ability' }
+
+            expect(personal_feature).to include('origin' => 'character', 'raw' => 'Raw **Markdown**')
+          end
+        end
+
         context 'when only_head param is present' do
           it 'returns only head', :aggregate_failures do
             get :show, params: { id: character.id, charkeeper_access_token: access_token, only_head: true }

@@ -21,6 +21,7 @@ describe('Pathfinder 2 character in v2', () => {
     ]);
     const assertNoErrors = watchFrontendErrors();
     const characterName = `PF2 ${Cypress._.random(100000, 999999)}`;
+    const featName = `Custom feat ${Cypress._.random(100000, 999999)}`;
 
     selectNamedOption('Game system', 'Pathfinder 2');
     cy.contains('label', /^Character name$/).invoke('attr', 'for').then((inputId) => {
@@ -33,7 +34,20 @@ describe('Pathfinder 2 character in v2', () => {
     selectRandomEmptyOptions();
 
     createCharacterAndOpenIt(characterName);
-    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
+
+    cy.contains('.character-tab', /^Feats$/).click();
+    cy.intercept('POST', '/frontend/pathfinder2/characters/*/feats.json*').as('createAbility');
+    cy.contains('.feats-add', /^\+ Add feat$/).click();
+    cy.get('.feat-form').within(() => {
+      cy.contains('label', /^Title$/).invoke('attr', 'for').then((inputId) => cy.get(`[id="${inputId}"]`).type(featName));
+      cy.contains('label', /^Description$/).invoke('attr', 'for').then((inputId) => cy.get(`[id="${inputId}"]`).type('Custom **description**'));
+      cy.contains('button', /^Save$/).click();
+    });
+    cy.wait('@createAbility').its('response.statusCode').should('equal', 201);
+    cy.contains('.feat-card', featName).should('be.visible').click();
+    cy.contains('.feat-card', featName).find('strong').contains('description').should('be.visible');
+
     cy.contains('.character-tab', /^General$/).click();
 
     const updatedName = `${characterName} updated`;

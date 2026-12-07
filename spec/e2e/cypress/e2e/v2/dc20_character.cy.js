@@ -12,7 +12,7 @@ describe('DC20 character skills in v2', () => {
     prepareV2Dc20CharacterTest(characterName);
     const assertNoErrors = watchFrontendErrors();
 
-    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
 
     cy.get('.character-skills-section').within(() => {
@@ -66,7 +66,7 @@ describe('DC20 character skills in v2', () => {
     prepareV2Dc20CharacterTest(characterName, { level: 20 });
     const assertNoErrors = watchFrontendErrors();
 
-    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
 
     cy.get('.character-skills-section').within(() => {

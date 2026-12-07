@@ -67,7 +67,7 @@ describe('New character forms in v2', () => {
       fill();
 
       createCharacterAndOpenIt(characterName);
-      openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+      openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
       assertNoErrors();
     });
   });
@@ -88,7 +88,7 @@ describe('New character forms in v2', () => {
       });
 
       createCharacterAndOpenIt("Kortirso's Character");
-      openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+      openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
       assertNoErrors();
     });
   });
@@ -108,7 +108,7 @@ describe('New character forms in v2', () => {
     selectNamedOption('Cultures (up to two)', 'Alethi');
 
     createCharacterAndOpenIt(characterName);
-    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
     assertNoErrors();
   });
 });

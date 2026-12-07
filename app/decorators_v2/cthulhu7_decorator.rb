@@ -11,6 +11,7 @@ class Cthulhu7Decorator < ApplicationDecoratorV2
 
     calculate_secondary_abilities
     find_attacks
+    @result['features'] = apply_features
 
     self
   end
@@ -107,5 +108,32 @@ class Cthulhu7Decorator < ApplicationDecoratorV2
       .joins(:item)
       .where(items: { kind: 'weapon' })
       .hashable_pluck('items.slug', 'items.name', 'items.info', :notes, :states)
+  end
+
+  def apply_features
+    @character
+      .feats
+      .includes(:feat)
+      .order('feats.origin ASC, feats.created_at ASC')
+      .filter_map { |feature| feature_payload(feature) }
+  end
+
+  def feature_payload(feature)
+    {
+      id: feature.id,
+      slug: feature.feat.slug || feature.id,
+      kind: feature.feat.kind,
+      title: translate(feature.feat.title),
+      raw: translate(feature.feat.description),
+      description: update_feature_description(feature.feat),
+      origin: feature.feat.origin
+    }.compact
+  end
+
+  def update_feature_description(feat)
+    description = translate(feat.description)
+    return if description.blank?
+
+    markdown.call(value: description, version: @version)
   end
 end

@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { Notes } from '../../components';
+import { Notes, Feats } from '../../components';
 import { Character, FateGeneral } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
@@ -8,15 +8,18 @@ import { localize } from '../../helpers';
 const TRANSLATION = {
   en: {
     general: 'General',
-    notes: 'Notes'
+    notes: 'Notes',
+    feats: 'Feats'
   },
   ru: {
     general: 'Основное',
-    notes: 'Заметки'
+    notes: 'Заметки',
+    feats: 'Черты'
   },
   es: {
     general: 'General',
-    notes: 'Notas'
+    notes: 'Notas',
+    feats: 'Dotes'
   }
 };
 
@@ -27,6 +30,7 @@ export const Fate = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: FateGeneral },
+    { id: 'feats', label: i18n().feats, component: Feats },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 

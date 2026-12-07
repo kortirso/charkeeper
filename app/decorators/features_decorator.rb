@@ -56,6 +56,7 @@ class FeaturesDecorator
       kind: feature.feat.kind,
       title: translate(feature.feat.title),
       description: update_feature_description(feature),
+      raw: feature.feat.origin == 'character' ? translate(feature.feat.description) : nil,
       limit: feature.feat.description_eval_variables['limit'],
       limit_refresh: feature.feat.limit_refresh,
       options: feature.feat.options,

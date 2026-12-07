@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { Combat, Notes } from '../../components';
+import { Combat, Feats, Notes } from '../../components';
 import { Character, CosmereEquipment, CosmereGeneral, CosmereResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
@@ -9,20 +9,92 @@ const TRANSLATION = {
   en: {
     general: 'General',
     combat: 'Combat',
+    feats: 'Feats',
     equipment: 'Equipment',
     notes: 'Notes'
   },
   ru: {
     general: 'Основное',
     combat: 'Сражение',
+    feats: 'Черты',
     equipment: 'Экипировка',
     notes: 'Заметки'
   },
   es: {
     general: 'General',
     combat: 'Combate',
+    feats: 'Dotes',
     equipment: 'Equipo',
     notes: 'Notas'
+  }
+};
+
+const MAPPING = {
+  en: {
+    str: 'Strength',
+    spd: 'Speed',
+    int: 'Intellect',
+    wil: 'Willpower',
+    awa: 'Awareness',
+    pre: 'Presence',
+    'defense.physical': 'Physical defense',
+    'defense.cognitive': 'Cognitive defense',
+    'defense.spiritual': 'Spiritual defense',
+    deflect: 'Deflect',
+    health_max: 'Health',
+    focus_max: 'Focus',
+    investiture_max: 'Investiture',
+    movement: 'Movement',
+    attack: 'Attack',
+    melee_attacks: 'Melee attacks',
+    range_attacks: 'Range attacks',
+    damage: 'Damage',
+    melee_damage: 'Melee damage',
+    range_damage: 'Range damage'
+  },
+  ru: {
+    str: 'Сила',
+    spd: 'Скорость',
+    int: 'Интеллект',
+    wil: 'Воля',
+    awa: 'Восприятие',
+    pre: 'Харизма',
+    'defense.physical': 'Физическая защита',
+    'defense.cognitive': 'Когнитивная защита',
+    'defense.spiritual': 'Духовная защита',
+    deflect: 'Отражение',
+    health_max: 'Здоровье',
+    focus_max: 'Фокус',
+    investiture_max: 'Инвеститура',
+    movement: 'Скорость',
+    attack: 'Атака',
+    melee_attacks: 'Рукопашные атаки',
+    range_attacks: 'Дистанционные атаки',
+    damage: 'Урон',
+    melee_damage: 'Рукопашный урон',
+    range_damage: 'Дистанционный урон'
+  },
+  es: {
+    str: 'Fuerza',
+    spd: 'Velocidad',
+    int: 'Intelecto',
+    wil: 'Voluntad',
+    awa: 'Percepción',
+    pre: 'Presencia',
+    'defense.physical': 'Defensa física',
+    'defense.cognitive': 'Defensa cognitiva',
+    'defense.spiritual': 'Defensa espiritual',
+    deflect: 'Desvío',
+    health_max: 'Salud',
+    focus_max: 'Concentración',
+    investiture_max: 'Investidura',
+    movement: 'Movimiento',
+    attack: 'Ataque',
+    melee_attacks: 'Ataques cuerpo a cuerpo',
+    range_attacks: 'Ataques a distancia',
+    damage: 'Daño',
+    melee_damage: 'Daño cuerpo a cuerpo',
+    range_damage: 'Daño a distancia'
   }
 };
 
@@ -34,6 +106,7 @@ export const Cosmere = (props) => {
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: CosmereGeneral },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: CosmereResources, config: { rangeUnit: 'feet' } } },
+    { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: CosmereEquipment },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);

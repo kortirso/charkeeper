@@ -1131,6 +1131,229 @@
   @apply text-xs leading-5 text-muted;
 }
 
+.feats {
+  @apply flex flex-col gap-3;
+}
+
+.feats-toolbar {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-surface px-3 py-2;
+}
+
+.feats-toolbar .field {
+  @apply w-full min-w-0 sm:w-48;
+}
+
+.feats-add {
+  @apply w-full sm:w-auto;
+}
+
+.feats-add-row {
+  @apply flex justify-start;
+}
+
+.feat-groups {
+  @apply flex gap-1 overflow-x-auto border-b border-border pb-2;
+}
+
+.feat-group {
+  @apply flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted;
+  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.feat-group span {
+  @apply rounded-full bg-canvas px-1.5 py-0.5 text-[10px];
+}
+
+.feat-group small {
+  @apply text-[10px] text-muted;
+}
+
+.feat-group.active {
+  @apply bg-accent-soft text-accent;
+}
+
+.feat-form {
+  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.feat-form-actions {
+  @apply flex justify-end gap-2;
+}
+
+.feat-error {
+  @apply text-sm text-danger;
+}
+
+.feat-list {
+  @apply flex flex-col gap-2;
+}
+
+.feat-card {
+  @apply relative overflow-visible rounded-xl border border-border bg-surface-raised;
+}
+
+.feat-card.passive {
+  @apply opacity-65;
+}
+
+.feat-heading {
+  @apply flex w-full items-center justify-between gap-2 rounded-xl bg-transparent p-2 text-left;
+}
+
+.feat-card.expanded .feat-heading {
+  @apply rounded-b-none;
+}
+
+.feat-heading:hover {
+  @apply bg-surface;
+}
+
+.feat-expand {
+  @apply flex min-w-0 flex-1 cursor-pointer items-center gap-2 bg-transparent text-left;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.feat-title {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.feat-title strong {
+  @apply text-sm font-medium text-foreground;
+}
+
+.feat-meta, .feat-tags, .feat-modifiers {
+  @apply flex flex-wrap items-center gap-1;
+}
+
+.feat-meta span, .feat-tags span, .feat-modifiers span {
+  @apply rounded-md bg-canvas px-1.5 py-0.5 text-xs text-muted;
+}
+
+.feat-actions {
+  @apply flex shrink-0 items-center gap-1;
+}
+
+.feat-price {
+  @apply min-h-8 cursor-pointer rounded-lg border border-border bg-canvas px-2 text-[10px] text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.feat-price.available {
+  @apply border-accent bg-accent-soft text-accent;
+}
+
+.feat-chevron-button {
+  @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent;
+  @apply hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.disclosure-chevron {
+  @apply size-4 shrink-0 text-muted transition-transform;
+}
+
+.feat-chevron-button[aria-expanded='true'] .disclosure-chevron,
+.select-trigger-open .disclosure-chevron {
+  @apply rotate-180;
+}
+
+.feat-limit {
+  @apply flex flex-col items-center gap-0.5;
+}
+
+.feat-limit > small {
+  @apply max-w-24 text-center text-[9px] leading-tight text-muted;
+}
+
+.feat-counter, .feat-resource {
+  @apply flex items-center gap-2;
+}
+
+.feat-count-value {
+  @apply flex min-w-6 items-center justify-center gap-1 text-center text-sm text-foreground;
+}
+
+.feat-refresh {
+  @apply flex items-center justify-center text-muted;
+}
+
+.feat-counter .button, .feat-resource .button {
+  @apply min-h-8 min-w-8 px-2;
+}
+
+.feat-content {
+  @apply flex flex-col gap-3 border-t border-border p-3;
+}
+
+.feat-description {
+  @apply mt-0;
+}
+
+.feat-resource {
+  @apply text-sm text-muted;
+}
+
+.feat-resource strong {
+  @apply min-w-12 text-center text-foreground;
+}
+
+.feat-detail {
+  @apply text-sm text-muted;
+}
+
+.feat-value-actions {
+  @apply flex justify-end;
+}
+
+.feat-enhancements {
+  @apply flex flex-col gap-2 rounded-lg bg-canvas p-3 text-sm;
+}
+
+.feat-enhancements p {
+  @apply mt-1 text-muted;
+}
+
+.feat-dice-list {
+  @apply flex flex-wrap items-start gap-3;
+}
+
+.feat-die {
+  @apply relative flex min-w-12 flex-col items-center gap-1;
+}
+
+.feat-die.reserve .roll-die-visual {
+  @apply scale-90;
+}
+
+.feat-die small {
+  @apply text-[10px] text-muted;
+}
+
+.feat-die-remove {
+  @apply absolute -right-1 -top-1 flex size-5 cursor-pointer items-center justify-center rounded-full;
+  @apply border border-border bg-surface-raised text-xs leading-none text-muted shadow-sm;
+  @apply hover:border-danger hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@media (max-width: 639px) {
+  .feat-heading {
+    @apply flex-wrap items-start;
+  }
+
+  .feat-actions {
+    @apply ml-auto;
+  }
+
+  .feat-actions .button-ghost, .feat-actions .button-danger {
+    @apply px-2 text-[10px];
+  }
+
+  .feat-counter {
+    @apply grid grid-cols-3 gap-1;
+  }
+}
+
 .fallout-roll-result, .fallout-damage-result {
   @apply ml-auto flex flex-col rounded-lg bg-surface-raised px-3 py-2 text-sm text-foreground;
 }
@@ -1161,23 +1384,15 @@
 }
 
 .markdown-content {
-  @apply mt-3 text-sm leading-6 text-foreground;
-}
-
-.markdown-content > * + * {
-  @apply mt-2;
-}
-
-.markdown-content ul, .markdown-content ol {
-  @apply pl-5;
+  @apply text-sm leading-6 text-foreground;
 }
 
 .markdown-content ul {
-  @apply list-disc;
+  @apply list-disc pl-4;
 }
 
-.markdown-content ol {
-  @apply list-decimal;
+.markdown-content strong {
+  @apply text-[15px] font-medium;
 }
 
 .note-form {
@@ -1394,21 +1609,12 @@
   @apply md:text-sm;
 }
 
-.select-search-trigger .select-chevron {
+.select-search-trigger .disclosure-chevron {
   @apply mr-3;
 }
 
 .select-placeholder {
   @apply text-muted;
-}
-
-.select-chevron {
-  @apply size-2 shrink-0 border-b-2 border-r-2 border-current text-muted transition-transform;
-  transform: translateY(-0.15rem) rotate(45deg);
-}
-
-.select-trigger-open .select-chevron {
-  transform: translateY(0.15rem) rotate(225deg);
 }
 
 .select-dropdown {

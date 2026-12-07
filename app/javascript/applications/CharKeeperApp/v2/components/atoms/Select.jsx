@@ -1,5 +1,6 @@
 import { createMemo, createSignal, createUniqueId, onCleanup, onMount, splitProps, For, Show } from 'solid-js';
 
+import { ChevronDown } from '../../assets';
 import { Label } from '../../components';
 
 const normalizeOptions = (options) => {
@@ -191,7 +192,7 @@ export const Select = (props) => {
               <span classList={{ 'select-placeholder': selectedOptions().length === 0 }}>
                 {selectedLabel() || local.placeholder || '—'}
               </span>
-              <span class="select-chevron" aria-hidden="true" />
+              <ChevronDown class="disclosure-chevron" />
             </button>
           }
         >
@@ -217,7 +218,7 @@ export const Select = (props) => {
               onInput={onSearchInput}
               onKeyDown={onKeyDown}
             />
-            <span class="select-chevron" aria-hidden="true" />
+            <ChevronDown class="disclosure-chevron" />
           </div>
         </Show>
         <Show when={local.name}>

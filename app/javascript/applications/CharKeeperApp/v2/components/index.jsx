@@ -11,10 +11,13 @@ export * from './substances/character/Avatar';
 export * from './substances/character/Attributes';
 export * from './substances/character/CharacterSettings';
 export * from './substances/character/Resources';
+
+export * from './substances/feats/Feats';
 export * from './substances/equipment/Equipment';
 export * from './substances/combat/Combat';
 export * from './substances/notes/Notes';
 export * from './substances/rolls';
+
 export * from './substances/skills/Skills';
 export * from './substances/skills/Dc20Skills';
 export * from './substances/skills/CthulhuSkills';

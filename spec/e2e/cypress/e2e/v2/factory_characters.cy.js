@@ -18,7 +18,7 @@ describe('Factory-created characters in v2', () => {
       prepareV2FactoryCharacterTest(provider, characterName, { factory });
       const assertNoErrors = watchFrontendErrors();
 
-      openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+      openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
       cy.contains('.character-tab', /^General$/).click();
       rollFrom('.character-attribute-check:not(:disabled)');
       rollFrom('.character-skill-roll:not(:disabled)');
@@ -38,7 +38,7 @@ describe('Factory-created characters in v2', () => {
     prepareV2FactoryCharacterTest('cosmere', characterName, { factory: 'character', traits: ['cosmere'] });
     const assertNoErrors = watchFrontendErrors();
 
-    openEveryCharacterTab(['General', 'Combat', 'Equipment', 'Notes']);
+    openEveryCharacterTab(['General', 'Combat', 'Feats', 'Equipment', 'Notes']);
     cy.contains('.character-tab', /^General$/).click();
     rollFrom('.character-attribute-check:not(:disabled)');
     rollFrom('.character-skill-roll:not(:disabled)');
