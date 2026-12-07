@@ -1,7 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
-import { Key } from '@solid-primitives/keyed';
 
-import { Button, Input, Select, TextArea } from '../../../components';
+import { Button, Input, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 
@@ -10,54 +9,63 @@ import { updateCharacterSkillsRequest } from './api';
 const TRANSLATION = {
   en: {
     add: 'Add skill',
-    addStunt: 'Add stunt',
     approaches: 'Approaches',
     cancel: 'Cancel',
-    description: 'Description',
     edit: 'Edit',
     mode: 'Mode',
+    ranks: {
+      0: 'Mediocre',
+      1: 'Average',
+      2: 'Fair',
+      3: 'Good',
+      4: 'Great',
+      5: 'Superb'
+    },
     remove: 'Remove',
     save: 'Save',
-    skill: 'Skill',
-    skills: 'Skills',
-    stunts: 'Stunts',
-    title: 'Title'
+    skills: 'Skills'
   },
   ru: {
     add: 'Добавить навык',
-    addStunt: 'Добавить трюк',
     approaches: 'Подходы',
     cancel: 'Отмена',
-    description: 'Описание',
     edit: 'Изменить',
     mode: 'Режим',
+    ranks: {
+      0: 'Посредственный',
+      1: 'Средний',
+      2: 'Неплохой',
+      3: 'Хороший',
+      4: 'Отличный',
+      5: 'Великолепный'
+    },
     remove: 'Удалить',
     save: 'Сохранить',
-    skill: 'Навык',
-    skills: 'Навыки',
-    stunts: 'Трюки',
-    title: 'Название'
+    skills: 'Навыки'
   },
   es: {
     add: 'Añadir habilidad',
-    addStunt: 'Añadir truco',
     approaches: 'Enfoques',
     cancel: 'Cancelar',
-    description: 'Descripción',
     edit: 'Editar',
     mode: 'Modo',
+    ranks: {
+      0: 'Mediocre',
+      1: 'Normal',
+      2: 'Aceptable',
+      3: 'Bueno',
+      4: 'Grande',
+      5: 'Excelente'
+    },
     remove: 'Eliminar',
     save: 'Guardar',
-    skill: 'Habilidad',
-    skills: 'Habilidades',
-    stunts: 'Trucos',
-    title: 'Título'
+    skills: 'Habilidades'
   }
 };
 
 const randomSlug = () => `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
-const randomId = () => Math.floor(Math.random() * 1000000000);
 const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
+const bonus = (value) => Number(value) >= 0 ? `+${value}` : value;
 
 export const FateSkills = (props) => {
   const [editing, setEditing] = createSignal(false);
@@ -65,7 +73,6 @@ export const FateSkills = (props) => {
   const [skills, setSkills] = createSignal([]);
   const [approaches, setApproaches] = createSignal([]);
   const [additional, setAdditional] = createSignal({});
-  const [stunts, setStunts] = createSignal([]);
   const [newSkill, setNewSkill] = createSignal('');
   const [pending, setPending] = createSignal(false);
 
@@ -76,13 +83,27 @@ export const FateSkills = (props) => {
 
   const activeItems = () => mode() === 'core' ? skills() : approaches();
   const activeSetter = () => mode() === 'core' ? setSkills : setApproaches;
+  const groupedItems = createMemo(() => {
+    const maximum = mode() === 'core' ? 5 : 3;
+
+    return Array.from({ length: maximum + 1 }, (_, index) => maximum - index)
+      .map((level) => ({
+        level,
+        items: activeItems()
+          .filter((item) => Number(item.level) === level)
+          .sort((a, b) => a.name.localeCompare(b.name, locale()))
+      }))
+      .filter((group) => group.items.length > 0);
+  });
+  const sortedApproaches = createMemo(() => approaches().slice().sort((a, b) => (
+    Number(b.level) - Number(a.level) || a.name.localeCompare(b.name, locale())
+  )));
 
   const reset = () => batch(() => {
     setMode(props.character.skills_system || 'core');
     setSkills((props.character.skills || []).map((item) => ({ ...item })));
     setApproaches((props.character.approaches || []).map((item) => ({ ...item })));
     setAdditional({ ...(props.character.additional_skills || {}) });
-    setStunts((props.character.stunts || []).map((item) => ({ ...item })));
   });
 
   createEffect(() => { props.character.id; if (!editing()) reset(); });
@@ -103,10 +124,6 @@ export const FateSkills = (props) => {
     });
   };
 
-  const addStunt = () => setStunts([...stunts(), {
-    id: randomId(), title: '', description: '', skill: mode() === 'core' ? '' : null, approach: mode() === 'core' ? null : ''
-  }]);
-
   const removeSkill = (slug) => {
     const values = { ...additional() };
     delete values[slug];
@@ -114,11 +131,8 @@ export const FateSkills = (props) => {
     batch(() => {
       setSkills(skills().filter((item) => item.slug !== slug));
       setAdditional(values);
-      setStunts(stunts().map((item) => item.skill === slug ? { ...item, skill: '' } : item));
     });
   };
-
-  const changeStunt = (id, field, value) => setStunts(stunts().map((item) => item.id === id ? { ...item, [field]: value } : item));
 
   const levelMap = (items) => items.reduce((result, item) => {
     if (item.level > 0) result[item.slug] = item.level;
@@ -129,7 +143,7 @@ export const FateSkills = (props) => {
     setPending(true);
     const result = await updateCharacterSkillsRequest(appState.accessToken, 'fate', props.character.id, {
       skills_system: mode(), selected_skills: levelMap(skills()), selected_approaches: levelMap(approaches()),
-      additional_skills: additional(), stunts: stunts().filter((item) => item.title.trim() && item.description.trim()).slice(0, 5)
+      additional_skills: additional()
     });
     performResponse(
       result,
@@ -143,11 +157,12 @@ export const FateSkills = (props) => {
     setPending(false);
   };
 
-  const itemOptions = () => activeItems().reduce((result, item) => ({ ...result, [item.slug]: item.name }), {});
-  const stuntLevel = (stunt) => {
-    const slug = mode() === 'core' ? stunt.skill : stunt.approach;
-    return Number(activeItems().find((item) => item.slug === slug)?.level || 0) + 2;
-  };
+  const openItemRoll = (item) => props.onOpenRoll({
+    provider: 'fate',
+    command: `/check skill "${item.name}"`,
+    title: item.name,
+    bonus: item.level
+  });
 
   return (
     <section class="character-stat-section character-skills-section fate-skills-section">
@@ -166,64 +181,70 @@ export const FateSkills = (props) => {
       <Show when={editing()}>
         <Select label={i18n().mode} options={{ core: i18n().skills, approaches: i18n().approaches }} selectedValue={mode()} onSelect={setMode} />
       </Show>
-      <div class="character-skills-grid">
-        <For each={activeItems().slice().sort((a, b) => b.level - a.level)}>
-          {(item) =>
-            <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
-              <Show
-                when={editing()}
-                fallback={
-                  <button type="button" class="character-skill-roll" onClick={() => props.onOpenRoll({ provider: 'fate', command: `/check skill "${item.name}"`, title: item.name, bonus: item.level })}><span class="character-skill-rank">{item.level}</span><span class="character-skill-name">{item.name}</span><strong>{signed(item.level)}</strong></button>
+      <Show
+        when={editing()}
+        fallback={
+          <Show
+            when={mode() === 'core'}
+            fallback={
+              <div class="fate-approaches-row">
+                <For each={sortedApproaches()}>
+                  {(item) =>
+                    <button type="button" onClick={() => openItemRoll(item)}>
+                      <span>{item.name} {bonus(item.level)}</span>
+                    </button>
+                  }
+                </For>
+              </div>
+            }
+          >
+            <div class="fate-skill-ladder">
+              <For each={groupedItems()}>
+                {(group) =>
+                  <div class="fate-skill-rank-row">
+                    <div class="fate-skill-rank-label">
+                      <strong>{signed(group.level)}</strong>
+                      <span>{i18n().ranks[group.level]}</span>
+                    </div>
+                    <div class="fate-skill-rank-items">
+                      <For each={group.items}>
+                        {(item) =>
+                          <button type="button" onClick={() => openItemRoll(item)}>{item.name}</button>
+                        }
+                      </For>
+                    </div>
+                  </div>
                 }
-              >
-                <div class="character-skill-editor"><span class="character-skill-name">{item.name}</span><div class="character-skill-rank-controls"><button type="button" disabled={item.level === 0} onClick={() => updateRank(item.slug, -1)}>−</button><strong>{item.level}</strong><button type="button" disabled={item.level >= (mode() === 'core' ? 5 : 3)} onClick={() => updateRank(item.slug, 1)}>+</button></div><Show when={additional()[item.slug]}><Button size="small" variant="danger" onClick={() => removeSkill(item.slug)}>{i18n().remove}</Button></Show></div>
-              </Show>
-            </article>
-          }
-        </For>
-      </div>
+              </For>
+            </div>
+          </Show>
+        }
+      >
+        <div class="character-skills-grid">
+          <For each={activeItems().slice().sort((a, b) => a.name.localeCompare(b.name, locale()))}>
+            {(item) =>
+              <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
+                <div class="character-skill-editor">
+                  <span class="character-skill-name">{item.name}</span>
+                  <div class="character-skill-rank-controls">
+                    <button type="button" disabled={item.level === 0} onClick={() => updateRank(item.slug, -1)}>−</button>
+                    <strong>{item.level}</strong>
+                    <button type="button" disabled={item.level >= (mode() === 'core' ? 5 : 3)} onClick={() => updateRank(item.slug, 1)}>+</button>
+                  </div>
+                  <Show when={additional()[item.slug]}>
+                    <Button size="small" variant="danger" onClick={() => removeSkill(item.slug)}>{i18n().remove}</Button>
+                  </Show>
+                </div>
+              </article>
+            }
+          </For>
+        </div>
+      </Show>
       <Show when={editing() && mode() === 'core'}>
         <div class="character-skill-add"><Input value={newSkill()} onInput={setNewSkill} />
           <Button size="small" variant="secondary" onClick={addSkill}>{i18n().add}</Button>
         </div>
       </Show>
-      <div class="character-skill-group fate-stunts"><h3>{i18n().stunts}</h3>
-        <Key
-          each={stunts().filter((item) => mode() === 'core' ? item.skill !== null : item.approach !== null)}
-          by={item => item.id}
-        >
-          {(stunt) =>
-            <article class="fate-stunt">
-              <Show
-                when={editing()}
-                fallback={
-                  <div>
-                    <div class="fate-stunt-heading">
-                      <h4>{stunt().title}</h4>
-                      <Show when={mode() === 'core' ? stunt().skill : stunt().approach}>
-                        <button type="button" onClick={() => props.onOpenRoll({ provider: 'fate', command: `/check stunt "${stunt().title}"`, title: stunt().title, bonus: stuntLevel(stunt()) })}>
-                          {signed(stuntLevel(stunt()))}
-                        </button>
-                      </Show>
-                    </div>
-                    <p>{stunt().description}</p>
-                  </div>
-                }
-              >
-                <div class="fate-stunt-editor">
-                  <Input label={i18n().title} value={stunt().title} onInput={(value) => changeStunt(stunt().id, 'title', value)} />
-                  <TextArea label={i18n().description} rows="3" value={stunt().description} onInput={(value) => changeStunt(stunt().id, 'description', value)} />
-                  <Select label={mode() === 'core' ? i18n().skill : i18n().approaches} options={itemOptions()} selectedValue={mode() === 'core' ? stunt().skill : stunt().approach} onSelect={(value) => changeStunt(stunt().id, mode() === 'core' ? 'skill' : 'approach', value)} />
-                  <Button size="small" variant="danger" onClick={() => setStunts(stunts().filter((item) => item.id !== stunt().id))}>{i18n().remove}</Button>
-                </div>
-              </Show>
-            </article>
-          }
-        </Key>
-        <Show when={editing() && stunts().length < 5}>
-          <Button size="small" variant="secondary" onClick={addStunt}>{i18n().addStunt}</Button>
-        </Show>
-      </div>
     </section>
   );
 };

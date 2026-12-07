@@ -22,6 +22,7 @@ class FateDecorator < ApplicationDecoratorV2
     @result['approaches'] = generate_approaches_payload
     @result['max_stress'] = find_max_stress
     @result['refresh_points'] = find_refresh_points
+    @result['stunts'] = transform_stunts
   end
 
   def generate_skills_payload
@@ -60,6 +61,13 @@ class FateDecorator < ApplicationDecoratorV2
 
   def find_refresh_points
     3 - [stunts.count - 3, 0].max
+  end
+
+  def transform_stunts
+    stunts.map do |stunt|
+      stunt['markdown'] = update_description(stunt['description'])
+      stunt
+    end
   end
 
   def stress_physical_max
@@ -107,13 +115,12 @@ class FateDecorator < ApplicationDecoratorV2
       kind: feature.feat.kind,
       title: translate(feature.feat.title),
       raw: translate(feature.feat.description),
-      description: update_feature_description(feature.feat),
+      description: update_description(translate(feature.feat.description)),
       origin: feature.feat.origin
     }.compact
   end
 
-  def update_feature_description(feat)
-    description = translate(feat.description)
+  def update_description(description)
     return if description.blank?
 
     markdown.call(value: description, version: @version)

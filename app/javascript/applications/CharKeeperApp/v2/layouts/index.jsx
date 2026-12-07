@@ -66,7 +66,9 @@ export * from './CharacterLayout/Cthulhu7/Equipment';
 export * from './CharacterLayout/Cthulhu7/Resources';
 
 export * from './CharacterLayout/Fate';
-export * from './CharacterLayout/Fate/General';
+export * from './CharacterLayout/Fate/Aspects';
+export * from './CharacterLayout/Fate/Health';
+export * from './CharacterLayout/Fate/SkillsAndStunts';
 
 export * from './SettingsLayout/MainSettingsLayout';
 export * from './SettingsLayout/PasswordSettingsLayout';

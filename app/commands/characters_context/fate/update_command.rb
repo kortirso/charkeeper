@@ -49,7 +49,15 @@ module CharactersContext
       def lock_key(input) = "character_update_#{input[:character].id}"
       def lock_time = 0
 
-      def do_prepare(input)
+      def do_prepare(input) # rubocop: disable Metrics/AbcSize
+        input[:stunts]&.map! do |stunt|
+          stunt[:title] = sanitize(stunt[:title])
+          stunt[:description] = sanitize(stunt[:description])
+          stunt
+        end
+        input[:aspects].transform_values! { |value| sanitize(value) } if input.key?(:aspects)
+        input[:phase_trio].transform_values! { |value| sanitize(value) } if input.key?(:phase_trio)
+
         input[:data] = input[:character].data.attributes.merge(input.except(:character, :name, :file).stringify_keys)
       end
 

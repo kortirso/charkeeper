@@ -22,5 +22,6 @@ export * from './substances/skills/Skills';
 export * from './substances/skills/Dc20Skills';
 export * from './substances/skills/CthulhuSkills';
 export * from './substances/skills/FateSkills';
+export * from './substances/skills/FateStunts';
 
 export * from './substances/CharacterIdentity';

@@ -525,33 +525,172 @@
   @apply px-1;
 }
 
+.fate-skills-and-stunts {
+  @apply flex flex-col gap-6;
+}
+
 .fate-stunts {
   @apply border-t border-border pt-4;
 }
 
-.fate-stunt {
-  @apply rounded-xl bg-canvas p-3;
+.fate-skill-ladder {
+  @apply flex flex-col gap-2;
 }
 
-.fate-stunt-heading {
-  @apply mb-2 flex items-center justify-between gap-2;
+.fate-skill-rank-row {
+  @apply grid grid-cols-[6rem_minmax(0,1fr)] items-stretch gap-2;
 }
 
-.fate-stunt-heading h4 {
-  @apply font-medium;
+.fate-skill-rank-label {
+  @apply flex flex-col items-center justify-center rounded-xl bg-accent-soft px-2 py-2 text-center;
 }
 
-.fate-stunt-heading button {
-  @apply cursor-pointer rounded-lg bg-accent-soft px-3 py-1 text-sm text-accent;
+.fate-skill-rank-label strong {
+  @apply text-lg font-medium text-accent;
+}
+
+.fate-skill-rank-label span {
+  @apply text-[10px] uppercase tracking-wide text-muted;
+}
+
+.fate-skill-rank-items {
+  @apply flex flex-wrap items-center justify-start gap-2 rounded-xl border border-border bg-canvas p-2;
+}
+
+.fate-skill-rank-items button {
+  @apply cursor-pointer rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.fate-approaches-row {
+  @apply flex w-full gap-2 flex-wrap;
+}
+
+.fate-approaches-row button {
+  @apply flex min-w-24 flex-none cursor-pointer items-center gap-2 rounded-xl border border-border bg-canvas px-3 py-2 text-left;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.fate-approaches-row span {
+  @apply text-sm font-medium text-foreground;
+}
+
+.fate-stunt-title {
+  @apply flex min-w-0 flex-1 cursor-pointer items-center bg-transparent text-left;
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
-.fate-stunt p {
+.fate-stunt-title strong {
+  @apply min-w-0 truncate text-sm font-medium text-foreground;
+}
+
+.fate-stunt-title span {
+  @apply ml-1 text-accent;
+}
+
+.fate-aspects-section {
+  @apply min-w-0;
+}
+
+.fate-points-card {
+  @apply flex items-center justify-between gap-3 rounded-xl bg-accent-soft p-3;
+}
+
+.fate-points-card > div:first-child {
+  @apply flex flex-col gap-1;
+}
+
+.fate-points-card span {
+  @apply text-xs uppercase tracking-wide text-muted;
+}
+
+.fate-points-card strong {
+  @apply text-xl font-medium text-foreground;
+}
+
+.fate-point-controls {
+  @apply flex items-center gap-2;
+}
+
+.fate-point-controls button, .fate-stress-boxes button {
+  @apply flex size-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
+}
+
+.fate-aspects-list, .fate-aspects-editor {
+  @apply flex flex-col gap-3;
+}
+
+.fate-aspect {
+  @apply flex flex-col gap-1 rounded-xl border border-border bg-canvas p-3;
+}
+
+.fate-aspect-primary {
+  @apply border-accent/40 bg-accent-soft;
+}
+
+.fate-aspect span, .fate-consequence span {
+  @apply text-[10px] uppercase tracking-wide text-muted;
+}
+
+.fate-aspect strong, .fate-consequence strong {
+  @apply font-medium text-foreground;
+}
+
+.fate-aspect p {
   @apply whitespace-pre-wrap text-sm text-muted;
 }
 
-.fate-stunt-editor {
-  @apply flex flex-col gap-2;
+.fate-aspect-editor {
+  @apply flex flex-col gap-2 rounded-xl border border-border bg-canvas p-3;
+}
+
+.fate-health-section {
+  @apply min-w-0;
+}
+
+.fate-stress-grid {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+
+.fate-stress-track {
+  @apply rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.fate-stress-heading {
+  @apply mb-3 flex items-center justify-between gap-3;
+}
+
+.fate-stress-heading h3 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.fate-stress-heading span {
+  @apply rounded-full bg-canvas px-2 py-0.5 text-xs text-muted;
+}
+
+.fate-stress-boxes {
+  @apply flex flex-wrap gap-2;
+}
+
+.fate-stress-boxes button.active {
+  @apply border-accent bg-accent text-white;
+}
+
+.fate-health-actions {
+  @apply flex justify-start;
+}
+
+.fate-consequences {
+  @apply flex flex-col gap-2 border-t border-border pt-4;
+}
+
+.fate-consequences h2 {
+  @apply mb-1;
+}
+
+.fate-consequence {
+  @apply flex flex-col gap-1 rounded-xl bg-canvas p-3;
 }
 
 @media (max-width: 1279px) {
@@ -561,6 +700,10 @@
 
   .character-cthulhu-skill-editor {
     @apply flex-wrap;
+  }
+
+  .fate-skill-rank-row {
+    @apply grid-cols-[5rem_minmax(0,1fr)];
   }
 }
 
