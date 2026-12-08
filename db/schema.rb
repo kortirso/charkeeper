@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_22_095628) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -480,10 +480,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_095628) do
     t.datetime "discarded_at"
     t.integer "charges"
     t.integer "upvotes_count", default: 0, null: false
+    t.string "external_source"
+    t.string "external_id"
     t.index ["discarded_at"], name: "index_items_on_discarded_at"
+    t.index ["external_source", "external_id"], name: "index_items_on_external_source_and_external_id", unique: true, where: "((external_source IS NOT NULL) AND (external_id IS NOT NULL))"
     t.index ["itemable_id", "itemable_type"], name: "index_items_on_itemable_id_and_itemable_type", where: "((itemable_id IS NOT NULL) AND (itemable_type IS NOT NULL))"
     t.index ["slug"], name: "index_items_on_slug"
     t.index ["user_id"], name: "index_items_on_user_id"
+  end
+
+  create_table "loot_table_items", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "loot_table_id", null: false
+    t.uuid "item_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["loot_table_id", "item_id"], name: "index_loot_table_items_on_loot_table_id_and_item_id", unique: true
+  end
+
+  create_table "loot_tables", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "provider", null: false
+    t.string "source", null: false
+    t.string "external_id", null: false
+    t.jsonb "title", default: {}, null: false
+    t.string "mode", null: false
+    t.jsonb "configuration", default: {}, null: false
+    t.string "data_version"
+    t.boolean "active", default: true, null: false
+    t.datetime "last_seen_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider", "active"], name: "index_loot_tables_on_provider_and_active"
+    t.index ["provider", "source", "external_id"], name: "index_loot_tables_on_provider_and_source_and_external_id", unique: true
   end
 
   create_table "notifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

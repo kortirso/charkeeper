@@ -1,8 +1,9 @@
-import { createMemo } from 'solid-js';
+import { createMemo, createSignal } from 'solid-js';
 
 import { Equipment } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
+import { DaggerheartLootTable } from './LootTable';
 
 const TRANSLATION = {
   en: {
@@ -40,6 +41,7 @@ const TIERS = [1, 2, 3, 4];
 const KINDS_FOR_RELOAD_CHARACTER = ['primary weapon', 'secondary weapon', 'armor'];
 
 export const DaggerheartEquipment = (props) => {
+  const [reloadToken, setReloadToken] = createSignal(0);
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
@@ -73,5 +75,14 @@ export const DaggerheartEquipment = (props) => {
     if (KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
-  return <Equipment {...props} currency="daggerheart" itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
+  return (
+    <Equipment
+      {...props}
+      currency="daggerheart"
+      middle={<DaggerheartLootTable character={props.character} onItemAdded={() => setReloadToken((value) => value + 1)} />}
+      itemFilters={filters()}
+      reloadToken={reloadToken()}
+      onReloadCharacter={reloadCharacter}
+    />
+  );
 };

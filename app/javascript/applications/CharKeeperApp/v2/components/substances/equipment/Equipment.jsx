@@ -138,6 +138,19 @@ export const Equipment = (props) => {
     );
   }
 
+  let reloadToken;
+  createEffect(() => {
+    const nextReloadToken = props.reloadToken;
+    if (reloadToken === undefined) {
+      reloadToken = nextReloadToken;
+      return;
+    }
+    if (nextReloadToken === undefined || nextReloadToken === reloadToken) return;
+
+    reloadToken = nextReloadToken;
+    reloadCharacterItems();
+  });
+
   const filteredItems = createMemo(() => {
     if (!availableItems()) return [];
 
@@ -231,9 +244,11 @@ export const Equipment = (props) => {
 
   return (
     <section class="equipment" aria-busy={loading()}>
+      {props.header}
       <Show when={props.currency}>
         <Currency character={character()} format={props.currency} onReplaceCharacter={props.onReplaceCharacter} />
       </Show>
+      {props.middle}
       <Show when={!loading()} fallback={<div class="loading">{i18n().loading}</div>}>
         <Show
           when={!catalogOpen()}
@@ -366,6 +381,7 @@ export const Equipment = (props) => {
           </Sheet>
         </Show>
       </Show>
+      {props.bottom}
     </section>
   );
 };

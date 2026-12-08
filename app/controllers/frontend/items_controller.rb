@@ -19,7 +19,7 @@ module Frontend
 
     def base_json
       relation_to_json(
-        relation.visible.kept.where(user_id: nil), ::ItemSerializer, cache_options: cache_options
+        relation.visible.kept.where(user_id: nil, external_source: nil), ::ItemSerializer, cache_options: cache_options
       )
     end
 
@@ -44,10 +44,10 @@ module Frontend
         if params[:homebrew]
           relation.where(user_id: current_user.id).or(relation.where(id: homebrew_item_ids))
         else
-          relation.where(user_id: nil)
+          relation.where(user_id: nil, external_source: nil)
         end
       else
-        relation.where(user_id: [nil, current_user.id]).or(relation.where(id: homebrew_item_ids))
+        relation.where(user_id: [nil, current_user.id], external_source: nil).or(relation.where(id: homebrew_item_ids))
       end
     end
 

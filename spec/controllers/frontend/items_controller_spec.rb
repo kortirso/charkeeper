@@ -104,6 +104,7 @@ describe Frontend::ItemsController do
         before do
           create :item, type: 'Daggerheart::Item'
           create :item, type: 'Daggerheart::Item', user: user_session.user
+          create :item, type: 'Daggerheart::Item', external_source: 'daggerheart_loot', external_id: 'external-1'
 
           user = create :user
           item = create :item, type: 'Daggerheart::Item', user: user

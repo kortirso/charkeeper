@@ -9,6 +9,8 @@ class Item < ApplicationRecord
   belongs_to :itemable, polymorphic: true, optional: true
 
   has_many :character_items, class_name: '::Character::Item', dependent: :destroy
+  has_many :loot_table_items, dependent: :destroy
+  has_many :loot_tables, through: :loot_table_items
   has_many :bonuses, class_name: '::Character::Bonus', as: :bonusable, dependent: :destroy
 
   has_many :recipes, class_name: 'Item::Recipe', foreign_key: :tool_id, dependent: :destroy
