@@ -74,5 +74,5 @@ export const Pathfinder2Equipment = (props) => {
     if (KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
-  return <Equipment {...props} withPrice withWeight itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
+  return <Equipment {...props} currency="dnd" withPrice withWeight itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
 };

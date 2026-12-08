@@ -42,5 +42,5 @@ export const CosmereEquipment = (props) => {
     { id: 'fabrials', icon: 'magic', title: i18n().fabrials, callback: (item) => item.kind === 'fabrial' }
   ]);
 
-  return <Equipment {...props} withPrice withWeight itemFilters={filters()} />;
+  return <Equipment {...props} currency="single" withPrice withWeight itemFilters={filters()} />;
 };

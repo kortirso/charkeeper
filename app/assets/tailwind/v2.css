@@ -1546,6 +1546,54 @@
   @apply flex flex-col gap-2;
 }
 
+.currency {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.currency > h2 {
+  @apply font-medium text-foreground;
+}
+
+.currency-values {
+  @apply grid grid-cols-2 gap-2 sm:grid-cols-4;
+}
+
+.currency-value {
+  @apply flex min-w-0 flex-col items-center rounded-lg bg-canvas p-2 text-center;
+}
+
+.currency-value span {
+  @apply truncate text-xs uppercase text-muted;
+}
+
+.currency-value strong {
+  @apply text-xl font-medium text-foreground;
+}
+
+.currency-controls {
+  @apply flex flex-col gap-2 sm:flex-row sm:items-end;
+}
+
+.currency-controls .select {
+  @apply sm:w-48;
+}
+
+.currency-change {
+  @apply grid grid-cols-[auto_minmax(0,1fr)_auto] items-end gap-2;
+}
+
+.currency-change .field {
+  @apply min-w-0 sm:w-28;
+}
+
+.currency-change .button {
+  @apply mb-1 min-w-8 px-2;
+}
+
+.currency-error {
+  @apply text-sm text-danger;
+}
+
 .equipment-storage h2, .equipment-group h2 {
   @apply font-medium text-foreground mb-2;
 }

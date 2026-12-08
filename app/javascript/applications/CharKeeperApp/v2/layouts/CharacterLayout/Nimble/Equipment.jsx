@@ -65,5 +65,5 @@ export const NimbleEquipment = (props) => {
     { id: 'consumables', icon: 'consumable', title: i18n().consumables, callback: (item) => item.kind === 'consumables' }
   ]);
 
-  return <Equipment {...props} withPrice withWeight itemFilters={filters()} />;
+  return <Equipment {...props} currency="single" withPrice withWeight itemFilters={filters()} />;
 };

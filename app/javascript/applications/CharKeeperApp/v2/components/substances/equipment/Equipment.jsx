@@ -12,6 +12,7 @@ import {
   createEquipmentItemRequest, fetchAvailableItemsRequest, fetchEquipmentRequest,
   removeEquipmentItemRequest, updateEquipmentItemRequest
 } from './api';
+import { Currency } from './Currency';
 
 const TRANSLATION = {
   en: {
@@ -230,6 +231,9 @@ export const Equipment = (props) => {
 
   return (
     <section class="equipment" aria-busy={loading()}>
+      <Show when={props.currency}>
+        <Currency character={character()} format={props.currency} onReplaceCharacter={props.onReplaceCharacter} />
+      </Show>
       <Show when={!loading()} fallback={<div class="loading">{i18n().loading}</div>}>
         <Show
           when={!catalogOpen()}

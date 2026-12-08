@@ -73,5 +73,5 @@ export const DaggerheartEquipment = (props) => {
     if (KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
-  return <Equipment {...props} itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
+  return <Equipment {...props} currency="daggerheart" itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
 };
