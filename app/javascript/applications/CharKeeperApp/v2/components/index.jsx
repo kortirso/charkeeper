@@ -17,6 +17,7 @@ export * from './substances/equipment/Equipment';
 export * from './substances/equipment/Currency';
 export * from './substances/combat/Combat';
 export * from './substances/notes/Notes';
+export * from './substances/bonuses/Bonuses';
 export * from './substances/rolls';
 
 export * from './substances/skills/Skills';

@@ -866,7 +866,7 @@
   @apply rounded-xl border border-dashed border-border p-5 text-center text-sm text-muted;
 }
 
-.notes, .equipment {
+.notes, .equipment, .bonuses {
   @apply flex min-h-0 flex-1 flex-col gap-2;
 }
 
@@ -1505,8 +1505,40 @@
   @apply text-xs text-muted;
 }
 
-.notes-add, .equipment-add {
+.notes-add, .equipment-add, .bonuses-add {
   @apply w-full sm:w-fit;
+}
+
+.bonus-form {
+  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.bonus-form-help {
+  @apply flex flex-col gap-1 rounded-lg bg-canvas p-3 text-xs leading-5 text-muted;
+}
+
+.bonus-modifier-list, .bonus-list {
+  @apply flex flex-col gap-2;
+}
+
+.bonus-modifier-row {
+  @apply grid grid-cols-1 items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto];
+}
+
+.bonus-remove-modifier {
+  @apply w-full sm:size-9 sm:px-0;
+}
+
+.bonus-add-modifier {
+  @apply w-full sm:w-fit;
+}
+
+.bonus-error {
+  @apply text-sm text-danger;
+}
+
+.bonus-card-content {
+  @apply flex flex-col gap-3 border-t border-border px-3 py-3;
 }
 
 .notes-list {

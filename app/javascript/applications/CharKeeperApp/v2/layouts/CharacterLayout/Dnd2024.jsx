@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { Combat, Feats, Notes } from '../../components';
+import { Bonuses, Combat, Feats, Notes } from '../../components';
 import { Character, Dnd2024Equipment, Dnd2024General, DndResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
@@ -10,6 +10,7 @@ const TRANSLATION = {
     general: 'General',
     combat: 'Combat',
     feats: 'Feats',
+    bonuses: 'Bonuses',
     equipment: 'Equipment',
     notes: 'Notes'
   },
@@ -17,6 +18,7 @@ const TRANSLATION = {
     general: 'Основное',
     combat: 'Сражение',
     feats: 'Черты',
+    bonuses: 'Бонусы',
     equipment: 'Экипировка',
     notes: 'Заметки'
   },
@@ -24,6 +26,7 @@ const TRANSLATION = {
     general: 'General',
     combat: 'Combate',
     feats: 'Dotes',
+    bonuses: 'Bonificaciones',
     equipment: 'Equipo',
     notes: 'Notas'
   }
@@ -138,6 +141,10 @@ export const Dnd2024 = (props) => {
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: DndResources, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: Dnd2024Equipment },
+    { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
+      mapping: MAPPING,
+      variables: ['str', 'dex', 'con', 'int', 'wis', 'cha', 'proficiency_bonus', 'level', 'no_body_armor', 'no_armor', 'paladin_level']
+    } },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 

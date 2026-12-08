@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { Combat, Feats, Notes } from '../../components';
+import { Bonuses, Combat, Feats, Notes } from '../../components';
 import { Character, Dc20Equipment, Dc20General, Dc20Resources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
@@ -10,6 +10,7 @@ const TRANSLATION = {
     general: 'General',
     combat: 'Combat',
     feats: 'Feats',
+    bonuses: 'Bonuses',
     equipment: 'Equipment',
     notes: 'Notes'
   },
@@ -17,6 +18,7 @@ const TRANSLATION = {
     general: 'Основное',
     combat: 'Сражение',
     feats: 'Черты',
+    bonuses: 'Бонусы',
     equipment: 'Экипировка',
     notes: 'Заметки'
   },
@@ -24,6 +26,7 @@ const TRANSLATION = {
     general: 'General',
     combat: 'Combate',
     feats: 'Dotes',
+    bonuses: 'Bonificaciones',
     equipment: 'Equipo',
     notes: 'Notas'
   }
@@ -117,6 +120,10 @@ export const Dc20 = (props) => {
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: Dc20Resources, config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: Dc20Equipment },
+    { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
+      mapping: MAPPING,
+      variables: ['mig', 'agi', 'int', 'cha', 'prime', 'level', 'combat_mastery', 'no_armor']
+    } },
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
