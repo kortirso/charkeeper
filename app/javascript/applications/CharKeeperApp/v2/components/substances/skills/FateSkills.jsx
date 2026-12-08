@@ -203,13 +203,12 @@ export const FateSkills = (props) => {
                 {(group) =>
                   <div class="fate-skill-rank-row">
                     <div class="fate-skill-rank-label">
-                      <strong>{signed(group.level)}</strong>
                       <span>{i18n().ranks[group.level]}</span>
                     </div>
                     <div class="fate-skill-rank-items">
                       <For each={group.items}>
                         {(item) =>
-                          <button type="button" onClick={() => openItemRoll(item)}>{item.name}</button>
+                          <button type="button" onClick={() => openItemRoll(item)}>{item.name} {signed(group.level)}</button>
                         }
                       </For>
                     </div>

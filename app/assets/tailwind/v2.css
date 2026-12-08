@@ -538,15 +538,11 @@
 }
 
 .fate-skill-rank-row {
-  @apply grid grid-cols-[6rem_minmax(0,1fr)] items-stretch gap-2;
+  @apply flex flex-col items-start gap-2;
 }
 
 .fate-skill-rank-label {
   @apply flex flex-col items-center justify-center rounded-xl bg-accent-soft px-2 py-2 text-center;
-}
-
-.fate-skill-rank-label strong {
-  @apply text-lg font-medium text-accent;
 }
 
 .fate-skill-rank-label span {
@@ -554,7 +550,7 @@
 }
 
 .fate-skill-rank-items {
-  @apply flex flex-wrap items-center justify-start gap-2 rounded-xl border border-border bg-canvas p-2;
+  @apply flex flex-wrap items-center justify-start gap-2;
 }
 
 .fate-skill-rank-items button {
@@ -1481,7 +1477,7 @@
 
 @media (max-width: 639px) {
   .feat-heading {
-    @apply flex-wrap items-start;
+    @apply flex-wrap;
   }
 
   .feat-actions {
