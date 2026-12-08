@@ -1,6 +1,6 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterSkills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/pathfinder2.json';
@@ -8,25 +8,46 @@ import config from '../../../data/pathfinder2.json';
 const TRANSLATION = {
   en: {
     health: 'Health',
-    armorClass: 'AC',
+    armorClass: 'Armor class',
     abilities: 'Abilities',
+    burrowSpeed: 'Burrow speed',
+    classDc: 'Class DC',
+    climbSpeed: 'Climb speed',
+    flySpeed: 'Fly speed',
+    perception: 'Perception',
     savingThrows: 'Saving throws',
+    speed: 'Speed',
+    swimSpeed: 'Swim speed',
     halfStep: 'One of two boosts above +4',
     level: 'Level'
   },
   ru: {
     health: 'Здоровье',
-    armorClass: 'КБ',
+    armorClass: 'Класс брони',
     abilities: 'Характеристики',
+    burrowSpeed: 'Скорость рытья',
+    classDc: 'Классовая сложность',
+    climbSpeed: 'Скорость лазания',
+    flySpeed: 'Скорость полёта',
+    perception: 'Внимание',
     savingThrows: 'Спасброски',
+    speed: 'Скорость',
+    swimSpeed: 'Скорость плавания',
     halfStep: 'Одно из двух повышений после +4',
     level: 'Уровень'
   },
   es: {
     health: 'Salud',
-    armorClass: 'CA',
+    armorClass: 'Clase de armadura',
     abilities: 'Características',
+    burrowSpeed: 'Velocidad de excavar',
+    classDc: 'CD de clase',
+    climbSpeed: 'Velocidad de trepar',
+    flySpeed: 'Velocidad de vuelo',
+    perception: 'Percepción',
     savingThrows: 'Tiradas de salvación',
+    speed: 'Velocidad',
+    swimSpeed: 'Velocidad de nado',
     halfStep: 'Una de dos mejoras por encima de +4',
     level: 'Nivel'
   }
@@ -46,12 +67,38 @@ export const Pathfinder2General = (props) => {
 
   const abilities = () => props.character.modified_abilities || {};
   const saves = () => props.character.saving_throws_value || {};
+  const additionalSpeeds = createMemo(() => Object.entries(props.character.speeds || {})
+    .map(([slug, value]) => `${{
+      swim: i18n().swimSpeed,
+      fly: i18n().flySpeed,
+      climb: i18n().climbSpeed,
+      burrow: i18n().burrowSpeed
+    }[slug] || slug} ${value}`)
+    .join(' · '));
+
+  const keyStats = createMemo(() => [
+    { name: i18n().armorClass, value: props.character.armor_class },
+    { name: i18n().classDc, value: props.character.class_dc },
+    {
+      name: i18n().perception,
+      value: signed(props.character.perception),
+      scenario: {
+        provider: 'pathfinder2',
+        command: '/check initiative empty',
+        title: i18n().perception,
+        bonus: props.character.perception
+      }
+    },
+    { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
+  ]);
+
   return (
     <CharacterIdentity
       {...props}
       description={props.character.names?.race_name}
       additional={props.character.names?.class_name}
     >
+      <CharacterKeyStats items={keyStats()} onOpenRoll={props.onOpenRoll} />
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}

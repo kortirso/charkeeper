@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CthulhuSkills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CthulhuSkills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/cthulhu7.json';
@@ -8,15 +8,18 @@ import config from '../../../data/cthulhu7.json';
 const TRANSLATION = {
   en: {
     abilities: 'Characteristics',
-    standardValuesLeft: 'Standard values left'
+    standardValuesLeft: 'Standard values left',
+    speed: 'Speed'
   },
   ru: {
     abilities: 'Характеристики',
-    standardValuesLeft: 'Осталось стандартных значений'
+    standardValuesLeft: 'Осталось стандартных значений',
+    speed: 'Скорость'
   },
   es: {
     abilities: 'Características',
-    standardValuesLeft: 'Valores estándar restantes'
+    standardValuesLeft: 'Valores estándar restantes',
+    speed: 'Velocidad'
   }
 };
 
@@ -49,6 +52,7 @@ export const Cthulhu7General = (props) => {
 
   return (
     <CharacterIdentity {...props}>
+      <CharacterKeyStats items={[{ name: i18n().speed, value: props.character.speed }]} />
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}

@@ -220,6 +220,22 @@
   @apply mt-2 grid grid-cols-2 gap-3;
 }
 
+.character-key-stats .character-stat {
+  @apply grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-xl bg-canvas px-3 py-2 text-left;
+}
+
+.character-key-stats .character-stat-title {
+  @apply text-xs leading-tight;
+}
+
+.character-key-stats .character-stat strong {
+  @apply text-lg font-medium text-foreground;
+}
+
+.character-key-stats .character-stat small {
+  @apply col-span-2 text-[10px] text-muted;
+}
+
 .character-vitals {
   @apply grid grid-cols-[1fr_auto] gap-3;
 }

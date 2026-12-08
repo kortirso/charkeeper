@@ -1,24 +1,33 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/daggerheart.json';
 
 const TRANSLATION = {
   en: {
+    armorScore: 'Armor score',
     level: 'Level',
     characteristics: 'Traits',
+    evasion: 'Evasion',
+    proficiency: 'Proficiency',
     rollHint: 'Select to roll'
   },
   ru: {
+    armorScore: 'Ячейки брони',
     level: 'Уровень',
     characteristics: 'Характеристики',
+    evasion: 'Уклонение',
+    proficiency: 'Мастерство',
     rollHint: 'Нажмите для броска'
   },
   es: {
+    armorScore: 'Puntuación de armadura',
     level: 'Nivel',
     characteristics: 'Rasgos',
+    evasion: 'Evasión',
+    proficiency: 'Competencia',
     rollHint: 'Selecciona para tirar'
   }
 }
@@ -43,12 +52,19 @@ export const DaggerheartGeneral = (props) => {
     name: localize(values.shortName, currentLocale())
   })));
 
+  const keyStats = createMemo(() => [
+    { name: i18n().proficiency, value: props.character.proficiency },
+    { name: i18n().evasion, value: props.character.evasion },
+    { name: i18n().armorScore, value: props.character.armor_score }
+  ]);
+
   return (
     <CharacterIdentity
       {...props}
       description={props.character.names?.ancestry_name}
       additional={props.character.names?.community_name}
     >
+      <CharacterKeyStats items={keyStats()} />
       <CharacterAttributes
         character={props.character}
         title={i18n().characteristics}

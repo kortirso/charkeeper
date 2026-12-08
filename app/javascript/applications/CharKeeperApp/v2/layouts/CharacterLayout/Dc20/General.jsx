@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, Dc20Skills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, Dc20Skills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -8,29 +8,70 @@ import config from '../../../data/dc20.json';
 const TRANSLATION = {
   en: {
     abilities: 'Attributes',
+    areaDefense: 'Area defense',
+    attack: 'Attack',
     attributePoints: 'Attribute points left',
+    climbSpeed: 'Climb speed',
+    combatMastery: 'Combat mastery',
+    flightSpeed: 'Flight speed',
+    glideSpeed: 'Glide speed',
+    initiative: 'Initiative',
+    martialCheck: 'Martial',
     mentalSave: 'Mental save',
     physicalSave: 'Physical save',
+    precisionDefense: 'Precision defense',
     prime: 'Prime',
-    save: 'Save'
+    save: 'Save',
+    saveDc: 'Save DC',
+    speed: 'Speed',
+    spellCheck: 'Spell',
+    swimSpeed: 'Swim speed'
   },
   ru: {
     abilities: 'Характеристики',
+    areaDefense: 'Защита по области',
+    attack: 'Атака',
     attributePoints: 'Осталось очков характеристик',
+    climbSpeed: 'Скорость лазания',
+    combatMastery: 'Боевое мастерство',
+    flightSpeed: 'Скорость полёта',
+    glideSpeed: 'Скорость планирования',
+    initiative: 'Инициатива',
+    martialCheck: 'Приёмы',
     mentalSave: 'Ментальный спасбросок',
     physicalSave: 'Физический спасбросок',
+    precisionDefense: 'Точечная защита',
     prime: 'Основная',
-    save: 'Спасбросок'
+    save: 'Спасбросок',
+    saveDc: 'Сложность спасброска',
+    speed: 'Скорость',
+    spellCheck: 'Заклинания',
+    swimSpeed: 'Скорость плавания'
   },
   es: {
     abilities: 'Características',
+    areaDefense: 'Defensa de área',
+    attack: 'Ataque',
     attributePoints: 'Puntos de atributo restantes',
+    climbSpeed: 'Velocidad de trepar',
+    combatMastery: 'Maestría de combate',
+    flightSpeed: 'Velocidad de vuelo',
+    glideSpeed: 'Velocidad de planeo',
+    initiative: 'Iniciativa',
+    martialCheck: 'Marcial',
     mentalSave: 'Salvación mental',
     physicalSave: 'Salvación física',
+    precisionDefense: 'Defensa de precisión',
     prime: 'Principal',
-    save: 'Salvación'
+    save: 'Salvación',
+    saveDc: 'CD de salvación',
+    speed: 'Velocidad',
+    spellCheck: 'Conjuro',
+    swimSpeed: 'Velocidad de nado'
   }
 };
+
+const signed = (value) => value === undefined || value === null ? '—' : Number(value) >= 0 ? `+${value}` : value;
 
 export const Dc20General = (props) => {
   const [locale] = useAppLocale();
@@ -59,8 +100,38 @@ export const Dc20General = (props) => {
     return `${i18n().attributePoints}: ${props.character.attribute_points - (current - initial)}`;
   };
 
+  const rollableStat = (name, value, command) => ({
+    name,
+    value: signed(value),
+    scenario: { provider: 'dc20', command, title: name, bonus: value, maxAdvantage: 10 }
+  });
+
+  const speeds = createMemo(() => props.character.speeds || {});
+  const additionalSpeeds = createMemo(() => Object.entries(speeds())
+    .filter(([slug]) => slug !== 'ground')
+    .map(([slug, value]) => `${{
+      swim: i18n().swimSpeed,
+      climb: i18n().climbSpeed,
+      flight: i18n().flightSpeed,
+      glide: i18n().glideSpeed
+    }[slug] || slug} ${value}`)
+    .join(' · '));
+
+  const keyStats = createMemo(() => [
+    { name: i18n().combatMastery, value: props.character.combat_mastery },
+    { name: i18n().precisionDefense, value: props.character.precision_defense?.default },
+    { name: i18n().areaDefense, value: props.character.area_defense?.default },
+    { name: i18n().saveDc, value: props.character.save_dc },
+    rollableStat(i18n().initiative, props.character.initiative, '/check initiative self'),
+    { name: i18n().speed, value: speeds().ground, detail: additionalSpeeds() },
+    rollableStat(i18n().attack, props.character.attack, '/check attack self'),
+    rollableStat(i18n().spellCheck, props.character.spell_check, '/check attack self'),
+    rollableStat(i18n().martialCheck, props.character.martial_check, '/check attack self')
+  ]);
+
   return (
     <CharacterIdentity {...props} description={description()} additional={additional()}>
+      <CharacterKeyStats items={keyStats()} onOpenRoll={props.onOpenRoll} />
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}
