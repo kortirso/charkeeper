@@ -102,6 +102,7 @@ module Frontend
         when 'fallout' then ::Item.fallout
         when 'cosmere' then ::Item.cosmere
         when 'nimble' then ::Item.nimble
+        when 'cthulhu7' then ::Item.cthulhu7
         else []
         end
       end

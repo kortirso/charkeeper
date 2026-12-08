@@ -60,7 +60,7 @@ module Frontend
       when 'fallout' then ::Item.fallout.order(kind: :asc)
       when 'cosmere' then ::Item.cosmere
       when 'nimble' then ::Item.nimble
-      when 'cthulhu7' then ::Item.none
+      when 'cthulhu7' then ::Item.cthulhu7.order(kind: :asc)
       else raise(ActiveRecord::RecordNotFound)
       end
     end

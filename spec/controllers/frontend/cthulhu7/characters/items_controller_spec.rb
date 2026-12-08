@@ -56,7 +56,7 @@ describe Frontend::Cthulhu7::Characters::ItemsController do
             let(:request) {
               post :load, params: {
                 character_id: character.id, item: {
-                  name: 'Name', kind: 'weapon', data: {
+                  name: 'Name', kind: 'weapon', info: {
                     skill: 'fighting', damage: '1d6', distance: '50 m', attacks: 1, with_damage_bonus: false
                   }
                 }, charkeeper_access_token: access_token
@@ -69,6 +69,7 @@ describe Frontend::Cthulhu7::Characters::ItemsController do
                   .and(change(Character::Item, :count).by(1))
               )
               expect(response).to have_http_status :ok
+              expect(Item.last.info).to include('skill' => 'fighting', 'damage' => '1d6')
             end
           end
         end

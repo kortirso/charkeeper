@@ -114,6 +114,24 @@ describe Frontend::Characters::ItemsController do
           end
         end
       end
+
+      context 'for cthulhu7 character' do
+        let!(:cthulhu_character) { create :character, :cthulhu7, user: user_session.user }
+        let!(:cthulhu_item) { create :item, type: 'Cthulhu7::Item', slug: 'cthulhu-item' }
+
+        it 'adds a catalogue item to the character', :aggregate_failures do
+          expect {
+            post :create, params: {
+              character_id: cthulhu_character.id,
+              item_id: cthulhu_item.id,
+              provider: 'cthulhu7',
+              charkeeper_access_token: access_token
+            }
+          }.to change(cthulhu_character.items, :count).by(1)
+
+          expect(response).to have_http_status :ok
+        end
+      end
     end
   end
 

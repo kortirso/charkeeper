@@ -24,6 +24,7 @@ class Item < ApplicationRecord
   scope :fallout, -> { where(type: 'Fallout::Item') }
   scope :cosmere, -> { where(type: 'Cosmere::Item') }
   scope :nimble, -> { where(type: 'Nimble::Item') }
+  scope :cthulhu7, -> { where(type: 'Cthulhu7::Item') }
 
   scope :visible, -> { where(itemable: nil) }
 

@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "eras": [
+    { "slug": "gaslight", "name": { "en": "Gaslight (1890s)", "ru": "Газовый свет (1890-е)", "es": "Luz de gas (década de 1890)" } },
+    { "slug": "classic", "name": { "en": "Classic (1920s–1930s)", "ru": "Классика (1920–1930-е)", "es": "Clásica (décadas de 1920–1930)" } },
+    { "slug": "modern", "name": { "en": "Modern", "ru": "Современность", "es": "Moderna" } }
+  ],
+  "items": [
+    {
+      "slug": "field_notebook",
+      "kind": "item",
+      "name": { "en": "Field notebook", "ru": "Полевой блокнот", "es": "Cuaderno de campo" },
+      "info": { "category": "investigation", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "pencil_set",
+      "kind": "item",
+      "name": { "en": "Pencil and drawing set", "ru": "Набор карандашей и чертёжных принадлежностей", "es": "Juego de lápices y dibujo" },
+      "info": { "category": "investigation", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "rope_15m",
+      "kind": "item",
+      "name": { "en": "Rope, 15 m", "ru": "Верёвка, 15 м", "es": "Cuerda, 15 m" },
+      "info": { "category": "field", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "crowbar",
+      "kind": "item",
+      "name": { "en": "Crowbar", "ru": "Лом", "es": "Palanca" },
+      "info": { "category": "tools", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "lockpick_set",
+      "kind": "item",
+      "name": { "en": "Lockpick set", "ru": "Набор отмычек", "es": "Juego de ganzúas" },
+      "info": { "category": "tools", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "magnifying_glass",
+      "kind": "item",
+      "name": { "en": "Magnifying glass", "ru": "Увеличительное стекло", "es": "Lupa" },
+      "info": { "category": "investigation", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "binoculars",
+      "kind": "item",
+      "name": { "en": "Binoculars", "ru": "Бинокль", "es": "Prismáticos" },
+      "info": { "category": "investigation", "eras": ["gaslight", "classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "medical_bag",
+      "kind": "item",
+      "name": { "en": "Doctor's bag", "ru": "Врачебная сумка", "es": "Maletín médico" },
+      "info": { "category": "medical", "eras": ["gaslight", "classic"], "source": "original" }
+    },
+    {
+      "slug": "first_aid_kit",
+      "kind": "item",
+      "name": { "en": "First aid kit", "ru": "Аптечка первой помощи", "es": "Botiquín de primeros auxilios" },
+      "info": { "category": "medical", "eras": ["classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "oil_lantern",
+      "kind": "item",
+      "name": { "en": "Oil lantern", "ru": "Масляный фонарь", "es": "Farol de aceite" },
+      "info": { "category": "light", "eras": ["gaslight", "classic"], "source": "original" }
+    },
+    {
+      "slug": "electric_torch",
+      "kind": "item",
+      "name": { "en": "Electric torch", "ru": "Электрический фонарь", "es": "Linterna eléctrica" },
+      "info": { "category": "light", "eras": ["classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "pocket_watch",
+      "kind": "item",
+      "name": { "en": "Pocket watch", "ru": "Карманные часы", "es": "Reloj de bolsillo" },
+      "info": { "category": "personal", "eras": ["gaslight", "classic"], "source": "original" }
+    },
+    {
+      "slug": "plate_camera",
+      "kind": "item",
+      "name": { "en": "Plate camera and tripod", "ru": "Пластинчатая камера со штативом", "es": "Cámara de placas con trípode" },
+      "info": { "category": "investigation", "eras": ["gaslight"], "source": "original" }
+    },
+    {
+      "slug": "box_camera",
+      "kind": "item",
+      "name": { "en": "Box camera", "ru": "Ящичная фотокамера", "es": "Cámara de cajón" },
+      "info": { "category": "investigation", "eras": ["classic"], "source": "original" }
+    },
+    {
+      "slug": "portable_typewriter",
+      "kind": "item",
+      "name": { "en": "Portable typewriter", "ru": "Портативная печатная машинка", "es": "Máquina de escribir portátil" },
+      "info": { "category": "investigation", "eras": ["classic"], "source": "original" }
+    },
+    {
+      "slug": "gas_mask",
+      "kind": "item",
+      "name": { "en": "Gas mask", "ru": "Противогаз", "es": "Máscara antigás" },
+      "info": { "category": "protective", "eras": ["classic", "modern"], "source": "original" }
+    },
+    {
+      "slug": "digital_camera",
+      "kind": "item",
+      "name": { "en": "Digital camera", "ru": "Цифровая камера", "es": "Cámara digital" },
+      "info": { "category": "investigation", "eras": ["modern"], "source": "original" }
+    },
+    {
+      "slug": "audio_recorder",
+      "kind": "item",
+      "name": { "en": "Digital audio recorder", "ru": "Цифровой диктофон", "es": "Grabadora de audio digital" },
+      "info": { "category": "investigation", "eras": ["modern"], "source": "original" }
+    },
+    {
+      "slug": "smartphone",
+      "kind": "item",
+      "name": { "en": "Smartphone", "ru": "Смартфон", "es": "Teléfono inteligente" },
+      "info": { "category": "electronics", "eras": ["modern"], "source": "original" }
+    },
+    {
+      "slug": "laptop_computer",
+      "kind": "item",
+      "name": { "en": "Laptop computer", "ru": "Ноутбук", "es": "Ordenador portátil" },
+      "info": { "category": "electronics", "eras": ["modern"], "source": "original" }
+    },
+    {
+      "slug": "knife",
+      "kind": "weapon",
+      "name": { "en": "Knife", "ru": "Нож", "es": "Cuchillo" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "fighting", "damage": "1d3+1", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "walking_stick",
+      "kind": "weapon",
+      "name": { "en": "Walking stick", "ru": "Трость", "es": "Bastón" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "fighting", "damage": "1d6", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "heavy_club",
+      "kind": "weapon",
+      "name": { "en": "Heavy club", "ru": "Тяжёлая дубинка", "es": "Garrote pesado" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "fighting", "damage": "1d8", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "wood_axe",
+      "kind": "weapon",
+      "name": { "en": "Wood axe", "ru": "Колун", "es": "Hacha para leña" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "fighting", "damage": "1d8+2", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "sword_cane",
+      "kind": "weapon",
+      "name": { "en": "Sword cane", "ru": "Трость-клинок", "es": "Bastón espada" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic"], "source": "brp_orc_adapted", "skill": "fighting", "damage": "1d6", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "brass_knuckles",
+      "kind": "weapon",
+      "name": { "en": "Brass knuckles", "ru": "Кастет", "es": "Puño americano" },
+      "info": { "category": "melee", "eras": ["gaslight", "classic", "modern"], "source": "original", "skill": "fighting", "damage": "1d3+1", "with_damage_bonus": true, "distance": "-", "attacks": 1 }
+    },
+    {
+      "slug": "derringer",
+      "kind": "weapon",
+      "name": { "en": "Derringer", "ru": "Дерринджер", "es": "Derringer" },
+      "info": { "category": "handgun", "eras": ["gaslight", "classic"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d6", "with_damage_bonus": false, "distance": "10 m", "attacks": 1 }
+    },
+    {
+      "slug": "light_revolver",
+      "kind": "weapon",
+      "name": { "en": "Light revolver", "ru": "Лёгкий револьвер", "es": "Revólver ligero" },
+      "info": { "category": "handgun", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d8", "with_damage_bonus": false, "distance": "15 m", "attacks": 1 }
+    },
+    {
+      "slug": "service_revolver",
+      "kind": "weapon",
+      "name": { "en": "Service revolver", "ru": "Служебный револьвер", "es": "Revólver de servicio" },
+      "info": { "category": "handgun", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d10", "with_damage_bonus": false, "distance": "15 m", "attacks": 1 }
+    },
+    {
+      "slug": "heavy_revolver",
+      "kind": "weapon",
+      "name": { "en": "Heavy revolver", "ru": "Тяжёлый револьвер", "es": "Revólver pesado" },
+      "info": { "category": "handgun", "eras": ["classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d10+2", "with_damage_bonus": false, "distance": "15 m", "attacks": 1 }
+    },
+    {
+      "slug": "pocket_pistol",
+      "kind": "weapon",
+      "name": { "en": "Pocket pistol", "ru": "Карманный пистолет", "es": "Pistola de bolsillo" },
+      "info": { "category": "handgun", "eras": ["classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d8", "with_damage_bonus": false, "distance": "15 m", "attacks": 1 }
+    },
+    {
+      "slug": "service_pistol",
+      "kind": "weapon",
+      "name": { "en": "Service pistol", "ru": "Служебный пистолет", "es": "Pistola de servicio" },
+      "info": { "category": "handgun", "eras": ["classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_handguns", "damage": "1d10", "with_damage_bonus": false, "distance": "20 m", "attacks": 1 }
+    },
+    {
+      "slug": "bolt_action_rifle",
+      "kind": "weapon",
+      "name": { "en": "Bolt-action rifle", "ru": "Винтовка с продольно-скользящим затвором", "es": "Fusil de cerrojo" },
+      "info": { "category": "long_gun", "eras": ["gaslight", "classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_rifle", "damage": "2d6", "with_damage_bonus": false, "distance": "80 m", "attacks": 1 }
+    },
+    {
+      "slug": "lever_action_rifle",
+      "kind": "weapon",
+      "name": { "en": "Lever-action rifle", "ru": "Винтовка со скобой Генри", "es": "Fusil de palanca" },
+      "info": { "category": "long_gun", "eras": ["gaslight", "classic"], "source": "brp_orc_adapted", "skill": "firearms_rifle", "damage": "2d6", "with_damage_bonus": false, "distance": "60 m", "attacks": 1 }
+    },
+    {
+      "slug": "double_barrel_shotgun",
+      "kind": "weapon",
+      "name": { "en": "Double-barrel shotgun", "ru": "Двуствольное ружьё", "es": "Escopeta de dos cañones" },
+      "info": { "category": "long_gun", "eras": ["gaslight", "classic", "modern"], "source": "original", "skill": "firearms_rifle", "damage": "2d6", "with_damage_bonus": false, "distance": "30 m", "attacks": 1 }
+    },
+    {
+      "slug": "pump_action_shotgun",
+      "kind": "weapon",
+      "name": { "en": "Pump-action shotgun", "ru": "Помповое ружьё", "es": "Escopeta de corredera" },
+      "info": { "category": "long_gun", "eras": ["classic", "modern"], "source": "original", "skill": "firearms_rifle", "damage": "2d6", "with_damage_bonus": false, "distance": "30 m", "attacks": 1 }
+    },
+    {
+      "slug": "hunting_rifle",
+      "kind": "weapon",
+      "name": { "en": "Hunting rifle", "ru": "Охотничья винтовка", "es": "Rifle de caza" },
+      "info": { "category": "long_gun", "eras": ["classic", "modern"], "source": "brp_orc_adapted", "skill": "firearms_rifle", "damage": "2d6", "with_damage_bonus": false, "distance": "100 m", "attacks": 1 }
+    },
+    {
+      "slug": "stun_gun",
+      "kind": "weapon",
+      "name": { "en": "Stun gun", "ru": "Электрошокер", "es": "Pistola eléctrica" },
+      "info": { "category": "handgun", "eras": ["modern"], "source": "original", "skill": "fighting", "damage": "1d3", "with_damage_bonus": false, "distance": "-", "attacks": 1 }
+    }
+  ]
+}

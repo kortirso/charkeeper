@@ -25,6 +25,22 @@ describe Frontend::ItemsController do
         end
       end
 
+      context 'for cthulhu7' do
+        before do
+          create :item, type: 'Cthulhu7::Item', slug: 'system-item'
+          create :item, type: 'Cthulhu7::Item', slug: 'custom-item', user: user_session.user
+        end
+
+        it 'returns only system catalogue items', :aggregate_failures do
+          get :index, params: {
+            provider: 'cthulhu7', version: '0.5.15', charkeeper_access_token: access_token
+          }
+
+          expect(response).to have_http_status :ok
+          expect(response.parsed_body['items'].pluck('slug')).to eq ['system-item']
+        end
+      end
+
       context 'for pathfinder2' do
         before do
           create :item, type: 'Pathfinder2::Item'
