@@ -1594,6 +1594,42 @@
   @apply text-sm text-danger;
 }
 
+.loot-table {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.loot-table > h2 {
+  @apply font-medium text-foreground;
+}
+
+.loot-table-controls {
+  @apply grid grid-cols-1 items-end gap-2 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.loot-table-results {
+  @apply flex flex-col gap-2;
+}
+
+.loot-table-result {
+  @apply flex flex-col items-start gap-2 rounded-lg bg-canvas p-3;
+}
+
+.loot-table-result strong {
+  @apply text-sm font-medium text-foreground;
+}
+
+.loot-table-result p {
+  @apply mt-1 text-sm text-muted;
+}
+
+.loot-table-error {
+  @apply text-sm text-danger;
+}
+
+.loot-table-notice {
+  @apply text-xs text-muted;
+}
+
 .equipment-storage h2, .equipment-group h2 {
   @apply font-medium text-foreground mb-2;
 }

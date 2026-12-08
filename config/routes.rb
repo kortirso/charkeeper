@@ -286,6 +286,7 @@ Rails.application.routes.draw do
       end
       resources :characters, only: %i[create update] do
         scope module: :characters do
+          resources :loot_items, only: %i[create]
           resources :projects, only: %i[index create update destroy]
           resources :spells, only: %i[index create update destroy]
           resources :rest, only: %i[create]
@@ -299,6 +300,9 @@ Rails.application.routes.draw do
       end
       resources :spells, only: %i[index]
       resources :loots, only: %i[create]
+      resources :loot_tables, only: %i[index] do
+        post :roll, on: :member
+      end
     end
 
     resources :campaigns, only: %i[index show create destroy] do
