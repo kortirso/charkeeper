@@ -142,18 +142,18 @@ export const FateAspects = (props) => {
         <Show
           when={editing()}
           fallback={
-            <div class="fate-aspects-list">
-              <article class="fate-aspect fate-aspect-primary">
+            <div class="character-details-list">
+              <article class="character-detail-card character-detail-card-primary">
                 <span>{i18n().highConcept}</span>
                 <strong>{aspects().concept || '—'}</strong>
               </article>
-              <article class="fate-aspect fate-aspect-primary">
+              <article class="character-detail-card character-detail-card-primary">
                 <span>{i18n().trouble}</span>
                 <strong>{aspects().trouble || '—'}</strong>
               </article>
               <For each={ASPECT_SLOTS}>
                 {(slot) =>
-                  <article class="fate-aspect">
+                  <article class="character-detail-card">
                     <span>{i18n().aspect}</span>
                     <strong>{aspects()[slot] || '—'}</strong>
                     <Show when={phaseTrio()[slot]}><p>{phaseTrio()[slot]}</p></Show>
@@ -163,7 +163,7 @@ export const FateAspects = (props) => {
             </div>
           }
         >
-          <div class="fate-aspects-editor">
+          <div class="character-details-editor">
             <Input
               label={i18n().highConcept}
               maxlength="100"
@@ -178,7 +178,7 @@ export const FateAspects = (props) => {
             />
             <For each={ASPECT_SLOTS}>
               {(slot) =>
-                <div class="fate-aspect-editor">
+                <div class="character-detail-editor">
                   <Input
                     label={i18n().aspect}
                     maxlength="100"

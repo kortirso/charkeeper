@@ -61,6 +61,7 @@ export * from './CharacterLayout/Cosmere/Equipment';
 export * from './CharacterLayout/Cosmere/Resources';
 
 export * from './CharacterLayout/Cthulhu7';
+export * from './CharacterLayout/Cthulhu7/Backstory';
 export * from './CharacterLayout/Cthulhu7/General';
 export * from './CharacterLayout/Cthulhu7/Equipment';
 export * from './CharacterLayout/Cthulhu7/Resources';

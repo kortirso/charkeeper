@@ -600,7 +600,7 @@
   @apply ml-1 text-accent;
 }
 
-.fate-aspects-section {
+.fate-aspects-section, .cthulhu-backstory-section {
   @apply min-w-0;
 }
 
@@ -629,31 +629,35 @@
   @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
 }
 
-.fate-aspects-list, .fate-aspects-editor {
+.character-details-list, .character-details-editor {
   @apply flex flex-col gap-3;
 }
 
-.fate-aspect {
+.character-details-grid {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+
+.character-detail-card {
   @apply flex flex-col gap-1 rounded-xl border border-border bg-canvas p-3;
 }
 
-.fate-aspect-primary {
+.character-detail-card-primary {
   @apply border-accent/40 bg-accent-soft;
 }
 
-.fate-aspect span, .fate-consequence span {
+.character-detail-card span, .fate-consequence span {
   @apply text-[10px] uppercase tracking-wide text-muted;
 }
 
-.fate-aspect strong, .fate-consequence strong {
+.character-detail-card strong, .fate-consequence strong {
   @apply font-medium text-foreground;
 }
 
-.fate-aspect p {
+.character-detail-card p {
   @apply whitespace-pre-wrap text-sm text-muted;
 }
 
-.fate-aspect-editor {
+.character-detail-editor {
   @apply flex flex-col gap-2 rounded-xl border border-border bg-canvas p-3;
 }
 
