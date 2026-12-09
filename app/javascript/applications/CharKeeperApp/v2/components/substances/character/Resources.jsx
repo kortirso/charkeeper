@@ -181,6 +181,7 @@ export const CharacterHealth = (props) => {
         <div class="character-health-summary">
           <div class="character-section-heading">
             <h2>{props.label || i18n().health}</h2>
+            {props.action}
           </div>
           <div class="character-health-value">
             <strong>{props.value ?? '—'}</strong>
@@ -242,6 +243,7 @@ export const CharacterResourceSection = (props) => {
     <section class="character-resource-section">
       <div class="character-section-heading">
         <h2>{props.label || i18n().resources}</h2>
+        {props.action}
       </div>
       {props.settings}
       {props.before}

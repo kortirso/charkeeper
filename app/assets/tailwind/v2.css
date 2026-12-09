@@ -930,6 +930,14 @@
   @apply font-medium text-foreground;
 }
 
+.character-rest-trigger > span {
+  @apply flex items-center gap-2;
+}
+
+.character-rest-trigger svg {
+  @apply size-4;
+}
+
 .character-health-value {
   @apply flex items-baseline gap-1 text-muted;
 }
@@ -1996,6 +2004,102 @@
 
 .sheet-content {
   @apply min-h-0 flex-1 flex flex-col overflow-y-auto;
+}
+
+.rest-sheet {
+  @apply md:w-[min(42rem,100vw)];
+}
+
+.rest-form {
+  @apply flex flex-col gap-4 p-4 pb-8;
+}
+
+.rest-description, .rest-option-card p, .rest-empty {
+  @apply text-sm leading-6 text-muted;
+}
+
+.rest-option-card, .rest-section, .rest-projects {
+  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.rest-option-card h3, .rest-projects-heading h3 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.rest-dice-grid, .rest-action-grid {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+
+.rest-feedback, .rest-result {
+  @apply rounded-lg bg-success/10 px-3 py-2 text-sm text-success;
+}
+
+.rest-feedback.error {
+  @apply bg-danger/10 text-danger;
+}
+
+.daggerheart-rest-form {
+  @apply gap-5;
+}
+
+.rest-projects-heading, .rest-project-heading, .rest-project-actions, .rest-project-form-actions {
+  @apply flex items-center justify-between gap-3;
+}
+
+.rest-project-form {
+  @apply flex flex-col gap-4;
+}
+
+.rest-project-list {
+  @apply flex flex-col gap-3;
+}
+
+.rest-project {
+  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+}
+
+.rest-project-heading > div {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.rest-project-heading strong {
+  @apply truncate text-sm font-medium text-foreground;
+}
+
+.rest-project-heading span {
+  @apply shrink-0 text-xs text-muted;
+}
+
+.rest-project-heading > div span {
+  @apply text-success;
+}
+
+.rest-project-track {
+  @apply h-1.5 overflow-hidden rounded-full bg-surface;
+}
+
+.rest-project-track span {
+  @apply block h-full rounded-full bg-accent;
+}
+
+.rest-project-description {
+  @apply text-sm leading-6 text-muted;
+}
+
+.rest-project-description p + p, .rest-project-description ul, .rest-project-description ol {
+  @apply mt-2;
+}
+
+.rest-project-description ul {
+  @apply list-disc pl-5;
+}
+
+.rest-project-description ol {
+  @apply list-decimal pl-5;
+}
+
+.rest-project-actions, .rest-project-form-actions {
+  @apply justify-end;
 }
 
 .new-character-form {

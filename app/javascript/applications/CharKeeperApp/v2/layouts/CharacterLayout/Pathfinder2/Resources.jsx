@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterHealth, CharacterResourceSection, CharacterResourceSlots } from '../../../components';
+import { CharacterHealth, CharacterResourceSection, CharacterResourceSlots, RestButton } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { changeCharacterHealthRequest, updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -52,6 +52,7 @@ export const Pathfinder2Resources = (props) => {
   return (
     <section class="character-health-resources">
       <CharacterHealth
+        action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}
         maximum={health().max}
         temporary={health().temp}

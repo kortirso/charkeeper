@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 
-import { CharacterDieResource, CharacterResourceSection, CharacterResourceSlots, Checkbox } from '../../../components';
+import { CharacterDieResource, CharacterResourceSection, CharacterResourceSlots, Checkbox, RestButton } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, readFromCache, writeToCache } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -122,6 +122,7 @@ export const DaggerheartResources = (props) => {
 
   return (
     <CharacterResourceSection
+      action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
       settings={
         <div class="character-resource-settings">
           <Checkbox

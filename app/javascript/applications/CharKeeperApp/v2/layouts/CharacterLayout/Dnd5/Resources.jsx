@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
 import {
   CharacterDieResource, CharacterHealth, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots,
-  CharacterToggleResource, Checkbox
+  CharacterToggleResource, Checkbox, RestButton
 } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, readFromCache, writeToCache } from '../../../helpers';
@@ -122,6 +122,7 @@ export const DndResources = (props) => {
   return (
     <section class="character-health-resources">
       <CharacterHealth
+        action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}
         maximum={health().max}
         temporary={health().temp}

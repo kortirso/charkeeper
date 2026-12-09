@@ -1,6 +1,6 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterHealth, CharacterResourceBar, CharacterResourceSection } from '../../../components';
+import { CharacterHealth, CharacterResourceBar, CharacterResourceSection, RestButton } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -86,6 +86,7 @@ export const Dc20Resources = (props) => {
   return (
     <section class="character-health-resources">
       <CharacterHealth
+        action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}
         maximum={health().max}
         temporary={health().temp}
