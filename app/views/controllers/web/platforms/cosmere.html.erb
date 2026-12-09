@@ -5,10 +5,7 @@
   <div class="max-w-7xl mx-auto pt-8 lg:pt-12 flex flex-col items-center">
     <h1 class="mb-4 text-center font-medium! text-[40px]">Cosmere RPG Character Builder</h1>
     <p class="mb-8 text-center text-lg"><%= t('platforms.cosmere.title') %></p>
-    <div class="mb-8 flex gap-x-4">
-      <%= link_to t('web.welcome.index_v2.dashboard_link'), dashboard_path, class: 'btn btn-primary inline-block' %>
-      <%= link_to t('web.welcome.index_v2.homebrews_link'), homebrews_path, class: 'btn btn-primary inline-block' %>
-    </div>
+    <%= render 'controllers/web/shared/dashboard_links' %>
   </div>
   <p class="max-w-7xl mx-auto text-center"><%= t('web.welcome.index_v2.ttrpgs_desc4').html_safe %></p>
   <%

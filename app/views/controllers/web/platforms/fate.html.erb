@@ -1,0 +1,36 @@
+<% content_for :title, t('platforms.fate.layout_title') %>
+<% content_for :description, t('platforms.fate.description') %>
+<% content_for :head, javascript_include_tag('application') %>
+<section id="head" class="w-full px-8">
+  <div class="max-w-7xl mx-auto pt-8 lg:pt-12 flex flex-col items-center">
+    <h1 class="mb-4 text-center font-medium! text-[40px]">Fate Character Builder</h1>
+    <p class="mb-8 text-center text-lg"><%= t('platforms.fate.title') %></p>
+    <%= render 'controllers/web/shared/dashboard_links' %>
+  </div>
+  <p class="max-w-7xl mx-auto mb-4 text-center"><%= t('platforms.fate.v2_note') %></p>
+  <%
+    items = [
+      {
+        image: image_url('platforms/fate/1.webp'),
+        text: t('platforms.fate.description_1'),
+        alt: 'Fate character concept, aspects, and Fate points'
+      },
+      {
+        image: image_url('platforms/fate/2.webp'),
+        text: t('platforms.fate.description_2'),
+        alt: 'Fate skills and stunts'
+      },
+      {
+        image: image_url('platforms/fate/3.webp'),
+        text: t('platforms.fate.description_3'),
+        alt: 'Fate stress and consequences'
+      },
+      {
+        image: image_url('platforms/fate/4.webp'),
+        text: t('platforms.fate.description_4'),
+        alt: 'Fate custom traits'
+      }
+    ]
+  %>
+  <%= render partial: 'slider', locals: { items: items } %>
+</section>

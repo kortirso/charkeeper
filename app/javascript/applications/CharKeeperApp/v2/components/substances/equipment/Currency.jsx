@@ -139,7 +139,13 @@ export const Currency = (props) => {
   return (
     <section class="currency" aria-busy={saving()}>
       <h2>{i18n().currency}</h2>
-      <div class="currency-values">
+      <div
+        class="currency-values"
+        classList={{
+          'currency-values-three': denominations().length === 3,
+          'currency-values-four': denominations().length === 4
+        }}
+      >
         <For each={denominations()}>
           {(denomination) =>
             <div class="currency-value">

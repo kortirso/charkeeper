@@ -1,5 +1,23 @@
 es:
   platforms:
+    fate:
+      layout_title: "Charkeeper | Fate"
+      description: Crea y gestiona personajes de Fate en Charkeeper
+      title: Todo lo que necesitas para gestionar personajes de Fate en una sola ficha
+      v2_note: Fate ya es totalmente compatible con la nueva interfaz de Charkeeper v2.
+      description_1: Mantén el concepto, los aspectos, la recuperación y los puntos Fate en la pantalla principal del personaje.
+      description_2: Crea una escala de habilidades, elige enfoques, añade proezas y realiza pruebas directamente desde la ficha.
+      description_3: Controla el estrés físico y mental, y registra consecuencias leves, moderadas y graves.
+      description_4: Añade rasgos personalizados con descripciones y bonificaciones para tener sus detalles siempre a mano.
+    cthulhu7:
+      layout_title: "Charkeeper | Call of Cthulhu 7"
+      description: Crea y gestiona investigadores de Call of Cthulhu 7.ª edición en Charkeeper
+      title: Una ficha de investigador completa para Call of Cthulhu 7.ª edición
+      v2_note: Call of Cthulhu 7.ª edición ya es totalmente compatible con la nueva interfaz de Charkeeper v2.
+      description_1: Gestiona características, valores derivados y habilidades, y realiza pruebas porcentuales desde una sola pantalla.
+      description_2: Controla puntos de vida, suerte, magia, cordura, estados y ataques con armas durante la partida.
+      description_3: Registra la biografía, la ideología, las personas importantes, los lugares significativos y otros detalles del investigador.
+      description_4: Usa listas de equipo por épocas y añade posesiones personalizadas sin salir de la ficha del personaje.
     dc20:
       layout_title: "Charkeeper | DC20"
       description: Charkeeper ofrece muchas opciones para la gestión de personajes de DC20.
@@ -409,7 +427,7 @@ es:
         switch_ru: Cambiar a RU
         switch_eu: Cambiar a EU
         ttrpgs: Soporte para varios juegos de rol de mesa
-        ttrpgs_desc: "CharKeeper es compatible actualmente con varios sistemas de juego de mesa: D&D 2014 y 2024, %{pathfinder}, Daggerheart, Fate, %{dc20}, %{cosmere}, %{nimble}, Call of Cthulhu y Fallout 2d20. Puedes guardar los datos de tu personaje sin limitaciones."
+        ttrpgs_desc: "CharKeeper es compatible actualmente con varios sistemas de juego de mesa: D&D 2014 y 2024, %{pathfinder}, Daggerheart, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} y Fallout 2d20. Puedes guardar los datos de tu personaje sin limitaciones."
         ttrpgs_desc2: 'Data for Pathfinder 2 is provided by <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: This is unofficial fan content, created and shared for non-commercial use.
         ttrpgs_desc4: "Cosmere RPG note: It has not been reviewed by Dragonsteel Entertainment, LLC or Brotherwise Games, LLC."

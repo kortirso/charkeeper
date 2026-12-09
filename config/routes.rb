@@ -448,6 +448,8 @@ Rails.application.routes.draw do
         get 'cosmere'
         get 'nimble'
         get 'dc20'
+        get 'fate'
+        get 'cthulhu7'
       end
 
       get 'privacy', to: 'welcome#privacy'

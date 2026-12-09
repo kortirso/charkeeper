@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
+import { ChevronDown } from '../../../assets';
 import { Button, Input, TextArea } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
@@ -10,8 +11,11 @@ const TRANSLATION = {
   en: {
     add: 'Add note',
     cancel: 'Cancel',
+    collapse: 'Collapse note',
     delete: 'Delete',
+    edit: 'Edit',
     empty: 'There are no notes yet.',
+    expand: 'Expand note',
     loadError: 'Could not load notes.',
     markdown: 'Markdown is supported.',
     note: 'Note text',
@@ -21,8 +25,11 @@ const TRANSLATION = {
   ru: {
     add: 'Добавить заметку',
     cancel: 'Отмена',
+    collapse: 'Свернуть заметку',
     delete: 'Удалить',
+    edit: 'Изменить',
     empty: 'Заметок пока нет.',
+    expand: 'Раскрыть заметку',
     loadError: 'Не удалось загрузить заметки.',
     markdown: 'Поддерживается Markdown.',
     note: 'Текст заметки',
@@ -32,8 +39,11 @@ const TRANSLATION = {
   es: {
     add: 'Añadir nota',
     cancel: 'Cancelar',
+    collapse: 'Contraer nota',
     delete: 'Eliminar',
+    edit: 'Editar',
     empty: 'Todavía no hay notas.',
+    expand: 'Expandir nota',
     loadError: 'No se pudieron cargar las notas.',
     markdown: 'Se admite Markdown.',
     note: 'Texto de la nota',
@@ -44,6 +54,7 @@ const TRANSLATION = {
 
 export const Notes = (props) => {
   const [notes, setNotes] = createSignal(undefined);
+  const [expandedIds, setExpandedIds] = createSignal([]);
   const [editing, setEditing] = createSignal(false);
   const [form, setForm] = createStore({ id: undefined, title: '', value: '' });
 
@@ -110,6 +121,11 @@ export const Notes = (props) => {
     );
   };
 
+  const isExpanded = (note) => expandedIds().includes(note.id);
+  const toggleExpanded = (note) => setExpandedIds((current) => current.includes(note.id)
+    ? current.filter((id) => id !== note.id)
+    : [...current, note.id]);
+
   return (
     <section class="notes" aria-busy={loading()}>
       <Show
@@ -131,12 +147,30 @@ export const Notes = (props) => {
             <div class="notes-list">
               <For each={notes()}>
                 {(note) =>
-                  <article class="note-card">
-                    <div class="note-card-header">
-                      <button type="button" class="note-title" onClick={() => openEdit(note)}>{note.title}</button>
-                      <Button size="small" variant="ghost" onClick={() => remove(note.id)}>{i18n().delete}</Button>
+                  <article class="feat-card note-card" classList={{ expanded: isExpanded(note) }}>
+                    <div class="feat-heading">
+                      <button type="button" class="feat-expand" onClick={() => toggleExpanded(note)}>
+                        <span class="feat-title"><strong>{note.title}</strong></span>
+                      </button>
+                      <div class="feat-actions">
+                        <Button size="small" variant="ghost" onClick={() => openEdit(note)}>{i18n().edit}</Button>
+                        <Button size="small" variant="danger" onClick={() => remove(note.id)}>{i18n().delete}</Button>
+                        <button
+                          type="button"
+                          class="feat-chevron-button"
+                          aria-label={isExpanded(note) ? i18n().collapse : i18n().expand}
+                          aria-expanded={isExpanded(note)}
+                          onClick={() => toggleExpanded(note)}
+                        >
+                          <ChevronDown class="disclosure-chevron" />
+                        </button>
+                      </div>
                     </div>
-                    <div class="markdown-content" innerHTML={note.markdown_value} />{/* eslint-disable-line solid/no-innerhtml */}
+                    <Show when={isExpanded(note)}>
+                      <div class="note-card-content">
+                        <div class="markdown-content" innerHTML={note.markdown_value} />{/* eslint-disable-line solid/no-innerhtml */}
+                      </div>
+                    </Show>
                   </article>
                 }
               </For>

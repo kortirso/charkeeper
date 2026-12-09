@@ -13,5 +13,9 @@ module Web
     def nimble; end
 
     def dc20; end
+
+    def fate; end
+
+    def cthulhu7; end
   end
 end

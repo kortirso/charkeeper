@@ -10,6 +10,24 @@ ru:
       short: "%d b"
       long: "%d %B %Y г."
   platforms:
+    fate:
+      layout_title: "Charkeeper | Fate"
+      description: Создание и ведение персонажей Fate в Charkeeper
+      title: Всё необходимое для ведения персонажа Fate в одном интерактивном листе
+      v2_note: Fate теперь полностью поддерживается в новом интерфейсе Charkeeper v2.
+      description_1: Храните концепцию, аспекты, обновление и очки судьбы на основном экране персонажа.
+      description_2: Собирайте лестницу навыков, выбирайте подходы, добавляйте трюки и совершайте проверки прямо из листа.
+      description_3: Отмечайте физический и ментальный стресс, а также лёгкие, средние и тяжёлые последствия.
+      description_4: Добавляйте собственные черты с описаниями и бонусами, чтобы их детали всегда были под рукой.
+    cthulhu7:
+      layout_title: "Charkeeper | Call of Cthulhu 7"
+      description: Создание и ведение сыщиков Call of Cthulhu 7-й редакции в Charkeeper
+      title: Полный интерактивный лист сыщика для Call of Cthulhu 7-й редакции
+      v2_note: Call of Cthulhu 7-й редакции теперь полностью поддерживается в новом интерфейсе Charkeeper v2.
+      description_1: Управляйте характеристиками, производными значениями и навыками сыщика, совершайте процентные проверки с одного экрана.
+      description_2: Отслеживайте здоровье, удачу, магию, рассудок, состояния и атаки оружием во время игры.
+      description_3: Записывайте биографию сыщика, убеждения, важных людей, памятные места и другие детали его истории.
+      description_4: Используйте списки снаряжения по эпохам и добавляйте собственные предметы прямо в листе персонажа.
     dc20:
       layout_title: "Charkeeper | DC20"
       description: Charkeeper поддерживает множество опций для управления персонажами DC20
@@ -419,7 +437,7 @@ ru:
         switch_ru: Переключиться на RU
         switch_eu: Переключиться на EU
         ttrpgs: Поддержка различных настольных игр
-        ttrpgs_desc: "В данный момент CharKeeper поддерживает различные системы настольных игр: D&D версии 2014 и 2024, %{pathfinder}, Daggerheart, Fate, %{dc20}, %{cosmere}, %{nimble}, Call of Cthulhu и Fallout 2d20. Вы можете сохранять данные о своих персонажах без ограничений."
+        ttrpgs_desc: "В данный момент CharKeeper поддерживает различные системы настольных игр: D&D версии 2014 и 2024, %{pathfinder}, Daggerheart, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} и Fallout 2d20. Вы можете сохранять данные о своих персонажах без ограничений."
         ttrpgs_desc2: 'Данные для Pathfinder 2 предоставлены сайтом <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: Это неофициальный фанатский контент, созданный и распространяемый для некоммерческого использования.
         ttrpgs_desc4: "Cosmere RPG: Это не было проверено Dragonsteel Entertainment, LLC или Brotherwise Games, LLC."

@@ -66,4 +66,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://charkeeper.org/platforms/fate</loc>
+    <lastmod>2026-12-09T23:00:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://charkeeper.org/platforms/cthulhu7</loc>
+    <lastmod>2026-12-09T23:00:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>

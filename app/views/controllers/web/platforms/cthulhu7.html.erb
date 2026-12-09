@@ -1,0 +1,36 @@
+<% content_for :title, t('platforms.cthulhu7.layout_title') %>
+<% content_for :description, t('platforms.cthulhu7.description') %>
+<% content_for :head, javascript_include_tag('application') %>
+<section id="head" class="w-full px-8">
+  <div class="max-w-7xl mx-auto pt-8 lg:pt-12 flex flex-col items-center">
+    <h1 class="mb-4 text-center font-medium! text-[40px]">Call of Cthulhu 7e Character Builder</h1>
+    <p class="mb-8 text-center text-lg"><%= t('platforms.cthulhu7.title') %></p>
+    <%= render 'controllers/web/shared/dashboard_links' %>
+  </div>
+  <p class="max-w-7xl mx-auto mb-4 text-center"><%= t('platforms.cthulhu7.v2_note') %></p>
+  <%
+    items = [
+      {
+        image: image_url('platforms/cthulhu7/1.webp'),
+        text: t('platforms.cthulhu7.description_1'),
+        alt: 'Call of Cthulhu investigator characteristics and skills'
+      },
+      {
+        image: image_url('platforms/cthulhu7/2.webp'),
+        text: t('platforms.cthulhu7.description_2'),
+        alt: 'Call of Cthulhu investigator combat and resources'
+      },
+      {
+        image: image_url('platforms/cthulhu7/3.webp'),
+        text: t('platforms.cthulhu7.description_3'),
+        alt: 'Call of Cthulhu investigator biography'
+      },
+      {
+        image: image_url('platforms/cthulhu7/4.webp'),
+        text: t('platforms.cthulhu7.description_4'),
+        alt: 'Call of Cthulhu investigator equipment'
+      }
+    ]
+  %>
+  <%= render partial: 'slider', locals: { items: items } %>
+</section>

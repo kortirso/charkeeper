@@ -599,7 +599,7 @@ export const Feats = (props) => {
       </Show>
       <Show when={settings().view === 'all' || activeGroupId() === 'personal'}>
         <div class="feats-add-row">
-          <Button class="feats-add" onClick={addFeat}>+ {i18n().add}</Button>
+          <Button class="feats-add" onClick={addFeat}>{i18n().add}</Button>
         </div>
       </Show>
       <Show when={formOpen()}>

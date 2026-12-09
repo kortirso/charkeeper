@@ -32,4 +32,20 @@ describe Web::PlatformsController do
       expect(response).to have_http_status :ok
     end
   end
+
+  describe 'GET#fate' do
+    it 'returns data' do
+      get :fate
+
+      expect(response).to have_http_status :ok
+    end
+  end
+
+  describe 'GET#cthulhu7' do
+    it 'returns data' do
+      get :cthulhu7
+
+      expect(response).to have_http_status :ok
+    end
+  end
 end

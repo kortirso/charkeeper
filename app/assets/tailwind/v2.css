@@ -221,7 +221,8 @@
 }
 
 .character-key-stats .character-stat {
-  @apply grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-xl bg-canvas px-3 py-2 text-left;
+  @apply flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl bg-canvas px-2 py-2 text-center;
+  @apply sm:grid sm:min-h-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-2 sm:px-3 sm:text-left;
 }
 
 .character-key-stats .character-stat-title {
@@ -233,7 +234,7 @@
 }
 
 .character-key-stats .character-stat small {
-  @apply col-span-2 text-[10px] text-muted;
+  @apply text-[10px] text-muted sm:col-span-2;
 }
 
 .character-vitals {
@@ -1143,11 +1144,15 @@
 
 @media (max-width: 639px) {
   .character-health-layout {
-    @apply grid-cols-[minmax(0,1fr)_7rem] gap-2;
+    @apply grid-cols-1 gap-3;
   }
 
   .character-health-panel {
     @apply p-3;
+  }
+
+  .character-health-actions {
+    @apply grid grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] items-end;
   }
 
   .character-damage-thresholds > div {
@@ -1299,7 +1304,7 @@
 }
 
 .feats {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col gap-2;
 }
 
 .feats-toolbar {
@@ -1561,7 +1566,7 @@
   @apply text-sm text-danger;
 }
 
-.bonus-card-content {
+.bonus-card-content, .note-card-content {
   @apply flex flex-col gap-3 border-t border-border px-3 py-3;
 }
 
@@ -1569,17 +1574,12 @@
   @apply flex flex-col gap-2;
 }
 
-.note-card, .equipment-storage, .equipment-group {
-  @apply rounded-xl sm:border border-border bg-surface-raised sm:p-4;
+.equipment-storage, .equipment-group {
+  @apply rounded-xl sm:border border-border bg-surface-raised p-2 sm:p-4;
 }
 
-.note-card-header, .equipment-item, .equipment-catalog-item, .equipment-toolbar {
+.equipment-item, .equipment-catalog-item, .equipment-toolbar {
   @apply flex items-center justify-between gap-3;
-}
-
-.note-title {
-  @apply min-w-0 flex-1 cursor-pointer text-left font-medium text-foreground hover:text-accent;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
 .markdown-content {
@@ -1614,6 +1614,14 @@
   @apply grid grid-cols-2 gap-2 sm:grid-cols-4;
 }
 
+.currency-values-three {
+  @apply grid-cols-3;
+}
+
+.currency-values-four {
+  @apply grid-cols-2 sm:grid-cols-4;
+}
+
 .currency-value {
   @apply flex min-w-0 flex-col items-center rounded-lg bg-canvas p-2 text-center;
 }
@@ -1627,11 +1635,15 @@
 }
 
 .currency-controls {
-  @apply flex flex-col gap-2 sm:flex-row sm:items-end;
+  @apply grid grid-cols-2 items-end gap-2 sm:flex;
 }
 
 .currency-controls .select {
-  @apply sm:w-48;
+  @apply min-w-0 sm:w-48;
+}
+
+.currency-controls > :only-child {
+  @apply col-span-2;
 }
 
 .currency-change {
@@ -1696,6 +1708,10 @@
 
 .equipment-item, .equipment-catalog-item {
   @apply min-h-12 rounded-lg bg-canvas p-2;
+}
+
+.equipment-item strong, .equipment-catalog-item strong {
+  @apply text-sm sm:text-base;
 }
 
 .equipment-item > div:first-child, .equipment-catalog-item > div:first-child {
