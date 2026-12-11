@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, DaggerheartGeneral, DaggerheartEquipment, DaggerheartResources } from '../../layouts';
+import { Character, DaggerheartDomainCards, DaggerheartGeneral, DaggerheartEquipment, DaggerheartResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 import { DaggerheartSettings } from './Daggerheart/Settings';
@@ -10,6 +10,7 @@ const TRANSLATION = {
   en: {
     general: 'General',
     combat: 'Combat',
+    domainCards: 'Domain cards',
     feats: 'Feats',
     bonuses: 'Bonuses',
     equipment: 'Equipment',
@@ -18,6 +19,7 @@ const TRANSLATION = {
   ru: {
     general: 'Основное',
     combat: 'Сражение',
+    domainCards: 'Карты доменов',
     feats: 'Черты',
     bonuses: 'Бонусы',
     equipment: 'Экипировка',
@@ -26,6 +28,7 @@ const TRANSLATION = {
   es: {
     general: 'General',
     combat: 'Combate',
+    domainCards: 'Cartas de Dominio',
     feats: 'Dotes',
     bonuses: 'Bonificaciones',
     equipment: 'Equipo',
@@ -105,6 +108,7 @@ export const Daggerheart = (props) => {
     { id: 'general', label: i18n().general, component: DaggerheartGeneral },
     { id: 'combat', label: i18n().combat, component: Combat, props: { mapping: MAPPING, summary: DaggerheartResources } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
+    { id: 'domainCards', label: i18n().domainCards, component: DaggerheartDomainCards },
     { id: 'equipment', label: i18n().equipment, component: DaggerheartEquipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,

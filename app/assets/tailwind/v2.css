@@ -1771,12 +1771,36 @@
   @apply text-sm leading-6 text-foreground;
 }
 
-.markdown-content ul {
+.markdown-content ul, .markdown-content ol {
   @apply list-disc pl-4;
+}
+
+.markdown-content ol {
+  @apply list-decimal;
+}
+
+.markdown-content li + li, .markdown-content p + p {
+  @apply mt-1;
 }
 
 .markdown-content strong {
   @apply text-[15px] font-medium;
+}
+
+.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
+  @apply mt-3 font-semibold text-foreground first:mt-0;
+}
+
+.markdown-content a {
+  @apply text-accent underline underline-offset-2;
+}
+
+.markdown-content blockquote {
+  @apply my-2 border-l-2 border-accent/50 pl-3 italic text-muted;
+}
+
+.markdown-content code {
+  @apply rounded bg-canvas px-1 py-0.5 text-xs text-foreground;
 }
 
 .note-form {
@@ -1975,6 +1999,138 @@
 
 .equipment-charges-help {
   @apply mt-1 text-xs text-muted;
+}
+
+.domain-cards-v2 {
+  @apply flex flex-col gap-4;
+}
+
+.domain-card-summary {
+  @apply grid grid-cols-1 gap-2 sm:grid-cols-3;
+}
+
+.domain-card-summary > div {
+  @apply flex min-h-16 flex-col justify-center rounded-lg border border-border bg-surface px-3;
+}
+
+.domain-card-summary span {
+  @apply text-xs text-muted;
+}
+
+.domain-card-summary strong {
+  @apply text-lg font-semibold text-foreground;
+}
+
+.domain-spellcast-stat button {
+  @apply flex cursor-pointer items-center gap-2 text-accent;
+  @apply hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.domain-spellcast-actions {
+  @apply flex items-center justify-between gap-2;
+}
+
+.domain-spellcast-stat .domain-spellcast-settings {
+  @apply rounded-md border border-border p-1 text-muted hover:border-accent hover:text-accent;
+}
+
+.domain-card-add {
+  @apply self-start;
+}
+
+.domain-card-catalog, .domain-card-section, .domain-card-group {
+  @apply flex flex-col gap-3;
+}
+
+.domain-card-toolbar, .domain-card-section-heading, .domain-card-heading {
+  @apply flex items-start justify-between gap-3;
+}
+
+.domain-card-toolbar h2, .domain-card-section-heading h2 {
+  @apply text-lg font-semibold text-foreground;
+}
+
+.domain-card-section-heading span {
+  @apply rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent;
+}
+
+.domain-filter-list {
+  @apply flex flex-wrap gap-2;
+}
+
+.domain-filter {
+  @apply cursor-pointer rounded-lg border border-border bg-surface px-3 py-2 text-sm text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.domain-filter.available {
+  @apply border-accent/50 bg-accent-soft font-medium text-accent;
+}
+
+.domain-filter.active {
+  @apply border-accent bg-accent text-accent-foreground;
+}
+
+.domain-card-group > h3 {
+  @apply border-b border-border pb-1 text-sm font-medium text-muted;
+}
+
+.domain-card-group > h3.available {
+  @apply border-accent/40 text-accent;
+}
+
+.domain-card-list {
+  @apply grid grid-cols-1 gap-3;
+}
+
+.domain-card-v2 {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface p-4;
+}
+
+.domain-card-v2.learned {
+  @apply opacity-60;
+}
+
+.domain-card-heading > div:first-child {
+  @apply flex min-w-0 flex-col;
+}
+
+.domain-card-heading strong {
+  @apply text-base font-semibold text-foreground;
+}
+
+.domain-card-heading small {
+  @apply text-xs text-muted;
+}
+
+.domain-card-actions {
+  @apply flex shrink-0 items-center gap-1;
+}
+
+.domain-card-actions button {
+  @apply flex min-h-8 cursor-pointer items-center gap-1 rounded-lg border border-border bg-canvas px-2 text-xs text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.domain-card-description {
+  @apply text-sm leading-6 text-muted;
+}
+
+.domain-card-description p + p {
+  @apply mt-2;
+}
+
+.domain-card-note {
+  @apply rounded-lg bg-canvas px-3 py-2 text-sm text-foreground;
+}
+
+.domain-card-note-form {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.domain-trait-form {
+  @apply p-4;
 }
 
 .equipment-custom-form {
