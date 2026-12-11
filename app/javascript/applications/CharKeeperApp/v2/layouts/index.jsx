@@ -31,6 +31,7 @@ export * from './CharacterLayout/Daggerheart/Experience';
 export * from './CharacterLayout/Daggerheart/Combat';
 export * from './CharacterLayout/Daggerheart/Equipment';
 export * from './CharacterLayout/Daggerheart/Resources';
+export * from './CharacterLayout/Daggerheart/Settings';
 
 export * from './CharacterLayout/Dnd5';
 export * from './CharacterLayout/Dnd5/General';

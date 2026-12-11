@@ -138,7 +138,16 @@ export const Character = (props) => {
       </div>
       <SettingsSheet title={i18n().settings} closeLabel={i18n().closeSettings}>
         <Show when={settingsOpen() && character()}>
-          <CharacterSettings character={character()} onCancel={closeSettings} onSaved={saveSettings} />
+          <CharacterSettings character={character()} onCancel={closeSettings} onSaved={saveSettings}>
+            <Show when={props.settingsComponent}>
+              <Dynamic
+                component={props.settingsComponent}
+                character={character()}
+                onReloadCharacter={reloadCharacter}
+                onReplaceCharacter={setCharacter}
+              />
+            </Show>
+          </CharacterSettings>
         </Show>
       </SettingsSheet>
       <Roll character={character()} closeLabel={i18n().close} />

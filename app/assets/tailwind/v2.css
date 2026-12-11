@@ -216,6 +216,36 @@
   @apply text-sm text-danger;
 }
 
+.daggerheart-settings {
+  @apply flex flex-col gap-5 border-t border-border pt-4;
+}
+
+.daggerheart-settings-section {
+  @apply flex flex-col gap-3;
+}
+
+.daggerheart-scar-form {
+  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+}
+
+.daggerheart-scars {
+  @apply flex flex-col gap-2;
+}
+
+.daggerheart-scar {
+  @apply flex items-center justify-between gap-3 rounded-xl bg-canvas p-3;
+}
+
+.daggerheart-scar p {
+  @apply min-w-0 flex-1 whitespace-pre-wrap break-words text-sm leading-5;
+}
+
+.daggerheart-scar button {
+  @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-danger;
+  @apply hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+
 .character-settings-actions {
   @apply mt-2 grid grid-cols-2 gap-3;
 }

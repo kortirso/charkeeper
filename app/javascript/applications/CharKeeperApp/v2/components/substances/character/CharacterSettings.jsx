@@ -119,6 +119,7 @@ export const CharacterSettings = (props) => {
         value={name()}
         onInput={setName}
       />
+      {props.children}
       <Show when={error()}>
         <p class="character-settings-error" role="alert">{error()}</p>
       </Show>

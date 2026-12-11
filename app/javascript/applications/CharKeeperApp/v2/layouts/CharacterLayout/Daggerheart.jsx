@@ -4,6 +4,7 @@ import { Bonuses, Combat, Feats, Notes } from '../../components';
 import { Character, DaggerheartGeneral, DaggerheartEquipment, DaggerheartResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
+import { DaggerheartSettings } from './Daggerheart/Settings';
 
 const TRANSLATION = {
   en: {
@@ -112,5 +113,12 @@ export const Daggerheart = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
+  return (
+    <Character
+      character={props.character}
+      tabs={tabs()}
+      settingsComponent={DaggerheartSettings}
+      onCharacterUpdated={props.onCharacterUpdated}
+    />
+  );
 }
