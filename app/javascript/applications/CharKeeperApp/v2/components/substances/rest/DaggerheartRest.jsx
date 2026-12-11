@@ -5,8 +5,9 @@ import { Button, Checkbox, Input, Select, TextArea } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { isSuccessResponse, localize } from '../../../helpers';
 import {
-  createDaggerheartProjectRequest, fetchDaggerheartProjectsRequest, performRestRequest,
-  removeDaggerheartProjectRequest, updateDaggerheartProjectRequest
+  createDaggerheartCraftRequest, createDaggerheartProjectRequest, fetchDaggerheartCraftsRequest,
+  fetchDaggerheartProjectsRequest, performRestRequest, removeDaggerheartProjectRequest,
+  updateDaggerheartProjectRequest
 } from './api';
 
 const TRANSLATION = {
@@ -15,6 +16,7 @@ const TRANSLATION = {
       clear_armor_slots: 'Clear {{amount}} Armor Slots',
       clear_health: 'Clear {{amount}} Hit Points',
       clear_stress: 'Clear {{amount}} Stress',
+      craft: 'Craft an item',
       gain_double_hope: 'Gain 2 Hope with a party member',
       gain_hope: 'Gain 1 Hope',
       project: 'Work on a project'
@@ -28,6 +30,10 @@ const TRANSLATION = {
     completed: 'Completed',
     complexity: 'Complexity',
     confirmDelete: 'Delete project',
+    craftComplete: 'Crafted {{amount}} × {{item}}',
+    craftError: 'The rest was completed, but the item could not be crafted.',
+    craftItem: 'Item to craft',
+    craftRecipe: 'Recipe',
     description: 'Move Domain cards freely between loadout and vault, then choose two downtime actions.',
     editProject: 'Edit project',
     error: 'Could not complete the action.',
@@ -53,6 +59,7 @@ const TRANSLATION = {
       clear_armor_slots: 'Очистить {{amount}} слотов брони',
       clear_health: 'Очистить {{amount}} ран',
       clear_stress: 'Очистить {{amount}} ячеек стресса',
+      craft: 'Изготовить предмет',
       gain_double_hope: 'Получить 2 Надежды с товарищем',
       gain_hope: 'Получить 1 Надежду',
       project: 'Работать над проектом'
@@ -66,6 +73,10 @@ const TRANSLATION = {
     completed: 'Завершён',
     complexity: 'Сложность',
     confirmDelete: 'Удалить проект',
+    craftComplete: 'Изготовлено: {{amount}} × {{item}}',
+    craftError: 'Отдых завершён, но предмет изготовить не удалось.',
+    craftItem: 'Изготавливаемый предмет',
+    craftRecipe: 'Рецепт',
     description: 'Свободно переместите карты домена между инвентарём и хранилищем, затем выберите два действия отдыха.',
     editProject: 'Редактировать проект',
     error: 'Не удалось выполнить действие.',
@@ -91,6 +102,7 @@ const TRANSLATION = {
       clear_armor_slots: 'Limpiar {{amount}} ranuras de armadura',
       clear_health: 'Limpiar {{amount}} Puntos de Golpe',
       clear_stress: 'Limpiar {{amount}} Estrés',
+      craft: 'Fabricar un objeto',
       gain_double_hope: 'Ganar 2 Esperanzas con un compañero',
       gain_hope: 'Ganar 1 Esperanza',
       project: 'Trabajar en un proyecto'
@@ -104,6 +116,10 @@ const TRANSLATION = {
     completed: 'Completado',
     complexity: 'Complejidad',
     confirmDelete: 'Eliminar proyecto',
+    craftComplete: 'Fabricado: {{amount}} × {{item}}',
+    craftError: 'El descanso se completó, pero no se pudo fabricar el objeto.',
+    craftItem: 'Objeto a fabricar',
+    craftRecipe: 'Receta',
     description: 'Mueve libremente las cartas de Dominio entre equipamiento y bóveda, luego elige dos acciones.',
     editProject: 'Editar proyecto',
     error: 'No se pudo completar la acción.',
@@ -134,6 +150,7 @@ const interpolate = (value, replacements) => Object.entries(replacements).reduce
 
 export const DaggerheartRest = (props) => {
   const [projects, setProjects] = createSignal(undefined);
+  const [recipes, setRecipes] = createSignal(undefined);
   const [editingProject, setEditingProject] = createSignal(false);
   const [type, setType] = createSignal();
   const [firstAction, setFirstAction] = createSignal();
@@ -142,6 +159,8 @@ export const DaggerheartRest = (props) => {
   const [projectId, setProjectId] = createSignal();
   const [autoProjectRolls, setAutoProjectRolls] = createSignal(false);
   const [projectRoll, setProjectRoll] = createSignal('1');
+  const [recipeId, setRecipeId] = createSignal();
+  const [craftItemId, setCraftItemId] = createSignal();
   const [feedback, setFeedback] = createSignal();
   const [error, setError] = createSignal(false);
   const [projectForm, setProjectForm] = createStore({ title: '', description: '', complexity: 1 });
@@ -157,9 +176,26 @@ export const DaggerheartRest = (props) => {
     (projects() || []).map((project) => [String(project.id), project.title])
   ));
 
+  const recipeOptions = createMemo(() => Object.fromEntries(
+    (recipes() || []).map((recipe) => [String(recipe.id), localize(recipe.name, locale())])
+  ));
+
+  const selectedRecipe = createMemo(() => (recipes() || []).find((recipe) => String(recipe.id) === String(recipeId())));
+
+  const craftItemOptions = createMemo(() => Object.fromEntries(
+    (selectedRecipe()?.items || []).map((item) => [String(item.id), localize(item.name, locale())])
+  ));
+
+  const selectedCraftItem = createMemo(() => (
+    selectedRecipe()?.items || []
+  ).find((item) => String(item.id) === String(craftItemId())));
+
   const usesProject = () => firstAction() === 'project' || secondAction() === 'project';
+  const craftAmount = () => [firstAction(), secondAction()].filter((action) => action === 'craft').length;
+  const usesCraft = () => craftAmount() > 0;
   const canRest = () => type() && (type() === 'session' || (firstAction() && secondAction()))
-    && (!usesProject() || projectId());
+    && (!usesProject() || projectId())
+    && (!usesCraft() || (recipeId() && craftItemId()));
 
   const recoveryAmount = () => type() === 'short' ? `1d4+${props.character.tier}` : i18n().all;
 
@@ -171,6 +207,7 @@ export const DaggerheartRest = (props) => {
       interpolate(i18n().actions[action], { amount: recoveryAmount() })
     ]));
     if (type() === 'long') result.project = i18n().actions.project;
+    if ((recipes() || []).length > 0) result.craft = i18n().actions.craft;
 
     return result;
   });
@@ -188,10 +225,19 @@ export const DaggerheartRest = (props) => {
     }
   };
 
+  const loadRecipes = async () => {
+    const result = await fetchDaggerheartCraftsRequest(appState.accessToken, props.character.id);
+    setRecipes(result.tools || []);
+  };
+
   createEffect(() => {
     props.character.id;
-    setProjects(undefined);
+    batch(() => {
+      setProjects(undefined);
+      setRecipes(undefined);
+    });
     loadProjects();
+    loadRecipes();
   });
 
   const selectType = (nextType) => {
@@ -200,7 +246,17 @@ export const DaggerheartRest = (props) => {
       setFirstAction();
       setSecondAction();
       setProjectId();
+      setRecipeId();
+      setCraftItemId();
       setMakeRolls(false);
+    });
+  };
+
+  const selectRecipe = (nextRecipeId) => {
+    const recipe = (recipes() || []).find((item) => String(item.id) === String(nextRecipeId));
+    batch(() => {
+      setRecipeId(nextRecipeId);
+      setCraftItemId(recipe?.items.length === 1 ? String(recipe.items[0].id) : undefined);
     });
   };
 
@@ -223,8 +279,9 @@ export const DaggerheartRest = (props) => {
       gain_double_hope: 0,
       project: 0
     };
-    if (firstAction()) restOptions[firstAction()] += 1;
-    if (secondAction()) restOptions[secondAction()] += 1;
+    [firstAction(), secondAction()].forEach((action) => {
+      if (Object.hasOwn(restOptions, action)) restOptions[action] += 1;
+    });
 
     const result = await performRestRequest(appState.accessToken, props.character.provider, props.character.id, {
       value: type(),
@@ -238,15 +295,33 @@ export const DaggerheartRest = (props) => {
     });
 
     if (isSuccessResponse(result)) {
+      const craftResult = usesCraft()
+        ? await createDaggerheartCraftRequest(appState.accessToken, props.character.id, {
+          item_id: craftItemId(),
+          amount: craftAmount()
+        })
+        : undefined;
       await props.onReloadCharacter?.();
       if (usesProject()) await loadProjects();
+
+      const restSummary = summarizeRolls(result.rolls) || i18n().complete;
+      const craftSummary = usesCraft() && isSuccessResponse(craftResult)
+        ? interpolate(i18n().craftComplete, {
+          amount: craftAmount(),
+          item: localize(selectedCraftItem().name, locale())
+        })
+        : undefined;
+      const craftFailed = usesCraft() && !isSuccessResponse(craftResult);
+
       batch(() => {
         setFirstAction();
         setSecondAction();
         setProjectId();
+        setRecipeId();
+        setCraftItemId();
         setMakeRolls(false);
-        setError(false);
-        setFeedback(summarizeRolls(result.rolls) || i18n().complete);
+        setError(craftFailed);
+        setFeedback(craftFailed ? i18n().craftError : [restSummary, craftSummary].filter(Boolean).join(' · '));
       });
     } else {
       setError(true);
@@ -333,6 +408,20 @@ export const DaggerheartRest = (props) => {
                 onInput={setProjectRoll}
               />
             </Show>
+          </Show>
+          <Show when={usesCraft()}>
+            <div class="rest-craft-fields">
+              <Select label={i18n().craftRecipe} options={recipeOptions()} value={recipeId()} onChange={selectRecipe} />
+              <Show when={selectedRecipe()?.description}>
+                <p class="rest-craft-description">{selectedRecipe().description}</p>
+              </Show>
+              <Show when={recipeId()}>
+                <Select label={i18n().craftItem} options={craftItemOptions()} value={craftItemId()} onChange={setCraftItemId} />
+              </Show>
+              <Show when={selectedCraftItem()?.description}>
+                <p class="rest-craft-description">{selectedCraftItem().description}</p>
+              </Show>
+            </div>
           </Show>
         </Show>
         <Show when={feedback()}>

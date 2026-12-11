@@ -2516,6 +2516,14 @@
   @apply flex flex-col gap-4;
 }
 
+.rest-craft-fields {
+  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+}
+
+.rest-craft-description {
+  @apply whitespace-pre-wrap text-sm leading-6 text-muted;
+}
+
 .rest-project-list {
   @apply flex flex-col gap-3;
 }
