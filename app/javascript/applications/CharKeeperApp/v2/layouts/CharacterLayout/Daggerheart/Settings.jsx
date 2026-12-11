@@ -1,15 +1,18 @@
-import { batch, createMemo, createSignal, For, Show } from 'solid-js';
+import { batch, createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
 import { Close } from '../../../assets';
 import { Button, Select, TextArea } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import config from '../../../data/daggerheart.json';
+import { localize, performResponse, translate } from '../../../helpers';
+import { fetchHomebrewsRequest } from '../../CharactersLayout/api';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 
 const TRANSLATION = {
   en: {
     addScar: 'Add scar',
     cancel: 'Cancel',
+    community: 'Community',
     deleteScar: 'Delete scar',
     emptyScars: 'No scars.',
     naturalForm: 'Natural form',
@@ -22,6 +25,7 @@ const TRANSLATION = {
   ru: {
     addScar: 'Добавить шрам',
     cancel: 'Отмена',
+    community: 'Общество',
     deleteScar: 'Удалить шрам',
     emptyScars: 'Шрамов нет.',
     naturalForm: 'Естественная форма',
@@ -34,6 +38,7 @@ const TRANSLATION = {
   es: {
     addScar: 'Añadir cicatriz',
     cancel: 'Cancelar',
+    community: 'Comunidad',
     deleteScar: 'Eliminar cicatriz',
     emptyScars: 'No hay cicatrices.',
     naturalForm: 'Forma natural',
@@ -47,7 +52,9 @@ const TRANSLATION = {
 
 export const DaggerheartSettings = (props) => {
   const [addingScar, setAddingScar] = createSignal(false);
+  const [homebrews, setHomebrews] = createSignal();
   const [scarName, setScarName] = createSignal('');
+  const [savingCommunity, setSavingCommunity] = createSignal(false);
   const [savingScars, setSavingScars] = createSignal(false);
   const [savingTransformation, setSavingTransformation] = createSignal(false);
 
@@ -58,15 +65,64 @@ export const DaggerheartSettings = (props) => {
   const scars = () => props.character.scars || [];
   const transformations = () => props.character.transformations || {};
 
+  const currentLocale = createMemo(() => {
+    const providerLocale = appState.providerLocales.daggerheart;
+    return providerLocale?.includes(`${locale()}-`) ? providerLocale : locale();
+  });
+
+  const communityOptions = createMemo(() => {
+    const communities = {
+      ...config.communities,
+      ...(homebrews()?.daggerheart?.communities || {})
+    };
+    const options = translate(communities, currentLocale(), true);
+
+    if (props.character.community && !options[props.character.community]) {
+      return {
+        [props.character.community]: props.character.names?.community_name || props.character.community,
+        ...options
+      };
+    }
+
+    return options;
+  });
+
   const transformationOptions = createMemo(() => Object.fromEntries([
     ['none', i18n().naturalForm],
     ...Object.entries(transformations()).map(([slug, values]) => [slug, localize(values.name, locale())])
   ]));
 
+  onMount(() => {
+    fetchHomebrewsRequest(appState.accessToken).then((result) => setHomebrews(result));
+  });
+
   const closeScarForm = () => batch(() => {
     setAddingScar(false);
     setScarName('');
   });
+
+  const changeCommunity = async (community) => {
+    if (community === props.character.community || savingCommunity()) return;
+
+    setSavingCommunity(true);
+    const result = await updateCharacterAttributesRequest(
+      appState.accessToken,
+      'daggerheart',
+      props.character.id,
+      { community }
+    );
+
+    performResponse(
+      result,
+      function() { // eslint-disable-line solid/reactivity
+        props.onReplaceCharacter(result.character);
+        setSavingCommunity(false);
+      },
+      function() {
+        setSavingCommunity(false);
+      }
+    );
+  };
 
   const changeTransformation = async (value) => {
     const transformation = value === 'none' ? null : value;
@@ -128,6 +184,14 @@ export const DaggerheartSettings = (props) => {
 
   return (
     <div class="daggerheart-settings">
+      <Select
+        disabled={savingCommunity() || homebrews() === undefined}
+        label={i18n().community}
+        options={communityOptions()}
+        value={props.character.community}
+        onChange={changeCommunity}
+      />
+
       <Show when={Object.keys(transformations()).length > 0}>
         <Select
           disabled={savingTransformation()}

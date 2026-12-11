@@ -14,24 +14,21 @@ const TRANSLATION = {
     level: 'Level',
     characteristics: 'Traits',
     evasion: 'Evasion',
-    proficiency: 'Proficiency',
-    rollHint: 'Select to roll'
+    proficiency: 'Proficiency'
   },
   ru: {
     armorScore: 'Ячейки брони',
     level: 'Уровень',
     characteristics: 'Характеристики',
     evasion: 'Уклонение',
-    proficiency: 'Мастерство',
-    rollHint: 'Нажмите для броска'
+    proficiency: 'Мастерство'
   },
   es: {
     armorScore: 'Puntuación de armadura',
     level: 'Nivel',
     characteristics: 'Rasgos',
     evasion: 'Evasión',
-    proficiency: 'Competencia',
-    rollHint: 'Selecciona para tirar'
+    proficiency: 'Competencia'
   }
 }
 
@@ -71,7 +68,6 @@ export const DaggerheartGeneral = (props) => {
       <CharacterAttributes
         character={props.character}
         title={i18n().characteristics}
-        hint={i18n().rollHint}
         items={traitItems()}
         values={props.character.traits || {}}
         displayValues={traits()}

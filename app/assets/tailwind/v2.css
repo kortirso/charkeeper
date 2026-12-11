@@ -1861,7 +1861,7 @@
 }
 
 .markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
-  @apply mt-3 font-semibold text-foreground first:mt-0;
+  @apply mt-3 font-medium text-foreground first:mt-0;
 }
 
 .markdown-content a {
@@ -2027,7 +2027,7 @@
 }
 
 .equipment-category-label {
-  @apply absolute bottom-0.5 right-1 text-[9px] font-semibold leading-none;
+  @apply absolute bottom-0.5 right-1 text-[9px] font-medium leading-none;
 }
 
 .equipment-category.active {
@@ -2091,7 +2091,7 @@
 }
 
 .domain-card-summary strong {
-  @apply text-lg font-semibold text-foreground;
+  @apply text-lg font-medium text-foreground;
 }
 
 .domain-spellcast-stat button {
@@ -2120,7 +2120,7 @@
 }
 
 .domain-card-toolbar h2, .domain-card-section-heading h2 {
-  @apply text-lg font-semibold text-foreground;
+  @apply text-lg font-medium text-foreground;
 }
 
 .domain-card-section-heading span {
@@ -2169,7 +2169,7 @@
 }
 
 .domain-card-heading strong {
-  @apply text-base font-semibold text-foreground;
+  @apply text-lg font-medium text-foreground;
 }
 
 .domain-card-heading small {

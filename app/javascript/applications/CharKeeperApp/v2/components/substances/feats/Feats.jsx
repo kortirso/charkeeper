@@ -567,7 +567,7 @@ export const Feats = (props) => {
 
   return (
     <section class="feats">
-      <Show when={settings().view === 'grouped' && groups().length > 1}>
+      <Show when={groups().length > 1}>
         <div class="feats-toolbar">
           <Select
             aria-label={i18n().settings}
@@ -578,24 +578,26 @@ export const Feats = (props) => {
           <Checkbox label={i18n().passive} checked={settings().showPassive} onChange={(showPassive) => saveSettings({ showPassive })} />
           <Checkbox label={i18n().expandAll} checked={settings().expandAll} onChange={(expandAll) => saveSettings({ expandAll })} />
         </div>
-        <div class="feat-groups" role="tablist" aria-label={i18n().source}>
-          <For each={groups()}>{(group) =>
-            <button
-              type="button"
-              class="feat-group"
-              classList={{ active: group.id === activeGroupId() }}
-              role="tab"
-              aria-selected={group.id === activeGroupId()}
-              onClick={() => setActiveGroupId(group.id)}
-            >
-              {group.title}
-              <span>{visibleFeatsInGroup(group).length}</span>
-              <Show when={hiddenFeatsInGroup(group).length > 0}>
-                <small>+{hiddenFeatsInGroup(group).length} {i18n().hidden}</small>
-              </Show>
-            </button>
-          }</For>
-        </div>
+        <Show when={settings().view === 'grouped'}>
+          <div class="feat-groups" role="tablist" aria-label={i18n().source}>
+            <For each={groups()}>{(group) =>
+              <button
+                type="button"
+                class="feat-group"
+                classList={{ active: group.id === activeGroupId() }}
+                role="tab"
+                aria-selected={group.id === activeGroupId()}
+                onClick={() => setActiveGroupId(group.id)}
+              >
+                {group.title}
+                <span>{visibleFeatsInGroup(group).length}</span>
+                <Show when={hiddenFeatsInGroup(group).length > 0}>
+                  <small>+{hiddenFeatsInGroup(group).length} {i18n().hidden}</small>
+                </Show>
+              </button>
+            }</For>
+          </div>
+        </Show>
       </Show>
       <Show when={settings().view === 'all' || activeGroupId() === 'personal'}>
         <div class="feats-add-row">
