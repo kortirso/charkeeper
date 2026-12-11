@@ -13,12 +13,16 @@ import {
   removeEquipmentItemRequest, updateEquipmentItemRequest
 } from './api';
 import { Currency } from './Currency';
+import { ItemUpgrade } from './ItemUpgrade';
 
 const TRANSLATION = {
   en: {
     add: 'Add items',
     back: 'Back',
     catalogEmpty: 'No matching items.',
+    charges: 'Charges',
+    chargesHelp: 'Charges are available only when the total item quantity is 1.',
+    chargesMax: 'max',
     delete: 'Delete',
     empty: 'No items here yet.',
     error: 'Could not update equipment.',
@@ -34,12 +38,16 @@ const TRANSLATION = {
     price: 'Price',
     save: 'Save',
     search: 'Search by name',
+    upgrade: 'Upgrade',
     weight: 'Weight'
   },
   ru: {
     add: 'Добавить предметы',
     back: 'Назад',
     catalogEmpty: 'Подходящих предметов нет.',
+    charges: 'Заряды',
+    chargesHelp: 'Заряды доступны, только когда общее количество предмета равно 1.',
+    chargesMax: 'макс',
     delete: 'Удалить',
     empty: 'Здесь пока нет предметов.',
     error: 'Не удалось обновить экипировку.',
@@ -55,12 +63,16 @@ const TRANSLATION = {
     price: 'Цена',
     save: 'Сохранить',
     search: 'Поиск по названию',
+    upgrade: 'Улучшить',
     weight: 'Вес'
   },
   es: {
     add: 'Añadir objetos',
     back: 'Volver',
     catalogEmpty: 'No hay objetos coincidentes.',
+    charges: 'Cargas',
+    chargesHelp: 'Las cargas solo están disponibles cuando la cantidad total del objeto es 1.',
+    chargesMax: 'máx',
     delete: 'Eliminar',
     empty: 'Todavía no hay objetos aquí.',
     error: 'No se pudo actualizar el equipo.',
@@ -76,6 +88,7 @@ const TRANSLATION = {
     price: 'Precio',
     save: 'Guardar',
     search: 'Buscar por nombre',
+    upgrade: 'Mejorar',
     weight: 'Peso'
   }
 };
@@ -93,11 +106,14 @@ export const Equipment = (props) => {
   const [catalogOpen, setCatalogOpen] = createSignal(false);
   const [activeGroupId, setActiveGroupId] = createSignal();
   const [editingItem, setEditingItem] = createSignal();
+  const [upgradingItem, setUpgradingItem] = createSignal();
+  const [upgradingState, setUpgradingState] = createSignal();
 
   const [search, setSearch] = createSignal('');
-  const [editForm, setEditForm] = createStore({ states: {}, notes: '' });
+  const [editForm, setEditForm] = createStore({ states: {}, notes: '', charges: 0 });
   
   const { Sheet, openSheet, closeSheet } = createSheet();
+  const { Sheet: UpgradeSheet, openSheet: openUpgradeSheet, closeSheet: closeUpgradeSheet } = createSheet();
   const [appState] = useAppState();
   const [locale] = useAppLocale();
 
@@ -172,9 +188,28 @@ export const Equipment = (props) => {
 
   const startEditing = (item) => batch(() => {
     setEditingItem(item);
-    setEditForm({ states: { ...item.states }, notes: item.notes || '' });
+    setEditForm({ states: { ...item.states }, notes: item.notes || '', charges: item.charges ?? 0 });
     openSheet();
   });
+
+  const editingAmount = () => Object.values(editForm.states).reduce((sum, value) => sum + Number(value || 0), 0);
+  const chargesLabel = () => editingItem()?.charges_max === null || editingItem()?.charges_max === undefined
+    ? i18n().charges
+    : `${i18n().charges} (${i18n().chargesMax}: ${editingItem().charges_max})`;
+
+  const startUpgrade = (item, state) => batch(() => {
+    setUpgradingItem(item);
+    setUpgradingState(state);
+    openUpgradeSheet();
+  });
+
+  const completeUpgrade = async (itemKind) => {
+    closeUpgradeSheet();
+    setUpgradingItem();
+    setUpgradingState();
+    await reloadCharacterItems();
+    await props.onReloadCharacter?.(itemKind, true);
+  };
 
   const moveOne = async (item, fromState, toState) => {
     if (loading() || Number(item.states?.[fromState] || 0) < 1) return;
@@ -213,16 +248,23 @@ export const Equipment = (props) => {
   const saveItem = async () => {
     if (!editingItem() || loading()) return;
 
+    const item = editingItem();
+    const payload = { states: editForm.states, notes: editForm.notes };
+    if (!props.forCampaign) {
+      payload.charges = editingAmount() === 1 ? Math.max(0, Number.parseInt(editForm.charges, 10) || 0) : null;
+    }
+
     const result = await updateEquipmentItemRequest(
-      appState.accessToken, character().provider, kind(), character().id, editingItem().id,
-      { states: editForm.states, notes: editForm.notes }
+      appState.accessToken, character().provider, kind(), character().id, item.id,
+      payload
     );
     performResponse(
       result,
       function() { // eslint-disable-line solid/reactivity
         closeSheet();
         setEditingItem();
-        props.onReloadCharacter?.(editingItem().kind);
+        props.onReloadCharacter?.(item.kind);
+        reloadCharacterItems();
       }
     );
   };
@@ -320,6 +362,12 @@ export const Equipment = (props) => {
                                 {item.name}
                                 <Show when={item.states[state] > 1}><span> ×{item.states[state]}</span></Show>
                               </strong>
+                              <Show when={item.charges !== null && item.charges !== undefined}>
+                                <small>
+                                  {i18n().charges}: {item.charges}
+                                  <Show when={item.charges_max !== null && item.charges_max !== undefined}> / {item.charges_max}</Show>
+                                </small>
+                              </Show>
                               <Show when={item.notes}><small>{item.notes}</small></Show>
                             </div>
                             <div class="equipment-quick-actions">
@@ -337,6 +385,18 @@ export const Equipment = (props) => {
                                   </button>
                                 }
                               </For>
+                              <Show when={props.upgradable && !props.forCampaign}>
+                                <button
+                                  type="button"
+                                  class="equipment-quick-action"
+                                  disabled={loading()}
+                                  title={i18n().upgrade}
+                                  aria-label={`${i18n().upgrade}: ${item.name}`}
+                                  onClick={() => startUpgrade(item, state)}
+                                >
+                                  <Upgrade size={20} />
+                                </button>
+                              </Show>
                               <button
                                 type="button"
                                 class="equipment-quick-action"
@@ -371,6 +431,20 @@ export const Equipment = (props) => {
                     }
                   </For>
                 </div>
+                <Show when={!props.forCampaign}>
+                  <div>
+                    <Input
+                      type="number"
+                      min="0"
+                      max={editingItem()?.charges_max ?? undefined}
+                      disabled={editingAmount() !== 1}
+                      label={chargesLabel()}
+                      value={editForm.charges}
+                      onInput={(value) => setEditForm('charges', value)}
+                    />
+                    <p class="equipment-charges-help">{i18n().chargesHelp}</p>
+                  </div>
+                </Show>
                 <TextArea rows="3" label={i18n().notes} value={editForm.notes} onInput={(value) => setEditForm('notes', value)} />
                 <div class="form-actions form-actions-split">
                   <Button variant="danger" disabled={loading()} onClick={removeItem}>{i18n().delete}</Button>
@@ -379,6 +453,22 @@ export const Equipment = (props) => {
               </div>
             </Show>
           </Sheet>
+          <UpgradeSheet
+            title={`${i18n().upgrade}: ${upgradingItem()?.name || ''}`}
+            closeLabel={i18n().back}
+          >
+            <Show when={upgradingItem()}>
+              <ItemUpgrade
+                character={character()}
+                equipment={equipment()}
+                extraComponent={props.upgradeComponent}
+                item={upgradingItem()}
+                mapping={props.mapping}
+                state={upgradingState()}
+                onComplete={() => completeUpgrade(upgradingItem().kind)}
+              />
+            </Show>
+          </UpgradeSheet>
         </Show>
       </Show>
       {props.bottom}

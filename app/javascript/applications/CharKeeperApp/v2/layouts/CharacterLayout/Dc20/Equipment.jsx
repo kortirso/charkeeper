@@ -37,5 +37,5 @@ export const Dc20Equipment = (props) => {
     { id: 'focuses', icon: 'magic', title: i18n().focus, callback: (item) => item.kind?.includes('focus') }
   ]);
 
-  return <Equipment {...props} withPrice withWeight itemFilters={filters()} />;
+  return <Equipment {...props} withPrice withWeight upgradable itemFilters={filters()} />;
 };

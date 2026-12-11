@@ -1428,6 +1428,10 @@
   @apply hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
+.combat-modifier {
+  @apply rounded-md bg-accent-soft px-2 py-1 text-xs text-accent;
+}
+
 .combat-description {
   @apply text-xs leading-5 text-muted;
 }
@@ -1945,8 +1949,32 @@
   @apply flex flex-col gap-4 p-4;
 }
 
+.item-upgrade-form {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.item-upgrade-warning {
+  @apply rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning;
+}
+
+.daggerheart-item-upgrades {
+  @apply flex flex-col gap-4 border-t border-border pt-4;
+}
+
+.daggerheart-item-upgrade-field {
+  @apply flex flex-col gap-2;
+}
+
+.daggerheart-item-upgrade-field > p {
+  @apply text-xs leading-5 text-muted;
+}
+
 .equipment-state-grid {
   @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
+}
+
+.equipment-charges-help {
+  @apply mt-1 text-xs text-muted;
 }
 
 .equipment-custom-form {

@@ -95,7 +95,7 @@ export const Nimble = (props) => {
     { id: 'general', label: i18n().general, component: NimbleGeneral },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: NimbleResources, config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
-    { id: 'equipment', label: i18n().equipment, component: NimbleEquipment },
+    { id: 'equipment', label: i18n().equipment, component: NimbleEquipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'dex', 'int', 'wil', 'level', 'no_armor']

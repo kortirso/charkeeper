@@ -15,7 +15,7 @@ const SIZE_CLASSES = {
 
 export const Button = (props) => {
   const [local, rest] = splitProps(props, [
-    'children', 'class', 'classList', 'disabled', 'size', 'variant'
+    'children', 'class', 'classList', 'disabled', 'size', 'type', 'variant'
   ]);
 
   const safeChildren = children(() => local.children);
@@ -28,7 +28,7 @@ export const Button = (props) => {
   ].filter(Boolean).join(' ');
 
   return (
-    <button {...rest} class={className()} classList={local.classList} disabled={local.disabled} type="button">
+    <button {...rest} class={className()} classList={local.classList} disabled={local.disabled} type={local.type || 'button'}>
       <span>{safeChildren()}</span>
     </button>
   );

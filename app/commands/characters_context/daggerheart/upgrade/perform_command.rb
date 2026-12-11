@@ -17,13 +17,14 @@ module CharactersContext
           params do
             required(:character).filled(type?: ::Daggerheart::Character)
             required(:character_item).filled(type?: ::Character::Item)
+            optional(:character_bonus).filled(type?: ::Character::Bonus)
             required(:name).filled(:string, max_size?: 50)
             required(:state).filled(:string)
-            required(:upgrades).hash
+            optional(:upgrades).hash
           end
 
-          rule(:upgrades) do
-            key.failure(:empty) if value.blank?
+          rule do
+            base.failure(:empty) if values[:character_bonus].nil? && values[:upgrades].blank?
           end
 
           rule(:character_item, :upgrades) do
@@ -44,6 +45,7 @@ module CharactersContext
         private
 
         def do_prepare(input) # rubocop: disable Metrics/AbcSize
+          input[:upgrades] ||= {}
           input[:attributes] =
             input[:character_item].item.attributes.except('id', 'name', 'slug', 'created_at', 'updated_at').merge(
               user_id: input[:character].user,
@@ -51,6 +53,7 @@ module CharactersContext
               name: { en: input[:name], ru: input[:name] }
             )
 
+          apply_character_bonus(input)
           input[:upgrades].each do |key, value|
             case key
             when :gem then update_by_gem(input, value)
@@ -68,10 +71,21 @@ module CharactersContext
             add_character_item.call(character: input[:character], item: item, state: input[:state])
             update_old_item(input)
             remove_upgrades(input)
+            deactivate_character_bonus(input)
             item
           end
 
           { result: result }
+        end
+
+        def apply_character_bonus(input)
+          return unless input[:character_bonus]
+
+          input[:attributes].deep_merge!('modifiers' => input[:character_bonus].value)
+        end
+
+        def deactivate_character_bonus(input)
+          input[:character_bonus]&.update!(enabled: false)
         end
 
         def update_by_gem(input, value)

@@ -103,9 +103,9 @@ export const Daggerheart = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: DaggerheartGeneral },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: DaggerheartResources } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { mapping: MAPPING, summary: DaggerheartResources } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
-    { id: 'equipment', label: i18n().equipment, component: DaggerheartEquipment },
+    { id: 'equipment', label: i18n().equipment, component: DaggerheartEquipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'agi', 'fin', 'ins', 'pre', 'know', 'level', 'no_armor', 'no_weapon', 'proficiency', 'tier', 'stress_marked', 'health_marked', 'spellcast']

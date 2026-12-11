@@ -29,3 +29,8 @@ export const removeEquipmentItemRequest = async (accessToken, provider, kind, ow
   url: equipmentUrl(provider, kind, ownerId, itemId),
   options: options('DELETE', accessToken)
 });
+
+export const createItemUpgradeRequest = async (accessToken, provider, characterId, itemId, payload) => apiRequest({
+  url: `/frontend/${provider}/characters/${characterId}/items/${itemId}/upgrade.json`,
+  options: options('POST', accessToken, { upgrade: payload })
+});

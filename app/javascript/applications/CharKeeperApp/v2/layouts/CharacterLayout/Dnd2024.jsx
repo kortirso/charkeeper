@@ -140,7 +140,7 @@ export const Dnd2024 = (props) => {
     { id: 'general', label: i18n().general, component: Dnd2024General },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: DndResources, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
-    { id: 'equipment', label: i18n().equipment, component: Dnd2024Equipment },
+    { id: 'equipment', label: i18n().equipment, component: Dnd2024Equipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'dex', 'con', 'int', 'wis', 'cha', 'proficiency_bonus', 'level', 'no_body_armor', 'no_armor', 'paladin_level']

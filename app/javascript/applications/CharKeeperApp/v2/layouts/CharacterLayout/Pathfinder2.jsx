@@ -131,7 +131,7 @@ export const Pathfinder2 = (props) => {
     { id: 'general', label: i18n().general, component: Pathfinder2General },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: Pathfinder2Resources, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
-    { id: 'equipment', label: i18n().equipment, component: Pathfinder2Equipment },
+    { id: 'equipment', label: i18n().equipment, component: Pathfinder2Equipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'dex', 'con', 'int', 'wis', 'cha', 'level', 'no_body_armor', 'no_armor']

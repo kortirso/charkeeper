@@ -3,6 +3,7 @@ import { createMemo, createSignal } from 'solid-js';
 import { Equipment } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
+import { DaggerheartItemUpgradeFields } from './ItemUpgradeFields';
 import { DaggerheartLootTable } from './LootTable';
 
 const TRANSLATION = {
@@ -71,8 +72,8 @@ export const DaggerheartEquipment = (props) => {
     { id: 'upgrades', icon: 'upgrade', title: i18n().upgrades, callback: (item) => item.kind === 'upgrade' }
   ]);
 
-  const reloadCharacter = (kind) => {
-    if (KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
+  const reloadCharacter = (kind, force = false) => {
+    if (force || KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
   return (
@@ -82,6 +83,8 @@ export const DaggerheartEquipment = (props) => {
       middle={<DaggerheartLootTable character={props.character} onItemAdded={() => setReloadToken((value) => value + 1)} />}
       itemFilters={filters()}
       reloadToken={reloadToken()}
+      upgradable
+      upgradeComponent={DaggerheartItemUpgradeFields}
       onReloadCharacter={reloadCharacter}
     />
   );

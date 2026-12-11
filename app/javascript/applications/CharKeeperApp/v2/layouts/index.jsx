@@ -29,6 +29,7 @@ export * from './CharacterLayout/Daggerheart';
 export * from './CharacterLayout/Daggerheart/General';
 export * from './CharacterLayout/Daggerheart/Beastform';
 export * from './CharacterLayout/Daggerheart/Mechanics';
+export * from './CharacterLayout/Daggerheart/ItemUpgradeFields';
 export * from './CharacterLayout/Daggerheart/Experience';
 export * from './CharacterLayout/Daggerheart/Combat';
 export * from './CharacterLayout/Daggerheart/Equipment';

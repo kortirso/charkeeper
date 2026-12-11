@@ -6,14 +6,16 @@ describe CharactersContext::Daggerheart::Upgrade::PerformCommand do
     instance.call({
       character: Daggerheart::Character.find(character.id),
       character_item: character_item,
+      character_bonus: character_bonus,
       name: 'Name',
       state: state,
       upgrades: upgrades
-    })
+    }.compact)
   }
 
   let(:instance) { described_class.new }
   let!(:character) { create :character, :daggerheart }
+  let(:character_bonus) { nil }
   let!(:weapon) { create :item, :daggerheart, kind: 'primary weapon', info: { trait: 'str' } }
   let!(:armor) { create :item, :daggerheart, kind: 'armor' }
   let!(:charm) { create :item, :daggerheart, kind: 'upgrade', info: { type: 'charm', feature: { en: '1', ru: '2' } } }
@@ -31,6 +33,23 @@ describe CharactersContext::Daggerheart::Upgrade::PerformCommand do
       it 'does not create item', :aggregate_failures do
         expect { command_call }.not_to change(Item, :count)
         expect(command_call[:errors_list]).not_to be_nil
+      end
+    end
+
+    context 'with a character bonus' do
+      let(:upgrades) { {} }
+      let(:character_bonus) {
+        create :character_bonus, bonusable: character, value: { attack: { type: 'add', value: 2 } }, enabled: true
+      }
+
+      it 'creates a homebrew item, applies modifiers, and deactivates the bonus', :aggregate_failures do
+        expect { command_call }.to(
+          change(Item, :count).by(1)
+            .and(change(Character::Item, :count).by(1))
+        )
+        expect(command_call[:errors_list]).to be_nil
+        expect(Item.last.modifiers).to eq({ 'attack' => { 'type' => 'add', 'value' => 2 } })
+        expect(character_bonus.reload.enabled).to be false
       end
     end
 

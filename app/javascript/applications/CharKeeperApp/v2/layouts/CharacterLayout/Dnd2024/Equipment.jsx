@@ -53,5 +53,5 @@ export const Dnd2024Equipment = (props) => {
     { id: 'music', icon: 'item', title: i18n().music, callback: (item) => item.kind === 'music' }
   ]);
 
-  return <Equipment {...props} currency="dnd" withPrice withWeight itemFilters={filters()} />;
+  return <Equipment {...props} currency="dnd" withPrice withWeight upgradable itemFilters={filters()} />;
 };

@@ -110,7 +110,7 @@ export const Cosmere = (props) => {
     { id: 'general', label: i18n().general, component: CosmereGeneral },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: CosmereResources, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
-    { id: 'equipment', label: i18n().equipment, component: CosmereEquipment },
+    { id: 'equipment', label: i18n().equipment, component: CosmereEquipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'spd', 'int', 'wil', 'awa', 'pre', 'level', 'tier']

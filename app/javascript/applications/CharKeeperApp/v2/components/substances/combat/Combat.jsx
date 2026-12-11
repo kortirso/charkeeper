@@ -103,6 +103,7 @@ export const Combat = (props) => {
   const [appState] = useAppState();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+  const mapping = createMemo(() => props.mapping ? localize(props.mapping, locale()) : {});
 
   const attacks = createMemo(() => props.character.attacks || []);
   const primaryAttacks = createMemo(() => attacks().filter((attack) => attack.ready_to_use !== false));
@@ -294,7 +295,7 @@ export const Combat = (props) => {
                     <span><small>{i18n().attacks}</small><strong>{attack.attacks}</strong></span>
                   </Show>
                 </div>
-                <Show when={Object.keys(attack.tags || {}).length > 0}>
+                <Show when={Object.keys(attack.tags || {}).length > 0 || Object.keys(attack.modifiers || {}).length > 0}>
                   <div class="combat-tags">
                     <For each={Object.entries(attack.tags)}>
                       {([tag, title]) =>
@@ -305,6 +306,11 @@ export const Combat = (props) => {
                         >
                           {title}
                         </button>
+                      }
+                    </For>
+                    <For each={Object.entries(attack.modifiers || {})}>
+                      {([slug, value]) =>
+                        <span class="combat-modifier">{mapping()[slug] || slug} {signed(value)}</span>
                       }
                     </For>
                     <Show when={tagInfo()?.attack === attack}>

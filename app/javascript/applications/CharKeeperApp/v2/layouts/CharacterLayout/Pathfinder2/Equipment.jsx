@@ -70,9 +70,9 @@ export const Pathfinder2Equipment = (props) => {
     { id: 'consumables', icon: 'consumable', title: i18n().consumables, callback: (item) => item.kind === 'consumables' }
   ]);
 
-  const reloadCharacter = (kind) => {
-    if (KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
+  const reloadCharacter = (kind, force = false) => {
+    if (force || KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
-  return <Equipment {...props} currency="dnd" withPrice withWeight itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
+  return <Equipment {...props} currency="dnd" withPrice withWeight upgradable itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
 };
