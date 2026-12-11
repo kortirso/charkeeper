@@ -246,6 +246,58 @@
   @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
+.daggerheart-form-section {
+  @apply flex flex-col gap-3 border-t border-border pt-4;
+}
+
+.daggerheart-form-section .character-stat-heading h2 {
+  @apply text-xs uppercase tracking-widest;
+}
+
+.daggerheart-form-hint, .daggerheart-form-summary {
+  @apply text-xs leading-5 text-muted;
+}
+
+.daggerheart-form-summary strong {
+  @apply font-medium text-foreground;
+}
+
+.daggerheart-form-description {
+  @apply text-xs leading-5 text-muted;
+}
+
+.daggerheart-hybrid-settings {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+}
+
+.daggerheart-hybrid-settings h3 {
+  @apply text-sm font-medium;
+}
+
+.daggerheart-hybrid-grid {
+  @apply grid gap-3 sm:grid-cols-2;
+}
+
+.daggerheart-hybrid-beast {
+  @apply flex flex-col gap-2 rounded-xl bg-surface p-3;
+}
+
+.daggerheart-hybrid-beast > strong {
+  @apply text-sm font-medium;
+}
+
+.daggerheart-active-forms {
+  @apply flex flex-col gap-2;
+}
+
+.daggerheart-active-forms article {
+  @apply flex flex-col gap-1 rounded-xl bg-canvas p-3;
+}
+
+.daggerheart-active-forms article > strong {
+  @apply text-sm font-medium;
+}
+
 .character-settings-actions {
   @apply mt-2 grid grid-cols-2 gap-3;
 }

@@ -1,10 +1,12 @@
-import { createMemo } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 
 import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, Conditions } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/daggerheart.json';
+import { DaggerheartBeastform } from './Beastform';
 import { DaggerheartExperience } from './Experience';
+import { DaggerheartMechanics } from './Mechanics';
 
 const TRANSLATION = {
   en: {
@@ -86,6 +88,12 @@ export const DaggerheartGeneral = (props) => {
       />
       <Conditions character={props.character} onReloadCharacter={props.onReloadCharacter} />
       <DaggerheartExperience character={props.character} onReplaceCharacter={props.onReplaceCharacter} />
+      <Show when={props.character.can_have_beastform}>
+        <DaggerheartBeastform character={props.character} onReloadCharacter={props.onReloadCharacter} />
+      </Show>
+      <Show when={Object.keys(props.character.mechanic_items || {}).length > 0}>
+        <DaggerheartMechanics character={props.character} onReloadCharacter={props.onReloadCharacter} />
+      </Show>
     </CharacterIdentity>
   );
 }
