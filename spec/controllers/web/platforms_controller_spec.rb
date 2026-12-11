@@ -9,6 +9,14 @@ describe Web::PlatformsController do
     end
   end
 
+  describe 'GET#daggerheart' do
+    it 'returns data' do
+      get :daggerheart
+
+      expect(response).to have_http_status :ok
+    end
+  end
+
   describe 'GET#cosmere' do
     it 'returns data' do
       get :cosmere

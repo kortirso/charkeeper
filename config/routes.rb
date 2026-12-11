@@ -445,6 +445,7 @@ Rails.application.routes.draw do
 
       namespace :platforms do
         get 'pathfinder2'
+        get 'daggerheart'
         get 'cosmere'
         get 'nimble'
         get 'dc20'

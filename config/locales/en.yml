@@ -1,5 +1,16 @@
 en:
   platforms:
+    daggerheart:
+      layout_title: "Charkeeper | Daggerheart"
+      description: Create and manage Daggerheart characters in Charkeeper
+      title: A complete interactive character sheet for Daggerheart
+      v2_note: Daggerheart is fully supported in the new Charkeeper v2 interface.
+      description_1: Track traits, Experiences, Hope, Stress, Hit Points, Armor, and conditions from one screen.
+      description_2: Use attacks and character features, spend their resources, and make Hope and Fear rolls directly from the character sheet.
+      description_3: Manage domain cards in your loadout and vault, review their descriptions, and track Recall costs and the spellcasting trait.
+      description_4: Organize equipment, track item charges, apply bonuses, and create upgraded versions of weapons, armor, and other items.
+      description_5: Take rests with automatic feature refreshes, choose downtime moves, work on projects, and craft items from known recipes.
+      description_6: Level up with tier advancements, improve traits and Experiences, gain domain cards, and develop a subclass or multiclass.
     fate:
       layout_title: "Charkeeper | Fate"
       description: Create and manage Fate characters in Charkeeper
@@ -427,7 +438,7 @@ en:
         switch_ru: Switch to RU
         switch_eu: Switch to EU
         ttrpgs: Support for various tabletop rpgs
-        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: D&D 2014 and 2024, %{pathfinder}, Daggerheart, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} and Fallout 2d20. You can save your character data without limitations."
+        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: D&D 2014 and 2024, %{pathfinder}, %{daggerheart}, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} and Fallout 2d20. You can save your character data without limitations."
         ttrpgs_desc2: 'Data for Pathfinder 2 is provided by <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: This is unofficial fan content, created and shared for non-commercial use.
         ttrpgs_desc4: "Cosmere RPG note: It has not been reviewed by Dragonsteel Entertainment, LLC or Brotherwise Games, LLC."

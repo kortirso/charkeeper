@@ -8,6 +8,8 @@ module Web
 
     def pathfinder2; end
 
+    def daggerheart; end
+
     def cosmere; end
 
     def nimble; end

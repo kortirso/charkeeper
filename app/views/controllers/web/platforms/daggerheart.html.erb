@@ -1,0 +1,46 @@
+<% content_for :title, t('platforms.daggerheart.layout_title') %>
+<% content_for :description, t('platforms.daggerheart.description') %>
+<% content_for :head, javascript_include_tag('application') %>
+<section id="head" class="w-full px-8">
+  <div class="max-w-7xl mx-auto pt-8 lg:pt-12 flex flex-col items-center">
+    <h1 class="mb-4 text-center font-medium! text-[40px]">Daggerheart Character Builder</h1>
+    <p class="mb-8 text-center text-lg"><%= t('platforms.daggerheart.title') %></p>
+    <%= render 'controllers/web/shared/dashboard_links' %>
+  </div>
+  <p class="max-w-7xl mx-auto mb-4 text-center"><%= t('platforms.daggerheart.v2_note') %></p>
+  <%
+    items = [
+      {
+        image: image_url('platforms/daggerheart/1.webp'),
+        text: t('platforms.daggerheart.description_1'),
+        alt: 'Daggerheart character traits, resources, experiences, and conditions'
+      },
+      {
+        image: image_url('platforms/daggerheart/2.webp'),
+        text: t('platforms.daggerheart.description_2'),
+        alt: 'Daggerheart combat, attacks, and character features'
+      },
+      {
+        image: image_url('platforms/daggerheart/3.webp'),
+        text: t('platforms.daggerheart.description_3'),
+        alt: 'Daggerheart domain cards and spellcasting trait'
+      },
+      {
+        image: image_url('platforms/daggerheart/4.webp'),
+        text: t('platforms.daggerheart.description_4'),
+        alt: 'Daggerheart equipment, charges, and item upgrades'
+      },
+      {
+        image: image_url('platforms/daggerheart/5.webp'),
+        text: t('platforms.daggerheart.description_5'),
+        alt: 'Daggerheart rest, downtime projects, and crafting'
+      },
+      {
+        image: image_url('platforms/daggerheart/6.webp'),
+        text: t('platforms.daggerheart.description_6'),
+        alt: 'Daggerheart character leveling and advancements'
+      }
+    ]
+  %>
+  <%= render partial: 'slider', locals: { items: items } %>
+</section>
