@@ -4,7 +4,13 @@ import { ChevronDown } from '../../assets';
 import { Label } from '../../components';
 
 const normalizeOptions = (options) => {
-  return Object.entries(options || {}).map(([value, label]) => ({ label, value }));
+  return Object.entries(options || {}).map(([value, option]) => {
+    if (option && typeof option === 'object' && ('label' in option || 'description' in option)) {
+      return { ...option, label: option.label || value, value };
+    }
+
+    return { label: option, value };
+  });
 };
 
 export const Select = (props) => {
@@ -265,7 +271,15 @@ export const Select = (props) => {
                           aria-hidden="true"
                         />
                       </Show>
-                      <span>{option.label}</span>
+                      <span class="select-option-copy">
+                        <span>{option.label}</span>
+                        <Show when={option.description}>
+                          <span
+                            class="select-option-description"
+                            innerHTML={option.description} // eslint-disable-line solid/no-innerhtml
+                          />
+                        </Show>
+                      </span>
                     </span>
                     <Show when={!local.multiple && isSelected(option)}>
                       <span class="select-option-check" aria-hidden="true">✓</span>

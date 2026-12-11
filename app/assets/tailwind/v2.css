@@ -479,6 +479,54 @@
   @apply text-danger hover:bg-danger/10;
 }
 
+.conditions {
+  @apply flex flex-col gap-3;
+}
+
+.conditions-form {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+}
+
+.conditions-list {
+  @apply flex flex-col gap-2;
+}
+
+.condition-item {
+  @apply flex min-h-14 flex-col gap-2 rounded-xl bg-canvas p-3;
+}
+
+.condition-heading {
+  @apply flex w-full items-center justify-between gap-3;
+}
+
+.condition-heading > strong {
+  @apply min-w-0 break-words text-sm font-medium;
+}
+
+.condition-controls, .condition-value {
+  @apply flex shrink-0 items-center gap-1;
+}
+
+.condition-value button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.condition-value span {
+  @apply min-w-7 text-center text-base font-medium text-accent;
+}
+
+.condition-delete {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg text-danger;
+  @apply hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.condition-description {
+  @apply w-full text-xs leading-5 text-muted;
+}
+
 .character-skills-section {
   @apply min-w-0;
 }
@@ -1994,7 +2042,19 @@
 }
 
 .select-option-content {
-  @apply flex min-w-0 items-center gap-2.5;
+  @apply flex min-w-0 items-start gap-2.5;
+}
+
+.select-option-copy {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.select-option-description {
+  @apply line-clamp-3 text-xs leading-5 text-muted;
+}
+
+.select-option-description p {
+  @apply inline;
 }
 
 .select-option-checkbox {

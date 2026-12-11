@@ -125,7 +125,6 @@ export const DaggerheartExperience = (props) => {
           <Button size="small" variant="secondary" onClick={openNew}>{i18n().add}</Button>
         </Show>
       </div>
-
       <Show when={editingId()}>
         <form class="daggerheart-experience-form" onSubmit={save}>
           <Input
@@ -144,7 +143,6 @@ export const DaggerheartExperience = (props) => {
           </div>
         </form>
       </Show>
-
       <Show when={experience().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
         <div class="daggerheart-experience-list">
           <For each={experience()}>

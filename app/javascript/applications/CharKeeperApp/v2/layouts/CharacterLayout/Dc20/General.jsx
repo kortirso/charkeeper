@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, Dc20Skills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, Conditions, Dc20Skills } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -197,6 +197,7 @@ export const Dc20General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <Conditions character={props.character} onReloadCharacter={props.onReloadCharacter} />
       <Dc20Skills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );

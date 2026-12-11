@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills, Conditions } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/dnd5.json';
@@ -118,6 +118,7 @@ export const Dnd5General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <Conditions character={props.character} onReloadCharacter={props.onReloadCharacter} />
       <CharacterSkills character={props.character} config={abilitiesConfig} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );

@@ -1,6 +1,6 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterKeyStats } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, Conditions } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/daggerheart.json';
@@ -84,6 +84,7 @@ export const DaggerheartGeneral = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <Conditions character={props.character} onReloadCharacter={props.onReloadCharacter} />
       <DaggerheartExperience character={props.character} onReplaceCharacter={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
