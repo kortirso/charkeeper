@@ -428,6 +428,57 @@
   @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
+.daggerheart-experience {
+  @apply flex flex-col gap-3;
+}
+
+.daggerheart-experience-form {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+}
+
+.daggerheart-experience-list {
+  @apply flex flex-col gap-2;
+}
+
+.daggerheart-experience-item {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl bg-canvas p-3;
+}
+
+.daggerheart-experience-item > strong {
+  @apply min-w-0 break-words text-sm font-medium;
+}
+
+.daggerheart-experience-bonus {
+  @apply flex items-center gap-1;
+}
+
+.daggerheart-experience-bonus button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.daggerheart-experience-bonus span {
+  @apply min-w-9 text-center text-base font-medium text-accent;
+}
+
+.daggerheart-experience-controls {
+  @apply flex items-center gap-2;
+}
+
+.daggerheart-experience-actions {
+  @apply flex gap-1;
+}
+
+.daggerheart-experience-actions button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted;
+  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
+.daggerheart-experience-actions button.daggerheart-experience-delete {
+  @apply text-danger hover:bg-danger/10;
+}
+
 .character-skills-section {
   @apply min-w-0;
 }

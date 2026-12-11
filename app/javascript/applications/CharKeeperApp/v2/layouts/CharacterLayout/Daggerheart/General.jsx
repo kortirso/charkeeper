@@ -4,6 +4,7 @@ import { CharacterAttributes, CharacterIdentity, CharacterKeyStats } from '../..
 import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/daggerheart.json';
+import { DaggerheartExperience } from './Experience';
 
 const TRANSLATION = {
   en: {
@@ -83,6 +84,7 @@ export const DaggerheartGeneral = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
+      <DaggerheartExperience character={props.character} onReplaceCharacter={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
 }
