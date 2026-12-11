@@ -36,6 +36,7 @@ export * from './CharacterLayout/Daggerheart/DomainCards';
 export * from './CharacterLayout/Daggerheart/Equipment';
 export * from './CharacterLayout/Daggerheart/Resources';
 export * from './CharacterLayout/Daggerheart/Settings';
+export * from './CharacterLayout/Daggerheart/Leveling';
 
 export * from './CharacterLayout/Dnd5';
 export * from './CharacterLayout/Dnd5/General';

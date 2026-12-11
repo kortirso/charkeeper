@@ -5,6 +5,7 @@ import { Character, DaggerheartDomainCards, DaggerheartGeneral, DaggerheartEquip
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 import { DaggerheartSettings } from './Daggerheart/Settings';
+import { DaggerheartLeveling } from './Daggerheart/Leveling';
 
 const TRANSLATION = {
   en: {
@@ -122,6 +123,7 @@ export const Daggerheart = (props) => {
       character={props.character}
       tabs={tabs()}
       settingsComponent={DaggerheartSettings}
+      levelingComponent={DaggerheartLeveling}
       onCharacterUpdated={props.onCharacterUpdated}
     />
   );

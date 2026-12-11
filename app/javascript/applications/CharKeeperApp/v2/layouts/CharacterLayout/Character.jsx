@@ -12,6 +12,8 @@ const TRANSLATION = {
     settings: 'Character settings',
     close: 'Close roll panel',
     closeSettings: 'Close character settings',
+    closeLeveling: 'Close level up',
+    leveling: 'Level up',
     loading: 'Loading character…',
     loadError: 'Could not load character data.'
   },
@@ -20,6 +22,8 @@ const TRANSLATION = {
     settings: 'Настройки персонажа',
     close: 'Закрыть панель броска',
     closeSettings: 'Закрыть настройки персонажа',
+    closeLeveling: 'Закрыть повышение уровня',
+    leveling: 'Повышение уровня',
     loading: 'Загружаем персонажа…',
     loadError: 'Не удалось загрузить данные персонажа.'
   },
@@ -28,6 +32,8 @@ const TRANSLATION = {
     settings: 'Configuración del personaje',
     close: 'Cerrar panel de tirada',
     closeSettings: 'Cerrar configuración del personaje',
+    closeLeveling: 'Cerrar subida de nivel',
+    leveling: 'Subir de nivel',
     loading: 'Cargando personaje…',
     loadError: 'No se pudieron cargar los datos del personaje.'
   }
@@ -49,6 +55,7 @@ export const Character = (props) => {
   const [appState] = useAppState();
   const { openRoll, Roll } = createRoll();
   const { isOpen: settingsOpen, openSheet: openSettings, closeSheet: closeSettings, Sheet: SettingsSheet } = createSheet();
+  const { isOpen: levelingOpen, openSheet: openLeveling, closeSheet: closeLeveling, Sheet: LevelingSheet } = createSheet();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
@@ -87,6 +94,7 @@ export const Character = (props) => {
         avatar={character()?.avatar || avatar}
         onOpenRoll={openRoll}
         onOpenSettings={openSettings}
+        onOpenLeveling={props.levelingComponent ? openLeveling : undefined}
         onReloadCharacter={reloadCharacter}
         onReplaceCharacter={setCharacter}
       />
@@ -150,6 +158,17 @@ export const Character = (props) => {
           </CharacterSettings>
         </Show>
       </SettingsSheet>
+      <LevelingSheet title={i18n().leveling} closeLabel={i18n().closeLeveling} class="leveling-sheet">
+        <Show when={levelingOpen() && character() && props.levelingComponent}>
+          <Dynamic
+            component={props.levelingComponent}
+            character={character()}
+            onClose={closeLeveling}
+            onReloadCharacter={reloadCharacter}
+            onReplaceCharacter={setCharacter}
+          />
+        </Show>
+      </LevelingSheet>
       <Roll character={character()} closeLabel={i18n().close} />
     </>
   );

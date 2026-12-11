@@ -194,6 +194,79 @@
   @apply hover:bg-canvas hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
+.character-settings-trigger-adjacent {
+  @apply ml-0;
+}
+
+.leveling-sheet {
+  @apply sm:max-w-xl;
+}
+
+.leveling-form {
+  @apply flex flex-col gap-5 p-4;
+}
+
+.leveling-summary {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.leveling-summary > div {
+  @apply flex min-h-20 flex-col rounded-xl bg-canvas p-3;
+}
+
+.leveling-summary span,
+.leveling-summary small {
+  @apply text-xs text-muted;
+}
+
+.leveling-summary strong {
+  @apply text-2xl;
+}
+
+.leveling-options {
+  @apply flex flex-col divide-y divide-border rounded-xl border border-border;
+}
+
+.leveling-option {
+  @apply flex items-center justify-between gap-4 p-3;
+}
+
+.leveling-option-copy {
+  @apply flex min-w-0 flex-1 items-center gap-2;
+}
+
+.leveling-option-copy p {
+  @apply text-sm leading-5;
+}
+
+.leveling-option-copy span {
+  @apply rounded-md bg-accent/10 px-1.5 py-0.5 text-xs font-medium text-accent;
+}
+
+.leveling-slots {
+  @apply flex shrink-0 flex-wrap justify-end gap-1;
+}
+
+.leveling-slots .checkbox-content {
+  @apply hidden;
+}
+
+.leveling-dependent-fields {
+  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+}
+
+.leveling-hint {
+  @apply text-xs leading-5 text-muted;
+}
+
+.leveling-warning {
+  @apply rounded-lg bg-warning/10 p-3 text-sm text-warning;
+}
+
+.leveling-actions {
+  @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
+}
+
 .character-settings-form {
   @apply flex flex-col gap-4 p-4;
 }
