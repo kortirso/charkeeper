@@ -605,7 +605,7 @@ export const Feats = (props) => {
         </div>
       </Show>
       <Show when={formOpen()}>
-        <div class="feat-form">
+        <div class="form-panel">
           <Input label={i18n().title} value={form.title} onInput={(title) => setForm('title', title)} />
           <TextArea
             label={i18n().description}
@@ -614,7 +614,7 @@ export const Feats = (props) => {
             value={form.description}
             onInput={(description) => setForm('description', description)}
           />
-          <div class="feat-form-actions">
+          <div class="form-actions">
             <Button variant="ghost" disabled={saving()} onClick={closeForm}>{i18n().cancel}</Button>
             <Button disabled={saving() || !form.title.trim() || !form.description.trim()} onClick={saveFeat}>{i18n().save}</Button>
           </div>

@@ -148,7 +148,7 @@ export const Conditions = (props) => {
       </div>
 
       <Show when={editing()}>
-        <div class="conditions-form">
+        <div class="inset-panel">
           <Select
             options={availableConditions()}
             value={selectedSlug()}
@@ -184,6 +184,7 @@ export const Conditions = (props) => {
                         <div class="condition-value">
                           <button
                             type="button"
+                            class="stepper-button"
                             aria-label={`${i18n().decrease}: ${conditionName(slug)}`}
                             disabled={value <= 1 || saving()}
                             onClick={() => changeCondition(slug, -1)}
@@ -191,6 +192,7 @@ export const Conditions = (props) => {
                           <span>{value}</span>
                           <button
                             type="button"
+                            class="stepper-button"
                             aria-label={`${i18n().increase}: ${conditionName(slug)}`}
                             disabled={saving()}
                             onClick={() => changeCondition(slug, 1)}

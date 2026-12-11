@@ -131,7 +131,7 @@ export const Notes = (props) => {
       <Show
         when={!editing()}
         fallback={
-          <form class="note-form" onSubmit={(event) => save(event)}>
+          <form class="form-panel" onSubmit={(event) => save(event)}>
             <Input label={i18n().title} value={form.title} onInput={(value) => setForm('title', value)} required />
             <TextArea rows="9" label={i18n().note} hint={i18n().markdown} value={form.value} onInput={(value) => setForm('value', value)} />
             <div class="form-actions">
@@ -141,7 +141,7 @@ export const Notes = (props) => {
           </form>
         }
       >
-        <Button class="notes-add" onClick={openNew}>{i18n().add}</Button>
+        <Button class="responsive-action" onClick={openNew}>{i18n().add}</Button>
         <Show when={!loading()} fallback={<div class="loading">…</div>}>
           <Show when={notes().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
             <div class="notes-list">

@@ -346,7 +346,7 @@ export const Equipment = (props) => {
             </div>
           }
         >
-          <Button class="equipment-add" onClick={() => setCatalogOpen(true)}>{i18n().add}</Button>
+          <Button class="responsive-action" onClick={() => setCatalogOpen(true)}>{i18n().add}</Button>
           <div class="equipment-storages">
             <For each={states()}>
               {(state) =>

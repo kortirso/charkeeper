@@ -172,7 +172,7 @@ export const Currency = (props) => {
           <Button size="small" disabled={saving()} aria-label="+" onClick={() => updateMoney(1)}>+</Button>
         </div>
       </div>
-      <Show when={error()}><p class="currency-error" role="alert">{error()}</p></Show>
+      <Show when={error()}><p class="form-error" role="alert">{error()}</p></Show>
     </section>
   );
 };

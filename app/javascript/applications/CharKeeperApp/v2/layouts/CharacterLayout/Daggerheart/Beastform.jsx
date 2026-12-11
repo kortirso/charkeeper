@@ -210,7 +210,7 @@ export const DaggerheartBeastform = (props) => {
             onChange={changeHybridBeasts}
           />
           <Show when={Object.keys(hybridDraft()).length > 0}>
-            <div class="daggerheart-hybrid-settings">
+            <div class="inset-panel daggerheart-hybrid-settings">
               <div>
                 <h3>{i18n().hybridSettings}</h3>
                 <p class="daggerheart-form-hint">

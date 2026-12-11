@@ -233,7 +233,7 @@ export const Bonuses = (props) => {
       <Show
         when={!formOpen()}
         fallback={
-          <form class="bonus-form" onSubmit={save}>
+          <form class="form-panel" onSubmit={save}>
             <Input label={i18n().comment} value={form.comment} onInput={(value) => setForm('comment', value)} required />
             <div class="bonus-form-help">
               <p>{i18n().formulaHelp}</p>
@@ -270,7 +270,7 @@ export const Bonuses = (props) => {
               </For>
             </div>
             <Show when={availableModifierKeys().length > 0}>
-              <Button class="bonus-add-modifier" size="small" variant="secondary" onClick={addModifier}>{i18n().addModifier}</Button>
+              <Button class="responsive-action" size="small" variant="secondary" onClick={addModifier}>{i18n().addModifier}</Button>
             </Show>
             <div class="form-actions">
               <Button variant="ghost" disabled={pending()} onClick={closeForm}>{i18n().cancel}</Button>
@@ -279,7 +279,7 @@ export const Bonuses = (props) => {
           </form>
         }
       >
-        <Button class="bonuses-add" onClick={openNew}>{i18n().add}</Button>
+        <Button class="responsive-action" onClick={openNew}>{i18n().add}</Button>
         <Show when={!loading()} fallback={<div class="loading">…</div>}>
           <Show when={bonuses().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
             <div class="bonus-list">

@@ -285,10 +285,6 @@
   @apply object-cover;
 }
 
-.character-settings-error {
-  @apply text-sm text-danger;
-}
-
 .daggerheart-settings {
   @apply flex flex-col gap-5 border-t border-border pt-4;
 }
@@ -337,10 +333,6 @@
 
 .daggerheart-form-description {
   @apply text-xs leading-5 text-muted;
-}
-
-.daggerheart-hybrid-settings {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
 }
 
 .daggerheart-hybrid-settings h3 {
@@ -546,12 +538,6 @@
   @apply flex items-center gap-2;
 }
 
-.character-attribute-controls button {
-  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
-  @apply disabled:cursor-not-allowed disabled:opacity-40;
-}
-
 .character-attribute-input {
   @apply px-1 text-center;
 }
@@ -574,10 +560,6 @@
   @apply rounded-lg bg-accent-soft px-3 py-2 text-sm text-foreground;
 }
 
-.character-stat-error {
-  @apply text-sm text-danger;
-}
-
 .character-stat-rollable {
   @apply w-full cursor-pointer text-foreground transition-colors;
   @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
@@ -585,10 +567,6 @@
 
 .daggerheart-experience {
   @apply flex flex-col gap-3;
-}
-
-.daggerheart-experience-form {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
 }
 
 .daggerheart-experience-list {
@@ -605,12 +583,6 @@
 
 .daggerheart-experience-bonus {
   @apply flex items-center gap-1;
-}
-
-.daggerheart-experience-bonus button {
-  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
-  @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
 .daggerheart-experience-bonus span {
@@ -638,10 +610,6 @@
   @apply flex flex-col gap-3;
 }
 
-.conditions-form {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
-}
-
 .conditions-list {
   @apply flex flex-col gap-2;
 }
@@ -660,12 +628,6 @@
 
 .condition-controls, .condition-value {
   @apply flex shrink-0 items-center gap-1;
-}
-
-.condition-value button {
-  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
-  @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
 .condition-value span {
@@ -1125,12 +1087,34 @@
   @apply placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/20 md:text-sm;
 }
 
+.form-panel {
+  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.inset-panel {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+}
+
+.form-error {
+  @apply text-sm text-danger;
+}
+
 .form-actions {
   @apply flex justify-end gap-2;
 }
 
 .form-actions-split {
   @apply justify-between;
+}
+
+.responsive-action {
+  @apply w-full sm:w-fit;
+}
+
+.stepper-button {
+  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
 .empty-state {
@@ -1602,18 +1586,6 @@
   @apply bg-accent-soft text-accent;
 }
 
-.feat-form {
-  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
-}
-
-.feat-form-actions {
-  @apply flex justify-end gap-2;
-}
-
-.feat-error {
-  @apply text-sm text-danger;
-}
-
 .feat-list {
   @apply flex flex-col gap-2;
 }
@@ -1792,14 +1764,6 @@
   @apply text-xs text-muted;
 }
 
-.notes-add, .equipment-add, .bonuses-add {
-  @apply w-full sm:w-fit;
-}
-
-.bonus-form {
-  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
-}
-
 .bonus-form-help {
   @apply flex flex-col gap-1 rounded-lg bg-canvas p-3 text-xs leading-5 text-muted;
 }
@@ -1814,14 +1778,6 @@
 
 .bonus-remove-modifier {
   @apply w-full sm:size-9 sm:px-0;
-}
-
-.bonus-add-modifier {
-  @apply w-full sm:w-fit;
-}
-
-.bonus-error {
-  @apply text-sm text-danger;
 }
 
 .bonus-card-content, .note-card-content {
@@ -1874,10 +1830,6 @@
 
 .markdown-content code {
   @apply rounded bg-canvas px-1 py-0.5 text-xs text-foreground;
-}
-
-.note-form {
-  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
 }
 
 .equipment-storages, .equipment-catalog, .equipment-catalog-list, .equipment-items {
@@ -1940,10 +1892,6 @@
   @apply mb-1 min-w-8 px-2;
 }
 
-.currency-error {
-  @apply text-sm text-danger;
-}
-
 .loot-table {
   @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
 }
@@ -1970,14 +1918,6 @@
 
 .loot-table-result p {
   @apply mt-1 text-sm text-muted;
-}
-
-.loot-table-error {
-  @apply text-sm text-danger;
-}
-
-.loot-table-notice {
-  @apply text-xs text-muted;
 }
 
 .equipment-storage h2, .equipment-group h2 {
@@ -2303,7 +2243,7 @@
   @apply mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface;
 }
 
-.checkbox-control::after {
+.checkbox-control::after, .select-option-checkbox::after {
   content: '';
   width: 0.35rem;
   height: 0.65rem;
@@ -2317,7 +2257,7 @@
   @apply border-accent bg-accent;
 }
 
-.checkbox-input:checked + .checkbox-control::after {
+.checkbox-input:checked + .checkbox-control::after, .select-option-checkbox-checked::after {
   opacity: 1;
 }
 
@@ -2400,22 +2340,8 @@
   @apply flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface;
 }
 
-.select-option-checkbox::after {
-  content: '';
-  width: 0.35rem;
-  height: 0.65rem;
-  border-right: 2px solid var(--ck-v2-accent-foreground);
-  border-bottom: 2px solid var(--ck-v2-accent-foreground);
-  opacity: 0;
-  transform: translateY(-0.08rem) rotate(45deg);
-}
-
 .select-option-checkbox-checked {
   @apply border-accent bg-accent;
-}
-
-.select-option-checkbox-checked::after {
-  opacity: 1;
 }
 
 .select-option:disabled {
@@ -2590,10 +2516,6 @@
 
 .new-character-form-footer-action {
   @apply flex-1;
-}
-
-.dc20-ancestry-builder {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
 }
 
 .dc20-ancestry-builder-header {

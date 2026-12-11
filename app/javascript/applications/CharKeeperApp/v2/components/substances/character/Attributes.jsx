@@ -169,12 +169,14 @@ export const CharacterAttributes = (props) => {
                       <div class="character-attribute-controls">
                         <button
                           type="button"
+                          class="stepper-button"
                           aria-label={`${i18n().decrease}: ${item.name}`}
                           disabled={props.canDecrease && !props.canDecrease(draft()[item.slug], item.slug, draft())}
                           onClick={() => changeValue(item.slug, -1)}
                         >−</button>
                         <button
                           type="button"
+                          class="stepper-button"
                           aria-label={`${i18n().increase}: ${item.name}`}
                           disabled={props.canIncrease && !props.canIncrease(draft()[item.slug], item.slug, draft())}
                           onClick={() => changeValue(item.slug, 1)}

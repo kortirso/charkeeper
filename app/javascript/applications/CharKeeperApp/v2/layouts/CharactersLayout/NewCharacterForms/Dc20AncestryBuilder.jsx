@@ -184,7 +184,7 @@ export const Dc20AncestryBuilder = (props) => {
   );
 
   return (
-    <section class="dc20-ancestry-builder">
+    <section class="inset-panel">
       <Checkbox checked={useStandard()} label={i18n().standardAncestry} onChange={toggleStandard} />
       <Show
         when={!useStandard()}

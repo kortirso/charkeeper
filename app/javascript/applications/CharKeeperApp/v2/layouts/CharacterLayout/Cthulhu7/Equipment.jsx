@@ -143,7 +143,7 @@ export const Cthulhu7Equipment = (props) => {
         {...props}
         withPrice
         withWeight
-        header={<Button class="equipment-add" onClick={openSheet}>{i18n().addCustom}</Button>}
+        header={<Button class="responsive-action" onClick={openSheet}>{i18n().addCustom}</Button>}
         itemFilters={filters()}
         reloadToken={reloadToken()}
       />

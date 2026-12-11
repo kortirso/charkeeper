@@ -178,7 +178,7 @@ export const FateStunts = (props) => {
         </Show>
       </div>
       <Show when={editing()}>
-        <div class="feat-form">
+        <div class="form-panel">
           <Input label={i18n().title} value={form.title} onInput={(title) => setForm('title', title)} />
           <TextArea
             label={i18n().description}
@@ -193,7 +193,7 @@ export const FateStunts = (props) => {
             selectedValue={mode() === 'core' ? form.skill : form.approach}
             onSelect={(value) => setForm(mode() === 'core' ? 'skill' : 'approach', value)}
           />
-          <div class="feat-form-actions">
+          <div class="form-actions">
             <Button variant="ghost" disabled={pending()} onClick={closeForm}>{i18n().cancel}</Button>
             <Button
               disabled={pending() || !form.title.trim() || !form.description.trim()}

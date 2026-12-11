@@ -121,7 +121,7 @@ export const CharacterSettings = (props) => {
       />
       {props.children}
       <Show when={error()}>
-        <p class="character-settings-error" role="alert">{error()}</p>
+        <p class="form-error" role="alert">{error()}</p>
       </Show>
       <div class="character-settings-actions">
         <Button variant="secondary" onClick={props.onCancel}>{i18n().cancel}</Button>

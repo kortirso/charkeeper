@@ -126,7 +126,7 @@ export const DaggerheartExperience = (props) => {
         </Show>
       </div>
       <Show when={editingId()}>
-        <form class="daggerheart-experience-form" onSubmit={save}>
+        <form class="inset-panel" onSubmit={save}>
           <Input
             autofocus
             label={i18n().name}
@@ -153,6 +153,7 @@ export const DaggerheartExperience = (props) => {
                   <div class="daggerheart-experience-bonus">
                     <button
                       type="button"
+                      class="stepper-button"
                       aria-label={`${i18n().decrease}: ${item.exp_name}`}
                       disabled={item.exp_level === 0}
                       onClick={() => changeBonus(item, -1)}
@@ -160,6 +161,7 @@ export const DaggerheartExperience = (props) => {
                     <span>{item.exp_level >= 0 ? '+' : ''}{item.exp_level}</span>
                     <button
                       type="button"
+                      class="stepper-button"
                       aria-label={`${i18n().increase}: ${item.exp_name}`}
                       onClick={() => changeBonus(item, 1)}
                     >+</button>
