@@ -61,8 +61,14 @@ export const Character = (props) => {
 
   const isDesktop = () => size.width >= 1280;
 
-  const visibleTabs = createMemo(() => isDesktop() ? props.tabs.filter((tab) => tab.id !== 'general') : props.tabs);
-  const selectedTab = createMemo(() => props.tabs.find((tab) => tab.id === activeTab()));
+  const availableTabs = createMemo(() => {
+    const currentCharacter = character();
+    return props.tabs.filter((tab) => !tab.when || tab.when(currentCharacter));
+  });
+  const visibleTabs = createMemo(() => isDesktop()
+    ? availableTabs().filter((tab) => tab.id !== 'general')
+    : availableTabs());
+  const selectedTab = createMemo(() => availableTabs().find((tab) => tab.id === activeTab()));
 
   createEffect(() => {
     if (!props.character?.id) return;
@@ -71,7 +77,7 @@ export const Character = (props) => {
     fetchCharacterRequest(appState.accessToken, props.character.id).then((data) => { // eslint-disable-line solid/reactivity
       batch(() => {
         if (data.character) setCharacter(data.character);
-        setActiveTab(isDesktop() ? props.tabs[1]?.id : 'general');
+        setActiveTab(isDesktop() ? availableTabs()[1]?.id : 'general');
       });
     });
   });
@@ -89,7 +95,7 @@ export const Character = (props) => {
   const renderGeneral = (avatar) => (
     <Show when={character()} fallback={<div class="loading">{i18n().loading}</div>}>
       <Dynamic
-        component={props.tabs[0].component}
+        component={availableTabs()[0].component}
         character={character()}
         avatar={character()?.avatar || avatar}
         onOpenRoll={openRoll}

@@ -87,12 +87,13 @@ export const CharacterResourceSlots = (props) => (
         {(_, index) => {
           const disabled = () => index() >= Number(props.maximum || 0);
           const active = () => index() < Number(props.value || 0);
+          const increaseDisabled = () => !active() && props.canIncrease === false;
 
           return (
             <button
               type="button"
-              classList={{ active: active(), disabled: disabled() }}
-              disabled={disabled() || !props.onChange}
+              classList={{ active: active(), disabled: disabled() || increaseDisabled() }}
+              disabled={disabled() || increaseDisabled() || !props.onChange}
               aria-label={`${props.label}: ${index() + 1}`}
               aria-pressed={active()}
               onClick={() => props.onChange?.(active() && index() + 1 === Number(props.value || 0) ? index() : index() + 1)}

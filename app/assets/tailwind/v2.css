@@ -606,6 +606,119 @@
   @apply text-danger hover:bg-danger/10;
 }
 
+.daggerheart-companion {
+  @apply flex flex-col gap-5;
+}
+
+.daggerheart-companion-create {
+  @apply mx-auto w-full max-w-xl;
+}
+
+.daggerheart-companion-summary {
+  @apply grid grid-cols-1 gap-3 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)];
+}
+
+.daggerheart-companion-identity, .daggerheart-companion-combat,
+.daggerheart-companion-training, .daggerheart-companion-bonuses {
+  @apply rounded-xl border border-border bg-surface-raised p-4;
+}
+
+.daggerheart-companion-heading {
+  @apply mb-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3;
+}
+
+.daggerheart-companion-heading strong {
+  @apply min-w-0 break-words text-lg font-medium;
+}
+
+.daggerheart-companion-heading .character-avatar,
+.daggerheart-companion-heading .character-avatar > svg,
+.daggerheart-companion-heading .collection-item-avatar,
+.daggerheart-companion-avatar-preview .character-avatar,
+.daggerheart-companion-avatar-preview .character-avatar > svg,
+.daggerheart-companion-avatar-preview .collection-item-avatar {
+  @apply size-16;
+}
+
+.daggerheart-companion-heading .collection-item-avatar,
+.daggerheart-companion-avatar-preview .collection-item-avatar {
+  @apply rounded-xl object-cover;
+}
+
+.daggerheart-companion-identity-form {
+  @apply flex flex-col gap-3;
+}
+
+.daggerheart-companion-avatar-preview {
+  @apply flex justify-center;
+}
+
+.daggerheart-companion-combat {
+  @apply flex flex-col justify-center;
+}
+
+.daggerheart-companion-combat-heading {
+  @apply mb-2;
+}
+
+.daggerheart-companion-attack-settings {
+  @apply flex cursor-pointer items-center justify-center rounded-md border border-border p-1 text-muted;
+  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.daggerheart-companion-upgrade-stat {
+  @apply gap-1;
+}
+
+.daggerheart-companion-damage-roll {
+  @apply flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-foreground;
+  @apply hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
+}
+
+.daggerheart-companion-damage-roll svg {
+  @apply size-5;
+}
+
+.daggerheart-companion-attack-form {
+  @apply flex flex-col gap-3 p-4;
+}
+
+.daggerheart-companion-attack-row {
+  @apply flex items-center justify-between gap-4 rounded-xl border border-border bg-surface-raised p-3;
+}
+
+.daggerheart-companion-attack-row > span {
+  @apply text-sm text-muted;
+}
+
+.daggerheart-companion-attack-row > div {
+  @apply flex items-center gap-3;
+}
+
+.daggerheart-companion-attack-row strong {
+  @apply min-w-16 text-center font-medium text-foreground;
+}
+
+.daggerheart-companion-training, .daggerheart-companion-bonuses {
+  @apply flex flex-col gap-3;
+}
+
+.daggerheart-companion-training-grid {
+  @apply grid grid-cols-1 gap-3 lg:grid-cols-2;
+}
+
+.daggerheart-companion-training-item {
+  @apply flex flex-col gap-2 rounded-xl bg-canvas p-3;
+}
+
+.daggerheart-companion-training-item .character-resource {
+  @apply min-h-0 border-0 bg-transparent p-0;
+}
+
+.daggerheart-companion-training-item > p {
+  @apply text-xs leading-5 text-muted;
+}
+
 .conditions {
   @apply flex flex-col gap-3;
 }

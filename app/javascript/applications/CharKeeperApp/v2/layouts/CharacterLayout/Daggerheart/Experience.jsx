@@ -57,7 +57,8 @@ export const DaggerheartExperience = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const experience = () => props.character.experience || [];
+  const object = () => props.object || props.character;
+  const experience = () => object().experience || [];
 
   const closeForm = () => batch(() => {
     setEditingId();
@@ -75,10 +76,16 @@ export const DaggerheartExperience = (props) => {
   });
 
   const updateExperience = async (items, onSuccess) => {
+    if (props.onUpdate) {
+      const updated = await props.onUpdate(items);
+      if (updated) onSuccess?.();
+      return;
+    }
+
     const result = await updateCharacterAttributesRequest(
       appState.accessToken,
       'daggerheart',
-      props.character.id,
+      object().id,
       { experience: items }
     );
 

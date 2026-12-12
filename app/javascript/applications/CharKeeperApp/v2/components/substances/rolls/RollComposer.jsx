@@ -1,6 +1,7 @@
 import { Match, Switch } from 'solid-js';
 
 import { AttackRoll } from './AttackRoll';
+import { DamageRoll } from './DamageRoll';
 import { HeaderRoll } from './HeaderRoll';
 import { DaggerheartRoll } from './providers/DaggerheartRoll';
 import { CustomRoll } from './providers/CustomRoll';
@@ -11,6 +12,9 @@ import { FateRoll } from './providers/FateRoll';
 
 export const RollComposer = (props) => (
   <Switch>
+    <Match when={props.scenario.kind === 'damage'}>
+      <DamageRoll character={props.character} scenario={props.scenario} />
+    </Match>
     <Match when={props.scenario.kind === 'attack'}>
       <AttackRoll character={props.character} scenario={props.scenario} />
     </Match>
