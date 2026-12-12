@@ -11,6 +11,8 @@ es:
       description_4: Organiza el equipo, controla las cargas de los objetos, aplica bonificaciones y crea versiones mejoradas de armas, armaduras y otros objetos.
       description_5: Descansa con actualizaciones automáticas de rasgos, elige acciones de descanso, trabaja en proyectos y fabrica objetos a partir de recetas conocidas.
       description_6: Sube de nivel con avances de rango, mejora rasgos y Experiencias, consigue cartas de dominio y desarrolla una subclase o multiclase.
+      description_7: Transforma al druida en formas de bestia disponibles para su rango y consulta las reglas, ejemplos, ventajas y cambios de atributos de cada forma.
+      description_8: Gestiona el Estrés, la Evasión, el ataque, las Experiencias, el entrenamiento y las bonificaciones del compañero del explorador en una pestaña dedicada.
     fate:
       layout_title: "Charkeeper | Fate"
       description: Crea y gestiona personajes de Fate en Charkeeper

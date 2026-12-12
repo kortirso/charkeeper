@@ -11,6 +11,8 @@ en:
       description_4: Organize equipment, track item charges, apply bonuses, and create upgraded versions of weapons, armor, and other items.
       description_5: Take rests with automatic feature refreshes, choose downtime moves, work on projects, and craft items from known recipes.
       description_6: Level up with tier advancements, improve traits and Experiences, gain domain cards, and develop a subclass or multiclass.
+      description_7: Transform a Druid into Beastforms available for their tier and keep each form's rules, examples, advantages, and attribute changes visible.
+      description_8: Manage a Ranger companion's Stress, Evasion, attack, Experiences, training, and bonuses from a dedicated tab.
     fate:
       layout_title: "Charkeeper | Fate"
       description: Create and manage Fate characters in Charkeeper
