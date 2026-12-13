@@ -77,11 +77,16 @@ export const CharacterResourceBar = (props) => (
 );
 
 export const CharacterResourceSlots = (props) => (
-  <article class="character-resource character-resource-slots-card">
-    <div class="character-resource-heading">
-      <span>{props.label}</span>
-      <strong>{props.value ?? 0} / {props.maximum ?? 0}</strong>
-    </div>
+  <article
+    class="character-resource character-resource-slots-card"
+    classList={{ compact: props.compact }}
+  >
+    <Show when={!props.compact}>
+      <div class="character-resource-heading">
+        <span>{props.label}</span>
+        <strong>{props.value ?? 0} / {props.maximum ?? 0}</strong>
+      </div>
+    </Show>
     <div class="character-resource-slots">
       <For each={Array.from({ length: (Number(props.maximum) || 0) + (Number(props.disabled) || 0) })}>
         {(_, index) => {

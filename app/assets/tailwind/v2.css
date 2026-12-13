@@ -991,6 +991,46 @@
   @apply flex flex-col gap-2 rounded-xl border border-border bg-canvas p-3;
 }
 
+.cosmere-goals, .cosmere-goals-editor, .cosmere-goals-editor-section, .cosmere-goals-section {
+  @apply flex flex-col gap-3;
+}
+
+.cosmere-goals > .character-stat-heading h2 {
+  @apply text-base font-medium normal-case tracking-normal;
+}
+
+.cosmere-goal-list, .cosmere-connection-list {
+  @apply flex flex-col gap-2;
+}
+
+.cosmere-goal-item {
+  @apply flex justify-between items-center gap-2 rounded-xl border border-border bg-surface-raised p-3;
+}
+
+.cosmere-goal-item > p {
+  @apply flex-1 break-words text-sm text-foreground;
+}
+
+.cosmere-goal-item .character-resource {
+  @apply min-h-0 border-0 bg-canvas p-2;
+}
+
+.cosmere-connection-item {
+  @apply rounded-xl border border-border bg-surface-raised p-3 text-sm text-foreground;
+}
+
+.cosmere-connection-editor-item {
+  @apply flex items-end gap-2 rounded-xl border border-border bg-surface-raised p-3;
+}
+
+.cosmere-connection-editor-item .field {
+  @apply flex-1;
+}
+
+.cosmere-goal-remove {
+  @apply size-10 px-0;
+}
+
 .fate-health-section {
   @apply min-w-0;
 }
@@ -1374,6 +1414,14 @@
 
 .character-resource-slots-card {
   @apply min-h-20;
+}
+
+.character-resource-slots-card.compact {
+  @apply min-h-0;
+}
+
+.character-resource-slots-card.compact .character-resource-slots {
+  @apply mt-0;
 }
 
 .character-resource-slots {

@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, CosmereEquipment, CosmereGeneral, CosmereResources } from '../../layouts';
+import { Character, CosmereEquipment, CosmereGeneral, CosmereGoals, CosmereResources } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -12,6 +12,7 @@ const TRANSLATION = {
     feats: 'Feats',
     bonuses: 'Bonuses',
     equipment: 'Equipment',
+    goals: 'Goals',
     notes: 'Notes'
   },
   ru: {
@@ -20,6 +21,7 @@ const TRANSLATION = {
     feats: 'Черты',
     bonuses: 'Бонусы',
     equipment: 'Экипировка',
+    goals: 'Цели',
     notes: 'Заметки'
   },
   es: {
@@ -28,6 +30,7 @@ const TRANSLATION = {
     feats: 'Dotes',
     bonuses: 'Bonificaciones',
     equipment: 'Equipo',
+    goals: 'Metas',
     notes: 'Notas'
   }
 };
@@ -111,6 +114,7 @@ export const Cosmere = (props) => {
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: CosmereResources, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: CosmereEquipment, props: { mapping: MAPPING } },
+    { id: 'goals', label: i18n().goals, component: CosmereGoals },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'spd', 'int', 'wil', 'awa', 'pre', 'level', 'tier']
