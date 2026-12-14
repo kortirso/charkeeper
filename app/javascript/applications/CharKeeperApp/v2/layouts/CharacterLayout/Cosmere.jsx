@@ -1,7 +1,9 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, CosmereEquipment, CosmereGeneral, CosmereGoals, CosmereResources } from '../../layouts';
+import {
+  Character, CosmereEquipment, CosmereGeneral, CosmereGoals, CosmereLeveling, CosmereResources
+} from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -122,5 +124,12 @@ export const Cosmere = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
+  return (
+    <Character
+      character={props.character}
+      levelingComponent={CosmereLeveling}
+      tabs={tabs()}
+      onCharacterUpdated={props.onCharacterUpdated}
+    />
+  );
 };
