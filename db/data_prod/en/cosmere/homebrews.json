@@ -39,50 +39,60 @@
     "id": "7b141556-68af-4cb8-a81a-9740652869b3",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Terris Dominances"
+      "en": "Terris Dominances",
+      "ru": "Доминион Террис"
     },
     "description": {
-      "en": "Terris Dominance is a mountainous tundra at the northern edge of the Empire."
+      "en": "Terris Dominance is a mountainous tundra at the northern edge of the Empire.",
+      "ru": "Доминион Террис — гористая тундра на северной окраине Империи."
     }
   },
   {
     "id": "0b1b5d7e-1b86-4d76-9660-c41e42ddbf4f",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Outer Dominances"
+      "en": "Outer Dominances",
+      "ru": "Внешние доминионы"
     },
     "description": {
-      "en": "The Final Empire's control wanes in the Outer Dominances."
+      "en": "The Final Empire's control wanes in the Outer Dominances.",
+      "ru": "Во Внешних доминионах власть Последней империи ослабевает."
     }
   },
   {
     "id": "098b82a4-461e-4327-8a85-af576b6141dc",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Elendel"
+      "en": "Elendel",
+      "ru": "Элендель"
     },
     "description": {
-      "en": "The largest city on Scadrial, Elendel sits on the site of the Final Ascension and is a hub for commerce and invention."
+      "en": "The largest city on Scadrial, Elendel sits on the site of the Final Ascension and is a hub for commerce and invention.",
+      "ru": "Элендель, крупнейший город Скадриаля, стоит на месте Последнего Вознесения и служит центром торговли и изобретательства."
     }
   },
   {
     "id": "e1f160a7-f634-4c4f-9583-276ef4bb3857",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Koloss-Blooded"
+      "en": "Koloss-Blooded",
+      "ru": "Потомки колоссов"
     },
     "description": {
-      "en": "Koloss-blooded children grow up in the worlds of both peoples."
+      "en": "Koloss-blooded children grow up in the worlds of both peoples.",
+      "ru": "Дети-потомки колоссов растут среди обоих народов."
     }
   },
   {
     "id": "b7a1dea6-02c3-416d-ab58-b0fa0e8d8d28",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Malwish"
+      "en": "Malwish",
+      "ru": "Малвийцы"
     },
     "description": {
-      "en": "The Malwish nation is home to one of five peoples who populate the Southern Continent of Scadrial."
+      "en": "The Malwish nation is home to one of five peoples who populate the Southern Continent of Scadrial.",
+      "ru": "Малвийская нация — родина одного из пяти народов, населяющих Южный континент Скадриаля."
     }
   },
   {
@@ -578,120 +588,144 @@
     "id": "c2bc62f2-b235-4d4e-a350-d2d2b2445426",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Skaa"
+      "en": "Skaa",
+      "ru": "Скаа"
     },
     "description": {
-      "en": "The skaa are the largest ethnic group in the Final Empire."
+      "en": "The skaa are the largest ethnic group in the Final Empire.",
+      "ru": "Скаа — крупнейшая этническая группа Последней империи."
     }
   },
   {
     "id": "f6d4860d-c898-4c34-8e20-34268a23d088",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Luthadel"
+      "en": "Luthadel",
+      "ru": "Лютадель"
     },
     "description": {
-      "en": "Luthadel is the largest Scadrian city and the seat of the Lord Ruler."
+      "en": "Luthadel is the largest Scadrian city and the seat of the Lord Ruler.",
+      "ru": "Лютадель — крупнейший город Скадриаля и резиденция Вседержителя."
     }
   },
   {
     "id": "6c91c5c5-77db-4831-926e-65465e0bcfcc",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Inner Dominances"
+      "en": "Inner Dominances",
+      "ru": "Внутренние доминионы"
     },
     "description": {
-      "en": "The cultural hegemony of the nobility over the skaa defines life in these regions."
+      "en": "The cultural hegemony of the nobility over the skaa defines life in these regions.",
+      "ru": "Культурное господство знати над скаа определяет жизнь во Внутренних доминионах."
     }
   },
   {
     "id": "ab159838-7666-4d4a-acf3-35a7e8d7617e",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Outer Cities"
+      "en": "Outer Cities",
+      "ru": "Внешние города"
     },
     "description": {
-      "en": "The outer cities encompass large population centers such as Bilming and New Seran as well as small settlements such as Doriel, Drypost, Dryport, and Garmet."
+      "en": "The outer cities encompass large population centers such as Bilming and New Seran as well as small settlements such as Doriel, Drypost, Dryport, and Garmet.",
+      "ru": "К Внешним городам относятся такие крупные центры, как Билминг и Новый Серан, и небольшие поселения: Дориэль, Драйпост, Драйпорт и Гармет."
     }
   },
   {
     "id": "e3a39139-0521-4bbc-8d99-c177a260106f",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "The Roughs"
+      "en": "The Roughs",
+      "ru": "Дикоземье"
     },
     "description": {
-      "en": "Past the mountain ranges of the Elendel Basin, the Roughs are a swath of frontier land that's desolate by comparison."
+      "en": "Past the mountain ranges of the Elendel Basin, the Roughs are a swath of frontier land that's desolate by comparison.",
+      "ru": "За горными хребтами бассейна Эленделя лежит Дикоземье — полоса пустынных по сравнению с бассейном приграничных земель."
     }
   },
   {
     "id": "8824c97a-7084-4beb-9217-382331f863b9",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Terris Enclaves"
+      "en": "Terris Enclaves",
+      "ru": "Террисийские анклавы"
     },
     "description": {
-      "en": "Several Terris enclaves exist across the Elendel Basin, though the largest and most influential is the Village in Elendel."
+      "en": "Several Terris enclaves exist across the Elendel Basin, though the largest and most influential is the Village in Elendel.",
+      "ru": "В бассейне Эленделя есть несколько террисийских анклавов. Крупнейший и самый влиятельный из них — Деревня в Эленделе."
     }
   },
   {
     "id": "39fa6b29-71c6-483a-961c-6c8bffae05c7",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Kandra Homeland"
+      "en": "Kandra Homeland",
+      "ru": "Родина кандра"
     },
     "description": {
-      "en": "During the reign of the Lord Ruler, the kandra Homeland is an underground haven with sprawling tunnels, large caverns, and cozy chambers."
+      "en": "During the reign of the Lord Ruler, the kandra Homeland is an underground haven with sprawling tunnels, large caverns, and cozy chambers.",
+      "ru": "Во времена Вседержителя Родина кандра — это подземное убежище с разветвлёнными туннелями, просторными пещерами и уютными покоями."
     }
   },
   {
     "id": "759d0f9b-9ac0-4faa-b02f-eb67ff46aaa2",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "High Society"
+      "en": "High Society",
+      "ru": "Высший свет"
     },
     "description": {
-      "en": "In the Final Empire, nobles conduct business and politics during lavish balls, at dining tables, and in smoking rooms."
+      "en": "In the Final Empire, nobles conduct business and politics during lavish balls, at dining tables, and in smoking rooms.",
+      "ru": "В Последней империи дворяне ведут дела и занимаются политикой на пышных балах, за обеденными столами и в курительных комнатах."
     }
   },
   {
     "id": "518e0db5-e982-438a-8cab-6317fa80aa96",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Underworld"
+      "en": "Underworld",
+      "ru": "Преступный мир"
     },
     "description": {
-      "en": "The exploitation of the skaa has driven the emergence of a thriving underworld."
+      "en": "The exploitation of the skaa has driven the emergence of a thriving underworld.",
+      "ru": "Эксплуатация скаа привела к появлению процветающего преступного мира."
     }
   },
   {
     "id": "7383d915-3f53-41de-b194-51c8725200aa",
     "type": "Cosmere::Homebrews::Culture",
     "title": {
-      "en": "Wayfarer"
+      "en": "Wayfarer",
+      "ru": "Странник"
     },
     "description": {
-      "en": "There have always been Scadrians who live a life of travel, driven by occupation, exile, or tourism."
+      "en": "There have always been Scadrians who live a life of travel, driven by occupation, exile, or tourism.",
+      "ru": "На Скадриале всегда были странники, которых звали в дорогу ремесло, изгнание или любопытство путешественника."
     }
   },
   {
     "id": "05f14a78-9a56-4b8b-b940-addcc56b4d04",
     "type": "Cosmere::Homebrews::Ancestry",
     "title": {
-      "en": "Kandra"
+      "en": "Kandra",
+      "ru": "Кандра"
     },
     "description": {
-      "en": "Created as immortal spies by the Lord Ruler, kandra are mistwraiths who were granted sapience via two Hemalurgic spikes called Blessings."
+      "en": "Created as immortal spies by the Lord Ruler, kandra are mistwraiths who were granted sapience via two Hemalurgic spikes called Blessings.",
+      "ru": "Кандра — туманные призраки, которым Вседержитель даровал разум с помощью двух гемалургических шипов, называемых Благословениями, чтобы сделать их бессмертными шпионами."
     }
   },
   {
     "id": "8e858447-75f4-4f8b-8273-707bbce754fe",
     "type": "Cosmere::Homebrews::Ancestry",
     "title": {
-      "en": "Koloss-Blooded"
+      "en": "Koloss-Blooded",
+      "ru": "Потомок колосса"
     },
     "description": {
-      "en": "The koloss-blooded people are descended from the koloss of the Final Empire."
+      "en": "The koloss-blooded people are descended from the koloss of the Final Empire.",
+      "ru": "Потомки колоссов ведут свой род от колоссов Последней империи."
     }
   },
   {
@@ -710,510 +744,612 @@
     "id": "0b978875-e2b9-4fc7-8ccb-2f682238dba7",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Duelist"
+      "en": "Duelist",
+      "ru": "Дуэлянт"
     },
     "description": {
-      "en": "In the inner circles of the elite, skilled Duelists contend for glory and political sway, wielding their weapons with brutal grace."
+      "en": "In the inner circles of the elite, skilled Duelists contend for glory and political sway, wielding their weapons with brutal grace.",
+      "ru": "В высших кругах умелые дуэлянты сражаются за славу и политическое влияние, орудуя оружием с беспощадной грацией."
     }
   },
   {
     "id": "33e1017e-5493-4f04-9d7a-b3e86b84d96f",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Shardbearer"
+      "en": "Shardbearer",
+      "ru": "Осколконосец"
     },
     "description": {
-      "en": "Warriors fortunate enough to own Shardblades and Shardplate serve as Shardbearers. "
+      "en": "Warriors fortunate enough to own Shardblades and Shardplate serve as Shardbearers. ",
+      "ru": "Воины, которым посчастливилось владеть Осколочными клинками и доспехами, служат осколконосцами."
     }
   },
   {
     "id": "5003ad2d-e389-4644-b6c6-09d11b327945",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Strategist"
+      "en": "Strategist",
+      "ru": "Стратег"
     },
     "description": {
-      "en": "Always three steps ahead, Strategists know timing is everything and make it work to their benefit."
+      "en": "Always three steps ahead, Strategists know timing is everything and make it work to their benefit.",
+      "ru": "Стратеги всегда на три шага впереди. Они знают цену подходящему моменту и умеют им воспользоваться."
     }
   },
   {
     "id": "77af786c-3c27-4fcb-9f2a-9b32c1bd802b",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Rebel"
+      "en": "Rebel",
+      "ru": "Мятежник"
     },
     "description": {
-      "en": "Rebels embody the people's discontent, fighting for reform and buoying hope."
+      "en": "Rebels embody the people's discontent, fighting for reform and buoying hope.",
+      "ru": "Мятежники выражают недовольство народа, борются за перемены и поддерживают надежду."
     }
   },
   {
     "id": "a0c09b20-78cd-4821-ae15-422ee6a19d21",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Surgeon"
+      "en": "Surgeon",
+      "ru": "Хирург"
     },
     "description": {
-      "en": "Qualified Surgeons apply their knowledge and empathy to heal the unwell and save lives."
+      "en": "Qualified Surgeons apply their knowledge and empathy to heal the unwell and save lives.",
+      "ru": "Опытные хирурги используют знания и сочувствие, чтобы лечить больных и спасать жизни."
     }
   },
   {
     "id": "da064bce-b511-4860-954a-db69e97c662c",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Artifabrian"
+      "en": "Artifabrian",
+      "ru": "Фабриалист"
     },
     "description": {
-      "en": "Combining science, engineering, and artistry, Artifabrians use polestones and metal casings to construct fabrials that perform precise functions."
+      "en": "Combining science, engineering, and artistry, Artifabrians use polestones and metal casings to construct fabrials that perform precise functions.",
+      "ru": "Фабриалисты соединяют науку, инженерное дело и искусство, используя самосветы и металлические оправы, чтобы создавать фабриали для конкретных задач."
     }
   },
   {
     "id": "f122baa0-afea-4b7d-adda-fd8206d6fade",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Soldier"
+      "en": "Soldier",
+      "ru": "Солдат"
     },
     "description": {
-      "en": "The most common of fighting forces, Soldiers form the bulk of Roshar's massive armies."
+      "en": "The most common of fighting forces, Soldiers form the bulk of Roshar's massive armies.",
+      "ru": "Солдаты — самый распространённый род войск и основа многочисленных армий Рошара."
     }
   },
   {
     "id": "0f974d2b-142d-4512-a65e-d5ddd61385c8",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Hazekiller"
+      "en": "Hazekiller",
+      "ru": "Туманоборец"
     },
     "description": {
-      "en": "Trained and outfitted specifically to combat enemy Allomancers."
+      "en": "Trained and outfitted specifically to combat enemy Allomancers.",
+      "ru": "Туманоборцев обучают и снаряжают специально для борьбы с вражескими алломантами."
     }
   },
   {
     "id": "6b05cea9-6fc0-43d8-8fd4-55a52f98a85e",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Gunslinger"
+      "en": "Gunslinger",
+      "ru": "Ганслингер"
     },
     "description": {
-      "en": "Gunslingers figure that two guns are better than one."
+      "en": "Gunslingers figure that two guns are better than one.",
+      "ru": "Ганслингеры считают, что два пистолета лучше одного."
     }
   },
   {
     "id": "b251ceae-5f4d-4c45-bef7-792f0100e95d",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Inventor"
+      "en": "Inventor",
+      "ru": "Изобретатель"
     },
     "description": {
-      "en": "Inventors take pride in optimizing and embellishing their creations."
+      "en": "Inventors take pride in optimizing and embellishing their creations.",
+      "ru": "Изобретатели гордятся тем, что совершенствуют и украшают свои творения."
     }
   },
   {
     "id": "b49520bb-959f-4389-8b63-bcc7bab6b652",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Grifter"
+      "en": "Grifter",
+      "ru": "Аферист"
     },
     "description": {
-      "en": "Untethered by standard moral codes, Grifters know the best lies have truth to them."
+      "en": "Untethered by standard moral codes, Grifters know the best lies have truth to them.",
+      "ru": "Аферисты свободны от общепринятых норм морали и знают, что самая убедительная ложь содержит долю правды."
     }
   },
   {
     "id": "bde640a7-4d99-4140-b977-a9977450773d",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Sharpshooter"
+      "en": "Sharpshooter",
+      "ru": "Снайпер"
     },
     "description": {
-      "en": "Sharpshooter offers their allies invaluable support in nearly any conflict—albeit from a cautious distance."
+      "en": "Sharpshooter offers their allies invaluable support in nearly any conflict—albeit from a cautious distance.",
+      "ru": "Снайперы оказывают союзникам неоценимую поддержку почти в любом конфликте, предпочитая держаться на безопасной дистанции."
     }
   },
   {
     "id": "cf36f553-842d-4bb4-9b89-40936ffeb1b8",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Mastermind"
+      "en": "Mastermind",
+      "ru": "Вдохновитель"
     },
     "description": {
-      "en": "Masterminds use their knack for strategy and planning to enable their team to accomplish great things."
+      "en": "Masterminds use their knack for strategy and planning to enable their team to accomplish great things.",
+      "ru": "Вдохновители используют дар стратега и умение планировать, чтобы помогать команде добиваться больших целей."
     }
   },
   {
     "id": "eabcfd98-d661-4587-9d3e-8282fbf1a83a",
     "type": "Cosmere::Homebrews::Specialization",
     "title": {
-      "en": "Brawler"
+      "en": "Brawler",
+      "ru": "Драчун"
     },
     "description": {
-      "en": "Brawlers relish the challenge of being outnumbered."
+      "en": "Brawlers relish the challenge of being outnumbered.",
+      "ru": "Драчуны любят бросать вызов превосходящему числом противнику."
     }
   },
   {
     "id": "39b45192-9749-494f-a9a9-83a32dde0c24",
     "type": "Cosmere::Homebrews::Path",
     "title": {
-      "en": "Misting"
+      "en": "Misting",
+      "ru": "Туманщик"
     },
     "description": {
-      "en": "Mistings are by far the most common type of Metalborn across both eras."
+      "en": "Mistings are by far the most common type of Metalborn across both eras.",
+      "ru": "Туманщики — самый распространённый тип металлорождённых в обе эпохи."
     }
   },
   {
     "id": "a2824941-44c9-4139-8dff-f0c3ed891738",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Atium Allomancy"
+      "en": "Atium Allomancy",
+      "ru": "Алломантия атиума"
     },
     "description": {
-      "en": "Atium Allomancy causes you to see **atium shadows** of all the people and objects in sight, projecting the many immediate futures possible for those people and objects."
+      "en": "Atium Allomancy causes you to see **atium shadows** of all the people and objects in sight, projecting the many immediate futures possible for those people and objects.",
+      "ru": "Алломантия атиума позволяет видеть **атиумные тени** всех людей и предметов в поле зрения, показывая их ближайшие возможные варианты будущего."
     }
   },
   {
     "id": "d9995c3c-76f3-43eb-972a-6ce00e6adfd9",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Iron Allomancy"
+      "en": "Iron Allomancy",
+      "ru": "Алломантия железа"
     },
     "description": {
-      "en": "Iron Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects."
+      "en": "Iron Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects.",
+      "ru": "Алломантия железа позволяет вам видеть синие линии, тянущиеся от вашего центра масс к центрам масс находящихся поблизости металлических предметов."
     }
   },
   {
     "id": "ec9a85aa-bac7-4970-8d6a-3f01030ad6d6",
     "type": "Cosmere::Homebrews::Path",
     "title": {
-      "en": "Mistborn"
+      "en": "Mistborn",
+      "ru": "Рождённый туманом"
     },
     "description": {
-      "en": "Mistborn are the most iconic and legendary Metalborn of Scadrial."
+      "en": "Mistborn are the most iconic and legendary Metalborn of Scadrial.",
+      "ru": "Рождённые туманом — самые знаменитые и легендарные металлорождённые Скадриаля."
     }
   },
   {
     "id": "2102c271-4bf6-4eaa-9022-4b4a6d95b602",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Zinc Allomancy"
+      "en": "Zinc Allomancy",
+      "ru": "Алломантия цинка"
     },
     "description": {
-      "en": "Zinc Allomancy subtly enflames the emotions of others nearby, encouraging them to act on those emotions while believing it's their idea."
+      "en": "Zinc Allomancy subtly enflames the emotions of others nearby, encouraging them to act on those emotions while believing it's their idea.",
+      "ru": "Цинковая алломантия ненавязчиво разжигает эмоции окружающих, побуждая их действовать под влиянием этих эмоций, полагая при этом, что это их собственная идея."
     }
   },
   {
     "id": "30340225-30be-440c-a8f1-2efc79cf634d",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Steel Allomancy"
+      "en": "Steel Allomancy",
+      "ru": "Алломантия стали"
     },
     "description": {
-      "en": "Steel Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects."
+      "en": "Steel Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects.",
+      "ru": "Алломантия стали позволяет вам видеть синие линии, протянувшиеся от вашего центра массы к центрам масс близлежащих металлических предметов."
     }
   },
   {
     "id": "3abc026a-1ef6-488e-9f98-b2d650befabf",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Brass Allomancy"
+      "en": "Brass Allomancy",
+      "ru": "Алломантия латуни"
     },
     "description": {
-      "en": "Brass Allomancy subtly dampens the emotions of people nearby, encouraging them to act against those emotions while believing it's their idea."
+      "en": "Brass Allomancy subtly dampens the emotions of people nearby, encouraging them to act against those emotions while believing it's their idea.",
+      "ru": "Алломантия латуни мягко подавляет эмоции окружающих, побуждая их действовать вопреки этим эмоциям, веря при этом, что это была их собственная идея."
     }
   },
   {
     "id": "3b691da0-005c-4653-bc61-80afc4dbdf3b",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Bendalloy Allomancy"
+      "en": "Bendalloy Allomancy",
+      "ru": "Алломантия бендаллоя"
     },
     "description": {
-      "en": "Bendalloy Allomancy forms a time bubble around you, within which time passes more quickly than outside the bubble."
+      "en": "Bendalloy Allomancy forms a time bubble around you, within which time passes more quickly than outside the bubble.",
+      "ru": "Алломантия бендаллоя создаёт вокруг вас пузырь времени, внутри которого время течёт быстрее, чем снаружи."
     }
   },
   {
     "id": "5b778d5a-ae76-4b60-afee-2746183d430f",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Cadmium Allomancy"
+      "en": "Cadmium Allomancy",
+      "ru": "Алломантия кадмия"
     },
     "description": {
-      "en": "Cadmium Allomancy forms a time bubble around you, within which time passes more slowly than outside the bubble."
+      "en": "Cadmium Allomancy forms a time bubble around you, within which time passes more slowly than outside the bubble.",
+      "ru": "Алломантия кадмия создаёт вокруг вас пузырь времени, внутри которого время течёт медленнее, чем снаружи."
     }
   },
   {
     "id": "7a03802a-8ef0-4417-ad75-2d6414f3f26b",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Pewter Allomancy"
+      "en": "Pewter Allomancy",
+      "ru": "Алломантия пьютера"
     },
     "description": {
-      "en": "Pewter Allomancy significantly increases your physical capabilities and your constitution."
+      "en": "Pewter Allomancy significantly increases your physical capabilities and your constitution.",
+      "ru": "Алломантия пьютера значительно повышает ваши физические способности и выносливость."
     }
   },
   {
     "id": "9ded4637-aa95-4b02-b44e-ad85e3948969",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Nicrosil Allomancy"
+      "en": "Nicrosil Allomancy",
+      "ru": "Алломантия никросила"
     },
     "description": {
-      "en": "Nicrosil Allomancy allows you to touch a Metalborn who's using an Invested ability, causing their entire reserve of power to instantly and explosively expend itself."
+      "en": "Nicrosil Allomancy allows you to touch a Metalborn who's using an Invested ability, causing their entire reserve of power to instantly and explosively expend itself.",
+      "ru": "Алломантия никросила позволяет вам коснуться металлорождённого (или иного Инвестированного персонажа), использующего Инвестированную способность, заставляя весь его запас силы мгновенно и взрывно израсходоваться."
     }
   },
   {
     "id": "acb4bc2c-3015-4682-b1bc-74aaa59fb233",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Chromium Allomancy"
+      "en": "Chromium Allomancy",
+      "ru": "Алломантия хрома"
     },
     "description": {
-      "en": "Chromium Allomancy allows you to touch Metalborn or other characters who have Invested abilities, instantly depleting their reserve of power and leaving only a sudden coldness."
+      "en": "Chromium Allomancy allows you to touch Metalborn or other characters who have Invested abilities, instantly depleting their reserve of power and leaving only a sudden coldness.",
+      "ru": "Алломантия хрома позволяет вам касаться металлорождённых или других персонажей, обладающих Инвестированными способностями, мгновенно истощая их запас силы и оставляя лишь внезапный холод."
     }
   },
   {
     "id": "be30afa1-d174-4ba0-bef7-ce2729a88205",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Copper Allomancy"
+      "en": "Copper Allomancy",
+      "ru": "Алломантия меди"
     },
     "description": {
-      "en": "Copper Allomancy creates an invisible cloud around you that prevents others from detecting Investiture used by anyone inside your coppercloud."
+      "en": "Copper Allomancy creates an invisible cloud around you that prevents others from detecting Investiture used by anyone inside your coppercloud.",
+      "ru": "Алломантия меди создаёт вокруг вас невидимое облако, которое скрывает Инвеституру всех, кто находится внутри него."
     }
   },
   {
     "id": "d5b650a6-90e0-4318-9c5a-27d69a695619",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Gold Allomancy"
+      "en": "Gold Allomancy",
+      "ru": "Алломантия золота"
     },
     "description": {
-      "en": "Gold Allomancy causes you to see shadowy projections of yourself."
+      "en": "Gold Allomancy causes you to see shadowy projections of yourself.",
+      "ru": "Алломантия золота позволяет вам видеть призрачные проекции самого себя."
     }
   },
   {
     "id": "dad39828-5323-4340-9a27-9c9e7f83307a",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Electrum Allomancy"
+      "en": "Electrum Allomancy",
+      "ru": "Алломантия электрума"
     },
     "description": {
-      "en": "Electrum Allomancy causes you to see **electrum shadows** projecting from you, representing many immediate futures possible for you."
+      "en": "Electrum Allomancy causes you to see **electrum shadows** projecting from you, representing many immediate futures possible for you.",
+      "ru": "Алломантия электрума позволяет видеть собственные **электрумовые тени**, которые показывают множество ближайших возможных вариантов вашего будущего."
     }
   },
   {
     "id": "dd22f3cd-1921-4859-a3c6-0311c88e43a4",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Bronze Allomancy"
+      "en": "Bronze Allomancy",
+      "ru": "Алломантия бронзы"
     },
     "description": {
-      "en": "Bronze Allomancy causes you to sense rhythmic drumlike pulses from nearby kinetic Investiture."
+      "en": "Bronze Allomancy causes you to sense rhythmic drumlike pulses from nearby kinetic Investiture.",
+      "ru": "Бронзовая алломантия позволяет вам ощущать ритмичные пульсации, похожие на удары барабана, исходящие от кинетической Инвеституры поблизости."
     }
   },
   {
     "id": "e2afb27f-fddc-4e14-a66e-3ded25030bcf",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Duralumin Allomancy"
+      "en": "Duralumin Allomancy",
+      "ru": "Алломантия дюралюминия"
     },
     "description": {
-      "en": "When burned while using another power, Duralumin Allomancy flares through your entire Investiture reserve in an instantaneous burst."
+      "en": "When burned while using another power, Duralumin Allomancy flares through your entire Investiture reserve in an instantaneous burst.",
+      "ru": "Если вы жжёте дюралюминий, используя другую силу, алломантия дюралюминия вспыхивает, мгновенно расходуя весь ваш запас Инвеституры."
     }
   },
   {
     "id": "e9d51515-7174-46f4-a851-810d70fc45d3",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Tin Allomancy"
+      "en": "Tin Allomancy",
+      "ru": "Алломантия олова"
     },
     "description": {
-      "en": "Tin Allomancy allows you to powerfully enhance your senses."
+      "en": "Tin Allomancy allows you to powerfully enhance your senses.",
+      "ru": "Алломантия олова позволяет значительно усилить ваши чувства."
     }
   },
   {
     "id": "b0895233-bfe6-42f3-b27b-437e69f40337",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Aluminum Feruchemy"
+      "en": "Aluminum Feruchemy",
+      "ru": "Ферухимия алюминия"
     },
     "description": {
-      "en": "Aluminum Feruchemy allows you to store your spiritual Identity in your aluminummind."
+      "en": "Aluminum Feruchemy allows you to store your spiritual Identity in your aluminummind.",
+      "ru": "Ферухимия алюминия позволяет вам накапливать свою духовную Самобытность в алюминиевой метапамяти."
     }
   },
   {
     "id": "1c91bfab-3a25-4524-aa38-2400cab8215a",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Zinc Feruchemy"
+      "en": "Zinc Feruchemy",
+      "ru": "Ферухимия цинка"
     },
     "description": {
-      "en": "Zinc Feruchemy enables you to store mental speed in your zincmind."
+      "en": "Zinc Feruchemy enables you to store mental speed in your zincmind.",
+      "ru": "Ферухимия цинка позволяет вам накапливать скорость мышления в своей цинковой метапамяти."
     }
   },
   {
     "id": "21c29a41-c137-459b-9d50-695969b3d66f",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Tin Feruchemy"
+      "en": "Tin Feruchemy",
+      "ru": "Ферухимия олова"
     },
     "description": {
-      "en": "Tin Feruchemy grants you the ability to store your senses—typically hearing, sight, smell, taste, and touch—in your tinmind."
+      "en": "Tin Feruchemy grants you the ability to store your senses—typically hearing, sight, smell, taste, and touch—in your tinmind.",
+      "ru": "Ферухимия олова даёт вам способность накапливать свои чувства — обычно слух, зрение, обоняние, вкус и осязание — в оловянной метапамяти."
     }
   },
   {
     "id": "2357fa8c-3843-470f-b47e-214401344515",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Bendalloy Feruchemy"
+      "en": "Bendalloy Feruchemy",
+      "ru": "Ферухимия бендаллоя"
     },
     "description": {
-      "en": "Bendalloy Feruchemy allows you to store nutrition and hydration in your bendalloymind."
+      "en": "Bendalloy Feruchemy allows you to store nutrition and hydration in your bendalloymind.",
+      "ru": "Ферухимия бендаллоя позволяет вам накапливать питание и воду в вашей бендаллоевой метапамяти."
     }
   },
   {
     "id": "2b01819f-bfcb-433d-82e2-38919c9f3215",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Bronze Feruchemy"
+      "en": "Bronze Feruchemy",
+      "ru": "Ферухимия бронзы"
     },
     "description": {
-      "en": "You can use Bronze Feruchemy to store wakefulness in your bronzemind; this is the only known Feruchemical trait that can be stored while sleeping."
+      "en": "You can use Bronze Feruchemy to store wakefulness in your bronzemind; this is the only known Feruchemical trait that can be stored while sleeping.",
+      "ru": "Вы можете использовать ферухимию бронзы, чтобы накапливать бодрость в своей бронзовой метапамяти; это единственное известное ферухимическое свойство, которое можно накапливать во время сна."
     }
   },
   {
     "id": "36c97422-2b56-47e5-a6b3-058311898602",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Nicrosil Feruchemy"
+      "en": "Nicrosil Feruchemy",
+      "ru": "Ферухимия никросила"
     },
     "description": {
-      "en": "Through Nicrosil Feruchemy, you can store your very ability to wield Investiture."
+      "en": "Through Nicrosil Feruchemy, you can store your very ability to wield Investiture.",
+      "ru": "С помощью ферухимии никросила вы можете накапливать саму свою способность владеть Инвеститурой."
     }
   },
   {
     "id": "39e5f306-76d6-4ab9-a987-4f7a4f46a031",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Electrum Feruchemy"
+      "en": "Electrum Feruchemy",
+      "ru": "Ферухимия электрума"
     },
     "description": {
-      "en": "Electrum Feruchemy enables you to store determination in your electrummind."
+      "en": "Electrum Feruchemy enables you to store determination in your electrummind.",
+      "ru": "Ферухимия электрума позволяет вам накапливать решимость в электрумовой метапамяти."
     }
   },
   {
     "id": "3aa41917-eb24-4efa-9a2d-369160cde88b",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Steel Feruchemy"
+      "en": "Steel Feruchemy",
+      "ru": "Ферухимия стали"
     },
     "description": {
-      "en": "Steel Feruchemy enables you to store physical speed in your steelmind."
+      "en": "Steel Feruchemy enables you to store physical speed in your steelmind.",
+      "ru": "Ферухимия стали позволяет вам накапливать физическую скорость в стальной метапамяти."
     }
   },
   {
     "id": "4bd8b659-08d8-4df4-aeee-97c2f23f24ff",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Iron Feruchemy"
+      "en": "Iron Feruchemy",
+      "ru": "Ферухимия железа"
     },
     "description": {
-      "en": "Iron Feruchemy enables you to store your physical weight in your ironmind."
+      "en": "Iron Feruchemy enables you to store your physical weight in your ironmind.",
+      "ru": "Ферухимия железа позволяет вам накапливать свой физический вес в железной метапамяти."
     }
   },
   {
     "id": "4c84dfbd-ee84-4189-9c56-78268cf01ee3",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Cadmium Feruchemy"
+      "en": "Cadmium Feruchemy",
+      "ru": "Ферухимия кадмия"
     },
     "description": {
-      "en": "Through Cadmium Feruchemy, you can store breath."
+      "en": "Through Cadmium Feruchemy, you can store breath.",
+      "ru": "С помощью ферухимии кадмия вы можете накапливать дыхание."
     }
   },
   {
     "id": "5c0efbe9-9a04-464d-aa85-24c3e4918caf",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Duralumin Feruchemy"
+      "en": "Duralumin Feruchemy",
+      "ru": "Ферухимия дюралюминия"
     },
     "description": {
-      "en": "Through Duralumin Feruchemy, you can store spiritual Connection."
+      "en": "Through Duralumin Feruchemy, you can store spiritual Connection.",
+      "ru": "С помощью ферухимии дюралюминия вы можете накапливать духовную Связь."
     }
   },
   {
     "id": "5dd77fde-53a8-44f9-90a6-113d252decca",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Copper Feruchemy"
+      "en": "Copper Feruchemy",
+      "ru": "Ферухимия меди"
     },
     "description": {
-      "en": "Copper Feruchemy allows you to store and retrieve memories from your coppermind."
+      "en": "Copper Feruchemy allows you to store and retrieve memories from your coppermind.",
+      "ru": "Ферухимия меди позволяет вам накапливать воспоминания в медной метапамяти и черпать их оттуда."
     }
   },
   {
     "id": "7a2affdb-829d-463e-ad61-db6f0d68494c",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Chromium Feruchemy"
+      "en": "Chromium Feruchemy",
+      "ru": "Ферухимия хрома"
     },
     "description": {
-      "en": "Chromium Feruchemy grants the ability to store spiritual Fortune in your chromiummind."
+      "en": "Chromium Feruchemy grants the ability to store spiritual Fortune in your chromiummind.",
+      "ru": "Ферухимия хрома даёт способность накапливать духовную Удачу в своей хромовой метапамяти."
     }
   },
   {
     "id": "8892ab91-c5c3-4cc7-aa8c-352d111a426b",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Atium Feruchemy"
+      "en": "Atium Feruchemy",
+      "ru": "Ферухимия атиума"
     },
     "description": {
-      "en": "Through Atium Feruchemy, you can store your youth in your atiummind."
+      "en": "Through Atium Feruchemy, you can store your youth in your atiummind.",
+      "ru": "С помощью Ферухимии атиума вы можете накапливать свою молодость в атиумовой метапамяти."
     }
   },
   {
     "id": "bddded88-c882-49de-9145-7f9d8ef8847c",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Brass Feruchemy"
+      "en": "Brass Feruchemy",
+      "ru": "Ферухимия латуни"
     },
     "description": {
-      "en": "Brass Feruchemy enables the storing of your body's warmth in your brassmind."
+      "en": "Brass Feruchemy enables the storing of your body's warmth in your brassmind.",
+      "ru": "Ферухимия латуни позволяет накапливать тепло вашего тела в латунной метапамяти."
     }
   },
   {
     "id": "bdf5e78f-a0c0-4ad7-a2cc-aab0315085fd",
     "type": "Cosmere::Homebrews::InvestedArt",
     "title": {
-      "en": "Gold Feruchemy"
+      "en": "Gold Feruchemy",
+      "ru": "Ферухимия золота"
     },
     "description": {
-      "en": "Through Gold Feruchemy, you can store health in your goldmind."
+      "en": "Through Gold Feruchemy, you can store health in your goldmind.",
+      "ru": "С помощью ферухимии золота вы можете накапливать здоровье в своей золотой метапамяти."
     }
   },
   {
     "id": "59f12913-3e28-4f01-a70e-f63869a4eb74",
     "type": "Cosmere::Homebrews::Path",
     "title": {
-      "en": "Feruchemist"
+      "en": "Feruchemist",
+      "ru": "Ферухимик"
     },
     "description": {
-      "en": "Full Feruchemists can use the metalminds of every Feruchemical metal, storing many of their traits in preparation for tapping them later."
+      "en": "Full Feruchemists can use the metalminds of every Feruchemical metal, storing many of their traits in preparation for tapping them later.",
+      "ru": "Полные ферухимики могут использовать метапамять любого ферухимического металла, чтобы накапливать разные свойства и позже черпать их."
     }
   },
   {
     "id": "0e6ce634-9db5-450d-b4ba-c360e7434790",
     "type": "Cosmere::Homebrews::Path",
     "title": {
-      "en": "Twinborn"
+      "en": "Twinborn",
+      "ru": "Двурождённый"
     },
     "description": {
-      "en": "The Twinborn of Era 2 have both Allomantic and Feruchemical heritage, allowing them to wield both an Allomantic power and a Feruchemical power."
+      "en": "The Twinborn of Era 2 have both Allomantic and Feruchemical heritage, allowing them to wield both an Allomantic power and a Feruchemical power.",
+      "ru": "Двурождённые Эпохи 2 имеют и алломантическое, и ферухимическое наследие, поэтому владеют одной алломантической и одной ферухимической силой."
     }
   },
   {
     "id": "ed5a6ff5-0738-4128-a8a9-aecb1058c64a",
     "type": "Cosmere::Homebrews::Path",
     "title": {
-      "en": "Ferring"
+      "en": "Ferring",
+      "ru": "Ферринг"
     },
     "description": {
-      "en": "After the Catacendre, a new type of Metalborn began to appear: Ferrings, who can use only one Feruchemical power."
+      "en": "After the Catacendre, a new type of Metalborn began to appear: Ferrings, who can use only one Feruchemical power.",
+      "ru": "После Пепельного Катаклизма появился новый вид металлорождённых: ферринги, способные пользоваться только одной ферухимической силой."
     }
   }
 ]

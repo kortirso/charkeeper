@@ -756,7 +756,9 @@ export const Feats = (props) => {
                         <div class="feat-modifiers">
                           <For each={Object.entries(feat.modifiers)}>
                             {([slug, value]) =>
-                              <span>{modifierMapping()[slug] || slug} {value > 0 ? `+${value}` : value}</span>
+                              <Show when={modifierMapping()[slug]}>
+                                <span>{modifierMapping()[slug]} {value > 0 ? `+${value}` : value}</span>
+                              </Show>
                             }
                           </For>
                         </div>

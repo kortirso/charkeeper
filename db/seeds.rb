@@ -167,28 +167,54 @@ end
 file_content = File.read('db/data/pathfinder2/class.json')
 data_hash = JSON.parse(file_content)
 
-
-
+# Обновление переводов способностей
 data_hash = Cosmere::Feat.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).hashable_pluck(:id, :slug, :origin, :title, :description)
-
 beautified_json_string = JSON.pretty_generate(data_hash)
 File.open('db/data_prod/en/cosmere/feats.json', 'w') do |file|
   file.write(beautified_json_string)
 end
 
 
-data_hash = Cosmere::Item.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).hashable_pluck(:id, :slug, :name, :description)
+file_content = File.read('db/data_prod/ru/cosmere/feats.json')
+feats = JSON.parse(file_content)
+feats.each do |feat|
+  item = ::Cosmere::Feat.find_by(id: feat['id'])
+  next unless item
 
+  item.update(feat.except('id', 'slug', 'origin'))
+end
+
+# Обновление переводов предметов
+data_hash = Cosmere::Item.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).hashable_pluck(:id, :slug, :name, :description)
 beautified_json_string = JSON.pretty_generate(data_hash)
 File.open('db/data_prod/en/cosmere/items.json', 'w') do |file|
   file.write(beautified_json_string)
 end
 
-data_hash = Homebrew.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).where(type: ['Cosmere::Homebrews::Ancestry', 'Cosmere::Homebrews::Culture', 'Cosmere::Homebrews::InvestedArt', 'Cosmere::Homebrews::InvestedPath', 'Cosmere::Homebrews::Path', 'Cosmere::Homebrews::Setting', 'Cosmere::Homebrews::Specialization']).hashable_pluck(:id, :type, :title, :description)
 
+file_content = File.read('db/data_prod/ru/cosmere/items.json')
+items = JSON.parse(file_content)
+items.each do |item|
+  element = ::Cosmere::Item.find_by(id: item['id'])
+  next unless element
+
+  element.update(item.except('id', 'slug'))
+end
+
+# Обновление переводов v
+data_hash = Homebrew.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).where(type: ['Cosmere::Homebrews::Ancestry', 'Cosmere::Homebrews::Culture', 'Cosmere::Homebrews::InvestedArt', 'Cosmere::Homebrews::InvestedPath', 'Cosmere::Homebrews::Path', 'Cosmere::Homebrews::Setting', 'Cosmere::Homebrews::Specialization']).hashable_pluck(:id, :type, :title, :description)
 beautified_json_string = JSON.pretty_generate(data_hash)
 File.open('db/data_prod/en/cosmere/homebrews.json', 'w') do |file|
   file.write(beautified_json_string)
+end
+
+file_content = File.read('db/data_prod/ru/cosmere/homebrews.json')
+homebrews = JSON.parse(file_content)
+homebrews.each do |item|
+  element = ::Homebrew.find_by(id: item['id'])
+  next unless element
+
+  element.update(item.except('id', 'type'))
 end
 
 # file_content = File.read('db/data/daggerheart/domains-output.txt')
