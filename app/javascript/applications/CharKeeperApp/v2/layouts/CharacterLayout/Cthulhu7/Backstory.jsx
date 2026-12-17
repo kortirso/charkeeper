@@ -1,6 +1,6 @@
 import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Button, TextArea } from '../../../components';
+import { TextArea, DetailCard, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -21,14 +21,11 @@ const BACKSTORY_FIELDS = [
 const TRANSLATION = {
   en: {
     backstory: 'Backstory',
-    cancel: 'Cancel',
     description: 'Personal description',
-    edit: 'Edit',
     ideology: 'Ideology and beliefs',
     locations: 'Meaningful locations',
     people: 'Significant people',
     phobias: 'Phobias and manias',
-    save: 'Save',
     scars: 'Injuries and scars',
     strange: 'Encounters with strange entities',
     tomes: 'Arcane tomes, spells and artifacts',
@@ -37,14 +34,11 @@ const TRANSLATION = {
   },
   ru: {
     backstory: 'Биография',
-    cancel: 'Отмена',
     description: 'Описание',
-    edit: 'Изменить',
     ideology: 'Идеалы и принципы',
     locations: 'Важные места',
     people: 'Значимые люди',
     phobias: 'Фобии и мании',
-    save: 'Сохранить',
     scars: 'Травмы и шрамы',
     strange: 'Встречи со сверхъестественным',
     tomes: 'Магические книги, заклинания и артефакты',
@@ -53,14 +47,11 @@ const TRANSLATION = {
   },
   es: {
     backstory: 'Trasfondo',
-    cancel: 'Cancelar',
     description: 'Descripción personal',
-    edit: 'Editar',
     ideology: 'Ideología y creencias',
     locations: 'Lugares significativos',
     people: 'Allegados',
     phobias: 'Fobias y manías',
-    save: 'Guardar',
     scars: 'Heridas y cicatrices',
     strange: 'Encuentros con entidades extrañas',
     tomes: 'Tomos arcanos, hechizos y artefactos',
@@ -113,28 +104,22 @@ export const Cthulhu7Backstory = (props) => {
 
   return (
     <section class="character-stat-section cthulhu-backstory-section">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().backstory}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={i18n().backstory} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={cancelEditing}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <Show
         when={editing()}
         fallback={
           <div class="character-details-grid">
             <For each={BACKSTORY_FIELDS}>
               {(field) =>
-                <article class="character-detail-card">
-                  <span>{i18n()[field]}</span>
-                  <p>{backstory()[field] || '—'}</p>
-                </article>
+                <DetailCard label={i18n()[field]} description={backstory()[field] || '—'} />
               }
             </For>
           </div>

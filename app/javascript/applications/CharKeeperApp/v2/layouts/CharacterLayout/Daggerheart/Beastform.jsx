@@ -1,6 +1,6 @@
 import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Button, Checkbox, Select } from '../../../components';
+import { Button, Checkbox, Select, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { fetchBeastformsRequest, updateDaggerheartFormRequest } from './api';
@@ -176,9 +176,7 @@ export const DaggerheartBeastform = (props) => {
   return (
     <Show when={beastforms()} fallback={<div class="loading">…</div>}>
       <section class="daggerheart-form-section">
-        <div class="character-stat-heading">
-          <h2>{i18n().beastform}</h2>
-        </div>
+        <SectionHeading title={i18n().beastform} variant="stat" />
         <Select
           disabled={saving()}
           options={beastformOptions()}

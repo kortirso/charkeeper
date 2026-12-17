@@ -2,7 +2,7 @@ import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-
 import { Key } from '@solid-primitives/keyed';
 
 import { Close } from '../../../assets';
-import { Button, CharacterResourceSlots, Input, TextArea } from '../../../components';
+import { Button, CharacterResourceSlots, Input, TextArea, DetailCard, SectionEditActions, SectionHeading } from '../../../components';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
@@ -11,12 +11,10 @@ const TRANSLATION = {
   en: {
     addConnection: 'Add connection',
     addGoal: 'Add goal',
-    cancel: 'Cancel',
     connection: 'Connection',
     connections: 'Connections',
     deleteConnection: 'Delete connection',
     deleteGoal: 'Delete goal',
-    edit: 'Edit',
     emptyConnections: 'There are no connections yet.',
     emptyGoals: 'There are no goals yet.',
     goal: 'Goal',
@@ -24,18 +22,15 @@ const TRANSLATION = {
     obstacle: 'Obstacle',
     progress: 'Progress',
     purpose: 'Purpose',
-    save: 'Save',
     title: 'Goals and connections'
   },
   ru: {
     addConnection: 'Добавить отношение',
     addGoal: 'Добавить цель',
-    cancel: 'Отмена',
     connection: 'Отношение',
     connections: 'Отношения',
     deleteConnection: 'Удалить отношение',
     deleteGoal: 'Удалить цель',
-    edit: 'Изменить',
     emptyConnections: 'Отношений пока нет.',
     emptyGoals: 'Целей пока нет.',
     goal: 'Цель',
@@ -43,18 +38,15 @@ const TRANSLATION = {
     obstacle: 'Препятствие',
     progress: 'Выполнение',
     purpose: 'Намерение',
-    save: 'Сохранить',
     title: 'Цели и отношения'
   },
   es: {
     addConnection: 'Añadir conexión',
     addGoal: 'Añadir meta',
-    cancel: 'Cancelar',
     connection: 'Conexión',
     connections: 'Conexiones',
     deleteConnection: 'Eliminar conexión',
     deleteGoal: 'Eliminar meta',
-    edit: 'Editar',
     emptyConnections: 'Todavía no hay conexiones.',
     emptyGoals: 'Todavía no hay metas.',
     goal: 'Meta',
@@ -62,7 +54,6 @@ const TRANSLATION = {
     obstacle: 'Obstáculo',
     progress: 'Progreso',
     purpose: 'Propósito',
-    save: 'Guardar',
     title: 'Metas y conexiones'
   }
 };
@@ -154,18 +145,16 @@ export const CosmereGoals = (props) => {
 
   return (
     <section class="cosmere-goals">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().title}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending() || !valid()} onClick={save}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={i18n().title} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          saveDisabled={!valid()}
+          onEdit={() => setEditing(true)}
+          onCancel={cancelEditing}
+          onSave={save}
+        />
+      </SectionHeading>
       <Show
         when={!editing()}
         fallback={
@@ -189,10 +178,9 @@ export const CosmereGoals = (props) => {
               />
             </div>
             <section class="cosmere-goals-editor-section">
-              <div class="character-section-heading">
-                <h2>{i18n().goals}</h2>
+              <SectionHeading title={i18n().goals}>
                 <Button size="small" variant="secondary" onClick={addGoal}>{i18n().addGoal}</Button>
-              </div>
+              </SectionHeading>
               <Key each={goals()} by={item => item.id}>
                 {(goal) =>
                   <div class="cosmere-connection-editor-item">
@@ -216,10 +204,9 @@ export const CosmereGoals = (props) => {
               </Key>
             </section>
             <section class="cosmere-goals-editor-section">
-              <div class="character-section-heading">
-                <h2>{i18n().connections}</h2>
+              <SectionHeading title={i18n().connections}>
                 <Button size="small" variant="secondary" onClick={addConnection}>{i18n().addConnection}</Button>
-              </div>
+              </SectionHeading>
               <Key each={connections()} by={item => item.id}>
                 {(connection) =>
                   <div class="cosmere-connection-editor-item">
@@ -246,17 +233,11 @@ export const CosmereGoals = (props) => {
         }
       >
         <div class="character-details-grid">
-          <article class="character-detail-card character-detail-card-primary">
-            <span>{i18n().purpose}</span>
-            <strong>{props.character.purpose || '—'}</strong>
-          </article>
-          <article class="character-detail-card character-detail-card-primary">
-            <span>{i18n().obstacle}</span>
-            <strong>{props.character.obstacle || '—'}</strong>
-          </article>
+          <DetailCard label={i18n().purpose} value={props.character.purpose || '—'} highlighted />
+          <DetailCard label={i18n().obstacle} value={props.character.obstacle || '—'} highlighted />
         </div>
         <section class="cosmere-goals-section">
-          <div class="character-section-heading"><h2>{i18n().goals}</h2></div>
+          <SectionHeading title={i18n().goals} />
           <Show when={(props.character.goals || []).length > 0} fallback={<p class="empty-state">{i18n().emptyGoals}</p>}>
             <div class="cosmere-goal-list">
               <For each={props.character.goals || []}>
@@ -277,7 +258,7 @@ export const CosmereGoals = (props) => {
           </Show>
         </section>
         <section class="cosmere-goals-section">
-          <div class="character-section-heading"><h2>{i18n().connections}</h2></div>
+          <SectionHeading title={i18n().connections} />
           <Show when={(props.character.connections || []).length > 0} fallback={<p class="empty-state">{i18n().emptyConnections}</p>}>
             <div class="cosmere-connection-list">
               <For each={props.character.connections || []}>

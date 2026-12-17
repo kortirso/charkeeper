@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
-import { CharacterIdentity, Button, Input, TextArea } from '../../../components';
+import { CharacterIdentity, Input, TextArea, DetailCard, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -11,40 +11,31 @@ const TRANSLATION = {
   en: {
     aspect: 'Aspect',
     aspects: 'Aspects',
-    cancel: 'Cancel',
     description: 'Description',
-    edit: 'Edit',
     fatePoints: 'Fate points',
     highConcept: 'High concept',
     removePoint: 'Remove fate point',
     addPoint: 'Add fate point',
-    save: 'Save',
     trouble: 'Trouble'
   },
   ru: {
     aspect: 'Аспект',
     aspects: 'Аспекты',
-    cancel: 'Отмена',
     description: 'Описание',
-    edit: 'Изменить',
     fatePoints: 'Жетоны судьбы',
     highConcept: 'Концепция',
     removePoint: 'Убавить жетон судьбы',
     addPoint: 'Добавить жетон судьбы',
-    save: 'Сохранить',
     trouble: 'Проблема'
   },
   es: {
     aspect: 'Aspecto',
     aspects: 'Aspectos',
-    cancel: 'Cancelar',
     description: 'Descripción',
-    edit: 'Editar',
     fatePoints: 'Puntos de destino',
     highConcept: 'Concepto principal',
     removePoint: 'Quitar punto de destino',
     addPoint: 'Añadir punto de destino',
-    save: 'Guardar',
     trouble: 'Problema'
   }
 };
@@ -127,37 +118,24 @@ export const FateAspects = (props) => {
             </button>
           </div>
         </div>
-        <div class="character-stat-heading">
-          <div><h2>{i18n().aspects}</h2></div>
-          <Show
-            when={editing()}
-            fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-          >
-            <div class="character-stat-edit-actions">
-              <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-              <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-            </div>
-          </Show>
-        </div>
+        <SectionHeading title={i18n().aspects} variant="stat">
+          <SectionEditActions
+            editing={editing()}
+            pending={pending()}
+            onEdit={() => setEditing(true)}
+            onCancel={cancelEditing}
+            onSave={saveChanges}
+          />
+        </SectionHeading>
         <Show
           when={editing()}
           fallback={
             <div class="character-details-list">
-              <article class="character-detail-card character-detail-card-primary">
-                <span>{i18n().highConcept}</span>
-                <strong>{aspects().concept || '—'}</strong>
-              </article>
-              <article class="character-detail-card character-detail-card-primary">
-                <span>{i18n().trouble}</span>
-                <strong>{aspects().trouble || '—'}</strong>
-              </article>
+              <DetailCard label={i18n().highConcept} value={aspects().concept || '—'} highlighted />
+              <DetailCard label={i18n().trouble} value={aspects().trouble || '—'} highlighted />
               <For each={ASPECT_SLOTS}>
                 {(slot) =>
-                  <article class="character-detail-card">
-                    <span>{i18n().aspect}</span>
-                    <strong>{aspects()[slot] || '—'}</strong>
-                    <Show when={phaseTrio()[slot]}><p>{phaseTrio()[slot]}</p></Show>
-                  </article>
+                  <DetailCard label={i18n().aspect} value={aspects()[slot] || '—'} description={phaseTrio()[slot]} />
                 }
               </For>
             </div>

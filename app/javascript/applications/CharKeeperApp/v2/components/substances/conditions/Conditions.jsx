@@ -1,7 +1,7 @@
 import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
 import { Close } from '../../../assets';
-import { Button, Select } from '../../../components';
+import { Button, Select, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { fetchConditionsRequest, updateConditionsRequest } from './api';
@@ -140,12 +140,11 @@ export const Conditions = (props) => {
 
   return (
     <section class="conditions">
-      <div class="character-stat-heading">
-        <h2>{i18n().title}</h2>
+      <SectionHeading title={i18n().title} variant="stat">
         <Show when={!editing() && Object.keys(availableConditions()).length > 0}>
           <Button size="small" variant="secondary" onClick={() => setEditing(true)}>{i18n().add}</Button>
         </Show>
-      </div>
+      </SectionHeading>
 
       <Show when={editing()}>
         <div class="inset-panel">

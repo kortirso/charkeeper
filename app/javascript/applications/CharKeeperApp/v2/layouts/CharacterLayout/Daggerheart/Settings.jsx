@@ -1,7 +1,7 @@
 import { batch, createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
 import { Close } from '../../../assets';
-import { Button, Select, TextArea } from '../../../components';
+import { Button, Select, TextArea, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import config from '../../../data/daggerheart.json';
 import { localize, performResponse, translate } from '../../../helpers';
@@ -203,15 +203,11 @@ export const DaggerheartSettings = (props) => {
       </Show>
 
       <section class="daggerheart-settings-section">
-        <div class="character-stat-heading">
-          <div>
-            <h2>{i18n().scars}</h2>
-            <span class="character-stat-heading-hint">{i18n().scarHint}</span>
-          </div>
+        <SectionHeading title={i18n().scars} variant="stat" hint={i18n().scarHint}>
           <Show when={!addingScar()}>
             <Button size="small" variant="secondary" onClick={() => setAddingScar(true)}>{i18n().addScar}</Button>
           </Show>
-        </div>
+        </SectionHeading>
 
         <Show when={addingScar()}>
           <div class="daggerheart-scar-form">

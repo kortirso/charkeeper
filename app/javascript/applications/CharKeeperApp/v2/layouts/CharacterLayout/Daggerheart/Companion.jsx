@@ -1,7 +1,7 @@
 import { batch, createEffect, createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
 
 import { DiceIcon, Edit } from '../../../assets';
-import { Bonuses, Button, CharacterAvatar, CharacterResourceSlots, createSheet, Input } from '../../../components';
+import { Bonuses, Button, CharacterAvatar, CharacterResourceSlots, createSheet, Input, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { DaggerheartExperience } from './Experience';
@@ -442,10 +442,9 @@ export const DaggerheartCompanion = (props) => {
           </div>
           <DaggerheartExperience object={companion()} onUpdate={updateExperience} />
           <section class="daggerheart-companion-training">
-            <div class="character-section-heading">
-              <h2>{i18n().training}</h2>
+            <SectionHeading title={i18n().training}>
               <span>{i18n().trainingAvailable}: <strong>{trainingAvailable()}</strong></span>
-            </div>
+            </SectionHeading>
             <div class="daggerheart-companion-training-grid">
               <For each={TRAINING}>
                 {(item) =>
@@ -464,7 +463,7 @@ export const DaggerheartCompanion = (props) => {
             </div>
           </section>
           <section class="daggerheart-companion-bonuses">
-            <div class="character-section-heading"><h2>{i18n().bonuses}</h2></div>
+            <SectionHeading title={i18n().bonuses} />
             <Bonuses
               character={companion()}
               mapping={BONUS_MAPPING}

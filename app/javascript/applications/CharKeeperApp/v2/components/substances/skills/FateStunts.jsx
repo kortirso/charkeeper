@@ -2,7 +2,7 @@ import { batch, createMemo, createSignal, For, Show } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
 import { ChevronDown } from '../../../assets';
-import { Button, Input, Select, TextArea } from '../../../components';
+import { Button, Input, Select, TextArea, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 
@@ -171,12 +171,11 @@ export const FateStunts = (props) => {
 
   return (
     <section class="character-skill-group fate-stunts">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().stunts}</h2></div>
+      <SectionHeading title={i18n().stunts} variant="stat">
         <Show when={!editing() && stunts().length < 5}>
           <Button size="small" variant="secondary" onClick={openNew}>{i18n().add}</Button>
         </Show>
-      </div>
+      </SectionHeading>
       <Show when={editing()}>
         <div class="form-panel">
           <Input label={i18n().title} value={form.title} onInput={(title) => setForm('title', title)} />

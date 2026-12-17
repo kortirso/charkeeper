@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
-import { Button, Input, Select } from '../../../components';
+import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 
@@ -10,8 +10,6 @@ const TRANSLATION = {
   en: {
     add: 'Add skill',
     approaches: 'Approaches',
-    cancel: 'Cancel',
-    edit: 'Edit',
     mode: 'Mode',
     ranks: {
       0: 'Mediocre',
@@ -22,14 +20,11 @@ const TRANSLATION = {
       5: 'Superb'
     },
     remove: 'Remove',
-    save: 'Save',
     skills: 'Skills'
   },
   ru: {
     add: 'Добавить навык',
     approaches: 'Подходы',
-    cancel: 'Отмена',
-    edit: 'Изменить',
     mode: 'Режим',
     ranks: {
       0: 'Посредственный',
@@ -40,14 +35,11 @@ const TRANSLATION = {
       5: 'Великолепный'
     },
     remove: 'Удалить',
-    save: 'Сохранить',
     skills: 'Навыки'
   },
   es: {
     add: 'Añadir habilidad',
     approaches: 'Enfoques',
-    cancel: 'Cancelar',
-    edit: 'Editar',
     mode: 'Modo',
     ranks: {
       0: 'Mediocre',
@@ -58,7 +50,6 @@ const TRANSLATION = {
       5: 'Excelente'
     },
     remove: 'Eliminar',
-    save: 'Guardar',
     skills: 'Habilidades'
   }
 };
@@ -166,18 +157,15 @@ export const FateSkills = (props) => {
 
   return (
     <section class="character-stat-section character-skills-section fate-skills-section">
-      <div class="character-stat-heading">
-        <div><h2>{mode() === 'core' ? i18n().skills : i18n().approaches}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={() => { reset(); setEditing(false); }}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={mode() === 'core' ? i18n().skills : i18n().approaches} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={() => { reset(); setEditing(false); }}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <Show when={editing()}>
         <Select label={i18n().mode} options={{ core: i18n().skills, approaches: i18n().approaches }} selectedValue={mode()} onSelect={setMode} />
       </Show>

@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
-import { Button, Input, Select } from '../../../components';
+import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -9,10 +9,8 @@ const CONSEQUENCE_SLOTS = ['mild', 'moderate', 'severe'];
 
 const TRANSLATION = {
   en: {
-    cancel: 'Cancel',
     clear: 'Clear stress',
     consequences: 'Consequences',
-    edit: 'Edit',
     health: 'Health',
     mental: 'Mental stress',
     mild: 'Mild (2)',
@@ -22,15 +20,12 @@ const TRANSLATION = {
       condensed: 'Condensed'
     },
     physical: 'Physical stress',
-    save: 'Save',
     severe: 'Severe (6)',
     stressMode: 'Stress mode'
   },
   ru: {
-    cancel: 'Отмена',
     clear: 'Очистить стресс',
     consequences: 'Последствия',
-    edit: 'Изменить',
     health: 'Здоровье',
     mental: 'Ментальный стресс',
     mild: 'Лёгкое (2)',
@@ -40,15 +35,12 @@ const TRANSLATION = {
       condensed: 'Упрощённый'
     },
     physical: 'Физический стресс',
-    save: 'Сохранить',
     severe: 'Серьёзное (6)',
     stressMode: 'Режим здоровья'
   },
   es: {
-    cancel: 'Cancelar',
     clear: 'Limpiar estrés',
     consequences: 'Consecuencias',
-    edit: 'Editar',
     health: 'Salud',
     mental: 'Estrés mental',
     mild: 'Leve (2)',
@@ -58,7 +50,6 @@ const TRANSLATION = {
       condensed: 'Condensado'
     },
     physical: 'Estrés físico',
-    save: 'Guardar',
     severe: 'Grave (6)',
     stressMode: 'Modo de estrés'
   }
@@ -146,18 +137,15 @@ export const FateHealth = (props) => {
 
   return (
     <section class="character-stat-section fate-health-section">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().health}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={i18n().health} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={cancelEditing}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <Show when={editing()}>
         <Select
           label={i18n().stressMode}

@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
-import { Button, Input } from '../../../components';
+import { Button, Input, SectionEditActions, SectionHeading } from '../../../components';
 import { Star, Upgrade } from '../../../assets';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
@@ -9,25 +9,16 @@ import { updateCharacterAttributesRequest } from './api';
 
 const TRANSLATION = {
   en: {
-    cancel: 'Cancel',
     decrease: 'Decrease',
-    edit: 'Edit',
     increase: 'Increase',
-    save: 'Save'
   },
   ru: {
-    cancel: 'Отмена',
     decrease: 'Уменьшить',
-    edit: 'Изменить',
     increase: 'Увеличить',
-    save: 'Сохранить'
   },
   es: {
-    cancel: 'Cancelar',
     decrease: 'Reducir',
-    edit: 'Editar',
     increase: 'Aumentar',
-    save: 'Guardar'
   }
 };
 
@@ -90,23 +81,15 @@ export const CharacterAttributes = (props) => {
 
   return (
     <section class="character-stat-section">
-      <div class="character-stat-heading">
-        <div>
-          <h2>{props.title}</h2>
-          <Show when={props.hint}>
-            <span class="character-stat-heading-hint">{props.hint}</span>
-          </Show>
-        </div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={props.title} variant="stat" hint={props.hint}>
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={cancelEditing}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <Show when={editing() && props.editorNotice}>
         <div class="character-stat-editor-notice">{props.editorNotice(draft())}</div>
       </Show>

@@ -1,5 +1,9 @@
 export * from './atoms';
 
+export * from './molecules/DetailCard';
+export * from './molecules/SectionEditActions';
+export * from './molecules/SectionHeading';
+
 export * from './substances/navigation/BackToListButton';
 export * from './substances/navigation/ContentNavButton';
 export * from './substances/navigation/LayoutNavButton';

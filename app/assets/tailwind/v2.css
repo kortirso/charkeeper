@@ -21,6 +21,20 @@
   --color-focus: var(--ck-v2-focus);
 }
 
+@utility stack-* {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(--value(integer));
+}
+
+@utility raised-panel {
+  @apply rounded-xl border border-border bg-surface-raised;
+}
+
+@utility focus-outline {
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+
 /*
  * A color scheme selects the accent palette. The light/dark mode remains an
  * independent choice, so new schemes do not need to duplicate the neutral UI.
@@ -114,7 +128,7 @@
 
 .content-header-roll-trigger {
   @apply flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm text-foreground;
-  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .content-header-roll-trigger span {
@@ -155,7 +169,7 @@
 
 .character-tab {
   @apply min-h-10 shrink-0 cursor-pointer rounded-lg px-3 py-2 text-sm text-muted;
-  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-surface hover:text-foreground focus-visible:focus-outline;
 }
 .character-tab.active {
   @apply bg-surface text-foreground shadow-sm;
@@ -170,7 +184,7 @@
 }
 
 .character-general {
-  @apply flex flex-col gap-6;
+  @apply stack-6;
 }
 
 .character-identity {
@@ -191,7 +205,7 @@
 
 .character-settings-trigger {
   @apply ml-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted;
-  @apply hover:bg-canvas hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-canvas hover:text-foreground focus-visible:focus-outline;
 }
 
 .character-settings-trigger-adjacent {
@@ -203,7 +217,7 @@
 }
 
 .leveling-form {
-  @apply flex flex-col gap-5 p-4;
+  @apply stack-5 p-4;
 }
 
 .leveling-summary {
@@ -252,7 +266,7 @@
 }
 
 .leveling-dependent-fields {
-  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+  @apply stack-3 rounded-xl bg-canvas p-3;
 }
 
 .leveling-hint {
@@ -273,7 +287,7 @@
 
 .pf2-leveling-settings,
 .pf2-leveling-level {
-  @apply flex min-w-0 flex-col gap-3 rounded-xl border border-border p-3;
+  @apply stack-3 min-w-0 rounded-xl border border-border p-3;
 }
 
 .pf2-leveling-advance {
@@ -285,7 +299,7 @@
 }
 
 .pf2-leveling-slot {
-  @apply flex min-w-0 flex-col items-start gap-2 border-t border-border pt-3;
+  @apply stack-2 min-w-0 items-start border-t border-border pt-3;
 }
 
 .pf2-leveling-slot h4 {
@@ -297,7 +311,7 @@
 }
 
 .pf2-feat-picker {
-  @apply flex w-full min-w-0 flex-col gap-3 rounded-lg bg-canvas p-3 outline-none;
+  @apply stack-3 w-full min-w-0 rounded-lg bg-canvas p-3 outline-none;
 }
 
 .pf2-feat-selection {
@@ -314,7 +328,7 @@
 }
 
 .pf2-feat-description {
-  @apply flex min-w-0 flex-col gap-2;
+  @apply stack-2 min-w-0;
 }
 
 .pf2-feat-selection .pf2-feat-description {
@@ -334,7 +348,7 @@
 }
 
 .cosmere-leveling {
-  @apply flex flex-col gap-5 p-4;
+  @apply stack-5 p-4;
 }
 
 .leveling-summary > div.warning {
@@ -346,7 +360,7 @@
 }
 
 .cosmere-leveling-section {
-  @apply flex flex-col gap-4 border-t border-border pt-5;
+  @apply stack-4 border-t border-border pt-5;
 }
 
 .cosmere-leveling-section > h3, .cosmere-talents-heading h3 {
@@ -354,7 +368,7 @@
 }
 
 .cosmere-expertise-selects {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .cosmere-expertise-selects .select-trigger {
@@ -371,7 +385,7 @@
 }
 
 .cosmere-custom-expertises {
-  @apply flex flex-col gap-2 rounded-xl bg-canvas p-3;
+  @apply stack-2 rounded-xl bg-canvas p-3;
 }
 
 .cosmere-custom-expertises h4, .cosmere-talent-group > h4 {
@@ -403,7 +417,7 @@
 }
 
 .cosmere-expertise-form {
-  @apply flex flex-col gap-3 rounded-lg border border-border bg-surface-raised p-3;
+  @apply stack-3 rounded-lg border border-border bg-surface-raised p-3;
 }
 
 .cosmere-expertise-form-actions {
@@ -419,11 +433,11 @@
 }
 
 .cosmere-talent-filters {
-  @apply flex flex-col gap-2 rounded-xl bg-canvas p-3;
+  @apply stack-2 rounded-xl bg-canvas p-3;
 }
 
 .cosmere-talent-groups, .cosmere-talent-group, .cosmere-talent-path-content {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .cosmere-talent-group {
@@ -435,7 +449,7 @@
 }
 
 .cosmere-talent-path {
-  @apply overflow-hidden rounded-xl border border-border bg-surface-raised;
+  @apply overflow-hidden raised-panel;
 }
 
 .cosmere-talent-path > summary {
@@ -468,11 +482,11 @@
 }
 
 .cosmere-talent-children {
-  @apply ml-3 mt-2 flex flex-col gap-2 border-l-2 border-accent/20 pl-4;
+  @apply ml-3 mt-2 stack-2 border-l-2 border-accent/20 pl-4;
 }
 
 .character-settings-form {
-  @apply flex flex-col gap-4 p-4;
+  @apply stack-4 p-4;
 }
 
 .character-settings-avatar-preview {
@@ -490,19 +504,19 @@
 }
 
 .daggerheart-settings {
-  @apply flex flex-col gap-5 border-t border-border pt-4;
+  @apply stack-5 border-t border-border pt-4;
 }
 
 .daggerheart-settings-section {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .daggerheart-scar-form {
-  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+  @apply stack-3 rounded-xl bg-canvas p-3;
 }
 
 .daggerheart-scars {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .daggerheart-scar {
@@ -515,12 +529,12 @@
 
 .daggerheart-scar button {
   @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-danger;
-  @apply hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-danger/10 focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
 .daggerheart-form-section {
-  @apply flex flex-col gap-3 border-t border-border pt-4;
+  @apply stack-3 border-t border-border pt-4;
 }
 
 .daggerheart-form-section .character-stat-heading h2 {
@@ -548,7 +562,7 @@
 }
 
 .daggerheart-hybrid-beast {
-  @apply flex flex-col gap-2 rounded-xl bg-surface p-3;
+  @apply stack-2 rounded-xl bg-surface p-3;
 }
 
 .daggerheart-hybrid-beast > strong {
@@ -556,11 +570,11 @@
 }
 
 .daggerheart-active-forms {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .daggerheart-active-forms article {
-  @apply flex flex-col gap-1 rounded-xl bg-canvas p-3;
+  @apply stack-1 rounded-xl bg-canvas p-3;
 }
 
 .daggerheart-active-forms article > strong {
@@ -572,7 +586,7 @@
 }
 
 .character-key-stats .character-stat {
-  @apply flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl bg-canvas px-2 py-2 text-center;
+  @apply stack-1 min-h-20 items-center justify-center rounded-xl bg-canvas px-2 py-2 text-center;
   @apply sm:grid sm:min-h-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-2 sm:px-3 sm:text-left;
 }
 
@@ -613,7 +627,7 @@
 }
 
 .character-vital-card {
-  @apply flex min-w-20 flex-col justify-center gap-1;
+  @apply stack-1 min-w-20 justify-center;
 }
 
 .character-vital-card span {
@@ -633,22 +647,22 @@
 }
 
 .character-stat {
-  @apply flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl bg-canvas p-2 text-center;
+  @apply stack-2 min-h-20 items-center justify-center rounded-xl bg-canvas p-2 text-center;
 }
 
 .character-stat-section {
-  @apply flex flex-col gap-4;
+  @apply stack-4;
 }
 
 .character-stat-section h2 {
   @apply text-xs uppercase tracking-widest;
 }
 
-.character-stat-heading {
+.character-stat-heading, .character-section-heading {
   @apply flex items-center justify-between gap-3;
 }
 
-.character-stat-heading .character-stat-heading-hint {
+.character-section-heading-hint {
   @apply text-xs text-muted;
 }
 
@@ -664,11 +678,7 @@
   @apply grid-cols-3;
 }
 
-.character-stat-grid-four {
-  @apply grid-cols-2 sm:grid-cols-4;
-}
-
-.character-stat-grid-eight {
+.character-stat-grid-four, .character-stat-grid-eight {
   @apply grid-cols-2 sm:grid-cols-4;
 }
 
@@ -684,8 +694,8 @@
   @apply flex items-center gap-2 text-sm text-muted;
 }
 
-.character-stat-heading > div:first-child {
-  @apply flex flex-col gap-1;
+.character-section-heading-title {
+  @apply stack-1;
 }
 
 .character-stat-edit-actions {
@@ -701,8 +711,8 @@
 }
 
 .character-attribute-check {
-  @apply relative flex min-h-20 w-full flex-1 flex-col items-center justify-center gap-1 rounded-xl p-2 text-foreground;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply relative stack-1 min-h-20 w-full flex-1 items-center justify-center rounded-xl p-2 text-foreground;
+  @apply focus-visible:focus-outline;
 }
 
 .character-attribute-check:disabled, .character-attribute-save:disabled, .character-stat-grid-derived button:disabled {
@@ -766,15 +776,15 @@
 
 .character-stat-rollable {
   @apply w-full cursor-pointer text-foreground transition-colors;
-  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .daggerheart-experience {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .daggerheart-experience-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .daggerheart-experience-item {
@@ -803,7 +813,7 @@
 
 .daggerheart-experience-actions button {
   @apply flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted;
-  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-surface hover:text-foreground focus-visible:focus-outline;
 }
 
 .daggerheart-experience-actions button.daggerheart-experience-delete {
@@ -811,7 +821,7 @@
 }
 
 .daggerheart-companion {
-  @apply flex flex-col gap-5;
+  @apply stack-5;
 }
 
 .daggerheart-companion-create {
@@ -824,7 +834,7 @@
 
 .daggerheart-companion-identity, .daggerheart-companion-combat,
 .daggerheart-companion-training, .daggerheart-companion-bonuses {
-  @apply rounded-xl border border-border bg-surface-raised p-4;
+  @apply raised-panel p-4;
 }
 
 .daggerheart-companion-heading {
@@ -850,7 +860,7 @@
 }
 
 .daggerheart-companion-identity-form {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .daggerheart-companion-avatar-preview {
@@ -884,11 +894,11 @@
 }
 
 .daggerheart-companion-attack-form {
-  @apply flex flex-col gap-3 p-4;
+  @apply stack-3 p-4;
 }
 
 .daggerheart-companion-attack-row {
-  @apply flex items-center justify-between gap-4 rounded-xl border border-border bg-surface-raised p-3;
+  @apply flex items-center justify-between gap-4 raised-panel p-3;
 }
 
 .daggerheart-companion-attack-row > span {
@@ -904,7 +914,7 @@
 }
 
 .daggerheart-companion-training, .daggerheart-companion-bonuses {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .daggerheart-companion-training-grid {
@@ -912,7 +922,7 @@
 }
 
 .daggerheart-companion-training-item {
-  @apply flex flex-col gap-2 rounded-xl bg-canvas p-3;
+  @apply stack-2 rounded-xl bg-canvas p-3;
 }
 
 .daggerheart-companion-training-item .character-resource {
@@ -924,15 +934,15 @@
 }
 
 .conditions {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .conditions-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .condition-item {
-  @apply flex min-h-14 flex-col gap-2 rounded-xl bg-canvas p-3;
+  @apply stack-2 min-h-14 rounded-xl bg-canvas p-3;
 }
 
 .condition-heading {
@@ -953,7 +963,7 @@
 
 .condition-delete {
   @apply flex size-8 cursor-pointer items-center justify-center rounded-lg text-danger;
-  @apply hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-danger/10 focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
@@ -970,7 +980,7 @@
 }
 
 .character-skill-group {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .character-skill-group h3 {
@@ -1056,7 +1066,7 @@
 }
 
 .character-skill-converter > div {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply stack-1 min-w-0;
 }
 
 .character-skill-converter strong {
@@ -1076,7 +1086,7 @@
 }
 
 .fate-skills-and-stunts {
-  @apply flex flex-col gap-6;
+  @apply stack-6;
 }
 
 .fate-stunts {
@@ -1084,11 +1094,11 @@
 }
 
 .fate-skill-ladder {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .fate-skill-rank-row {
-  @apply flex flex-col items-start gap-2;
+  @apply stack-2 items-start;
 }
 
 .fate-skill-rank-label {
@@ -1123,7 +1133,7 @@
 
 .fate-stunt-title {
   @apply flex min-w-0 flex-1 cursor-pointer items-center bg-transparent text-left;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply focus-visible:focus-outline;
 }
 
 .fate-stunt-title strong {
@@ -1143,7 +1153,7 @@
 }
 
 .fate-points-card > div:first-child {
-  @apply flex flex-col gap-1;
+  @apply stack-1;
 }
 
 .fate-points-card span {
@@ -1164,7 +1174,7 @@
 }
 
 .character-details-list, .character-details-editor {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .character-details-grid {
@@ -1172,7 +1182,7 @@
 }
 
 .character-detail-card {
-  @apply flex flex-col gap-1 rounded-xl border border-border bg-canvas p-3;
+  @apply stack-1 rounded-xl border border-border bg-canvas p-3;
 }
 
 .character-detail-card-primary {
@@ -1192,11 +1202,11 @@
 }
 
 .character-detail-editor {
-  @apply flex flex-col gap-2 rounded-xl border border-border bg-canvas p-3;
+  @apply stack-2 rounded-xl border border-border bg-canvas p-3;
 }
 
 .cosmere-goals, .cosmere-goals-editor, .cosmere-goals-editor-section, .cosmere-goals-section {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .cosmere-goals > .character-stat-heading h2 {
@@ -1204,11 +1214,11 @@
 }
 
 .cosmere-goal-list, .cosmere-connection-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .cosmere-goal-item {
-  @apply flex justify-between items-center gap-2 rounded-xl border border-border bg-surface-raised p-3;
+  @apply flex justify-between items-center gap-2 raised-panel p-3;
 }
 
 .cosmere-goal-item > p {
@@ -1220,11 +1230,11 @@
 }
 
 .cosmere-connection-item {
-  @apply rounded-xl border border-border bg-surface-raised p-3 text-sm text-foreground;
+  @apply raised-panel p-3 text-sm text-foreground;
 }
 
 .cosmere-connection-editor-item {
-  @apply flex items-end gap-2 rounded-xl border border-border bg-surface-raised p-3;
+  @apply flex items-end gap-2 raised-panel p-3;
 }
 
 .cosmere-connection-editor-item .field {
@@ -1244,7 +1254,7 @@
 }
 
 .fate-stress-track {
-  @apply rounded-xl border border-border bg-surface-raised p-4;
+  @apply raised-panel p-4;
 }
 
 .fate-stress-heading {
@@ -1272,7 +1282,7 @@
 }
 
 .fate-consequences {
-  @apply flex flex-col gap-2 border-t border-border pt-4;
+  @apply stack-2 border-t border-border pt-4;
 }
 
 .fate-consequences h2 {
@@ -1280,7 +1290,7 @@
 }
 
 .fate-consequence {
-  @apply flex flex-col gap-1 rounded-xl bg-canvas p-3;
+  @apply stack-1 rounded-xl bg-canvas p-3;
 }
 
 @media (max-width: 1279px) {
@@ -1302,7 +1312,7 @@
 }
 
 .roll-composer {
-  @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4 pb-20 md:pb-4;
+  @apply stack-5 min-h-0 flex-1 overflow-y-auto p-4 pb-20 md:pb-4;
 }
 
 .roll-header-mode-control {
@@ -1314,8 +1324,8 @@
 }
 
 .roll-die {
-  @apply flex shrink-0 flex-col items-center gap-1 border-0 bg-transparent p-0 text-muted;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-100;
+  @apply stack-1 shrink-0 items-center border-0 bg-transparent p-0 text-muted;
+  @apply focus-visible:focus-outline disabled:opacity-100;
 }
 
 .roll-die.rerollable {
@@ -1352,7 +1362,7 @@
 }
 
 .roll-tray-total {
-  @apply flex min-w-24 flex-col items-center rounded-xl border border-border bg-surface-raised px-4 py-2;
+  @apply flex min-w-24 flex-col items-center raised-panel px-4 py-2;
 }
 
 .roll-tray-total small {
@@ -1385,7 +1395,7 @@
 
 .roll-mode-option {
   @apply min-h-10 cursor-pointer rounded-lg px-2 py-2 text-sm text-muted;
-  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-surface hover:text-foreground focus-visible:focus-outline;
 }
 
 .roll-mode-option.active {
@@ -1394,7 +1404,7 @@
 
 .roll-settings-toggle {
   @apply flex min-h-10 cursor-pointer items-center justify-between rounded-lg text-left text-sm text-foreground;
-  @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:text-accent focus-visible:focus-outline;
 }
 
 .roll-settings-toggle span {
@@ -1414,7 +1424,7 @@
 }
 
 .custom-roll-picker {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .custom-roll-picker legend {
@@ -1435,7 +1445,7 @@
   }
 
   .character-tab-content {
-    @apply bg-surface p-4;
+    @apply p-4;
   }
 }
 
@@ -1445,11 +1455,11 @@
 }
 
 .form-panel {
-  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+  @apply stack-4 raised-panel p-4;
 }
 
 .inset-panel {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3;
+  @apply stack-3 rounded-xl border border-border bg-canvas p-3;
 }
 
 .form-error {
@@ -1470,7 +1480,7 @@
 
 .stepper-button {
   @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-lg text-foreground;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-40;
 }
 
@@ -1479,27 +1489,27 @@
 }
 
 .notes, .equipment, .bonuses {
-  @apply flex min-h-0 flex-1 flex-col gap-2;
+  @apply stack-2 min-h-0 flex-1;
 }
 
 .combat {
-  @apply flex min-h-0 flex-1 flex-col gap-4;
+  @apply stack-4 min-h-0 flex-1;
 }
 
 .character-resources {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .character-health-resources {
-  @apply flex flex-col gap-5;
+  @apply stack-5;
 }
 
 .character-health-panel, .character-resource-section {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .character-health-panel {
-  @apply rounded-xl border border-border bg-surface-raised p-4;
+  @apply raised-panel p-4;
 }
 
 .character-health-layout {
@@ -1507,11 +1517,7 @@
 }
 
 .character-health-summary {
-  @apply flex min-w-0 flex-col gap-3;
-}
-
-.character-section-heading {
-  @apply flex items-center justify-between gap-3;
+  @apply stack-3 min-w-0;
 }
 
 .character-section-heading h2 {
@@ -1572,7 +1578,7 @@
 }
 
 .character-resource {
-  @apply flex min-h-20 flex-col justify-center rounded-xl border border-border bg-surface-raised p-3;
+  @apply flex min-h-20 flex-col justify-center raised-panel p-3;
 }
 
 .character-resource-heading {
@@ -1706,7 +1712,7 @@
 
 .character-resource-stat > button {
   @apply flex w-full cursor-pointer items-center justify-between gap-3 text-left;
-  @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:text-accent focus-visible:focus-outline;
 }
 
 .character-resource-stat.interactive {
@@ -1714,7 +1720,7 @@
 }
 
 .character-health-actions {
-  @apply flex flex-col justify-center gap-2 rounded-xl bg-canvas p-2;
+  @apply stack-2 justify-center rounded-xl bg-canvas p-2;
 }
 
 .character-health-actions .field {
@@ -1730,11 +1736,11 @@
 }
 
 .character-damage-thresholds {
-  @apply grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface-raised;
+  @apply grid grid-cols-3 overflow-hidden raised-panel;
 }
 
 .character-damage-thresholds > div {
-  @apply flex min-w-0 flex-col items-center gap-1 border-r border-border p-3 text-center last:border-r-0;
+  @apply stack-1 min-w-0 items-center border-r border-border p-3 text-center last:border-r-0;
 }
 
 .character-damage-thresholds span, .character-damage-thresholds small {
@@ -1764,12 +1770,12 @@
 }
 
 .combat-distance-controls {
-  @apply flex w-full flex-col items-end gap-2;
+  @apply stack-2 w-full items-end;
 }
 
 .combat-distance-toggle {
   @apply flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
 }
 
 .combat-distance-settings {
@@ -1777,7 +1783,7 @@
 }
 
 .combat-group {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .combat-group > h2 {
@@ -1789,7 +1795,7 @@
 }
 
 .combat-attack {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+  @apply stack-3 raised-panel p-4;
 }
 
 .combat-attack-heading {
@@ -1797,7 +1803,7 @@
 }
 
 .combat-attack-title {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply stack-1 min-w-0;
 }
 
 .combat-attack-actions {
@@ -1814,7 +1820,7 @@
 
 .combat-roll {
   @apply flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-border bg-canvas px-3 text-accent;
-  @apply hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .combat-roll span {
@@ -1838,7 +1844,7 @@
 }
 
 .combat-attack-stats > button {
-  @apply cursor-pointer text-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply cursor-pointer text-accent hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .combat-tags {
@@ -1847,7 +1853,7 @@
 
 .combat-tags button {
   @apply cursor-pointer rounded-md bg-accent-soft px-2 py-1 text-xs text-accent;
-  @apply hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-accent hover:text-accent-foreground focus-visible:focus-outline;
 }
 
 .combat-modifier {
@@ -1895,7 +1901,7 @@
 }
 
 .combat-tag-popover {
-  @apply absolute left-0 top-[calc(100%+0.5rem)] z-20 flex w-full max-w-md flex-col gap-2 rounded-lg border border-border bg-surface-raised p-3 shadow-xl;
+  @apply absolute left-0 top-[calc(100%+0.5rem)] z-20 stack-2 w-full max-w-md rounded-lg border border-border bg-surface-raised p-3 shadow-xl;
 }
 
 .combat-tag-popover > div {
@@ -1911,7 +1917,7 @@
 }
 
 .feats {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .feats-toolbar {
@@ -1936,7 +1942,7 @@
 
 .feat-group {
   @apply flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted;
-  @apply hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-surface hover:text-foreground focus-visible:focus-outline;
 }
 
 .feat-group span {
@@ -1952,11 +1958,11 @@
 }
 
 .feat-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .feat-card {
-  @apply relative overflow-visible rounded-xl border border-border bg-surface-raised;
+  @apply relative overflow-visible raised-panel;
 }
 
 .feat-card.passive {
@@ -1977,11 +1983,11 @@
 
 .feat-expand {
   @apply flex min-w-0 flex-1 cursor-pointer items-center gap-2 bg-transparent text-left;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply focus-visible:focus-outline;
 }
 
 .feat-title {
-  @apply flex min-w-0 flex-1 flex-col gap-1;
+  @apply stack-1 min-w-0 flex-1;
 }
 
 .feat-title strong {
@@ -2002,7 +2008,7 @@
 
 .feat-price {
   @apply min-h-8 cursor-pointer rounded-lg border border-border bg-canvas px-2 text-[10px] text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 
@@ -2012,7 +2018,7 @@
 
 .feat-chevron-button {
   @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent;
-  @apply hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-canvas focus-visible:focus-outline;
 }
 
 .disclosure-chevron {
@@ -2049,7 +2055,7 @@
 }
 
 .feat-content {
-  @apply flex flex-col gap-3 border-t border-border p-3;
+  @apply stack-3 border-t border-border p-3;
 }
 
 .feat-description {
@@ -2073,7 +2079,7 @@
 }
 
 .feat-enhancements {
-  @apply flex flex-col gap-2 rounded-lg bg-canvas p-3 text-sm;
+  @apply stack-2 rounded-lg bg-canvas p-3 text-sm;
 }
 
 .feat-enhancements p {
@@ -2085,7 +2091,7 @@
 }
 
 .feat-die {
-  @apply relative flex min-w-12 flex-col items-center gap-1;
+  @apply relative stack-1 min-w-12 items-center;
 }
 
 .feat-die.reserve .roll-die-visual {
@@ -2099,7 +2105,7 @@
 .feat-die-remove {
   @apply absolute -right-1 -top-1 flex size-5 cursor-pointer items-center justify-center rounded-full;
   @apply border border-border bg-surface-raised text-xs leading-none text-muted shadow-sm;
-  @apply hover:border-danger hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-danger hover:text-danger focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 
@@ -2130,11 +2136,11 @@
 }
 
 .bonus-form-help {
-  @apply flex flex-col gap-1 rounded-lg bg-canvas p-3 text-xs leading-5 text-muted;
+  @apply stack-1 rounded-lg bg-canvas p-3 text-xs leading-5 text-muted;
 }
 
 .bonus-modifier-list, .bonus-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .bonus-modifier-row {
@@ -2146,11 +2152,11 @@
 }
 
 .bonus-card-content, .note-card-content {
-  @apply flex flex-col gap-3 border-t border-border px-3 py-3;
+  @apply stack-3 border-t border-border px-3 py-3;
 }
 
 .notes-list {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .equipment-storage, .equipment-group {
@@ -2198,11 +2204,11 @@
 }
 
 .equipment-storages, .equipment-catalog, .equipment-catalog-list, .equipment-items {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .currency {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+  @apply stack-3 raised-panel p-4;
 }
 
 .currency > h2 {
@@ -2258,7 +2264,7 @@
 }
 
 .loot-table {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-4;
+  @apply stack-3 raised-panel p-4;
 }
 
 .loot-table > h2 {
@@ -2270,11 +2276,11 @@
 }
 
 .loot-table-results {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .loot-table-result {
-  @apply flex flex-col items-start gap-2 rounded-lg bg-canvas p-3;
+  @apply stack-2 items-start rounded-lg bg-canvas p-3;
 }
 
 .loot-table-result strong {
@@ -2323,7 +2329,7 @@
 
 .equipment-category, .equipment-quick-action {
   @apply flex cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 
@@ -2347,12 +2353,8 @@
   @apply size-8 shrink-0;
 }
 
-.equipment-sheet-content {
-  @apply flex flex-col gap-4 p-4;
-}
-
-.item-upgrade-form {
-  @apply flex flex-col gap-4 p-4;
+.equipment-sheet-content, .item-upgrade-form {
+  @apply stack-4 p-4;
 }
 
 .item-upgrade-warning {
@@ -2360,11 +2362,11 @@
 }
 
 .daggerheart-item-upgrades {
-  @apply flex flex-col gap-4 border-t border-border pt-4;
+  @apply stack-4 border-t border-border pt-4;
 }
 
 .daggerheart-item-upgrade-field {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .daggerheart-item-upgrade-field > p {
@@ -2380,7 +2382,7 @@
 }
 
 .domain-cards-v2 {
-  @apply flex flex-col gap-4;
+  @apply stack-4;
 }
 
 .domain-card-summary {
@@ -2401,7 +2403,7 @@
 
 .domain-spellcast-stat button {
   @apply flex cursor-pointer items-center gap-2 text-accent;
-  @apply hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:text-accent-hover focus-visible:focus-outline;
 }
 
 .domain-spellcast-actions {
@@ -2417,7 +2419,7 @@
 }
 
 .domain-card-catalog, .domain-card-section, .domain-card-group {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .domain-card-toolbar, .domain-card-section-heading, .domain-card-heading {
@@ -2438,7 +2440,7 @@
 
 .domain-filter {
   @apply cursor-pointer rounded-lg border border-border bg-surface px-3 py-2 text-sm text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
 }
 
 .domain-filter.available {
@@ -2462,7 +2464,7 @@
 }
 
 .domain-card-v2 {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-surface p-4;
+  @apply stack-3 rounded-xl border border-border bg-surface p-4;
 }
 
 .domain-card-v2.learned {
@@ -2487,7 +2489,7 @@
 
 .domain-card-actions button {
   @apply flex min-h-8 cursor-pointer items-center gap-1 rounded-lg border border-border bg-canvas px-2 text-xs text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:border-accent hover:text-accent focus-visible:focus-outline;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 
@@ -2504,7 +2506,7 @@
 }
 
 .domain-card-note-form {
-  @apply flex flex-col gap-4 p-4;
+  @apply stack-4 p-4;
 }
 
 .domain-trait-form {
@@ -2512,7 +2514,7 @@
 }
 
 .equipment-custom-form {
-  @apply flex flex-col gap-4;
+  @apply stack-4;
 }
 
 .equipment-custom-form-grid {
@@ -2524,7 +2526,7 @@
 }
 
 .content-nav-button {
-  @apply p-2 flex flex-col items-center rounded-sm gap-1 cursor-pointer;
+  @apply p-2 stack-1 items-center rounded-sm cursor-pointer;
   @apply bg-transparent text-muted hover:bg-accent-soft hover:text-foreground active:bg-accent-soft active:text-accent;
 }
 
@@ -2538,7 +2540,7 @@
 
 .button {
   @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm;
-  @apply transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply transition-colors focus-visible:focus-outline;
 }
 
 .button-small {
@@ -2690,7 +2692,7 @@
 }
 
 .select-option-copy {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply stack-1 min-w-0;
 }
 
 .select-option-description {
@@ -2722,7 +2724,7 @@
 }
 
 .empty-character-state {
-  @apply flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center;
+  @apply stack-4 flex-1 items-center justify-center p-6 text-center;
 }
 
 .empty-character-state-text {
@@ -2752,7 +2754,7 @@
 
 .sheet-close-button {
   @apply ml-auto flex size-10 cursor-pointer items-center justify-center rounded-lg bg-transparent text-muted;
-  @apply hover:bg-accent-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-accent-soft hover:text-foreground focus-visible:focus-outline;
 }
 
 .sheet-close-button span {
@@ -2768,7 +2770,7 @@
 }
 
 .rest-form {
-  @apply flex flex-col gap-4 p-4 pb-8;
+  @apply stack-4 p-4 pb-8;
 }
 
 .rest-description, .rest-option-card p, .rest-empty {
@@ -2776,7 +2778,7 @@
 }
 
 .rest-option-card, .rest-section, .rest-projects {
-  @apply flex flex-col gap-4 rounded-xl border border-border bg-surface-raised p-4;
+  @apply stack-4 raised-panel p-4;
 }
 
 .rest-option-card h3, .rest-projects-heading h3 {
@@ -2804,11 +2806,11 @@
 }
 
 .rest-project-form {
-  @apply flex flex-col gap-4;
+  @apply stack-4;
 }
 
 .rest-craft-fields {
-  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+  @apply stack-3 rounded-xl bg-canvas p-3;
 }
 
 .rest-craft-description {
@@ -2816,15 +2818,15 @@
 }
 
 .rest-project-list {
-  @apply flex flex-col gap-3;
+  @apply stack-3;
 }
 
 .rest-project {
-  @apply flex flex-col gap-3 rounded-xl bg-canvas p-3;
+  @apply stack-3 rounded-xl bg-canvas p-3;
 }
 
 .rest-project-heading > div {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply stack-1 min-w-0;
 }
 
 .rest-project-heading strong {
@@ -2872,7 +2874,7 @@
 }
 
 .new-character-form-content {
-  @apply p-4 pb-8 flex flex-col flex-1 gap-4;
+  @apply p-4 pb-8 stack-4 flex-1;
 }
 
 .new-character-form-footer {
@@ -2896,7 +2898,7 @@
 }
 
 .dc20-ancestry-groups {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .dc20-ancestry-group {
@@ -2905,7 +2907,7 @@
 
 .dc20-ancestry-group > summary {
   @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-foreground;
-  @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .dc20-ancestry-group > summary::-webkit-details-marker {
@@ -2917,11 +2919,11 @@
 }
 
 .dc20-ancestry-group-content {
-  @apply flex flex-col gap-3 border-t border-border p-3;
+  @apply stack-3 border-t border-border p-3;
 }
 
 .dc20-ancestry-subgroup {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 .dc20-ancestry-subgroup h4 {
@@ -2955,7 +2957,7 @@
 .collection-item {
   @apply w-full flex items-center gap-3 rounded-lg border border-transparent bg-transparent p-2 text-left transition-colors cursor-pointer;
   @apply hover:bg-canvas;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  @apply focus-visible:focus-outline;
 }
 
 .collection-item.active {
@@ -2983,7 +2985,7 @@
 }
 
 .character-item-box {
-  @apply flex flex-col gap-1 flex-1;
+  @apply stack-1 flex-1;
 }
 
 .collection-item-title {
@@ -3007,7 +3009,7 @@
 }
 
 .main-setting-layout {
-  @apply flex flex-col gap-4;
+  @apply stack-4;
 }
 
 .back-to-list {
@@ -3015,7 +3017,7 @@
 }
 
 .gapped-column {
-  @apply flex flex-col gap-2;
+  @apply stack-2;
 }
 
 @keyframes sheet-backdrop-in {

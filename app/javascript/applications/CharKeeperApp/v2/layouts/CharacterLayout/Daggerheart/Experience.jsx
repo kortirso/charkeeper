@@ -1,7 +1,7 @@
 import { batch, createMemo, createSignal, For, Show } from 'solid-js';
 
 import { Close, Edit as Setting } from '../../../assets';
-import { Button, Input } from '../../../components';
+import { Button, Input, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -126,12 +126,11 @@ export const DaggerheartExperience = (props) => {
 
   return (
     <section class="daggerheart-experience">
-      <div class="character-stat-heading">
-        <h2>{i18n().title}</h2>
+      <SectionHeading title={i18n().title} variant="stat">
         <Show when={!editingId()}>
           <Button size="small" variant="secondary" onClick={openNew}>{i18n().add}</Button>
         </Show>
-      </div>
+      </SectionHeading>
       <Show when={editingId()}>
         <form class="inset-panel" onSubmit={save}>
           <Input

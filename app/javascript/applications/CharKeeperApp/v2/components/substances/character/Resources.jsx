@@ -1,6 +1,6 @@
 import { createSignal, For, Show } from 'solid-js';
 
-import { Button, Input } from '../../../components';
+import { Button, Input, SectionHeading } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 
@@ -185,10 +185,9 @@ export const CharacterHealth = (props) => {
     <section class="character-health-panel">
       <div class="character-health-layout">
         <div class="character-health-summary">
-          <div class="character-section-heading">
-            <h2>{props.label || i18n().health}</h2>
+          <SectionHeading title={props.label || i18n().health}>
             {props.action}
-          </div>
+          </SectionHeading>
           <div class="character-health-value">
             <strong>{props.value ?? '—'}</strong>
             <span>/ {props.maximum ?? '—'}</span>
@@ -247,10 +246,9 @@ export const CharacterResourceSection = (props) => {
 
   return (
     <section class="character-resource-section">
-      <div class="character-section-heading">
-        <h2>{props.label || i18n().resources}</h2>
+      <SectionHeading title={props.label || i18n().resources}>
         {props.action}
-      </div>
+      </SectionHeading>
       {props.settings}
       {props.before}
       <div class="character-resource-grid">{props.children}</div>

@@ -48,7 +48,7 @@ export const fetchCharacterRequest = async (accessToken, id) => {
 
 export const Character = (props) => {
   const [character, setCharacter] = createSignal(undefined);
-  const [activeTab, setActiveTab] = createSignal('general');
+  const [requestedTab, setRequestedTab] = createSignal('general');
 
   const size = createWindowSize();
   const [locale] = useAppLocale();
@@ -68,6 +68,9 @@ export const Character = (props) => {
   const visibleTabs = createMemo(() => isDesktop()
     ? availableTabs().filter((tab) => tab.id !== 'general')
     : availableTabs());
+  const activeTab = () => isDesktop() && character() && requestedTab() === 'general'
+    ? visibleTabs()[0]?.id
+    : requestedTab();
   const selectedTab = createMemo(() => availableTabs().find((tab) => tab.id === activeTab()));
 
   createEffect(() => {
@@ -77,7 +80,7 @@ export const Character = (props) => {
     fetchCharacterRequest(appState.accessToken, props.character.id).then((data) => { // eslint-disable-line solid/reactivity
       batch(() => {
         if (data.character) setCharacter(data.character);
-        setActiveTab(isDesktop() ? availableTabs()[1]?.id : 'general');
+        setRequestedTab(isDesktop() ? availableTabs()[1]?.id : 'general');
       });
     });
   });
@@ -124,13 +127,13 @@ export const Character = (props) => {
         <nav class="character-tabs" aria-label={i18n().general}>
           <For each={visibleTabs()}>
             {(tab) =>
-              <button type="button" class="character-tab" classList={{ active: activeTab() === tab.id }} onClick={() => setActiveTab(tab.id)}>
+              <button type="button" class="character-tab" classList={{ active: activeTab() === tab.id }} onClick={() => setRequestedTab(tab.id)}>
                 {tab.label}
               </button>
             }
           </For>
         </nav>
-        <div class="character-tab-content">
+        <div class="character-tab-content" classList={{ 'character-general-pane': !isDesktop() && activeTab() === 'general' }}>
           <Show
             when={activeTab() === 'general'}
             fallback={

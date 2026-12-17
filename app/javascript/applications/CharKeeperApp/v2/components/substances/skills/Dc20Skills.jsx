@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
 import { LevelChevron } from '../../../assets';
-import { Button, Checkbox, Input, Select } from '../../../components';
+import { Button, Checkbox, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, translate } from '../../../helpers';
 
@@ -11,8 +11,6 @@ const TRANSLATION = {
   en: {
     ability: 'Attribute',
     add: 'Add',
-    cancel: 'Cancel',
-    edit: 'Edit',
     expertise: 'Mastery',
     fluent: 'Fluent',
     languages: 'Languages',
@@ -20,7 +18,6 @@ const TRANSLATION = {
     irreversible: 'Point conversion cannot be reversed.',
     rank: 'Rank',
     remove: 'Remove',
-    save: 'Save',
     skillPoints: 'Skill points',
     skills: 'Skills',
     toLanguages: 'Convert to 2 language points',
@@ -31,8 +28,6 @@ const TRANSLATION = {
   ru: {
     ability: 'Характеристика',
     add: 'Добавить',
-    cancel: 'Отмена',
-    edit: 'Изменить',
     expertise: 'Мастерство',
     fluent: 'Свободно',
     languages: 'Языки',
@@ -40,7 +35,6 @@ const TRANSLATION = {
     irreversible: 'Конвертацию очков нельзя отменить.',
     rank: 'Ранг',
     remove: 'Удалить',
-    save: 'Сохранить',
     skillPoints: 'Очки навыков',
     skills: 'Навыки',
     toLanguages: 'Обменять на 2 очка языков',
@@ -51,8 +45,6 @@ const TRANSLATION = {
   es: {
     ability: 'Característica',
     add: 'Añadir',
-    cancel: 'Cancelar',
-    edit: 'Editar',
     expertise: 'Maestría',
     fluent: 'Fluido',
     languages: 'Idiomas',
@@ -60,7 +52,6 @@ const TRANSLATION = {
     irreversible: 'La conversión de puntos no se puede deshacer.',
     rank: 'Rango',
     remove: 'Eliminar',
-    save: 'Guardar',
     skillPoints: 'Puntos de habilidad',
     skills: 'Habilidades',
     toLanguages: 'Convertir en 2 puntos de idioma',
@@ -260,18 +251,15 @@ export const Dc20Skills = (props) => {
 
   return (
     <section class="character-stat-section character-skills-section">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().skills}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={() => { reset(); setEditing(false); }}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={i18n().skills} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={() => { reset(); setEditing(false); }}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <Show when={editing()}>
         <div class="character-skill-converters">
           <div class="character-skill-converter">

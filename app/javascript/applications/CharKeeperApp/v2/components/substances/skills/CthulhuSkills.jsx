@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
-import { Button, Checkbox, Input } from '../../../components';
+import { Button, Checkbox, Input, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 
@@ -9,36 +9,27 @@ import { updateCharacterSkillsRequest } from './api';
 const TRANSLATION = {
   en: {
     add: 'Add skill',
-    cancel: 'Cancel',
-    edit: 'Edit',
     hide: 'Hide',
     improve: 'Successful check',
     remove: 'Remove',
-    save: 'Save',
     show: 'Show',
     skills: 'Skills',
     start: 'Base value'
   },
   ru: {
     add: 'Добавить навык',
-    cancel: 'Отмена',
-    edit: 'Изменить',
     hide: 'Скрыть',
     improve: 'Успешная проверка',
     remove: 'Удалить',
-    save: 'Сохранить',
     show: 'Показать',
     skills: 'Навыки',
     start: 'Базовое значение'
   },
   es: {
     add: 'Añadir habilidad',
-    cancel: 'Cancelar',
-    edit: 'Editar',
     hide: 'Ocultar',
     improve: 'Prueba exitosa',
     remove: 'Eliminar',
-    save: 'Guardar',
     show: 'Mostrar',
     skills: 'Habilidades',
     start: 'Valor base'
@@ -125,18 +116,15 @@ export const CthulhuSkills = (props) => {
 
   return (
     <section class="character-stat-section character-skills-section">
-      <div class="character-stat-heading">
-        <div><h2>{i18n().skills}</h2></div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={() => { reset(); setEditing(false); }}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading title={i18n().skills} variant="stat">
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          onEdit={() => setEditing(true)}
+          onCancel={() => { reset(); setEditing(false); }}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <div class="character-skills-grid">
         <For each={skills().filter((skill) => editing() || !hidden().includes(skill.slug)).sort((a, b) => a.name.localeCompare(b.name))}>
           {(skill) =>

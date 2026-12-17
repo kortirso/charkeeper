@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Select } from '../../../components';
+import { Select, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { updateDaggerheartFormRequest } from './api';
@@ -92,9 +92,7 @@ export const DaggerheartMechanics = (props) => {
     <For each={Object.entries(props.character.mechanic_items || {})}>
       {([mechanicId, values]) =>
         <section class="daggerheart-form-section">
-          <div class="character-stat-heading">
-            <h2>{values.title}</h2>
-          </div>
+          <SectionHeading title={values.title} variant="stat" />
           <div
             class="daggerheart-form-description markdown-content"
             innerHTML={values.description} // eslint-disable-line solid/no-innerhtml

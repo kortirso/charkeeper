@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-js';
 
 import { LevelChevron } from '../../../assets';
-import { Button, Input, Select } from '../../../components';
+import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, translate } from '../../../helpers';
 
@@ -10,9 +10,7 @@ import { updateCharacterSkillsRequest } from './api';
 const TRANSLATION = {
   en: {
     add: 'Add skill',
-    cancel: 'Cancel',
     decrease: 'Decrease',
-    edit: 'Edit',
     expert: 'Expert',
     increase: 'Increase',
     legendary: 'Legendary',
@@ -20,16 +18,13 @@ const TRANSLATION = {
     points: 'Points left',
     rank: 'Rank',
     remove: 'Remove',
-    save: 'Save',
     skills: 'Skills',
     trained: 'Trained',
     untrained: 'Untrained'
   },
   ru: {
     add: 'Добавить навык',
-    cancel: 'Отмена',
     decrease: 'Уменьшить',
-    edit: 'Изменить',
     expert: 'Экспертный',
     increase: 'Увеличить',
     legendary: 'Легендарный',
@@ -37,16 +32,13 @@ const TRANSLATION = {
     points: 'Осталось очков',
     rank: 'Ранг',
     remove: 'Удалить',
-    save: 'Сохранить',
     skills: 'Навыки',
     trained: 'Изучено',
     untrained: 'Не изучено'
   },
   es: {
     add: 'Añadir habilidad',
-    cancel: 'Cancelar',
     decrease: 'Reducir',
-    edit: 'Editar',
     expert: 'Experto',
     increase: 'Aumentar',
     legendary: 'Legendario',
@@ -54,7 +46,6 @@ const TRANSLATION = {
     points: 'Puntos restantes',
     rank: 'Rango',
     remove: 'Eliminar',
-    save: 'Guardar',
     skills: 'Habilidades',
     trained: 'Entrenado',
     untrained: 'No entrenado'
@@ -209,25 +200,19 @@ export const CharacterSkills = (props) => {
 
   return (
     <section class="character-stat-section character-skills-section">
-      <div class="character-stat-heading">
-        <div>
-          <h2>{i18n().skills}</h2>
-          <Show when={pointsField()}>
-            <span class="character-stat-heading-hint">
-              {i18n().points}: {editing() ? pointsLeft() : props.character[pointsField()]}
-            </span>
-          </Show>
-        </div>
-        <Show
-          when={editing()}
-          fallback={<Button size="small" variant="ghost" onClick={() => setEditing(true)}>{i18n().edit}</Button>}
-        >
-          <div class="character-stat-edit-actions">
-            <Button size="small" variant="ghost" disabled={pending()} onClick={cancelEditing}>{i18n().cancel}</Button>
-            <Button size="small" disabled={pending() || hasInvalidCustomSkills()} onClick={saveChanges}>{i18n().save}</Button>
-          </div>
-        </Show>
-      </div>
+      <SectionHeading
+        title={i18n().skills} variant="stat"
+        hint={pointsField() && `${i18n().points}: ${editing() ? pointsLeft() : props.character[pointsField()]}`}
+      >
+        <SectionEditActions
+          editing={editing()}
+          pending={pending()}
+          saveDisabled={hasInvalidCustomSkills()}
+          onEdit={() => setEditing(true)}
+          onCancel={cancelEditing}
+          onSave={saveChanges}
+        />
+      </SectionHeading>
       <div class="character-skills-grid">
         <For each={draft()}>
           {(skill) =>
