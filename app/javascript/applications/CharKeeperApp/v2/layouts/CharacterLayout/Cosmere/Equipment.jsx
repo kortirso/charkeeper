@@ -1,6 +1,6 @@
-import { createMemo } from 'solid-js';
+import { createMemo, createSignal } from 'solid-js';
 
-import { Equipment } from '../../../components';
+import { Equipment, Checkbox } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 
@@ -10,30 +10,36 @@ const TRANSLATION = {
     heavyWeapons: 'Heavy weapons',
     armor: 'Armor',
     items: 'Items',
-    fabrials: 'Fabrials'
+    fabrials: 'Fabrials',
+    limits: 'Limit choises by setting'
   },
   ru: {
     lightWeapons: 'Лёгкое оружие',
     heavyWeapons: 'Тяжёлое оружие',
     armor: 'Доспехи',
     items: 'Предметы',
-    fabrials: 'Фабриали'
+    fabrials: 'Фабриали',
+    limits: 'Ограничить выбор рамками сеттинга'
   },
   es: {
     lightWeapons: 'Armas ligeras',
     heavyWeapons: 'Armas pesadas',
     armor: 'Armadura',
     items: 'Objetos',
-    fabrials: 'Fabriales'
+    fabrials: 'Fabriales',
+    limits: 'Limitar opciones por ambientación'
   }
 };
 
 export const CosmereEquipment = (props) => {
+  const [limit, setLimit] = createSignal(true);
+
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const availableForSetting = (item) => !item.info?.only?.length || item.info.only.includes(props.character.setting);
+  const availableForSetting = (item) => !limit() || !item.info?.only?.length || item.info.only.includes(props.character.setting);
+
   const filters = createMemo(() => [
     { id: 'light-weapons', icon: 'melee', title: i18n().lightWeapons, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'light_weaponry' && availableForSetting(item) },
     { id: 'heavy-weapons', icon: 'melee', title: i18n().heavyWeapons, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'heavy_weaponry' && availableForSetting(item) },
@@ -42,5 +48,21 @@ export const CosmereEquipment = (props) => {
     { id: 'fabrials', icon: 'magic', title: i18n().fabrials, callback: (item) => item.kind === 'fabrial' }
   ]);
 
-  return <Equipment {...props} currency="single" withPrice withWeight upgradable itemFilters={filters()} />;
-};
+  return (
+    <Equipment
+      {...props}
+      currency="single"
+      withPrice
+      withWeight
+      upgradable
+      itemFilters={filters()}
+      catalogMiddle={
+        <Checkbox
+          checked={limit()}
+          label={i18n().limits}
+          onChange={() => setLimit(!limit())}
+        />
+      }
+    />
+  );
+}

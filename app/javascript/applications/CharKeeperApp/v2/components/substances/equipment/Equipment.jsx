@@ -205,8 +205,10 @@ export const Equipment = (props) => {
 
   const completeUpgrade = async (itemKind) => {
     closeUpgradeSheet();
-    setUpgradingItem();
-    setUpgradingState();
+    batch(() => {
+      setUpgradingItem();
+      setUpgradingState();
+    });
     await reloadCharacterItems();
     await props.onReloadCharacter?.(itemKind, true);
   };
@@ -291,6 +293,9 @@ export const Equipment = (props) => {
         <Currency character={character()} format={props.currency} onReplaceCharacter={props.onReplaceCharacter} />
       </Show>
       {props.middle}
+      <Show when={catalogOpen()}>
+        {props.catalogMiddle}
+      </Show>
       <Show when={!loading()} fallback={<div class="loading">{i18n().loading}</div>}>
         <Show
           when={!catalogOpen()}
