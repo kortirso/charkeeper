@@ -149,7 +149,7 @@ export const CharactersLayout = (props) => {
 
   const updateCharacterHead = (updatedCharacter) => {
     const update = (character) => character && character.id === updatedCharacter.id
-      ? { ...character, name: updatedCharacter.name, avatar: updatedCharacter.avatar }
+      ? { ...character, name: updatedCharacter.name, avatar: updatedCharacter.avatar, level: updatedCharacter.level ?? character.level }
       : character;
 
     setCharacters((items) => items.map(update));

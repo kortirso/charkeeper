@@ -172,6 +172,7 @@ export const Character = (props) => {
             onClose={closeLeveling}
             onReloadCharacter={reloadCharacter}
             onReplaceCharacter={setCharacter}
+            onCharacterUpdated={props.onCharacterUpdated}
           />
         </Show>
       </LevelingSheet>

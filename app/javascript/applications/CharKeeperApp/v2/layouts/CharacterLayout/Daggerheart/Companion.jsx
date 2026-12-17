@@ -278,7 +278,7 @@ export const DaggerheartCompanion = (props) => {
           setPending(false);
         });
       },
-      function() { // eslint-disable-line solid/reactivity
+      function() {
         setPending(false);
       }
     );

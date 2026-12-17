@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, Pathfinder2General, Pathfinder2Equipment, Pathfinder2Resources } from '../../layouts';
+import { Character, Pathfinder2General, Pathfinder2Equipment, Pathfinder2Resources, Pathfinder2Leveling } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -139,5 +139,12 @@ export const Pathfinder2 = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
+  return (
+    <Character
+      character={props.character}
+      tabs={tabs()}
+      levelingComponent={Pathfinder2Leveling}
+      onCharacterUpdated={props.onCharacterUpdated}
+    />
+  );
 }

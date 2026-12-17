@@ -267,6 +267,72 @@
   @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
 }
 
+.pf2-leveling {
+  @apply min-w-0;
+}
+
+.pf2-leveling-settings,
+.pf2-leveling-level {
+  @apply flex min-w-0 flex-col gap-3 rounded-xl border border-border p-3;
+}
+
+.pf2-leveling-advance {
+  @apply flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-sm;
+}
+
+.pf2-leveling-level > h3 {
+  @apply text-sm font-medium text-foreground;
+}
+
+.pf2-leveling-slot {
+  @apply flex min-w-0 flex-col items-start gap-2 border-t border-border pt-3;
+}
+
+.pf2-leveling-slot h4 {
+  @apply text-sm font-medium text-muted;
+}
+
+.pf2-leveling-actions {
+  @apply flex flex-wrap gap-2;
+}
+
+.pf2-feat-picker {
+  @apply flex w-full min-w-0 flex-col gap-3 rounded-lg bg-canvas p-3 outline-none;
+}
+
+.pf2-feat-selection {
+  @apply relative w-full min-w-0;
+}
+
+.pf2-feat-selection summary {
+  @apply min-h-8 cursor-pointer break-words rounded py-1.5 pe-10 text-sm font-medium text-foreground;
+  @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-focus;
+}
+
+.pf2-feat-selection .pf2-feat-remove {
+  @apply absolute end-0 top-0 size-8 p-0;
+}
+
+.pf2-feat-description {
+  @apply flex min-w-0 flex-col gap-2;
+}
+
+.pf2-feat-selection .pf2-feat-description {
+  @apply pt-2;
+}
+
+.pf2-feat-description .markdown-content {
+  @apply text-xs;
+}
+
+.pf2-feat-tags {
+  @apply flex flex-wrap gap-1;
+}
+
+.pf2-feat-tags > li {
+  @apply rounded-md bg-accent-soft px-2 py-0.5 text-xs text-foreground;
+}
+
 .cosmere-leveling {
   @apply flex flex-col gap-5 p-4;
 }

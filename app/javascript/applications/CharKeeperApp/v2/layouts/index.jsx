@@ -21,6 +21,7 @@ export * from './CharacterLayout/Character';
 
 export * from './CharacterLayout/Pathfinder2';
 export * from './CharacterLayout/Pathfinder2/General';
+export * from './CharacterLayout/Pathfinder2/Leveling';
 export * from './CharacterLayout/Pathfinder2/Combat';
 export * from './CharacterLayout/Pathfinder2/Equipment';
 export * from './CharacterLayout/Pathfinder2/Resources';

@@ -16,7 +16,10 @@ module Pathfinder2
         version: (context ? (context[:version] || nil) : nil),
         initial_version: '0.3.20'
       )
-      context && context[:gsub] ? result&.gsub(/{{[a-z]+}}/, 'x') : result
+      result = result&.gsub(/{{[a-z]+}}/, 'x') if context && context[:gsub]
+      return ActionController::Base.helpers.sanitize(result) if context && context[:sanitize_description]
+
+      result
     end
   end
 end
