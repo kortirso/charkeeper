@@ -28,7 +28,8 @@
     "slug": "woven_net",
     "name": {
       "en": "Woven Net",
-      "ru": "Плетёная сеть"
+      "ru": "Плетёная сеть",
+      "ru-DHM": "Плетёная сеть"
     },
     "description": {
       "en": "",
@@ -40,7 +41,8 @@
     "slug": "charging_quiver",
     "name": {
       "en": "Charging Quiver",
-      "ru": "Заряжающий колчан"
+      "ru": "Заряжающий колчан",
+      "ru-DHM": "Заряжающий колчан"
     },
     "description": {
       "en": "",
@@ -52,7 +54,8 @@
     "slug": "piercing_arrows",
     "name": {
       "en": "Piercing Arrows",
-      "ru": "Пронзающие стрелы"
+      "ru": "Пронзающие стрелы",
+      "ru-DHM": "Пронзающие стрелы"
     },
     "description": {
       "en": "",
@@ -64,11 +67,13 @@
     "slug": "alistair_torch",
     "name": {
       "en": "Alistair’s Torch",
-      "ru": "Факел Алистера"
+      "ru": "Факел Алистера",
+      "ru-DHM": "Факел Алистера"
     },
     "description": {
       "en": "You can light this magic torch at will. The flame's light fills a much larger space than it should, enough to illuminate a cave bright as day.",
-      "ru": "Вы можете зажигать этот магический факел по желанию. Его пламя освещает гораздо большую область, чем должно, — достаточно, чтобы осветить пещеру, как при дневном свете."
+      "ru": "Вы можете зажигать этот магический факел по желанию. Его пламя освещает гораздо большую область, чем должно, — достаточно, чтобы осветить пещеру, как при дневном свете.",
+      "ru-DHM": "Вы можете зажечь этот магический факел по своему желанию. Свет пламени освещает гораздо большее пространство, чем должен, — достаточно, чтобы осветить пещеру ярко, как днем."
     }
   },
   {
@@ -76,11 +81,13 @@
     "slug": "speaking_orbs",
     "name": {
       "en": "Speaking Orbs",
-      "ru": "Разговаривающие сферы"
+      "ru": "Разговаривающие сферы",
+      "ru-DHM": "Говорящие сферы"
     },
     "description": {
       "en": "This pair of orbs allows any creatures holding them to communicate with each other across any distance.",
-      "ru": "Эта пара сфер позволяет существам, которые держат их, общаться друг с другом на любом расстоянии."
+      "ru": "Эта пара сфер позволяет существам, которые держат их, общаться друг с другом на любом расстоянии.",
+      "ru-DHM": "Пара сфер, позволяющих держащим их существам общаться друг с другом на любом расстоянии."
     }
   },
   {
@@ -88,11 +95,13 @@
     "slug": "glamour_stone",
     "name": {
       "en": "Glamour Stone",
-      "ru": "Камень облика"
+      "ru": "Камень облика",
+      "ru-DHM": "Камень чужого облика"
     },
     "description": {
-      "en": "Activate this pebble-sized stone to memorize the appearance of someone you can see. Spend a Hope to magically recreate this guise on yourself as an illusion.",
-      "ru": "Активируйте этот камень размером с гальку, чтобы запомнить внешность кого-то, кого вы видите. Потратьте Надежду, чтобы магическим образом воссоздать этот облик на себе в виде иллюзии."
+      "en": "Activate this pebble-sized stone to memorize the appearance of someone you can see. **Spend a Hope** to magically recreate this guise on yourself as an illusion.",
+      "ru": "Активируйте этот камень размером с гальку, чтобы запомнить внешность кого-то, кого вы видите. **Потратьте Надежду**, чтобы магическим образом воссоздать этот облик на себе в виде иллюзии.",
+      "ru-DHM": "Активируйте этот камень размером с гальку, чтобы запомнить внешность того, кого вы видите. **Потратьте Надежду**, чтобы магическим образом воссоздать на себе этот облик в виде иллюзии."
     }
   },
   {
@@ -100,11 +109,13 @@
     "slug": "manacles",
     "name": {
       "en": "Manacles",
-      "ru": "Наручники"
+      "ru": "Наручники",
+      "ru-DHM": "Кандалы"
     },
     "description": {
       "en": "This pair of locking cuffs comes with a key.",
-      "ru": "Эта пара наручников с замком поставляется с ключом."
+      "ru": "Эта пара наручников с замком поставляется с ключом.",
+      "ru-DHM": "Пара запирающихся наручников с ключом."
     }
   },
   {
@@ -112,7 +123,8 @@
     "slug": "premium_bedroll",
     "name": {
       "en": "Premium Bedroll",
-      "ru": "Первоклассный спальный мешок"
+      "ru": "Первоклассный спальный мешок",
+      "ru-DHM": "Роскошный спальный мешок"
     },
     "description": {
       "en": "",
@@ -136,11 +148,13 @@
     "slug": "suspended_rod",
     "name": {
       "en": "Suspended Rod",
-      "ru": "Подвешенный жезл"
+      "ru": "Подвешенный жезл",
+      "ru-DHM": "Неподвижный жезл"
     },
     "description": {
       "en": "This flat rod is inscribed with runes. When you activate the rod, it is immediately suspended in place. Until the rod is deactivated, it can't move, doesn't abide by the rules of gravity, and remains in place.",
-      "ru": "Этот плоский жезл исписан рунами. Когда вы активируете жезл, он сразу же зависает на месте. До тех пор, пока жезл не будет деактивирован, он не будет подчинятся законам гравитации и останется на месте."
+      "ru": "Этот плоский жезл исписан рунами. Когда вы активируете жезл, он сразу же зависает на месте. До тех пор, пока жезл не будет деактивирован, он не будет подчинятся законам гравитации и останется на месте.",
+      "ru-DHM": "Этот плоский жезл испещрен рунами. Когда вы активируете жезл, он немедленно фиксируется на месте. Пока жезл не деактивирован, он не может двигаться, не подчиняется законам гравитации и остается на месте."
     }
   },
   {
@@ -160,11 +174,13 @@
     "slug": "homing_compasses",
     "name": {
       "en": "Homing Compasses",
-      "ru": "Компасы связи"
+      "ru": "Компасы связи",
+      "ru-DHM": "Самонаводящиеся компасы"
     },
     "description": {
       "en": "These two compasses point toward each other no matter how far apart they are.",
-      "ru": "Эти два компаса указывают друг на друга, независимо от того, как далеко они находятся друг от друга."
+      "ru": "Эти два компаса указывают друг на друга, независимо от того, как далеко они находятся друг от друга.",
+      "ru-DHM": "Пара компасов, которые всегда указывают друг на друга, независимо от расстояния между ними."
     }
   },
   {
@@ -172,7 +188,8 @@
     "slug": "arcane_prism",
     "name": {
       "en": "Arcane Prism",
-      "ru": "Магическая призма"
+      "ru": "Магическая призма",
+      "ru-DHM": "Арканная призма"
     },
     "description": {
       "en": "",
@@ -184,11 +201,13 @@
     "slug": "phoenix_feather",
     "name": {
       "en": "Phoenix Feather",
-      "ru": "Перо феникса"
+      "ru": "Перо феникса",
+      "ru-DHM": "Перо феникса"
     },
     "description": {
       "en": "If you have at least one Phoenix Feather on you when you fall unconscious, you gain a +1 bonus to the roll you make to determine whether you gain a scar.",
-      "ru": "Если у вас есть хотя бы одно Перо Феникса, когда вы теряете сознание, вы получаете бонус +1 к броску, который вы совершаете, чтобы определить, получите ли вы шрам."
+      "ru": "Если у вас есть хотя бы одно Перо Феникса, когда вы теряете сознание, вы получаете бонус +1 к броску, который вы совершаете, чтобы определить, получите ли вы шрам.",
+      "ru-DHM": "Если у вас есть хотя бы одно Перо феникса, когда вы теряете сознание, то вы получаете бонус +1 к броску для определения того, получите ли вы шрам."
     }
   },
   {
@@ -196,7 +215,8 @@
     "slug": "corrector_sprite",
     "name": {
       "en": "Corrector Sprite",
-      "ru": "Исправляющий дух"
+      "ru": "Исправляющий дух",
+      "ru-DHM": "Дух-советчик"
     },
     "description": {
       "en": "",
@@ -244,11 +264,13 @@
     "slug": "dual_flask",
     "name": {
       "en": "Dual Flask",
-      "ru": "Двойная фляга"
+      "ru": "Двойная фляга",
+      "ru-DHM": "Двойная фляга"
     },
     "description": {
       "en": "This flask can hold two different liquids. You can swap between them by flipping a small switch on the flask's side.",
-      "ru": "В эту флягу можно налить две разные жидкости. Переключаться между ними можно с помощью небольшого переключателя на боковой стороне фляги."
+      "ru": "В эту флягу можно налить две разные жидкости. Переключаться между ними можно с помощью небольшого переключателя на боковой стороне фляги.",
+      "ru-DHM": "Эта фляга способна хранить две разные жидкости. Небольшая кнопка на боку позволяет переключаться между ними."
     }
   },
   {
@@ -268,11 +290,13 @@
     "slug": "bolster_relic",
     "name": {
       "en": "Bolster Relic",
-      "ru": "Реликвия усиления"
+      "ru": "Реликвия усиления",
+      "ru-DHM": "Реликвия укрепления"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Strength. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Силе. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Силе. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Силе. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -304,11 +328,13 @@
     "slug": "charm_relic",
     "name": {
       "en": "Charm Relic",
-      "ru": "Реликвия очарования"
+      "ru": "Реликвия очарования",
+      "ru-DHM": "Реликвия обаяния"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Presence. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Влиянию. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Влиянию. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Влиянию. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -319,7 +345,7 @@
       "ru": "Sickle"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
       "ru": "When you make an attack, you can mark a Stress to target another creature within range."
     }
   },
@@ -340,7 +366,8 @@
     "slug": "box_of_many_goods",
     "name": {
       "en": "Box of Many Goods",
-      "ru": "Коробка многих вещей"
+      "ru": "Коробка многих вещей",
+      "ru-DHM": "Коробка множества товаров"
     },
     "description": {
       "en": "",
@@ -364,11 +391,13 @@
     "slug": "control_relic",
     "name": {
       "en": "Control Relic",
-      "ru": "Реликвия баланса"
+      "ru": "Реликвия баланса",
+      "ru-DHM": "Реликвия сосредоточенности"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Finesse. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Искусности. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Искусности. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Искусности. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -376,7 +405,8 @@
     "slug": "paragon_chain",
     "name": {
       "en": "Paragon’s Chain",
-      "ru": "Цепь парагона"
+      "ru": "Цепь парагона",
+      "ru-DHM": "Цепь идеала"
     },
     "description": {
       "en": "",
@@ -388,11 +418,13 @@
     "slug": "enlighten_potion",
     "name": {
       "en": "Enlighten Potion",
-      "ru": "Зелье Прозрения"
+      "ru": "Зелье Прозрения",
+      "ru-DHM": "Зелье просветления"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Knowledge Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Знаний."
+      "ru": "Вы получаете бонус +1 к следующему броску Знаний.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Знания."
     }
   },
   {
@@ -400,11 +432,13 @@
     "slug": "unstable_arcane_shard",
     "name": {
       "en": "Unstable Arcane Shard",
-      "ru": "Нестабильный Мистический Осколок"
+      "ru": "Нестабильный Мистический Осколок",
+      "ru-DHM": "Нестабильный арканный осколок"
     },
     "description": {
       "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 1d20 magic damage.",
-      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 1d20 урона от магии."
+      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 1d20 урона от магии.",
+      "ru-DHM": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах дальней дистанции. Цели, против которых вы преуспели, получают 1d20 магического урона."
     }
   },
   {
@@ -412,7 +446,8 @@
     "slug": "belt_of_unity",
     "name": {
       "en": "Belt of Unity",
-      "ru": "Пояс единства"
+      "ru": "Пояс единства",
+      "ru-DHM": "Пояс единства"
     },
     "description": {
       "en": "",
@@ -424,11 +459,13 @@
     "slug": "gem_of_might",
     "name": {
       "en": "Gem of Might",
-      "ru": "Самоцвет мощи"
+      "ru": "Самоцвет мощи",
+      "ru-DHM": "Самоцвет могущества"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Силу при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Силу при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Силу для атаки этим оружием."
     }
   },
   {
@@ -436,11 +473,13 @@
     "slug": "varik_leaves",
     "name": {
       "en": "Varik Leaves",
-      "ru": "Листья Варика"
+      "ru": "Листья Варика",
+      "ru-DHM": "Листья Варика"
     },
     "description": {
       "en": "You can eat these paired leaves to immediately gain 2 Hope.",
-      "ru": "Вы можете съесть эти спаренные листья, чтобы сразу получить 2 Надежды."
+      "ru": "Вы можете съесть эти спаренные листья, чтобы сразу получить 2 Надежды.",
+      "ru-DHM": "Вы можете съесть эти парные листья, чтобы немедленно **получить 2 Надежды**."
     }
   },
   {
@@ -448,11 +487,13 @@
     "slug": "gem_of_precision",
     "name": {
       "en": "Gem of Precision",
-      "ru": "Самоцвет точности"
+      "ru": "Самоцвет точности",
+      "ru-DHM": "Самоцвет точности"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот драгоценный камень к оружию, что позволит вам использовать Искусность при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот драгоценный камень к оружию, что позволит вам использовать Искусность при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Искусность для атаки этим оружием."
     }
   },
   {
@@ -460,11 +501,13 @@
     "slug": "potion_of_stability",
     "name": {
       "en": "Potion of Stability",
-      "ru": "Зелье Стабильности"
+      "ru": "Зелье Стабильности",
+      "ru-DHM": "Зелье стойкости"
     },
     "description": {
       "en": "You can drink this potion to choose one additional downtime move.",
-      "ru": "Вы можете выпить это зелье, чтобы выбрать одно дополнительное действие привала."
+      "ru": "Вы можете выпить это зелье, чтобы выбрать одно дополнительное действие привала.",
+      "ru-DHM": "Вы можете выпить это зелье, чтобы выбрать один дополнительный ход привала."
     }
   },
   {
@@ -472,11 +515,13 @@
     "slug": "stride_potion",
     "name": {
       "en": "Stride Potion",
-      "ru": "Зелье Быстрого Шага"
+      "ru": "Зелье Быстрого Шага",
+      "ru-DHM": "Зелье стремительности"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Agility Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Проворности."
+      "ru": "Вы получаете бонус +1 к следующему броску Проворности.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Проворности."
     }
   },
   {
@@ -496,11 +541,13 @@
     "slug": "control_potion",
     "name": {
       "en": "Control Potion",
-      "ru": "Зелье Баланса"
+      "ru": "Зелье Баланса",
+      "ru-DHM": "Зелье сосредоточенности"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Finesse Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Искусности."
+      "ru": "Вы получаете бонус +1 к следующему броску Искусности.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Искусности."
     }
   },
   {
@@ -508,7 +555,8 @@
     "slug": "flickerfly_pendant",
     "name": {
       "en": "Flickerfly Pendant",
-      "ru": "Кулон светлячка"
+      "ru": "Кулон светлячка",
+      "ru-DHM": "Подвеска мигокрылки"
     },
     "description": {
       "en": "",
@@ -520,7 +568,8 @@
     "slug": "lakestrider_boots",
     "name": {
       "en": "Lakestrider Boots",
-      "ru": "Ботинки хождения по воде"
+      "ru": "Ботинки хождения по воде",
+      "ru-DHM": "Ботинки озёрного странника"
     },
     "description": {
       "en": "",
@@ -532,11 +581,13 @@
     "slug": "morphing_clay",
     "name": {
       "en": "Morphing Clay",
-      "ru": "Глина Перевоплощения"
+      "ru": "Глина Перевоплощения",
+      "ru-DHM": "Трансформирующая глина"
     },
     "description": {
-      "en": "You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest.",
-      "ru": "Вы можете потратить Надежду, чтобы использовать эту глину, изменив свое лицо настолько, что вас не узнают до следующего отдыха."
+      "en": "You can **spend a Hope** to use this clay, altering your face enough to make you unrecognizable until your next rest.",
+      "ru": "Вы можете **потратить Надежду**, чтобы использовать эту глину, изменив свое лицо настолько, что вас не узнают до следующего отдыха.",
+      "ru-DHM": "Вы можете **потратить Надежду**, чтобы с помощью этой глины изменить черты своего лица настолько, чтобы стать неузнаваемым до конца следующего отдыха."
     }
   },
   {
@@ -544,11 +595,13 @@
     "slug": "vial_of_darksmoke",
     "name": {
       "en": "Vial of Darksmoke",
-      "ru": "Флакон с Чёрным Дымом"
+      "ru": "Флакон с Чёрным Дымом",
+      "ru-DHM": "Флакон тёмного дыма"
     },
     "description": {
       "en": "When an adversary attacks you, use this vial and roll a number of d6s equal to your Agility. Add the highest result to your Evasion against the attack.",
-      "ru": "Когда противник атакует вас, используйте этот флакон и бросьте количество d6, равное вашей Проворности. Добавьте самый высокий результат к вашему Уклонению от этой атаки."
+      "ru": "Когда противник атакует вас, используйте этот флакон и бросьте количество d6, равное вашей Проворности. Добавьте самый высокий результат к вашему Уклонению от этой атаки.",
+      "ru-DHM": "Когда вас атакует противник, используйте этот флакон и бросьте количество d6, равное вашей Проворности. Добавьте наибольший результат к Уклонению от этой атаки."
     }
   },
   {
@@ -556,10 +609,11 @@
     "slug": "hopehold_flare",
     "name": {
       "en": "Hopehold Flare",
-      "ru": "Вспышка Надежды"
+      "ru": "Вспышка Надежды",
+      "ru-DHM": "Пламя Надежды"
     },
     "description": {
-      "en": "When you use this flare, allies within Close range roll a d6 when they spend a Hope. On a result of 6, they gain the effect of that Hopewithout spending it. The flare lasts until the end of the scene.",
+      "en": "When you use this flare, allies within Close range roll a d6 when they **spend a Hope**. On a result of 6, they gain the effect of that Hopewithout spending it. The flare lasts until the end of the scene.",
       "ru": "Когда вы зажигаете эту вспышку, союзники в пределах Средней дистанции бросают 1d6, когда тратят Надежду. При результате 6 они получают эффект Надежды без ее траты. Вспышка действует до конца сцены."
     }
   },
@@ -568,11 +622,13 @@
     "slug": "blood_of_the_yorgi",
     "name": {
       "en": "Blood of the Yorgi",
-      "ru": "Кровь Йорги"
+      "ru": "Кровь Йорги",
+      "ru-DHM": "Кровь Йорги"
     },
     "description": {
       "en": "You can drink this blood to disappear from where you are and immediately reappear at a point you can see within Very Far range.",
-      "ru": "Вы можете выпить эту кровь, чтобы исчезнуть с того места, где вы находитесь, и сразу же появиться в точке, которую вы можете видеть в пределах Очень Далекой дистанции."
+      "ru": "Вы можете выпить эту кровь, чтобы исчезнуть с того места, где вы находитесь, и сразу же появиться в точке, которую вы можете видеть в пределах Очень Далекой дистанции.",
+      "ru-DHM": "Вы можете выпить эту кровь, чтобы исчезнуть с текущего места и мгновенно появиться в любой точке, которую вы видите в пределах очень дальней дистанции."
     }
   },
   {
@@ -580,11 +636,13 @@
     "slug": "mythic_dust",
     "name": {
       "en": "Mythic Dust",
-      "ru": "Мифическая Пыль"
+      "ru": "Мифическая Пыль",
+      "ru-DHM": "Мифическая пыль"
     },
     "description": {
       "en": "You can apply this dust to a weapon that deals magic damage to add a d12 to your next damage roll with that weapon.",
-      "ru": "Вы можете нанести эту пыль на оружие, наносящее магический урон, чтобы добавить d12 к вашему следующему броску урона этим оружием."
+      "ru": "Вы можете нанести эту пыль на оружие, наносящее магический урон, чтобы добавить d12 к вашему следующему броску урона этим оружием.",
+      "ru-DHM": "Вы можете нанести эту пыль на магическое оружие, чтобы добавить d12 к вашему следующему броску урона этим оружием."
     }
   },
   {
@@ -592,11 +650,13 @@
     "slug": "homet_secret_potion",
     "name": {
       "en": "Homet’s Secret Potion",
-      "ru": "Секретное зелье Хомета"
+      "ru": "Секретное зелье Хомета",
+      "ru-DHM": "Тайное зелье Хомета"
     },
     "description": {
       "en": "After drinking this potion, the next successful attack you make critically succeeds.",
-      "ru": "После выпивания этого зелья следующий успешный бросок на атаку вместо этого получает критический успех"
+      "ru": "После выпивания этого зелья следующий успешный бросок на атаку вместо этого получает критический успех",
+      "ru-DHM": "Вы можете выпить это зелье, чтобы ваша следующая успешная атака стала критической."
     }
   },
   {
@@ -604,11 +664,13 @@
     "slug": "major_charm_potion",
     "name": {
       "en": "Major Charm Potion",
-      "ru": "Большое зелье очарования"
+      "ru": "Большое зелье очарования",
+      "ru-DHM": "Большое зелье обаяния"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Presence until your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Влиянию до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Влиянию до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Влиянию до конца следующего отдыха."
     }
   },
   {
@@ -616,11 +678,13 @@
     "slug": "replication_parchment",
     "name": {
       "en": "Replication Parchment",
-      "ru": "Пергамент копирования"
+      "ru": "Пергамент копирования",
+      "ru-DHM": "Пергамент копирования"
     },
     "description": {
       "en": "By touching this piece of parchment to another, you can perfectly copy the second parchment's contents. Once used, this parchment becomes mundane paper.",
-      "ru": "Прикоснувшись этим пергаментом к другому, вы можете идеально скопировать содержимое второго пергамента. После использования этот пергамент становится обычной бумагой."
+      "ru": "Прикоснувшись этим пергаментом к другому, вы можете идеально скопировать содержимое второго пергамента. После использования этот пергамент становится обычной бумагой.",
+      "ru-DHM": "Прикоснувшись этим куском пергамента к другому, вы можете идеально скопировать содержимое второго пергамента. После использования этот пергамент становится обычной бумагой."
     }
   },
   {
@@ -640,7 +704,8 @@
     "slug": "redthorn_saliva",
     "name": {
       "en": "Redthorn Saliva",
-      "ru": "Слюна красношипа"
+      "ru": "Слюна красношипа",
+      "ru-DHM": "Слюна красного шипа"
     },
     "description": {
       "en": "You can apply this saliva to a weapon that deals physical damage to add a d12 to your next damage roll with that weapon.",
@@ -652,11 +717,13 @@
     "slug": "ogre_musk",
     "name": {
       "en": "Ogre Musk",
-      "ru": "Мускус Огра"
+      "ru": "Мускус Огра",
+      "ru-DHM": "Мускус огра"
     },
     "description": {
       "en": "You can use this musk to prevent anyone from tracking you by mundane or magical means until your next rest.",
-      "ru": "Вы можете использовать этот мускус, чтобы никто не смог отследить вас обычными или магическими средствами до вашего следующего отдыха."
+      "ru": "Вы можете использовать этот мускус, чтобы никто не смог отследить вас обычными или магическими средствами до вашего следующего отдыха.",
+      "ru-DHM": "Вы можете использовать это сильно пахнущее вещество, чтобы никто не смог выследить вас с помощью физических или магических средств до конца следующего отдыха."
     }
   },
   {
@@ -676,11 +743,13 @@
     "slug": "jar_of_lost_voices",
     "name": {
       "en": "Jar of Lost Voices",
-      "ru": "Банка Потерянных Голосов"
+      "ru": "Банка Потерянных Голосов",
+      "ru-DHM": "Сосуд потерянных голосов"
     },
     "description": {
       "en": "You can open this jar to release a deafening echo of voices for a number of minutes equal to your Instinct. Creatures within Far range unprepared for the sound take 6d8 magic damage.",
-      "ru": "Вы можете открыть эту банку, чтобы выпустить оглушающее эхо голосов на количество минут, равное вашему Инстинкту. Существа в пределах Далекой дистанции, не подготовленные к звуку, получают 6d8 урона от магии."
+      "ru": "Вы можете открыть эту банку, чтобы выпустить оглушающее эхо голосов на количество минут, равное вашему Инстинкту. Существа в пределах Далекой дистанции, не подготовленные к звуку, получают 6d8 урона от магии.",
+      "ru-DHM": "Вы можете открыть этот сосуд, чтобы выпустите оглушающее эхо голосов на количество минут, равное вашему Чутью. Все неподготовленные к звуку существа в пределах дальней дистанции получают 6d8 магического урона."
     }
   },
   {
@@ -688,7 +757,8 @@
     "slug": "sun_tree_sap",
     "name": {
       "en": "Sun Tree Sap",
-      "ru": "Сок Солнечного Древа"
+      "ru": "Сок Солнечного Древа",
+      "ru-DHM": "Сок солнечного дерева"
     },
     "description": {
       "en": "Consume this sap to roll a d6. On a result of 5–6, clear 2 HP. On a result of 2–4, clear 3 Stress. On a result of 1, see through the veil of death and return changed, gaining one scar.",
@@ -700,11 +770,13 @@
     "slug": "wingsprout",
     "name": {
       "en": "Wingsprout",
-      "ru": "Крылокорень"
+      "ru": "Крылокорень",
+      "ru-DHM": "Ростокрыл"
     },
     "description": {
       "en": "You gain magic wings that allow you to fly for a number of minutes equal to your level.",
-      "ru": "Вы получаете волшебные крылья, которые позволяют вам летать в течение минут, равных вашему уровню."
+      "ru": "Вы получаете волшебные крылья, которые позволяют вам летать в течение минут, равных вашему уровню.",
+      "ru-DHM": "Вы получаете магические крылья, позволяющие летать в течение количества минут, равного вашему уровню."
     }
   },
   {
@@ -712,11 +784,13 @@
     "slug": "sweet_moss",
     "name": {
       "en": "Sweet Moss",
-      "ru": "Сладкий Мох"
+      "ru": "Сладкий мох",
+      "ru-DHM": "Сладкий мох"
     },
     "description": {
-      "en": "You can consume this moss during a rest to clear 1d4 HP or 1d4 Stress.",
-      "ru": "Вы можете съесть этот мох во время отдыха, чтобы очистить 1d4 Раны или 1d4 Стресса."
+      "en": "You can consume this moss during a rest to clear **1d10** Hit Points or **1d10** Stress.",
+      "ru": "Вы можете съесть этот мох во время отдыха, чтобы очистить **1d10** Ран или **1d10** Стресса.",
+      "ru-DHM": "Вы можете съесть этот мох во время отдыха, чтобы вылечить **1d10** Ран или снять **1d10** Стресса."
     }
   },
   {
@@ -724,11 +798,13 @@
     "slug": "death_tea",
     "name": {
       "en": "Death Tea",
-      "ru": "Чай Смерти"
+      "ru": "Чай Смерти",
+      "ru-DHM": "Чай смерти"
     },
     "description": {
       "en": "After you drink this tea, you instantly kill your target when you critically succeed on an attack. If you don't critically succeed on an attack before your next long rest, you die.",
-      "ru": "После того, как вы выпьете этот чай, вы мгновенно убиваете свою цель, когда выбрасываете критический успех на атаку. Если вы не наносите критически успешный удар до вашего следующего продолжительного отдыха, вы умираете."
+      "ru": "После того, как вы выпьете этот чай, вы мгновенно убиваете свою цель, когда выбрасываете критический успех на атаку. Если вы не наносите критически успешный удар до вашего следующего продолжительного отдыха, вы умираете.",
+      "ru-DHM": "После того как вы выпили этот чай, каждый ваш критический успех при броске атаки мгновенно убивает цель. Если у вас не выпадет ни одного критического успеха при броске атаки до конца следующего долгого отдыха, вы умираете."
     }
   },
   {
@@ -760,11 +836,13 @@
     "slug": "shrinking_potion",
     "name": {
       "en": "Shrinking Potion",
-      "ru": "Зелье Уменьшения"
+      "ru": "Зелье Уменьшения",
+      "ru-DHM": "Зелье уменьшения"
     },
     "description": {
       "en": "You can drink this potion to halve your size until you choose to drop this form or your next rest. While in this form, you have a +2 situation bonus to Agility and a −1 situation penalty to your Proficiency.",
-      "ru": "Вы можете выпить это зелье, чтобы уменьшить свой размер вдвое, пока не решите отказаться от этой формы или не сделаете следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Проворности и ситуативный штраф -1 к Мастерству."
+      "ru": "Вы можете выпить это зелье, чтобы уменьшить свой размер вдвое, пока не решите отказаться от этой формы или не сделаете следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Проворности и ситуативный штраф -1 к Мастерству.",
+      "ru-DHM": "Вы можете выпить это зелье, чтобы уменьшиться вдвое до тех пор, пока сами не решите прекратить эффект или до конца следующего отдыха. В этой форме вы получаете +2 к Проворности и −1 к мастерству."
     }
   },
   {
@@ -772,11 +850,13 @@
     "slug": "bridge_seed",
     "name": {
       "en": "Bridge Seed",
-      "ru": "Семя Крепкого Моста"
+      "ru": "Семя Крепкого Моста",
+      "ru-DHM": "Семя моста"
     },
     "description": {
       "en": "Thick vines grow from your location to a point of your choice within Far range, allowing you to climb up or across them. The vines dissipate on your next short rest.",
-      "ru": "Толстые лианы растут от вашего местоположения до выбранной вами точки в пределах Далекой дистанции, позволяя вам подниматься по ним вверх или перебираться через них. Лианы исчезают после вашего следующего короткого отдыха."
+      "ru": "Толстые лианы растут от вашего местоположения до выбранной вами точки в пределах Далекой дистанции, позволяя вам подниматься по ним вверх или перебираться через них. Лианы исчезают после вашего следующего короткого отдыха.",
+      "ru-DHM": "Толстые лианы растут от вашего местоположения к точке на ваш выбор в пределах дальней дистанции, позволяя вам безопасно забраться на них. Лианы рассеиваются на следующем коротком отдыхе."
     }
   },
   {
@@ -784,11 +864,13 @@
     "slug": "growing_potion",
     "name": {
       "en": "Growing Potion",
-      "ru": "Зелье Роста"
+      "ru": "Зелье Роста",
+      "ru-DHM": "Зелье увеличения"
     },
     "description": {
       "en": "You can drink this potion to double your size until you choose to drop this form or your next rest. While in this form, you have a +2 situation bonus to Strength and a +1 situation bonus to your Proficiency.",
-      "ru": "Вы можете выпить это зелье, чтобы удвоить свой размер, пока не решите отказаться от этой формы или не наступит следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Силе и +1 к Мастерству."
+      "ru": "Вы можете выпить это зелье, чтобы удвоить свой размер, пока не решите отказаться от этой формы или не наступит следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Силе и +1 к Мастерству.",
+      "ru-DHM": "Вы можете выпить это зелье, чтобы увеличиться вдвое до тех пор, пока сами не решите прекратить эффект или до конца следующего отдыха. В этой форме вы получаете +2 к Силе и +1 к мастерству."
     }
   },
   {
@@ -820,11 +902,13 @@
     "slug": "snap_powder",
     "name": {
       "en": "Snap Powder",
-      "ru": "Взрывной Порошок"
+      "ru": "Взрывной Порошок",
+      "ru-DHM": "Порошок встряски"
     },
     "description": {
-      "en": "Mark a Stress and clear a HP.",
-      "ru": "Отметьте Стресс, чтобы очистить Рану."
+      "en": "**Mark a Stress** and clear a HP.",
+      "ru": "**Отметьте Стресс**, чтобы очистить Рану.",
+      "ru-DHM": "**Получите Стресс** и вылечите Рану."
     }
   },
   {
@@ -871,7 +955,7 @@
       "ru": "Festival Whip"
     },
     "description": {
-      "en": "Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "en": "**Mark a Stress** to crack the whip and force all adversaries within Melee range back to Close range.",
       "ru": "Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
     }
   },
@@ -940,7 +1024,8 @@
     "slug": "scepter",
     "name": {
       "en": "Scepter",
-      "ru": "Скипетр"
+      "ru": "Скипетр",
+      "ru-DHM": "Скипетр"
     },
     "description": {
       "en": "",
@@ -991,7 +1076,7 @@
       "ru": "Small Revolver"
     },
     "description": {
-      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "en": "**Spend 2 Hope** to gain a +4 bonus to primary weapon damage.",
       "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
     }
   },
@@ -1003,7 +1088,7 @@
       "ru": "Revolver"
     },
     "description": {
-      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can **mark a Stress** to regain spent Ammo tokens.",
       "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
     }
   },
@@ -1015,7 +1100,7 @@
       "ru": "Revolver"
     },
     "description": {
-      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can **mark a Stress** to regain spent Ammo tokens.",
       "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
     }
   },
@@ -1027,7 +1112,7 @@
       "ru": "Small Revolver"
     },
     "description": {
-      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "en": "**Spend 2 Hope** to gain a +4 bonus to primary weapon damage.",
       "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
     }
   },
@@ -1063,7 +1148,7 @@
       "ru": "Rifle"
     },
     "description": {
-      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "en": "**Spend 2 Hope** to gain advantage on an attack roll.",
       "ru": "Spend 2 Hope to gain advantage on an attack roll."
     }
   },
@@ -1099,7 +1184,7 @@
       "ru": "Revolver"
     },
     "description": {
-      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can **mark a Stress** to regain spent Ammo tokens.",
       "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
     }
   },
@@ -1123,7 +1208,7 @@
       "ru": "Revolver"
     },
     "description": {
-      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can **mark a Stress** to regain spent Ammo tokens.",
       "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
     }
   },
@@ -1132,11 +1217,13 @@
     "slug": "improved_arcane_shard",
     "name": {
       "en": "Improved Arcane Shard",
-      "ru": "Улучшенный мистический осколок"
+      "ru": "Улучшенный мистический осколок",
+      "ru-DHM": "Улучшенный арканный осколок"
     },
     "description": {
       "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 2d20 magic damage.",
-      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, по которым вы успешно бросили, получают 2d20 урона от магии."
+      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, по которым вы успешно бросили, получают 2d20 урона от магии.",
+      "ru-DHM": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах дальней дистанции. Цели, против которых вы преуспели, получают 2d20 магического урона."
     }
   },
   {
@@ -1168,7 +1255,8 @@
     "slug": "rosewild_armor",
     "name": {
       "en": "Rosewild Armor",
-      "ru": "Доспех дикой розы"
+      "ru": "Доспех дикой розы",
+      "ru-DHM": "Доспех дикой розы"
     },
     "description": {
       "en": "",
@@ -1180,11 +1268,13 @@
     "slug": "mythic_dust_recipe",
     "name": {
       "en": "Mythic Dust Recipe",
-      "ru": "Рецепт Мифической Пыли"
+      "ru": "Рецепт Мифической Пыли",
+      "ru-DHM": "Рецепт мифической пыли"
     },
     "description": {
       "en": "As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust.",
-      "ru": "В качестве действия привала вы можете использовать горсть мелкой золотой пыли для создания Мифической Пыли."
+      "ru": "В качестве действия привала вы можете использовать горсть мелкой золотой пыли для создания Мифической Пыли.",
+      "ru-DHM": "В качестве хода привала вы можете использовать горсть мелкой золотой пыли, чтобы создать мифическую пыль."
     }
   },
   {
@@ -1192,11 +1282,13 @@
     "slug": "minor_stamina_potion_recipe",
     "name": {
       "en": "Minor Stamina Potion Recipe",
-      "ru": "Рецепт Малого Зелья Выносливости"
+      "ru": "Рецепт Малого Зелья Выносливости",
+      "ru-DHM": "Рецепт малого зелья выносливости"
     },
     "description": {
       "en": "As a downtime move, you can use the bone of a creature to craft a Minor Stamina Potion.",
-      "ru": "В качестве действия Привала вы можете использовать кость существа для создания Малого Зелья Выносливости."
+      "ru": "В качестве действия Привала вы можете использовать кость существа для создания Малого Зелья Выносливости.",
+      "ru-DHM": "В качестве хода привала вы можете использовать кость существа, чтобы изготовить малое зелье выносливости."
     }
   },
   {
@@ -1204,7 +1296,8 @@
     "slug": "ring_of_silence",
     "name": {
       "en": "Ring of Silence",
-      "ru": "Кольцо тишины"
+      "ru": "Кольцо тишины",
+      "ru-DHM": "Кольцо тишины"
     },
     "description": {
       "en": "",
@@ -1216,7 +1309,8 @@
     "slug": "wand",
     "name": {
       "en": "Wand",
-      "ru": "Волшебная палочка"
+      "ru": "Волшебная палочка",
+      "ru-DHM": "Волшебная палочка"
     },
     "description": {
       "en": "Spells you cast with a Range greater than 1 have their range increase by 5 Spaces.",
@@ -1228,11 +1322,13 @@
     "slug": "vial_of_darksmore_recipe",
     "name": {
       "en": "Vial of Darksmoke Recipe",
-      "ru": "Рецепт Флакона с Чёрным Дымом"
+      "ru": "Рецепт Флакона с Чёрным Дымом",
+      "ru-DHM": "Рецепт флакона тёмного дыма"
     },
     "description": {
-      "en": "As a downtime move, you can mark a Stress to craft a Vial of Darksmoke.",
-      "ru": "В качестве действия во время Привала вы можете отметить Стресс, чтобы изготовить Флакон с Чёрным Дымом."
+      "en": "As a downtime move, you can **mark a Stress** to craft a Vial of Darksmoke.",
+      "ru": "В качестве действия во время Привала вы можете **отметить Стресс**, чтобы изготовить Флакон с Чёрным Дымом.",
+      "ru-DHM": "В качестве хода привала вы можете **получить Стресс**, чтобы создать флакон темного дыма."
     }
   },
   {
@@ -1243,7 +1339,7 @@
       "ru": "Rifle"
     },
     "description": {
-      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "en": "**Spend 2 Hope** to gain advantage on an attack roll.",
       "ru": "Spend 2 Hope to gain advantage on an attack roll."
     }
   },
@@ -1255,7 +1351,7 @@
       "ru": "Rifle"
     },
     "description": {
-      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "en": "**Spend 2 Hope** to gain advantage on an attack roll.",
       "ru": "Spend 2 Hope to gain advantage on an attack roll."
     }
   },
@@ -1267,7 +1363,7 @@
       "ru": "Small Revolver"
     },
     "description": {
-      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "en": "**Spend 2 Hope** to gain a +4 bonus to primary weapon damage.",
       "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
     }
   },
@@ -1291,7 +1387,7 @@
       "ru": "Rifle"
     },
     "description": {
-      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "en": "**Spend 2 Hope** to gain advantage on an attack roll.",
       "ru": "Spend 2 Hope to gain advantage on an attack roll."
     }
   },
@@ -1300,11 +1396,13 @@
     "slug": "thistlebow",
     "name": {
       "en": "Thistlebow",
-      "ru": "Колючий лук"
+      "ru": "Колючий лук",
+      "ru-DHM": "Лук чертополоха"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -1312,11 +1410,13 @@
     "slug": "legendary-warhammer",
     "name": {
       "en": "Legendary warhammer",
-      "ru": "Легендарный боевой молот"
+      "ru": "Легендарный боевой молот",
+      "ru-DHM": "Легендарный боевой молот"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -1324,11 +1424,13 @@
     "slug": "sleeping_sap",
     "name": {
       "en": "Sleeping Sap",
-      "ru": "Усыпляющий сок"
+      "ru": "Усыпляющий сок",
+      "ru-DHM": "Сок дрёмы"
     },
     "description": {
       "en": "You can drink this potion to fall asleep for a full night's rest. You clear all Stress upon waking.",
-      "ru": "Вы можете выпить это зелье, чтобы заснуть и хорошо отдохнуть всю ночь. Проснувшись, вы очищаете весь Стресс."
+      "ru": "Вы можете выпить это зелье, чтобы заснуть и хорошо отдохнуть всю ночь. Проснувшись, вы очищаете весь Стресс.",
+      "ru-DHM": "Вы можете выпить это зелье, чтобы погрузиться в сон на всю ночь. После пробуждения вы снимаете весь Стресс."
     }
   },
   {
@@ -1336,7 +1438,8 @@
     "slug": "primer-shard",
     "name": {
       "en": "Primer shard",
-      "ru": "Осколок Основания"
+      "ru": "Осколок Основания",
+      "ru-DHM": "Наводящий осколок"
     },
     "description": {
       "en": "",
@@ -1348,11 +1451,13 @@
     "slug": "major_stamina_potion",
     "name": {
       "en": "Major Stamina Potion",
-      "ru": "Большое зелье выносливости"
+      "ru": "Большое зелье выносливости",
+      "ru-DHM": "Большое зелье выносливости"
     },
     "description": {
       "en": "Clear 1d4+2 Stress.",
-      "ru": "Очистите 1d4+2 Стресса."
+      "ru": "Очистите 1d4+2 Стресса.",
+      "ru-DHM": "Снимите 1d4+2 Стресса."
     }
   },
   {
@@ -1360,11 +1465,13 @@
     "slug": "clay_companion",
     "name": {
       "en": "Clay Companion",
-      "ru": "Глиняный спутник"
+      "ru": "Глиняный спутник",
+      "ru-DHM": "Глиняный питомец"
     },
     "description": {
       "en": "When you sculpt this ball of clay into a clay animal companion, it behaves as that animal. For example, a clay spider can spin clay webs, while a clay bird can fly. The clay companion retains memory and identity across different shapes, but they can adopt new mannerisms with each form.",
-      "ru": "Когда вы лепите из этого шарика глины глиняного животного-компаньона, он ведет себя как это животное. Например, глиняный паук может плести глиняные паутины, а глиняная птица может летать. Глиняные компаньоны сохраняют память и индивидуальность при изменении формы, но могут приобретать новые манеры поведения."
+      "ru": "Когда вы лепите из этого шарика глины глиняного животного-компаньона, он ведет себя как это животное. Например, глиняный паук может плести глиняные паутины, а глиняная птица может летать. Глиняные компаньоны сохраняют память и индивидуальность при изменении формы, но могут приобретать новые манеры поведения.",
+      "ru-DHM": "Вы можете слепить из этого глиняного шара животное, и оно будет вести себя соответствующим образом. Например, глиняный паук сможет плести глиняные сети, а глиняная птица может летать. Питомец сохраняет память и личность при смене формы, но может приобретать новые повадки с каждым новым обличьем."
     }
   },
   {
@@ -1372,7 +1479,8 @@
     "slug": "hopekeeper_locket",
     "name": {
       "en": "Hopekeeper Locket",
-      "ru": "Медальон хранения надежд"
+      "ru": "Медальон хранения надежд",
+      "ru-DHM": "Хранящий надежду медальон"
     },
     "description": {
       "en": "",
@@ -1384,11 +1492,13 @@
     "slug": "honing_relic",
     "name": {
       "en": "Honing Relic",
-      "ru": "Реликвия наставления"
+      "ru": "Реликвия наставления",
+      "ru-DHM": "Реликвия совершенства"
     },
     "description": {
       "en": "You gain a +1 situation bonus to an Experience of your choice. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Опыту по вашему выбору. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Опыту по вашему выбору. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Опыту на ваш выбор. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -1396,7 +1506,8 @@
     "slug": "bravesword",
     "name": {
       "en": "Bravesword",
-      "ru": "Меч храбрости"
+      "ru": "Меч храбрости",
+      "ru-DHM": "Меч храбрости"
     },
     "description": {
       "en": "-1 to Evasion.",
@@ -1408,7 +1519,8 @@
     "slug": "advanced-dagger",
     "name": {
       "en": "Advanced dagger",
-      "ru": "Продвинутый кинжал"
+      "ru": "Продвинутый кинжал",
+      "ru-DHM": "Усиленный кинжал"
     },
     "description": {
       "en": "",
@@ -1420,7 +1532,8 @@
     "slug": "legendary-dagger",
     "name": {
       "en": "Legendary dagger",
-      "ru": "Легендарный кинжал"
+      "ru": "Легендарный кинжал",
+      "ru-DHM": "Легендарный кинжал"
     },
     "description": {
       "en": "",
@@ -1444,11 +1557,13 @@
     "slug": "bolster_potion",
     "name": {
       "en": "Bolster Potion",
-      "ru": "Зелье Усиления"
+      "ru": "Зелье Усиления",
+      "ru-DHM": "Зелье укрепления"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Strength Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Силы."
+      "ru": "Вы получаете бонус +1 к следующему броску Силы.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Силы."
     }
   },
   {
@@ -1456,11 +1571,13 @@
     "slug": "enlighten_relic",
     "name": {
       "en": "Enlighten Relic",
-      "ru": "Реликвия прозрения"
+      "ru": "Реликвия прозрения",
+      "ru-DHM": "Реликвия просветления"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Knowledge. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Знаниям. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Знаниям. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Знанию. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -1468,11 +1585,13 @@
     "slug": "stride_relic",
     "name": {
       "en": "Stride Relic",
-      "ru": "Реликвия быстрого шага"
+      "ru": "Реликвия быстрого шага",
+      "ru-DHM": "Реликвия стремительности"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Agility. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Проворности. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Проворности. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Проворности. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -1480,7 +1599,8 @@
     "slug": "leather_armor",
     "name": {
       "en": "Leather Armor",
-      "ru": "Кожаный доспех"
+      "ru": "Кожаный доспех",
+      "ru-DHM": "Кожаный доспех"
     },
     "description": {
       "en": "",
@@ -1492,11 +1612,13 @@
     "slug": "minor_health_potion",
     "name": {
       "en": "Minor Health Potion",
-      "ru": "Малое зелье лечения"
+      "ru": "Малое зелье лечения",
+      "ru-DHM": "Малое зелье лечения"
     },
     "description": {
       "en": "Clear 1d4 HP.",
-      "ru": "Излечите 1d4 Ран."
+      "ru": "Излечите 1d4 Ран.",
+      "ru-DHM": "Вылечите 1d4 Раны."
     }
   },
   {
@@ -1504,11 +1626,13 @@
     "slug": "gem_of_insight",
     "name": {
       "en": "Gem of Insight",
-      "ru": "Самоцвет чутья"
+      "ru": "Самоцвет чутья",
+      "ru-DHM": "Самоцвет проницательности"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Инстинкт при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Инстинкт при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Чутьё для атаки этим оружием."
     }
   },
   {
@@ -1516,11 +1640,13 @@
     "slug": "minor_stamina_potion",
     "name": {
       "en": "Minor Stamina Potion",
-      "ru": "Малое зелье выносливости"
+      "ru": "Малое зелье выносливости",
+      "ru-DHM": "Малое зелье выносливости"
     },
     "description": {
       "en": "Clear 1d4 Stress.",
-      "ru": "Очистите 1d4 Стресса."
+      "ru": "Очистите 1d4 Стресса.",
+      "ru-DHM": "Снимите 1d4 Стресса."
     }
   },
   {
@@ -1528,7 +1654,8 @@
     "slug": "cutlass",
     "name": {
       "en": "Cutlass",
-      "ru": "Сабля"
+      "ru": "Сабля",
+      "ru-DHM": "Сабля"
     },
     "description": {
       "en": "",
@@ -1543,8 +1670,8 @@
       "ru": "Коса на цепи"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -1552,11 +1679,13 @@
     "slug": "charm_potion",
     "name": {
       "en": "Charm Potion",
-      "ru": "Зелье Очарования"
+      "ru": "Зелье Очарования",
+      "ru-DHM": "Зелье обаяния"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Presence Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Влияния."
+      "ru": "Вы получаете бонус +1 к следующему броску Влияния.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Влияния."
     }
   },
   {
@@ -1564,11 +1693,13 @@
     "slug": "vial_of_moondrip",
     "name": {
       "en": "Vial of Moondrip",
-      "ru": "Флакон с Лунной Каплей"
+      "ru": "Флакон с Лунной Каплей",
+      "ru-DHM": "Флакон лунной росы"
     },
     "description": {
       "en": "When you drink the contents of this vial, you can see in total darkness until your next rest.",
-      "ru": "Выпив содержимое этого флакона, вы сможете видеть в полной темноте до следующего отдыха."
+      "ru": "Выпив содержимое этого флакона, вы сможете видеть в полной темноте до следующего отдыха.",
+      "ru-DHM": "Когда вы выпиваете содержимое этого флакона, вы можете видеть в полной темноте до конца следующего отдыха."
     }
   },
   {
@@ -1576,11 +1707,13 @@
     "slug": "attune_potion",
     "name": {
       "en": "Attune Potion",
-      "ru": "Зелье Гармонии"
+      "ru": "Зелье Гармонии",
+      "ru-DHM": "Зелье гармонии"
     },
     "description": {
       "en": "You gain a +1 bonus to your next Instinct Roll.",
-      "ru": "Вы получаете бонус +1 к следующему броску Инстинкта."
+      "ru": "Вы получаете бонус +1 к следующему броску Инстинкта.",
+      "ru-DHM": "Вы получаете +1 к следующему броску Чутья."
     }
   },
   {
@@ -1612,11 +1745,13 @@
     "slug": "stamina_potion",
     "name": {
       "en": "Stamina Potion",
-      "ru": "Зелье выносливости"
+      "ru": "Зелье выносливости",
+      "ru-DHM": "Зелье выносливости"
     },
     "description": {
       "en": "Clear 1d4+1 Stress.",
-      "ru": "Очистите 1d4+1 Стресса."
+      "ru": "Очистите 1d4+1 Стресса.",
+      "ru-DHM": "Снимите 1d4+1 Стресса."
     }
   },
   {
@@ -1624,11 +1759,13 @@
     "slug": "jumping_root",
     "name": {
       "en": "Jumping Root",
-      "ru": "Прыгающий Корень"
+      "ru": "Прыгающий Корень",
+      "ru-DHM": "Прыгающий корень"
     },
     "description": {
       "en": "Eat this root to leap up to Far range once without needing to roll.",
-      "ru": "Съешь этот корень, чтобы один раз прыгнуть на Далекую дистанцию без необходимости бросать кость."
+      "ru": "Съешь этот корень, чтобы один раз прыгнуть на Далекую дистанцию без необходимости бросать кость.",
+      "ru-DHM": "Съешьте этот корень, чтобы один раз прыгнуть в любую точку в пределах дальней дистанции без необходимости совершать бросок."
     }
   },
   {
@@ -1636,11 +1773,13 @@
     "slug": "health_potion",
     "name": {
       "en": "Health Potion",
-      "ru": "Зелье лечения"
+      "ru": "Зелье лечения",
+      "ru-DHM": "Зелье лечения"
     },
     "description": {
       "en": "Clear 1d4+1 HP.",
-      "ru": "Излечите 1d4+1 Ран."
+      "ru": "Излечите 1d4+1 Ран.",
+      "ru-DHM": "Вылечите 1d4+1 Раны."
     }
   },
   {
@@ -1660,11 +1799,13 @@
     "slug": "major_control_potion",
     "name": {
       "en": "Major Control Potion",
-      "ru": "Большое Зелье Самоконтроля"
+      "ru": "Большое Зелье Самоконтроля",
+      "ru-DHM": "Большое зелье сосредоточенности"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Finesse until your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Искусности до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Искусности до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Искусности до конца следующего отдыха."
     }
   },
   {
@@ -1672,11 +1813,13 @@
     "slug": "major_bolster_potion",
     "name": {
       "en": "Major Bolster Potion",
-      "ru": "Большое Зелье Усиления"
+      "ru": "Большое Зелье Усиления",
+      "ru-DHM": "Большое зелье укрепления"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Strengt huntil your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Силе до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Силе до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Силе до конца следующего отдыха."
     }
   },
   {
@@ -1708,7 +1851,8 @@
     "slug": "gecko_gloves",
     "name": {
       "en": "Gecko Gloves",
-      "ru": "Перчатки геккона"
+      "ru": "Перчатки геккона",
+      "ru-DHM": "Перчатки геккона"
     },
     "description": {
       "en": "",
@@ -1720,7 +1864,8 @@
     "slug": "skeleton_key",
     "name": {
       "en": "Skeleton Key",
-      "ru": "Скелетный ключ"
+      "ru": "Скелетный ключ",
+      "ru-DHM": "Скелетный ключ"
     },
     "description": {
       "en": "",
@@ -1732,11 +1877,13 @@
     "slug": "bag_of_ficklesand",
     "name": {
       "en": "Bag of Ficklesand",
-      "ru": "Мешочек своенравного песка"
+      "ru": "Мешочек своенравного песка",
+      "ru-DHM": "Мешочек капризного песка"
     },
     "description": {
       "en": "You can convince this small bag of sand to be much heavier or lighter with a successful Presence Roll (10). Additionally, on a successful Finesse Roll (10), you can blow a bit of sand into a target's face to make them temporarily Vulnerable.",
-      "ru": "Вы можете убедить этот маленький мешок с песком, чтобы он стал намного тяжелее или легче, успешно выполнив бросок на Влияние (10). Кроме того, при успешном броске на Искусность (10) вы можете выдуть немного песка в лицо цели, чтобы временно сделать ее Уязвимой."
+      "ru": "Вы можете убедить этот маленький мешок с песком, чтобы он стал намного тяжелее или легче, успешно выполнив бросок на Влияние (10). Кроме того, при успешном броске на Искусность (10) вы можете выдуть немного песка в лицо цели, чтобы временно сделать ее Уязвимой.",
+      "ru-DHM": "Вы можете убедить этот небольшой мешок с песком стать намного тяжелее или легче с помощью проверки Влияния (10). Также можно дунуть песком в лицо цели с помощью проверки Искусности (10), временно сделав её Уязвимой."
     }
   },
   {
@@ -1744,7 +1891,8 @@
     "slug": "ring_of_resistance",
     "name": {
       "en": "Ring of Resistance",
-      "ru": "Кольцо сопротивления"
+      "ru": "Кольцо сопротивления",
+      "ru-DHM": "Кольцо сопротивления"
     },
     "description": {
       "en": "",
@@ -1756,7 +1904,8 @@
     "slug": "improved_leather_armor",
     "name": {
       "en": "Improved Leather Armor",
-      "ru": "Улучшенный кожаный доспех"
+      "ru": "Улучшенный кожаный доспех",
+      "ru-DHM": "Улучшенный кожаный доспех"
     },
     "description": {
       "en": "",
@@ -1792,11 +1941,13 @@
     "slug": "minor_health_potion_recipe",
     "name": {
       "en": "Minor Health Potion Recipe",
-      "ru": "Рецепт Малого Зелья Лечения"
+      "ru": "Рецепт Малого Зелья Лечения",
+      "ru-DHM": "Рецепт малого зелья лечения"
     },
     "description": {
       "en": "As a downtime move, you can use a vial of blood to craft a Minor Health Potion.",
-      "ru": "В качестве действия Привала вы можете использовать флакон с кровью для создания Малого Зелья Лечения."
+      "ru": "В качестве действия Привала вы можете использовать флакон с кровью для создания Малого Зелья Лечения.",
+      "ru-DHM": "В качестве хода привала вы можете использовать флакон с кровью, чтобы изготовить малое зелье лечения."
     }
   },
   {
@@ -1804,11 +1955,13 @@
     "slug": "companion_case",
     "name": {
       "en": "Companion Case",
-      "ru": "Футляр для компаньона"
+      "ru": "Футляр для компаньона",
+      "ru-DHM": "Коробка для питомца"
     },
     "description": {
       "en": "This case can fit a small animal companion. While the companion is inside, the animal and case are immune to all damage and harmful effects.",
-      "ru": "В этот футляр можно поместить маленького животного-компаньона. Пока он внутри, оба неуязвимы ко всем видам урона и эффектам."
+      "ru": "В этот футляр можно поместить маленького животного-компаньона. Пока он внутри, оба неуязвимы ко всем видам урона и эффектам.",
+      "ru-DHM": "В этой коробке может поместиться небольшой питомец. Пока питомец внутри, он и коробка неуязвимы для любого урона и вредных эффектов."
     }
   },
   {
@@ -1816,11 +1969,13 @@
     "slug": "lorekeeper",
     "name": {
       "en": "Lorekeeper",
-      "ru": "Хранитель знаний"
+      "ru": "Хранитель знаний",
+      "ru-DHM": "Хранитель знаний"
     },
     "description": {
       "en": "You can store the name and details of up to three hostile creatures inside this book. You gain a +1 bonus to action rolls against those creatures.",
-      "ru": "Вы можете сохранить в этой книге имена и подробные сведения о трех враждебных существах. Вы получаете бонус +1 к броскам действия против этих существ."
+      "ru": "Вы можете сохранить в этой книге имена и подробные сведения о трех враждебных существах. Вы получаете бонус +1 к броскам действия против этих существ.",
+      "ru-DHM": "В этой книге вы можете хранить имена и сведения о трёх враждебных существах. Вы получаете бонус +1 к броскам действий против этих существ."
     }
   },
   {
@@ -1828,7 +1983,8 @@
     "slug": "calming_pendant",
     "name": {
       "en": "Calming Pendant",
-      "ru": "Успокаивающий кулон"
+      "ru": "Успокаивающий кулон",
+      "ru-DHM": "Успокаивающий медальон"
     },
     "description": {
       "en": "",
@@ -1840,7 +1996,8 @@
     "slug": "piper_whistle",
     "name": {
       "en": "Piper Whistle",
-      "ru": "Пронзительная свирель"
+      "ru": "Пронзительная свирель",
+      "ru-DHM": "Свирель дудочника"
     },
     "description": {
       "en": "This handcrafted whistle has a distinctive sound. When you blow this whistle, its piercing tone can be heard within a 1-mile radius.",
@@ -1852,11 +2009,13 @@
     "slug": "improved_chainmail_armor",
     "name": {
       "en": "Improved Chainmail Armor",
-      "ru": "Улучшенный кольчужный доспех"
+      "ru": "Улучшенный кольчужный доспех",
+      "ru-DHM": "Улучшенный кольчужный доспех"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -1888,11 +2047,13 @@
     "slug": "circle_of_the_void",
     "name": {
       "en": "Circle of the Void",
-      "ru": "Круг Пустоты"
+      "ru": "Круг Пустоты",
+      "ru-DHM": "Круг пустоты"
     },
     "description": {
-      "en": "Mark a Stress to create a void that extends up to Farrange. No magic can be cast inside the void, and creatures within the void are immune to magic damage.",
-      "ru": "Отметьте Стресс чтобы создать пустоту, которая распространяется на Далекую дистанцию. Внутри пустоты нельзя использовать магию, а существа, находящиеся в ней, имеют иммунитет к магическому урону."
+      "en": "**Mark a Stress** to create a void that extends up to Farrange. No magic can be cast inside the void, and creatures within the void are immune to magic damage.",
+      "ru": "**Отметьте Стресс** чтобы создать пустоту, которая распространяется на Далекую дистанцию. Внутри пустоты нельзя использовать магию, а существа, находящиеся в ней, имеют иммунитет к магическому урону.",
+      "ru-DHM": "**Получите Стресс**, чтобы создать пустоту, которая простирается вплоть до дальней дистанции. Никакая магия не может использоваться внутри пустоты, а существа в пустоте получают иммунитет к магическому урону."
     }
   },
   {
@@ -1900,11 +2061,13 @@
     "slug": "acidpaste",
     "name": {
       "en": "Acidpaste",
-      "ru": "Кислотная Паста"
+      "ru": "Кислотная Паста",
+      "ru-DHM": "Кислотная паста"
     },
     "description": {
       "en": "This paste eats away walls and other surfaces in bright flashes.",
-      "ru": "Паста прожигает стены и другие поверхности яркими вспышками."
+      "ru": "Паста прожигает стены и другие поверхности яркими вспышками.",
+      "ru-DHM": "Эта паста с яркими вспышками разъедает стены и другие поверхности."
     }
   },
   {
@@ -1912,11 +2075,13 @@
     "slug": "bonding_honey",
     "name": {
       "en": "Bonding Honey",
-      "ru": "Склеивающий мёд"
+      "ru": "Склеивающий мёд",
+      "ru-DHM": "Связующий мёд"
     },
     "description": {
       "en": "This honey can be used to glue two objects together permanently.",
-      "ru": "Этот мед можно использовать для постоянного склеивания двух предметов."
+      "ru": "Этот мед можно использовать для постоянного склеивания двух предметов.",
+      "ru-DHM": "Этот мёд можно использовать, чтобы навсегда склеить два объекта."
     }
   },
   {
@@ -1924,11 +2089,13 @@
     "slug": "major_health_potion",
     "name": {
       "en": "Major Health Potion",
-      "ru": "Большое зелье лечения"
+      "ru": "Большое зелье лечения",
+      "ru-DHM": "Большое зелье лечения"
     },
     "description": {
       "en": "Clear 1d4+2 HP.",
-      "ru": "Излечите 1d4+2 Ран."
+      "ru": "Излечите 1d4+2 Ран.",
+      "ru-DHM": "Вылечите 1d4+2 Раны."
     }
   },
   {
@@ -1936,11 +2103,13 @@
     "slug": "feast_of_xuria",
     "name": {
       "en": "Feast of Xuria",
-      "ru": "Пир Ксурии"
+      "ru": "Пир Ксурии",
+      "ru-DHM": "Пир Ксурии"
     },
     "description": {
       "en": "You can eat this meal to clear all HP and Stress and gain 1d4 Hope.",
-      "ru": "Вы можете съесть эту еду, чтобы исцелить все Раны и Стресс и получить 1d4 Надежды."
+      "ru": "Вы можете съесть эту еду, чтобы исцелить все Раны и Стресс и получить 1d4 Надежды.",
+      "ru-DHM": "Вы можете съесть это блюдо, чтобы вылечить все Раны и снять весь Стресс, а также получить 1d4 Надежды."
     }
   },
   {
@@ -1948,7 +2117,8 @@
     "slug": "dripfang_poison",
     "name": {
       "en": "Dripfang Poison",
-      "ru": "Яд Каплезуба"
+      "ru": "Яд Каплезуба",
+      "ru-DHM": "Яд капающего клыка"
     },
     "description": {
       "en": "A creature who consumes this poison takes 8d10 direct magic damage.",
@@ -1960,11 +2130,13 @@
     "slug": "stardrop",
     "name": {
       "en": "Stardrop",
-      "ru": "Звёздная Капля"
+      "ru": "Звёздная Капля",
+      "ru-DHM": "Звёздная капля"
     },
     "description": {
       "en": "You can use this stardrop to summon a hailstorm of comets that deals 8d20 physical damage to all targets within Very Far range.",
-      "ru": "Вы можете использовать эту звездную каплю, чтобы вызвать град комет, который наносит 8d20 физического урона всем целям в пределах Очень Далекой дистанции."
+      "ru": "Вы можете использовать эту звездную каплю, чтобы вызвать град комет, который наносит 8d20 физического урона всем целям в пределах Очень Далекой дистанции.",
+      "ru-DHM": "Вы можете использовать эту звёздную каплю, чтобы призвать град комет, наносящий 8d20 физического урона всем целям в пределах очень дальней дистанции."
     }
   },
   {
@@ -1972,11 +2144,13 @@
     "slug": "dragonbloom_tea",
     "name": {
       "en": "Dragonbloom Tea",
-      "ru": "Чай Драконьего Цветка"
+      "ru": "Чай Драконьего Цветка",
+      "ru-DHM": "Чай драконьего цветения"
     },
     "description": {
       "en": "You can drink this tea to unleash a fiery breath attack. Make an Instinct Roll against all adversaries in front of you within Close range. Targets you succeed against take d20 physical damage using your Proficiency.",
-      "ru": "Вы можете выпить этот чай, чтобы совершить атаку огненным дыханием. Сделайте Бросок Инстинкта против всех противников перед вами в пределах Средней дистанции. Цели, против которых вы преуспели, получают d20 физического урона, равного вашему Мастерству."
+      "ru": "Вы можете выпить этот чай, чтобы совершить атаку огненным дыханием. Сделайте Бросок Инстинкта против всех противников перед вами в пределах Средней дистанции. Цели, против которых вы преуспели, получают d20 физического урона, равного вашему Мастерству.",
+      "ru-DHM": "Вы можете выпить этот чай, чтобы атаковать огненным дыханием. Совершите бросок Чутья против всех противников в пределах средней дистанции перед вами. Цели, против которых вы преуспели, получают d20 физического урона (используя ваше мастерство)."
     }
   },
   {
@@ -1984,7 +2158,8 @@
     "slug": "spiked-plate-armor",
     "name": {
       "en": "Spiked plate armor",
-      "ru": "Шипованный латный доспех"
+      "ru": "Шипованный латный доспех",
+      "ru-DHM": "Шипованный латный доспех"
     },
     "description": {
       "en": "",
@@ -1996,7 +2171,8 @@
     "slug": "advanced-leather-armor",
     "name": {
       "en": "Advanced leather armor",
-      "ru": "Продвинутый кожаный доспех"
+      "ru": "Продвинутый кожаный доспех",
+      "ru-DHM": "Усиленный кожаный доспех"
     },
     "description": {
       "en": "",
@@ -2071,7 +2247,7 @@
       "ru": "Золочёный солнечный нагрудник"
     },
     "description": {
-      "en": "**Resplendent**: Once per scene when you spend Hope, you can clear an Armor Slot.",
+      "en": "**Resplendent**: Once per scene when you **spend Hope**, you can clear an Armor Slot.",
       "ru": "**Лучезарный**: Один раз за сцену при трате Надежды можно снять Ячейку Брони."
     }
   },
@@ -2080,7 +2256,8 @@
     "slug": "ego-blade",
     "name": {
       "en": "Ego blade",
-      "ru": "Клинок Эго"
+      "ru": "Клинок Эго",
+      "ru-DHM": "Клинок Эго"
     },
     "description": {
       "en": "",
@@ -2092,7 +2269,8 @@
     "slug": "improved-small-dagger",
     "name": {
       "en": "Improved small dagger",
-      "ru": "Улучшенный малый кинжал"
+      "ru": "Улучшенный малый кинжал",
+      "ru-DHM": "Улучшенный маленький кинжал"
     },
     "description": {
       "en": "",
@@ -2104,7 +2282,8 @@
     "slug": "legendary-hand-runes",
     "name": {
       "en": "Legendary hand runes",
-      "ru": "Легендарные наручные руны"
+      "ru": "Легендарные наручные руны",
+      "ru-DHM": "Легендарные рунические знаки"
     },
     "description": {
       "en": "",
@@ -2116,11 +2295,13 @@
     "slug": "advanced-chainmail-armor",
     "name": {
       "en": "Advanced chainmail armor",
-      "ru": "Продвинутый кольчужный доспех"
+      "ru": "Продвинутый кольчужный доспех",
+      "ru-DHM": "Усиленный кольчужный доспех"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -2128,7 +2309,8 @@
     "slug": "advanced-quarterstaff",
     "name": {
       "en": "Advanced quarterstaff",
-      "ru": "Продвинутый боевой посох"
+      "ru": "Продвинутый боевой посох",
+      "ru-DHM": "Усиленный боевой посох"
     },
     "description": {
       "en": "",
@@ -2140,7 +2322,8 @@
     "slug": "improved-arcane-gauntlets",
     "name": {
       "en": "Improved arcane gauntlets",
-      "ru": "Улучшенные магические наручи"
+      "ru": "Улучшенные магические наручи",
+      "ru-DHM": "Улучшенные магические рукавицы"
     },
     "description": {
       "en": "",
@@ -2152,7 +2335,8 @@
     "slug": "improved-hand-crossbow",
     "name": {
       "en": "Improved hand crossbow",
-      "ru": "Улучшенный ручной арбалет"
+      "ru": "Улучшенный ручной арбалет",
+      "ru-DHM": "Улучшенный ручной арбалет"
     },
     "description": {
       "en": "",
@@ -2164,7 +2348,8 @@
     "slug": "improved-glowing-rings",
     "name": {
       "en": "Improved glowing rings",
-      "ru": "Улучшенные сияющие кольца"
+      "ru": "Улучшенные сияющие кольца",
+      "ru-DHM": "Улучшенные сияющие кольца"
     },
     "description": {
       "en": "",
@@ -2176,7 +2361,8 @@
     "slug": "improved-dualstaff",
     "name": {
       "en": "Improved dualstaff",
-      "ru": "Улучшенный двойной посох"
+      "ru": "Улучшенный двойной посох",
+      "ru-DHM": "Улучшенный двусторонний посох"
     },
     "description": {
       "en": "",
@@ -2188,7 +2374,8 @@
     "slug": "scepter-of-elias",
     "name": {
       "en": "Scepter of Elias",
-      "ru": "Скипетр Элиаса"
+      "ru": "Скипетр Элиаса",
+      "ru-DHM": "Скипетр Элиаса"
     },
     "description": {
       "en": "",
@@ -2200,7 +2387,8 @@
     "slug": "elder-bow",
     "name": {
       "en": "Elder bow",
-      "ru": "Лук Древности"
+      "ru": "Лук Древности",
+      "ru-DHM": "Древний лук"
     },
     "description": {
       "en": "",
@@ -2212,7 +2400,8 @@
     "slug": "improved-returning-blade",
     "name": {
       "en": "Improved returning blade",
-      "ru": "Улучшенный возвращающийся клинок"
+      "ru": "Улучшенный возвращающийся клинок",
+      "ru-DHM": "Улучшенный возвращающийся клинок"
     },
     "description": {
       "en": "",
@@ -2224,7 +2413,8 @@
     "slug": "devouring-dagger",
     "name": {
       "en": "Devouring dagger",
-      "ru": "Пожирающий кинжал"
+      "ru": "Пожирающий кинжал",
+      "ru-DHM": "Пожирающий кинжал"
     },
     "description": {
       "en": "",
@@ -2236,7 +2426,8 @@
     "slug": "improved-hand-runes",
     "name": {
       "en": "Improved hand runes",
-      "ru": "Улучшенные наручные руны"
+      "ru": "Улучшенные наручные руны",
+      "ru-DHM": "Улучшенные рунические знаки"
     },
     "description": {
       "en": "",
@@ -2248,7 +2439,8 @@
     "slug": "improved-wand",
     "name": {
       "en": "Improved wand",
-      "ru": "Улучшенная волшебная палочка"
+      "ru": "Улучшенная волшебная палочка",
+      "ru-DHM": "Улучшенный жезл"
     },
     "description": {
       "en": "",
@@ -2260,7 +2452,8 @@
     "slug": "hammer-of-exota",
     "name": {
       "en": "Hammer of Exota",
-      "ru": "Молот Экзоты"
+      "ru": "Молот Экзоты",
+      "ru-DHM": "Молот Экзоты"
     },
     "description": {
       "en": "",
@@ -2272,7 +2465,8 @@
     "slug": "yutari-bloodbow",
     "name": {
       "en": "Yutari bloodbow",
-      "ru": "Кровавый лук Ютари"
+      "ru": "Кровавый лук Ютари",
+      "ru-DHM": "Кровавый лук Ютари"
     },
     "description": {
       "en": "",
@@ -2296,7 +2490,8 @@
     "slug": "gilded-falchion",
     "name": {
       "en": "Gilded falchion",
-      "ru": "Позолоченный фальшион"
+      "ru": "Позолоченный фальшион",
+      "ru-DHM": "Позолоченный фальшион"
     },
     "description": {
       "en": "",
@@ -2308,7 +2503,8 @@
     "slug": "greatbow",
     "name": {
       "en": "Greatbow",
-      "ru": "Большой лук"
+      "ru": "Большой лук",
+      "ru-DHM": "Большой лук"
     },
     "description": {
       "en": "",
@@ -2320,7 +2516,8 @@
     "slug": "improved-scepter",
     "name": {
       "en": "Improved scepter",
-      "ru": "Улучшенный скипетр"
+      "ru": "Улучшенный скипетр",
+      "ru-DHM": "Улучшенный скипетр"
     },
     "description": {
       "en": "",
@@ -2332,7 +2529,8 @@
     "slug": "bladed-whip",
     "name": {
       "en": "Bladed whip",
-      "ru": "Клинковый кнут"
+      "ru": "Клинковый кнут",
+      "ru-DHM": "Кнут с лезвиями"
     },
     "description": {
       "en": "",
@@ -2344,7 +2542,8 @@
     "slug": "steelforged-halberd",
     "name": {
       "en": "Steelforged halberd",
-      "ru": "Стальная алебарда"
+      "ru": "Стальная алебарда",
+      "ru-DHM": "Алебарда из закалённой стали"
     },
     "description": {
       "en": "",
@@ -2356,7 +2555,8 @@
     "slug": "improved-hallowed-axe",
     "name": {
       "en": "Improved hallowed axe",
-      "ru": "Улучшенный священный топор"
+      "ru": "Улучшенный священный топор",
+      "ru-DHM": "Улучшенный освящённый топор"
     },
     "description": {
       "en": "",
@@ -2368,7 +2568,8 @@
     "slug": "blunderbuss",
     "name": {
       "en": "Blunderbuss",
-      "ru": "Мушкетон"
+      "ru": "Мушкетон",
+      "ru-DHM": "Мушкетон"
     },
     "description": {
       "en": "",
@@ -2380,7 +2581,8 @@
     "slug": "improved-shortstaff",
     "name": {
       "en": "Improved shortstaff",
-      "ru": "Улучшенный короткий посох"
+      "ru": "Улучшенный короткий посох",
+      "ru-DHM": "Улучшенный короткий посох"
     },
     "description": {
       "en": "",
@@ -2392,7 +2594,8 @@
     "slug": "urok-broadsword",
     "name": {
       "en": "Urok broadsword",
-      "ru": "Палаш Урока"
+      "ru": "Палаш Урока",
+      "ru-DHM": "Урокский палаш"
     },
     "description": {
       "en": "",
@@ -2404,7 +2607,8 @@
     "slug": "legendary-scepter",
     "name": {
       "en": "Legendary scepter",
-      "ru": "Легендарный скипетр"
+      "ru": "Легендарный скипетр",
+      "ru-DHM": "Легендарный скипетр"
     },
     "description": {
       "en": "",
@@ -2416,7 +2620,8 @@
     "slug": "legendary-glowing-rings",
     "name": {
       "en": "Legendary glowing rings",
-      "ru": "Легендарные сияющие кольца"
+      "ru": "Легендарные сияющие кольца",
+      "ru-DHM": "Легендарные сияющие кольца"
     },
     "description": {
       "en": "",
@@ -2452,7 +2657,8 @@
     "slug": "improved-grappler",
     "name": {
       "en": "Improved grappler",
-      "ru": "Улучшенный крюк"
+      "ru": "Улучшенный крюк",
+      "ru-DHM": "Улучшенный цепной крюк"
     },
     "description": {
       "en": "",
@@ -2464,7 +2670,8 @@
     "slug": "improved-cutlass",
     "name": {
       "en": "Improved cutlass",
-      "ru": "Улучшенная сабля"
+      "ru": "Улучшенная сабля",
+      "ru-DHM": "Улучшенная сабля"
     },
     "description": {
       "en": "",
@@ -2476,7 +2683,8 @@
     "slug": "improved-battleaxe",
     "name": {
       "en": "Improved battleaxe",
-      "ru": "Улучшенная секира"
+      "ru": "Улучшенная секира",
+      "ru-DHM": "Улучшенная секира"
     },
     "description": {
       "en": "",
@@ -2488,7 +2696,8 @@
     "slug": "improved-shortbow",
     "name": {
       "en": "Improved shortbow",
-      "ru": "Улучшенный короткий лук"
+      "ru": "Улучшенный короткий лук",
+      "ru-DHM": "Улучшенный короткий лук"
     },
     "description": {
       "en": "",
@@ -2500,7 +2709,8 @@
     "slug": "improved-dagger",
     "name": {
       "en": "Improved dagger",
-      "ru": "Улучшенный кинжал"
+      "ru": "Улучшенный кинжал",
+      "ru-DHM": "Улучшенный кинжал"
     },
     "description": {
       "en": "",
@@ -2512,7 +2722,8 @@
     "slug": "improved-quarterstaff",
     "name": {
       "en": "Improved quarterstaff",
-      "ru": "Улучшенный боевой посох"
+      "ru": "Улучшенный боевой посох",
+      "ru-DHM": "Улучшенный боевой посох"
     },
     "description": {
       "en": "",
@@ -2524,7 +2735,8 @@
     "slug": "improved-shortsword",
     "name": {
       "en": "Improved shortsword",
-      "ru": "Улучшенный короткий меч"
+      "ru": "Улучшенный короткий меч",
+      "ru-DHM": "Улучшенный короткий меч"
     },
     "description": {
       "en": "",
@@ -2536,7 +2748,8 @@
     "slug": "improved-crossbow",
     "name": {
       "en": "Improved crossbow",
-      "ru": "Улучшенный арбалет"
+      "ru": "Улучшенный арбалет",
+      "ru-DHM": "Улучшенный арбалет"
     },
     "description": {
       "en": "",
@@ -2548,7 +2761,8 @@
     "slug": "returning-axe",
     "name": {
       "en": "Returning axe",
-      "ru": "Возвращающийся топор"
+      "ru": "Возвращающийся топор",
+      "ru-DHM": "Возвращающийся топор"
     },
     "description": {
       "en": "",
@@ -2560,7 +2774,8 @@
     "slug": "improved-spear",
     "name": {
       "en": "Improved spear",
-      "ru": "Улучшенное копьё"
+      "ru": "Улучшенное копьё",
+      "ru-DHM": "Улучшенное копье"
     },
     "description": {
       "en": "",
@@ -2572,11 +2787,13 @@
     "slug": "improved-broadsword",
     "name": {
       "en": "Improved broadsword",
-      "ru": "Улучшенный палаш"
+      "ru": "Улучшенный палаш",
+      "ru-DHM": "Улучшенный палаш"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -2584,11 +2801,13 @@
     "slug": "improved-warhammer",
     "name": {
       "en": "Improved warhammer",
-      "ru": "Улучшенный боевой молот"
+      "ru": "Улучшенный боевой молот",
+      "ru-DHM": "Улучшенный боевой молот"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -2596,7 +2815,8 @@
     "slug": "floating-bladeshards",
     "name": {
       "en": "Floating bladeshards",
-      "ru": "Парящие осколки клинка"
+      "ru": "Парящие осколки клинка",
+      "ru-DHM": "Парящие лезвия"
     },
     "description": {
       "en": "",
@@ -2620,7 +2840,8 @@
     "slug": "advanced-hand-runes",
     "name": {
       "en": "Advanced hand runes",
-      "ru": "Продвинутые наручные руны"
+      "ru": "Продвинутые наручные руны",
+      "ru-DHM": "Усиленные рунические знаки"
     },
     "description": {
       "en": "",
@@ -2632,7 +2853,8 @@
     "slug": "advanced-glowing-rings",
     "name": {
       "en": "Advanced glowing rings",
-      "ru": "Продвинутые сияющие кольца"
+      "ru": "Продвинутые сияющие кольца",
+      "ru-DHM": "Усиленные сияющие кольца"
     },
     "description": {
       "en": "",
@@ -2644,7 +2866,8 @@
     "slug": "mage-orb",
     "name": {
       "en": "Mage orb",
-      "ru": "Магическая сфера"
+      "ru": "Магическая сфера",
+      "ru-DHM": "Сфера мага"
     },
     "description": {
       "en": "",
@@ -2656,7 +2879,8 @@
     "slug": "gilded-bow",
     "name": {
       "en": "Gilded bow",
-      "ru": "Позолоченный лук"
+      "ru": "Позолоченный лук",
+      "ru-DHM": "Позолоченный лук"
     },
     "description": {
       "en": "",
@@ -2668,7 +2892,8 @@
     "slug": "blessed-anlace",
     "name": {
       "en": "Blessed anlace",
-      "ru": "Благословенный клинок"
+      "ru": "Благословенный клинок",
+      "ru-DHM": "Благословенный кортик"
     },
     "description": {
       "en": "",
@@ -2680,7 +2905,8 @@
     "slug": "widogast-pendant",
     "name": {
       "en": "Widogast pendant",
-      "ru": "Кулон Видогаста"
+      "ru": "Кулон Видогаста",
+      "ru-DHM": "Медальон Видогаста"
     },
     "description": {
       "en": "",
@@ -2692,7 +2918,8 @@
     "slug": "ilmaris-rifle",
     "name": {
       "en": "Ilmari's rifle",
-      "ru": "Винтовка Ильмари"
+      "ru": "Винтовка Ильмари",
+      "ru-DHM": "Ружьё Ильмари"
     },
     "description": {
       "en": "",
@@ -2704,7 +2931,8 @@
     "slug": "firestaff",
     "name": {
       "en": "Firestaff",
-      "ru": "Посох Огня"
+      "ru": "Посох Огня",
+      "ru-DHM": "Посох огня"
     },
     "description": {
       "en": "",
@@ -2716,7 +2944,8 @@
     "slug": "advanced-arcane-gauntlets",
     "name": {
       "en": "Advanced arcane gauntlets",
-      "ru": "Продвинутые магические наручи"
+      "ru": "Продвинутые магические наручи",
+      "ru-DHM": "Усиленные магические рукавицы"
     },
     "description": {
       "en": "",
@@ -2728,7 +2957,8 @@
     "slug": "advanced-wand",
     "name": {
       "en": "Advanced wand",
-      "ru": "Продвинутая волшебная палочка"
+      "ru": "Продвинутая волшебная палочка",
+      "ru-DHM": "Усиленный жезл"
     },
     "description": {
       "en": "",
@@ -2740,7 +2970,8 @@
     "slug": "improved-whip",
     "name": {
       "en": "Improved whip",
-      "ru": "Улучшенный хлыст"
+      "ru": "Улучшенный хлыст",
+      "ru-DHM": "Улучшенный кнут"
     },
     "description": {
       "en": "",
@@ -2752,11 +2983,13 @@
     "slug": "improved-round-shield",
     "name": {
       "en": "Improved round shield",
-      "ru": "Улучшенный круглый щит"
+      "ru": "Улучшенный круглый щит",
+      "ru-DHM": "Улучшенный круглый щит"
     },
     "description": {
       "en": "+2 to Armor Score.",
-      "ru": "+2 к показателю брони."
+      "ru": "+2 к показателю брони.",
+      "ru-DHM": "+2 к значению брони"
     }
   },
   {
@@ -2764,7 +2997,8 @@
     "slug": "advanced-shortstaff",
     "name": {
       "en": "Advanced shortstaff",
-      "ru": "Продвинутый короткий посох"
+      "ru": "Продвинутый короткий посох",
+      "ru-DHM": "Усиленный короткий посох"
     },
     "description": {
       "en": "",
@@ -2776,7 +3010,8 @@
     "slug": "hammer-of-wrath",
     "name": {
       "en": "Hammer of wrath",
-      "ru": "Молот гнева"
+      "ru": "Молот гнева",
+      "ru-DHM": "Молот гнева"
     },
     "description": {
       "en": "",
@@ -2788,7 +3023,8 @@
     "slug": "flickerfly-blade",
     "name": {
       "en": "Flickerfly blade",
-      "ru": "Клинок Светлячка"
+      "ru": "Клинок Светлячка",
+      "ru-DHM": "Клинок мерцающей мухи"
     },
     "description": {
       "en": "",
@@ -2800,7 +3036,8 @@
     "slug": "talon-blades",
     "name": {
       "en": "Talon blades",
-      "ru": "Клинки-Когти"
+      "ru": "Клинки-Когти",
+      "ru-DHM": "Когтистые клинки"
     },
     "description": {
       "en": "",
@@ -2812,7 +3049,8 @@
     "slug": "advanced-scepter",
     "name": {
       "en": "Advanced scepter",
-      "ru": "Продвинутый скипетр"
+      "ru": "Продвинутый скипетр",
+      "ru-DHM": "Усиленный скипетр"
     },
     "description": {
       "en": "",
@@ -2824,7 +3062,8 @@
     "slug": "legendary-hallowed-axe",
     "name": {
       "en": "Legendary hallowed axe",
-      "ru": "Легендарный священный топор"
+      "ru": "Легендарный священный топор",
+      "ru-DHM": "Легендарный освященный топор"
     },
     "description": {
       "en": "",
@@ -2836,7 +3075,8 @@
     "slug": "advanced-hallowed-axe",
     "name": {
       "en": "Advanced hallowed axe",
-      "ru": "Продвинутый священный топор"
+      "ru": "Продвинутый священный топор",
+      "ru-DHM": "Усиленный освящённый топор"
     },
     "description": {
       "en": "",
@@ -2848,7 +3088,8 @@
     "slug": "runes-of-ruination",
     "name": {
       "en": "Runes of ruination",
-      "ru": "Руны погибели"
+      "ru": "Руны погибели",
+      "ru-DHM": "Руны разрушения"
     },
     "description": {
       "en": "",
@@ -2860,7 +3101,8 @@
     "slug": "axe-of-fortunis",
     "name": {
       "en": "Axe of Fortunis",
-      "ru": "Секира Фортуниса"
+      "ru": "Секира Фортуниса",
+      "ru-DHM": "Секира Фортунис"
     },
     "description": {
       "en": "",
@@ -2872,7 +3114,8 @@
     "slug": "retractable-saber",
     "name": {
       "en": "Retractable saber",
-      "ru": "Выдвижная сабля"
+      "ru": "Выдвижная сабля",
+      "ru-DHM": "Выдвижной клинок"
     },
     "description": {
       "en": "",
@@ -2884,7 +3127,8 @@
     "slug": "double-flail",
     "name": {
       "en": "Double flail",
-      "ru": "Двойной цеп"
+      "ru": "Двойной цеп",
+      "ru-DHM": "Двойной кистень"
     },
     "description": {
       "en": "",
@@ -2896,7 +3140,8 @@
     "slug": "advanced-greatstaff",
     "name": {
       "en": "Advanced greatstaff",
-      "ru": "Продвинутый двуручный посох"
+      "ru": "Продвинутый двуручный посох",
+      "ru-DHM": "Усиленный двуручный посох"
     },
     "description": {
       "en": "",
@@ -2920,7 +3165,8 @@
     "slug": "spiked-bow",
     "name": {
       "en": "Spiked bow",
-      "ru": "Шипастый лук"
+      "ru": "Шипастый лук",
+      "ru-DHM": "Шипастый лук"
     },
     "description": {
       "en": "",
@@ -2932,7 +3178,8 @@
     "slug": "advanced-shortsword",
     "name": {
       "en": "Advanced shortsword",
-      "ru": "Продвинутый короткий меч"
+      "ru": "Продвинутый короткий меч",
+      "ru-DHM": "Усиленный короткий меч"
     },
     "description": {
       "en": "",
@@ -2944,7 +3191,8 @@
     "slug": "advanced-cutlass",
     "name": {
       "en": "Advanced cutlass",
-      "ru": "Продвинутая сабля"
+      "ru": "Продвинутая сабля",
+      "ru-DHM": "Усиленная сабля"
     },
     "description": {
       "en": "",
@@ -2956,7 +3204,8 @@
     "slug": "black-powder-revolver",
     "name": {
       "en": "Black powder revolver",
-      "ru": "Револьвер на чёрном порохе"
+      "ru": "Револьвер на чёрном порохе",
+      "ru-DHM": "Револьвер черного пороха"
     },
     "description": {
       "en": "",
@@ -2968,7 +3217,8 @@
     "slug": "advanced-battleaxe",
     "name": {
       "en": "Advanced battleaxe",
-      "ru": "Продвинутая секира"
+      "ru": "Продвинутая секира",
+      "ru-DHM": "Усиленная секира"
     },
     "description": {
       "en": "",
@@ -2980,7 +3230,8 @@
     "slug": "legendary-quarterstaff",
     "name": {
       "en": "Legendary quarterstaff",
-      "ru": "Легендарный боевой посох"
+      "ru": "Легендарный боевой посох",
+      "ru-DHM": "Легендарный боевой посох"
     },
     "description": {
       "en": "",
@@ -2992,7 +3243,8 @@
     "slug": "advanced-crossbow",
     "name": {
       "en": "Advanced crossbow",
-      "ru": "Продвинутый арбалет"
+      "ru": "Продвинутый арбалет",
+      "ru-DHM": "Усиленный арбалет"
     },
     "description": {
       "en": "",
@@ -3004,7 +3256,8 @@
     "slug": "buckler",
     "name": {
       "en": "Buckler",
-      "ru": "Баклер"
+      "ru": "Баклер",
+      "ru-DHM": "Баклер"
     },
     "description": {
       "en": "",
@@ -3016,7 +3269,8 @@
     "slug": "advanced-rapier",
     "name": {
       "en": "Advanced rapier",
-      "ru": "Продвинутая рапира"
+      "ru": "Продвинутая рапира",
+      "ru-DHM": "Усиленная рапира"
     },
     "description": {
       "en": "",
@@ -3028,7 +3282,8 @@
     "slug": "advanced-mace",
     "name": {
       "en": "Advanced mace",
-      "ru": "Продвинутая булава"
+      "ru": "Продвинутая булава",
+      "ru-DHM": "Усиленная булава"
     },
     "description": {
       "en": "",
@@ -3040,7 +3295,8 @@
     "slug": "advanced-grappler",
     "name": {
       "en": "Advanced grappler",
-      "ru": "Продвинутый крюк"
+      "ru": "Продвинутый крюк",
+      "ru-DHM": "Усиленный цепной крюк"
     },
     "description": {
       "en": "",
@@ -3052,11 +3308,13 @@
     "slug": "advanced-warhammer",
     "name": {
       "en": "Advanced warhammer",
-      "ru": "Продвинутый боевой молот"
+      "ru": "Продвинутый боевой молот",
+      "ru-DHM": "Усиленный боевой молот"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -3064,7 +3322,8 @@
     "slug": "siphoning-gauntlets",
     "name": {
       "en": "Siphoning gauntlets",
-      "ru": "Поглощающие рукавицы"
+      "ru": "Поглощающие рукавицы",
+      "ru-DHM": "Рукавицы вампиризма"
     },
     "description": {
       "en": "",
@@ -3112,7 +3371,8 @@
     "slug": "legendary-wand",
     "name": {
       "en": "Legendary wand",
-      "ru": "Легендарная волшебная палочка"
+      "ru": "Легендарная волшебная палочка",
+      "ru-DHM": "Легендарный жезл"
     },
     "description": {
       "en": "",
@@ -3124,7 +3384,8 @@
     "slug": "legendary-arcane-gauntlets",
     "name": {
       "en": "Legendary arcane gauntlets",
-      "ru": "Легендарные магические наручи"
+      "ru": "Легендарные магические наручи",
+      "ru-DHM": "Легендарные магические рукавицы"
     },
     "description": {
       "en": "",
@@ -3136,7 +3397,8 @@
     "slug": "sword-of-light-and-flame",
     "name": {
       "en": "Sword of Light & Flame",
-      "ru": "Клинок Света и Пламени"
+      "ru": "Клинок Света и Пламени",
+      "ru-DHM": "Меч света и пламени"
     },
     "description": {
       "en": "",
@@ -3148,7 +3410,8 @@
     "slug": "advanced-hand-crossbow",
     "name": {
       "en": "Advanced hand crossbow",
-      "ru": "Продвинутый ручной арбалет"
+      "ru": "Продвинутый ручной арбалет",
+      "ru-DHM": "Усиленный ручной арбалет"
     },
     "description": {
       "en": "",
@@ -3160,7 +3423,8 @@
     "slug": "hand-sling",
     "name": {
       "en": "Hand sling",
-      "ru": "Ручная праща"
+      "ru": "Ручная праща",
+      "ru-DHM": "Праща"
     },
     "description": {
       "en": "",
@@ -3172,7 +3436,8 @@
     "slug": "advanced-small-dagger",
     "name": {
       "en": "Advanced small dagger",
-      "ru": "Продвинутый малый кинжал"
+      "ru": "Продвинутый малый кинжал",
+      "ru-DHM": "Усиленный маленький кинжал"
     },
     "description": {
       "en": "",
@@ -3184,7 +3449,8 @@
     "slug": "powered-gauntlet",
     "name": {
       "en": "Powered gauntlet",
-      "ru": "Усиленная рукавица"
+      "ru": "Усиленная рукавица",
+      "ru-DHM": "Силовая рукавица"
     },
     "description": {
       "en": "",
@@ -3196,7 +3462,8 @@
     "slug": "midas-scythe",
     "name": {
       "en": "Midas scythe",
-      "ru": "Коса Мидаса"
+      "ru": "Коса Мидаса",
+      "ru-DHM": "Коса Мидаса"
     },
     "description": {
       "en": "",
@@ -3208,11 +3475,13 @@
     "slug": "advanced-broadsword",
     "name": {
       "en": "Advanced broadsword",
-      "ru": "Продвинутый палаш"
+      "ru": "Продвинутый палаш",
+      "ru-DHM": "Усиленный палаш"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -3220,11 +3489,13 @@
     "slug": "advanced-round-shield",
     "name": {
       "en": "Advanced round shield",
-      "ru": "Продвинутый круглый щит"
+      "ru": "Продвинутый круглый щит",
+      "ru-DHM": "Усиленный круглый щит"
     },
     "description": {
       "en": "+3 to Armor Score.",
-      "ru": "+3 к показателю брони."
+      "ru": "+3 к показателю брони.",
+      "ru-DHM": "+3 к значению брони"
     }
   },
   {
@@ -3232,7 +3503,8 @@
     "slug": "legendary-dualstaff",
     "name": {
       "en": "Legendary dualstaff",
-      "ru": "Легендарный двойной посох"
+      "ru": "Легендарный двойной посох",
+      "ru-DHM": "Легендарный двусторонний посох"
     },
     "description": {
       "en": "",
@@ -3244,7 +3516,8 @@
     "slug": "legendary-returning-blade",
     "name": {
       "en": "Legendary returning blade",
-      "ru": "Легендарный возвращающийся клинок"
+      "ru": "Легендарный возвращающийся клинок",
+      "ru-DHM": "Легендарный возвращающийся клинок"
     },
     "description": {
       "en": "",
@@ -3256,7 +3529,8 @@
     "slug": "curved-dagger",
     "name": {
       "en": "Curved dagger",
-      "ru": "Изогнутый кинжал"
+      "ru": "Изогнутый кинжал",
+      "ru-DHM": "Изогнутый кинжал"
     },
     "description": {
       "en": "",
@@ -3268,7 +3542,8 @@
     "slug": "legendary-shortstaff",
     "name": {
       "en": "Legendary shortstaff",
-      "ru": "Легендарный короткий посох"
+      "ru": "Легендарный короткий посох",
+      "ru-DHM": "Легендарный короткий посох"
     },
     "description": {
       "en": "",
@@ -3280,7 +3555,8 @@
     "slug": "legendary-greatstaff",
     "name": {
       "en": "Legendary greatstaff",
-      "ru": "Легендарный двуручный посох"
+      "ru": "Легендарный двуручный посох",
+      "ru-DHM": "Легендарный двуручный посох"
     },
     "description": {
       "en": "",
@@ -3292,7 +3568,8 @@
     "slug": "bloodstaff",
     "name": {
       "en": "Bloodstaff",
-      "ru": "Посох крови"
+      "ru": "Посох крови",
+      "ru-DHM": "Кровавый посох"
     },
     "description": {
       "en": "",
@@ -3316,7 +3593,8 @@
     "slug": "dual-ended-sword",
     "name": {
       "en": "Dual-ended sword",
-      "ru": "Обоюдоострый меч"
+      "ru": "Обоюдоострый меч",
+      "ru-DHM": "Двухклинковый меч"
     },
     "description": {
       "en": "",
@@ -3328,7 +3606,8 @@
     "slug": "extended-polearm",
     "name": {
       "en": "Extended polearm",
-      "ru": "Удлинённая глефа"
+      "ru": "Удлинённая глефа",
+      "ru-DHM": "Длиннодревковое оружие"
     },
     "description": {
       "en": "",
@@ -3340,7 +3619,8 @@
     "slug": "legendary-cutlass",
     "name": {
       "en": "Legendary cutlass",
-      "ru": "Легендарная сабля"
+      "ru": "Легендарная сабля",
+      "ru-DHM": "Легендарная сабля"
     },
     "description": {
       "en": "",
@@ -3352,7 +3632,8 @@
     "slug": "ricochet-axes",
     "name": {
       "en": "Ricochet axes",
-      "ru": "Топоры Рикошета"
+      "ru": "Топоры Рикошета",
+      "ru-DHM": "Рикошетные топоры"
     },
     "description": {
       "en": "",
@@ -3364,7 +3645,8 @@
     "slug": "legendary-rapier",
     "name": {
       "en": "Legendary rapier",
-      "ru": "Легендарная рапира"
+      "ru": "Легендарная рапира",
+      "ru-DHM": "Легендарный рапир"
     },
     "description": {
       "en": "",
@@ -3376,7 +3658,8 @@
     "slug": "legendary-shortbow",
     "name": {
       "en": "Legendary shortbow",
-      "ru": "Легендарный короткий лук"
+      "ru": "Легендарный короткий лук",
+      "ru-DHM": "Легендарный короткий лук"
     },
     "description": {
       "en": "",
@@ -3388,7 +3671,8 @@
     "slug": "legendary-mace",
     "name": {
       "en": "Legendary mace",
-      "ru": "Легендарная булава"
+      "ru": "Легендарная булава",
+      "ru-DHM": "Легендарная булава"
     },
     "description": {
       "en": "",
@@ -3400,7 +3684,8 @@
     "slug": "impact-gauntlet",
     "name": {
       "en": "Impact gauntlet",
-      "ru": "Ударная перчатка"
+      "ru": "Ударная перчатка",
+      "ru-DHM": "Ударные рукавицы"
     },
     "description": {
       "en": "",
@@ -3424,7 +3709,8 @@
     "slug": "legendary-battleaxe",
     "name": {
       "en": "Legendary battleaxe",
-      "ru": "Легендарная секира"
+      "ru": "Легендарная секира",
+      "ru-DHM": "Легендарная секира"
     },
     "description": {
       "en": "",
@@ -3436,11 +3722,13 @@
     "slug": "aantari-bow",
     "name": {
       "en": "Aantari bow",
-      "ru": "Лук Аантари"
+      "ru": "Лук Аантари",
+      "ru-DHM": "Антарийский лук"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -3448,11 +3736,13 @@
     "slug": "legendary-broadsword",
     "name": {
       "en": "Legendary broadsword",
-      "ru": "Легендарный палаш"
+      "ru": "Легендарный палаш",
+      "ru-DHM": "Легендарный палаш"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -3484,7 +3774,8 @@
     "slug": "knuckle-claws",
     "name": {
       "en": "Knuckle claws",
-      "ru": "Наручные когти"
+      "ru": "Наручные когти",
+      "ru-DHM": "Когтевой кастет"
     },
     "description": {
       "en": "",
@@ -3496,7 +3787,8 @@
     "slug": "legendary-hand-crossbow",
     "name": {
       "en": "Legendary hand crossbow",
-      "ru": "Легендарный ручной арбалет"
+      "ru": "Легендарный ручной арбалет",
+      "ru-DHM": "Легендарный ручной арбалет"
     },
     "description": {
       "en": "",
@@ -3508,7 +3800,8 @@
     "slug": "legendary-small-dagger",
     "name": {
       "en": "Legendary small dagger",
-      "ru": "Легендарный малый кинжал"
+      "ru": "Легендарный малый кинжал",
+      "ru-DHM": "Легендарный маленький кинжал"
     },
     "description": {
       "en": "",
@@ -3520,7 +3813,8 @@
     "slug": "legendary-grappler",
     "name": {
       "en": "Legendary grappler",
-      "ru": "Легендарный крюк"
+      "ru": "Легендарный крюк",
+      "ru-DHM": "Легендарный цепной крюк"
     },
     "description": {
       "en": "",
@@ -3532,7 +3826,8 @@
     "slug": "legendary-shortsword",
     "name": {
       "en": "Legendary shortsword",
-      "ru": "Легендарный короткий меч"
+      "ru": "Легендарный короткий меч",
+      "ru-DHM": "Легендарный короткий меч"
     },
     "description": {
       "en": "",
@@ -3544,7 +3839,8 @@
     "slug": "braveshield",
     "name": {
       "en": "Braveshield",
-      "ru": "Щит храбреца"
+      "ru": "Щит храбреца",
+      "ru-DHM": "Щит доблести"
     },
     "description": {
       "en": "",
@@ -3556,7 +3852,8 @@
     "slug": "legendary-greatsword",
     "name": {
       "en": "Legendary greatsword",
-      "ru": "Легендарный двуручный меч"
+      "ru": "Легендарный двуручный меч",
+      "ru-DHM": "Легендарный двуручный меч"
     },
     "description": {
       "en": "-1 to Evasion.",
@@ -3580,7 +3877,8 @@
     "slug": "legendary-longsword",
     "name": {
       "en": "Legendary longsword",
-      "ru": "Легендарный длинный меч"
+      "ru": "Легендарный длинный меч",
+      "ru-DHM": "Легендарный длинный меч"
     },
     "description": {
       "en": "",
@@ -3604,7 +3902,8 @@
     "slug": "advanced-longsword",
     "name": {
       "en": "Advanced longsword",
-      "ru": "Продвинутый длинный меч"
+      "ru": "Продвинутый длинный меч",
+      "ru-DHM": "Усиленный длинный меч"
     },
     "description": {
       "en": "",
@@ -3652,7 +3951,8 @@
     "slug": "improved-longsword",
     "name": {
       "en": "Improved longsword",
-      "ru": "Улучшенный длинный меч"
+      "ru": "Улучшенный длинный меч",
+      "ru-DHM": "Улучшенный длинный меч"
     },
     "description": {
       "en": "",
@@ -3664,11 +3964,13 @@
     "slug": "gem_of_alacrity",
     "name": {
       "en": "Gem of Alacrity",
-      "ru": "Самоцвет проворства"
+      "ru": "Самоцвет проворства",
+      "ru-DHM": "Самоцвет стремительности"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Проворность при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Проворность при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Проворность для атаки этим оружием."
     }
   },
   {
@@ -3676,11 +3978,13 @@
     "slug": "major_attune_potion",
     "name": {
       "en": "Major Attune Potion",
-      "ru": "Большое Зелье Гармонии"
+      "ru": "Большое Зелье Гармонии",
+      "ru-DHM": "Большое зелье гармонии"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Instinct until your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Чутью до конца следующего отдыха."
     }
   },
   {
@@ -3688,7 +3992,8 @@
     "slug": "improved-greatstaff",
     "name": {
       "en": "Improved greatstaff",
-      "ru": "Улучшенный двуручный посох"
+      "ru": "Улучшенный двуручный посох",
+      "ru-DHM": "Улучшенный двуручный посох"
     },
     "description": {
       "en": "",
@@ -3724,7 +4029,8 @@
     "slug": "advanced-shortbow",
     "name": {
       "en": "Advanced shortbow",
-      "ru": "Продвинутый короткий лук"
+      "ru": "Продвинутый короткий лук",
+      "ru-DHM": "Усиленный короткий лук"
     },
     "description": {
       "en": "",
@@ -3736,11 +4042,13 @@
     "slug": "arcane_clock",
     "name": {
       "en": "Arcane Cloak",
-      "ru": "Мистический плащ"
+      "ru": "Мистический плащ",
+      "ru-DHM": "Магический плащ"
     },
     "description": {
       "en": "A creature with a Spellcast trait wearing this cloak can adjust its color, texture, and size at will.",
-      "ru": "Существо с чертой Заклинателя, носящее этот плащ, может изменять его цвет, текстуру и размер по своему желанию."
+      "ru": "Существо с чертой Заклинателя, носящее этот плащ, может изменять его цвет, текстуру и размер по своему желанию.",
+      "ru-DHM": "Существо, имеющее атрибут магии и носящее этот плащ, может по своему желанию изменять его цвет, текстуру и размер."
     }
   },
   {
@@ -3760,7 +4068,8 @@
     "slug": "grindletooth_vanom",
     "name": {
       "en": "Grindletooth Venom",
-      "ru": "Яд Скрежетозуба"
+      "ru": "Яд Скрежетозуба",
+      "ru-DHM": "Яд молотозуба"
     },
     "description": {
       "en": "You can apply this venom to a weapon that deals physical damage to add a d6 to your next damage roll with that weapon.",
@@ -3772,11 +4081,13 @@
     "slug": "channelstone",
     "name": {
       "en": "Channelstone",
-      "ru": "Проводящий камень"
+      "ru": "Проводящий камень",
+      "ru-DHM": "Проводящий камень"
     },
     "description": {
       "en": "You can use this stone to take a spell or grimoire from your vault, use it once, and return it to your vault.",
-      "ru": "Вы можете использовать этот камень, чтобы взять заклинание или гримуар из своего хранилища, использовать его один раз и вернуть в хранилище."
+      "ru": "Вы можете использовать этот камень, чтобы взять заклинание или гримуар из своего хранилища, использовать его один раз и вернуть в хранилище.",
+      "ru-DHM": "Вы можете использовать этот камень, чтобы взять заклинание или гримуар из вашего запаса, использовать его один раз и вернуть обратно в запас."
     }
   },
   {
@@ -3808,11 +4119,13 @@
     "slug": "armor_stitcher",
     "name": {
       "en": "Armor Stitcher",
-      "ru": "Доспешный сшиватель"
+      "ru": "Доспешный сшиватель",
+      "ru-DHM": "Ремкомплект для брони"
     },
     "description": {
-      "en": "You can use this stitcher to spend any number of Hope and clear that many Armor Slots.",
-      "ru": "Вы можете использовать этот швейный аппарат, чтобы потратить любое количество Надежды и очистить столько же Ячеек Брони."
+      "en": "You can use this stitcher to **spend any number of Hope** and clear that many Armor Slots.",
+      "ru": "Вы можете использовать этот швейный аппарат, чтобы **потратить любое количество Надежды** и очистить столько же Ячеек Брони.",
+      "ru-DHM": "Используйте, чтобы **потратить любое количество Надежды** и восстановить столько же ячеек Брони."
     }
   },
   {
@@ -3820,7 +4133,8 @@
     "slug": "advanced-dualstaff",
     "name": {
       "en": "Advanced dualstaff",
-      "ru": "Продвинутый двойной посох"
+      "ru": "Продвинутый двойной посох",
+      "ru-DHM": "Усиленный двусторонний посох"
     },
     "description": {
       "en": "",
@@ -3832,7 +4146,8 @@
     "slug": "casting-sword",
     "name": {
       "en": "Casting sword",
-      "ru": "Колдующий меч"
+      "ru": "Колдующий меч",
+      "ru-DHM": "Колдовской меч"
     },
     "description": {
       "en": "",
@@ -3856,7 +4171,8 @@
     "slug": "improved_grindletooth_vanom",
     "name": {
       "en": "Improved Grindletooth Venom",
-      "ru": "Улучшенный Яд Скрежетозуба"
+      "ru": "Улучшенный Яд Скрежетозуба",
+      "ru-DHM": "Улучшенный яд молотозуба"
     },
     "description": {
       "en": "You can apply this venom to a weapon that deals physical damage to add a d8 to your next damage roll with that weapon.",
@@ -3868,7 +4184,8 @@
     "slug": "improved-mace",
     "name": {
       "en": "Improved mace",
-      "ru": "Улучшенная булава"
+      "ru": "Улучшенная булава",
+      "ru-DHM": "Улучшенная булава"
     },
     "description": {
       "en": "",
@@ -3880,7 +4197,8 @@
     "slug": "returning_blade",
     "name": {
       "en": "Returning Blade",
-      "ru": "Возвращающийся клинок"
+      "ru": "Возвращающийся клинок",
+      "ru-DHM": "Возвращающийся клинок"
     },
     "description": {
       "en": "",
@@ -3913,7 +4231,8 @@
     "slug": "improved-rapier",
     "name": {
       "en": "Improved rapier",
-      "ru": "Улучшенная рапира"
+      "ru": "Улучшенная рапира",
+      "ru-DHM": "Улучшенная рапира"
     },
     "description": {
       "en": "",
@@ -3925,7 +4244,8 @@
     "slug": "wand-of-enthrallment",
     "name": {
       "en": "Wand of enthrallment",
-      "ru": "Палочка очарования"
+      "ru": "Палочка очарования",
+      "ru-DHM": "Волшебная палочка порабощения"
     },
     "description": {
       "en": "",
@@ -3937,7 +4257,8 @@
     "slug": "swinging-ropeblade",
     "name": {
       "en": "Swinging ropeblade",
-      "ru": "Шэнбяо"
+      "ru": "Шэнбяо",
+      "ru-DHM": "Шэнбяо — Клинок на верёвке"
     },
     "description": {
       "en": "",
@@ -3949,11 +4270,13 @@
     "slug": "featherbone",
     "name": {
       "en": "Featherbone",
-      "ru": "Пёрышковая Кость"
+      "ru": "Пёрышковая Кость",
+      "ru-DHM": "Перьекость"
     },
     "description": {
       "en": "You can use this bone to control your falling speed for a number of minutes equal to your level.",
-      "ru": "Используйте, чтобы замедлить своё падение на количество минут, равное твоему уровню."
+      "ru": "Используйте, чтобы замедлить своё падение на количество минут, равное твоему уровню.",
+      "ru-DHM": "Вы можете использовать эту кость, чтобы контролировать скорость вашего падения в течение количества минут, равного вашему уровню."
     }
   },
   {
@@ -3961,11 +4284,13 @@
     "slug": "major_stride_potion",
     "name": {
       "en": "Major Stride Potion",
-      "ru": "Большое Зелье Быстрого Шага"
+      "ru": "Большое Зелье Быстрого Шага",
+      "ru-DHM": "Большое зелье стремительности"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Agility until your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Проворности до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Проворности до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Проворности до конца следующего отдыха."
     }
   },
   {
@@ -3973,7 +4298,8 @@
     "slug": "glider",
     "name": {
       "en": "Glider",
-      "ru": "Парашют"
+      "ru": "Парашют",
+      "ru-DHM": "Планер"
     },
     "description": {
       "en": "",
@@ -3985,11 +4311,13 @@
     "slug": "mirror_of_marigold",
     "name": {
       "en": "Mirror of Marigold",
-      "ru": "Зеркало Мэригольд"
+      "ru": "Зеркало Мэригольд",
+      "ru-DHM": "Зеркало календулы"
     },
     "description": {
-      "en": "When you take damage, you can spend a Hope to negate that damage, after which the mirror shatters.",
-      "ru": "Когда вы получаете урон, вы можете потратить Надежду, чтобы отменить этот урон, после чего зеркало разбивается."
+      "en": "When you take damage, you can **spend a Hope** to negate that damage, after which the mirror shatters.",
+      "ru": "Когда вы получаете урон, вы можете **потратить Надежду**, чтобы отменить этот урон, после чего зеркало разбивается.",
+      "ru-DHM": "Когда вы получаете урон, можете **потратить Надежду**, чтобы полностью его нейтрализовать. После этого зеркало разбивается."
     }
   },
   {
@@ -3997,7 +4325,8 @@
     "slug": "wand-of-essek",
     "name": {
       "en": "Wand of Essek",
-      "ru": "Палочка Эссека"
+      "ru": "Палочка Эссека",
+      "ru-DHM": "Жезл Эссека"
     },
     "description": {
       "en": "",
@@ -4009,7 +4338,8 @@
     "slug": "hand-cannon",
     "name": {
       "en": "Hand cannon",
-      "ru": "Ручная пушка"
+      "ru": "Ручная пушка",
+      "ru-DHM": "Ручная пушка"
     },
     "description": {
       "en": "",
@@ -4021,7 +4351,8 @@
     "slug": "legendary-whip",
     "name": {
       "en": "Legendary whip",
-      "ru": "Легендарный хлыст"
+      "ru": "Легендарный хлыст",
+      "ru-DHM": "Легендарный кнут"
     },
     "description": {
       "en": "",
@@ -4033,7 +4364,8 @@
     "slug": "shortbow",
     "name": {
       "en": "Shortbow",
-      "ru": "Короткий лук"
+      "ru": "Короткий лук",
+      "ru-DHM": "Короткий лук"
     },
     "description": {
       "en": "",
@@ -4045,7 +4377,8 @@
     "slug": "advanced-greatsword",
     "name": {
       "en": "Advanced greatsword",
-      "ru": "Продвинутый двуручный меч"
+      "ru": "Продвинутый двуручный меч",
+      "ru-DHM": "Усиленный двуручный меч"
     },
     "description": {
       "en": "-1 to Evasion.",
@@ -4057,11 +4390,13 @@
     "slug": "round_shield",
     "name": {
       "en": "Round Shield",
-      "ru": "Круглый щит"
+      "ru": "Круглый щит",
+      "ru-DHM": "Круглый щит"
     },
     "description": {
       "en": "+1 to Armor Score.",
-      "ru": "+1 к показателю брони."
+      "ru": "+1 к показателю брони.",
+      "ru-DHM": "+1 к значению брони"
     }
   },
   {
@@ -4072,8 +4407,8 @@
       "ru": "Освящённый героический нагрудник"
     },
     "description": {
-      "en": "**Blessed**: Once per long rest, you can spend any number of Hope before you make the Risk It All death move. You gain a bonus to the result of your Hope Die equal to the number of Hope spent.",
-      "ru": "**Благословлённый**: Один раз за долгий отдых перед ходом **Ва-Банк** можно потратить любое количество Надежды. Кость Надежды получает бонус, равный количеству потраченной Надежды."
+      "en": "**Blessed**: Once per long rest, you can **spend any number of Hope** before you make the Risk It All death move. You gain a bonus to the result of your Hope Die equal to the number of Hope spent.",
+      "ru": "**Благословлённый**: Один раз за долгий отдых перед ходом **Ва-Банк** можно **потратить любое количество Надежды**. Кость Надежды получает бонус, равный количеству потраченной Надежды."
     }
   },
   {
@@ -4084,8 +4419,8 @@
       "ru": "Резонирующая упряжь"
     },
     "description": {
-      "en": "**Vitreous**: When you would take Severe or greater damage, you can mark 2 Armor Slots to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.",
-      "ru": "**Стеклянный**: При получении тяжёлого или большего урона можно отметить 2 Ячейки Брони, чтобы игнорировать его. Если вы так делаете, пороги урона снижаются на 5 до ремонта доспеха ходом привала."
+      "en": "**Vitreous**: When you would take Severe or greater damage, you can **mark 2 Armor Slots** to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.",
+      "ru": "**Стеклянный**: При получении тяжёлого или большего урона можно **отметить 2 Ячейки Брони**, чтобы игнорировать его. Если вы так делаете, пороги урона снижаются на 5 до ремонта доспеха ходом привала."
     }
   },
   {
@@ -4093,7 +4428,8 @@
     "slug": "knuckle-blades",
     "name": {
       "en": "Knuckle blades",
-      "ru": "Кастеты с лезвиями"
+      "ru": "Кастеты с лезвиями",
+      "ru-DHM": "Ножи-кастеты"
     },
     "description": {
       "en": "",
@@ -4108,8 +4444,8 @@
       "ru": "Катана"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -4189,8 +4525,8 @@
       "ru": "Зачарованная чакра"
     },
     "description": {
-      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
-      "ru": "При броске оружие возвращается в руку. При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
+      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can **mark a Stress** to target another creature within Very Close range of the first target with that attack.",
+      "ru": "При броске оружие возвращается в руку. При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
     }
   },
   {
@@ -4210,7 +4546,7 @@
       "ru": "Рунический пистолет"
     },
     "description": {
-      "en": "After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "en": "After you make an attack, roll a d6. On a result of 1, you must **mark a Stress** to reload this weapon before you can fire it again.",
       "ru": "После атаки бросьте d6. При результате 1 необходимо отметить Стресс для перезарядки перед следующим выстрелом."
     }
   },
@@ -4222,8 +4558,8 @@
       "ru": "Арканное ружьё"
     },
     "description": {
-      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
-      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно отметить Стресс, чтобы игнорировать это штраф."
+      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can **mark a Stress** to ignore this penalty.",
+      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно **отметить Стресс**, чтобы игнорировать это штраф."
     }
   },
   {
@@ -4234,8 +4570,8 @@
       "ru": "Улучшенная катана"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -4315,11 +4651,13 @@
     "slug": "attune_relic",
     "name": {
       "en": "Attune Relic",
-      "ru": "Реликвия гармонии"
+      "ru": "Реликвия гармонии",
+      "ru-DHM": "Реликвия гармонии"
     },
     "description": {
       "en": "You gain a +1 situation bonus to your Instinct. You can only carry one relic.",
-      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту. Вы можете носить только одну реликвию."
+      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту. Вы можете носить только одну реликвию.",
+      "ru-DHM": "Вы получаете +1 к Чутью. Вы можете носить только одну реликвию."
     }
   },
   {
@@ -4327,7 +4665,8 @@
     "slug": "ghostblade",
     "name": {
       "en": "Ghostblade",
-      "ru": "Призрачный клинок"
+      "ru": "Призрачный клинок",
+      "ru-DHM": "Призрачный клинок"
     },
     "description": {
       "en": "",
@@ -4342,7 +4681,7 @@
       "ru": "Small Revolver"
     },
     "description": {
-      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "en": "**Spend 2 Hope** to gain a +4 bonus to primary weapon damage.",
       "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
     }
   },
@@ -4375,11 +4714,13 @@
     "slug": "gem_of_sagacity",
     "name": {
       "en": "Gem of Sagacity",
-      "ru": "Самоцвет рассудительности"
+      "ru": "Самоцвет рассудительности",
+      "ru-DHM": "Самоцвет прозорливости"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Знание при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Знание при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Знание для атаки этим оружием."
     }
   },
   {
@@ -4387,11 +4728,13 @@
     "slug": "major_enlighten_potion",
     "name": {
       "en": "Major Enlighten Potion",
-      "ru": "Большое Зелье Прозрения"
+      "ru": "Большое Зелье Прозрения",
+      "ru-DHM": "Большое зелье просветления"
     },
     "description": {
       "en": "You gain a +1 situative bonus to your Knowledge until your next rest.",
-      "ru": "Вы получаете ситуативный бонус +1 к Знаниям до следующего отдыха."
+      "ru": "Вы получаете ситуативный бонус +1 к Знаниям до следующего отдыха.",
+      "ru-DHM": "Вы получаете +1 к Знанию до конца следующего отдыха."
     }
   },
   {
@@ -4399,11 +4742,13 @@
     "slug": "greatstone",
     "name": {
       "en": "Greatstone",
-      "ru": "Самоцвет великана"
+      "ru": "Самоцвет великана",
+      "ru-DHM": "Камень величия"
     },
     "description": {
       "en": "You can attach this stone to a weapon that doesn't already have a feature. The weapon gains the following feature. Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
-      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет особенности. Оружие получает следующую особенность. Мощное: При успешной атаке бросьте дополнительную кость урона и отбросьте результат, который меньше всего."
+      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет особенности. Оружие получает следующую особенность. Мощное: При успешной атаке бросьте дополнительную кость урона и отбросьте результат, который меньше всего.",
+      "ru-DHM": "Вы можете прикрепить этот камень к оружию, у которого еще нет свойства. Оружие получает следующее свойство. Мощное: При успешной атаке бросьте дополнительную кость урона и уберите кость с наименьшим результатом."
     }
   },
   {
@@ -4411,11 +4756,13 @@
     "slug": "gem_audacity",
     "name": {
       "en": "Gem of Audacity",
-      "ru": "Самоцвет дерзости"
+      "ru": "Самоцвет дерзости",
+      "ru-DHM": "Самоцвет дерзости"
     },
     "description": {
       "en": "You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon.",
-      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Влияние при совершении атаки этим оружием."
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Влияние при совершении атаки этим оружием.",
+      "ru-DHM": "Вы можете прикрепить этот самоцвет к оружию, чтобы получить возможность использовать Влияние для атаки этим оружием."
     }
   },
   {
@@ -4423,7 +4770,8 @@
     "slug": "airblade_charm",
     "name": {
       "en": "Airblade Charm",
-      "ru": "Амулет воздушного клинка"
+      "ru": "Амулет воздушного клинка",
+      "ru-DHM": "Талисман воздушного клинка"
     },
     "description": {
       "en": "You can attach this charm to a weapon with a Melee range. Three times per rest, you can activate the charm and attack a target within Close range.",
@@ -4483,11 +4831,13 @@
     "slug": "knowledge_stone",
     "name": {
       "en": "Knowledge Stone",
-      "ru": "Камень знаний"
+      "ru": "Камень знаний",
+      "ru-DHM": "Камень знания"
     },
     "description": {
       "en": "If you die while holding this stone, an ally can take a card from your loadout to place in their loadout or vault. After they take this knowledge, the stone crumbles.",
-      "ru": "Если вы погибаете, имея при себе этот камень, союзник может взять карту из вашего инвентаря и поместить ее в свой инвентарь или хранилище. После того, как он возьмет это знание, камень рассыпается."
+      "ru": "Если вы погибаете, имея при себе этот камень, союзник может взять карту из вашего инвентаря и поместить ее в свой инвентарь или хранилище. После того, как он возьмет это знание, камень рассыпается.",
+      "ru-DHM": "Если вы умираете, держа этот камень, союзник может взять карточку из вашей руки и добавить её себе на руку или в запас. После этого камень рассыпается."
     }
   },
   {
@@ -4507,11 +4857,13 @@
     "slug": "bloodstone",
     "name": {
       "en": "Bloodstone",
-      "ru": "Кровавый камень"
+      "ru": "Кровавый камень",
+      "ru-DHM": "Кровавый камень"
     },
     "description": {
       "en": "You can attach this stone to a weapon that doesn't already have a feature. The weapon gains the following feature. Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
-      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет этой особенности. Оружие получает следующую особенность. Жестокое: Когда вы выбрасываете максимальное значение на кости урона, бросьте дополнительную кость урона."
+      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет этой особенности. Оружие получает следующую особенность. Жестокое: Когда вы выбрасываете максимальное значение на кости урона, бросьте дополнительную кость урона.",
+      "ru-DHM": "Вы можете прикрепить этот камень к оружию, у которого еще нет свойства. Оружие получает следующее свойство. Жестокое: Когда у вас выпало максимальное значение на кости урона, бросайте дополнительную кость урона."
     }
   },
   {
@@ -4519,11 +4871,13 @@
     "slug": "advanced-full-plate-armor",
     "name": {
       "en": "Advanced full plate armor",
-      "ru": "Продвинутый латный доспех"
+      "ru": "Продвинутый латный доспех",
+      "ru-DHM": "Усиленный латный доспех"
     },
     "description": {
       "en": "-2 to Evasion, -1 to Agility.",
-      "ru": "-2 к Уклонению, -1 к Проворности."
+      "ru": "-2 к Уклонению, -1 к Проворности.",
+      "ru-DHM": "−2 к Уклонению и −1 к Проворности"
     }
   },
   {
@@ -4531,11 +4885,13 @@
     "slug": "empty_chest",
     "name": {
       "en": "Empty Chest",
-      "ru": "Пустой сундук"
+      "ru": "Пустой сундук",
+      "ru-DHM": "Пустой сундук"
     },
     "description": {
       "en": "This magical chest appears empty. When you speak a specific trigger word or action and open the chest, you can see the items stored within it.",
-      "ru": "Этот магический сундук кажется пустым. Скажите ключевое слово или сделайте условное действие — и вы увидите хранимые внутри вещи."
+      "ru": "Этот магический сундук кажется пустым. Скажите ключевое слово или сделайте условное действие — и вы увидите хранимые внутри вещи.",
+      "ru-DHM": "Этот волшебный сундук кажется пустым. Когда вы произносите определенное слово или производите определённое действие и открываете сундук, вы можете увидеть хранящиеся в нём предметы."
     }
   },
   {
@@ -4543,7 +4899,8 @@
     "slug": "meridian-cutlass",
     "name": {
       "en": "Meridian cutlass",
-      "ru": "Сабля Меридиана"
+      "ru": "Сабля Меридиана",
+      "ru-DHM": "Сабля меридиана"
     },
     "description": {
       "en": "",
@@ -4588,7 +4945,8 @@
     "slug": "fusion-gloves",
     "name": {
       "en": "Fusion gloves",
-      "ru": "Перчатки Слияния"
+      "ru": "Перчатки Слияния",
+      "ru-DHM": "Перчатки слияния"
     },
     "description": {
       "en": "",
@@ -4612,7 +4970,8 @@
     "slug": "advanced-returning-blade",
     "name": {
       "en": "Advanced returning blade",
-      "ru": "Продвинутый возвращающийся клинок"
+      "ru": "Продвинутый возвращающийся клинок",
+      "ru-DHM": "Усиленный возвращающийся клинок"
     },
     "description": {
       "en": "",
@@ -4624,7 +4983,8 @@
     "slug": "improved-greatsword",
     "name": {
       "en": "Improved greatsword",
-      "ru": "Улучшенный двуручный меч"
+      "ru": "Улучшенный двуручный меч",
+      "ru-DHM": "Улучшенный двуручный меч"
     },
     "description": {
       "en": "-1 to Evasion.",
@@ -4648,8 +5008,8 @@
       "ru": "Улучшенная зачарованная чакра"
     },
     "description": {
-      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
-      "ru": "При броске оружие возвращается в руку. При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
+      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can **mark a Stress** to target another creature within Very Close range of the first target with that attack.",
+      "ru": "При броске оружие возвращается в руку. При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
     }
   },
   {
@@ -4669,7 +5029,7 @@
       "ru": "Улучшенный рунический пистолет"
     },
     "description": {
-      "en": "After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "en": "After you make an attack, roll a d6. On a result of 1, you must **mark a Stress** to reload this weapon before you can fire it again.",
       "ru": "После атаки бросьте d6. При результате 1 необходимо отметить Стресс для перезарядки перед следующим выстрелом."
     }
   },
@@ -4693,8 +5053,8 @@
       "ru": "Посох усиления"
     },
     "description": {
-      "en": "On a successful attack, you can mark a Stress to give an ally within Close range a +3 bonus to their next attack roll.",
-      "ru": "При успешной атаке можно отметить Стресс, чтобы дать союзнику в пределах средней дистанции +3 к следующему броску атаки."
+      "en": "On a successful attack, you can **mark a Stress** to give an ally within Close range a +3 bonus to their next attack roll.",
+      "ru": "При успешной атаке можно **отметить Стресс**, чтобы дать союзнику в пределах средней дистанции +3 к следующему броску атаки."
     }
   },
   {
@@ -4714,7 +5074,8 @@
     "slug": "valorstone",
     "name": {
       "en": "Valorstone",
-      "ru": "Камень доблести"
+      "ru": "Камень доблести",
+      "ru-DHM": "Камень доблести"
     },
     "description": {
       "en": "You can attach this stone to armor that doesn't already have a feature. The armor gains the following feature. Resilient: Before you mark your last Armor Slot, roll a d6. On a result of 6, reduce the severity by one threshold without marking an Armor Slot.",
@@ -4726,7 +5087,8 @@
     "slug": "parrying-dagger",
     "name": {
       "en": "Parrying dagger",
-      "ru": "Парирующий кинжал"
+      "ru": "Парирующий кинжал",
+      "ru-DHM": "Квилон"
     },
     "description": {
       "en": "",
@@ -4738,7 +5100,8 @@
     "slug": "ring_of_unbreakable_resolve",
     "name": {
       "en": "Ring of Unbreakable Resolve",
-      "ru": "Кольцо несокрушимой решимости"
+      "ru": "Кольцо несокрушимой решимости",
+      "ru-DHM": "Кольцо несгибаемой решимости"
     },
     "description": {
       "en": "",
@@ -4750,11 +5113,13 @@
     "slug": "gill_salve",
     "name": {
       "en": "Gill Salve",
-      "ru": "Жаберная мазь"
+      "ru": "Жаберная мазь",
+      "ru-DHM": "Жабровая мазь"
     },
     "description": {
       "en": "You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.",
-      "ru": "Вы можете нанести эту мазь на шею, чтобы дышать под водой в течение минут, равных вашему уровню."
+      "ru": "Вы можете нанести эту мазь на шею, чтобы дышать под водой в течение минут, равных вашему уровню.",
+      "ru-DHM": "Вы можете нанести эту мазь на шею, чтобы дышать под водой в течение количества минут, равного вашему уровню."
     }
   },
   {
@@ -4762,11 +5127,13 @@
     "slug": "infinite_bag",
     "name": {
       "en": "Infinite Bag",
-      "ru": "Бездонная сумка"
+      "ru": "Бездонная сумка",
+      "ru-DHM": "Бездонная сумка"
     },
     "description": {
       "en": "When you store items in this bag, they are kept in a pocket dimension that never runs out of space. You can retrieve an item at any time.",
-      "ru": "Когда вы храните предметы в этом мешке, они находятся в карманном измерении, где никогда не заканчивается место. Вы можете достать предмет в любое время."
+      "ru": "Когда вы храните предметы в этом мешке, они находятся в карманном измерении, где никогда не заканчивается место. Вы можете достать предмет в любое время.",
+      "ru-DHM": "Предметы, помещенные в эту сумку, хранятся в карманном измерении, в котором никогда не заканчивается место. Вы можете достать из неё предмет в любое время."
     }
   },
   {
@@ -4774,7 +5141,8 @@
     "slug": "elusive_amulet",
     "name": {
       "en": "Elusive Amulet",
-      "ru": "Амулет скрытности"
+      "ru": "Амулет скрытности",
+      "ru-DHM": "Амулет неуловимости"
     },
     "description": {
       "en": "",
@@ -4786,7 +5154,8 @@
     "slug": "fire_jar",
     "name": {
       "en": "Fire Jar",
-      "ru": "Банка с огнём"
+      "ru": "Банка с огнём",
+      "ru-DHM": "Огненный сосуд"
     },
     "description": {
       "en": "",
@@ -4798,7 +5167,8 @@
     "slug": "shard_of_memory",
     "name": {
       "en": "Shard of Memory",
-      "ru": "Осколок памяти"
+      "ru": "Осколок памяти",
+      "ru-DHM": "Осколок памяти"
     },
     "description": {
       "en": "",
@@ -4810,11 +5180,13 @@
     "slug": "blinding_orb",
     "name": {
       "en": "Blinding Orb",
-      "ru": "Ослепляющая Сфера"
+      "ru": "Ослепляющая Сфера",
+      "ru-DHM": "Ослепляющая сфера"
     },
     "description": {
       "en": "You can activate this orb to create a flash of bright light. All targets within Close range become Vulnerable until they mark HP.",
-      "ru": "Вы можете активировать эту сферу, чтобы создать вспышку яркого света. Все цели в пределах Средней дистанции становятся Уязвимыми , пока не отметят Рану."
+      "ru": "Вы можете активировать эту сферу, чтобы создать вспышку яркого света. Все цели в пределах Средней дистанции становятся Уязвимыми , пока не отметят Рану.",
+      "ru-DHM": "Вы можете активировать эту сферу, чтобы создать вспышку яркого света. Все цели в пределах средней дистанции становятся Уязвимыми, пока не получат Рану."
     }
   },
   {
@@ -4822,7 +5194,8 @@
     "slug": "advanced-whip",
     "name": {
       "en": "Advanced whip",
-      "ru": "Продвинутый хлыст"
+      "ru": "Продвинутый хлыст",
+      "ru-DHM": "Усиленный кнут"
     },
     "description": {
       "en": "",
@@ -4834,11 +5207,13 @@
     "slug": "portal_seed",
     "name": {
       "en": "Portal Seed",
-      "ru": "Семя портала"
+      "ru": "Семя портала",
+      "ru-DHM": "Семя портала"
     },
     "description": {
       "en": "You can plant this seed in the ground to grow a portal in that spot. The portal is ready to use in 24 hours. You can use this portal to travel to any other location where you planted a portal seed. A portal can be destroyed by dealing any amount of magic damage to it.",
-      "ru": "Вы можете посадить это семя в землю, чтобы вырастить портал в этом месте. Портал будет готов к использованию через 24 часа. Вы можете использовать этот портал для перемещения в любое другое место, где вы посадили другое семя портала. Портал можно уничтожить, нанеся ему любое количество магического урона."
+      "ru": "Вы можете посадить это семя в землю, чтобы вырастить портал в этом месте. Портал будет готов к использованию через 24 часа. Вы можете использовать этот портал для перемещения в любое другое место, где вы посадили другое семя портала. Портал можно уничтожить, нанеся ему любое количество магического урона.",
+      "ru-DHM": "Вы можете посадить это семя в землю, чтобы вырастить портал в этом месте. Портал готов к использованию через 24 часа. Вы можете использовать этот портал, чтобы путешествовать в любое другое место, где вы посадили семя портала. Портал можно уничтожить, нанеся ему любое количество магического урона."
     }
   },
   {
@@ -4846,11 +5221,13 @@
     "slug": "major_arcane_shard",
     "name": {
       "en": "Major Arcane Shard",
-      "ru": "Большой Мистический Осколок"
+      "ru": "Большой Мистический Осколок",
+      "ru-DHM": "Великий арканный осколок"
     },
     "description": {
       "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 4d20 magic damage.",
-      "ru": "Вы можете совершить Бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 4d20 урона от магии."
+      "ru": "Вы можете совершить Бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 4d20 урона от магии.",
+      "ru-DHM": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах дальней дистанции. Цели, против которых вы преуспели, получают 4d20 магического урона."
     }
   },
   {
@@ -4858,7 +5235,8 @@
     "slug": "magus-revolver",
     "name": {
       "en": "Magus revolver",
-      "ru": "Револьвер Магуса"
+      "ru": "Револьвер Магуса",
+      "ru-DHM": "Револьвер магуса"
     },
     "description": {
       "en": "",
@@ -4873,8 +5251,8 @@
       "ru": "Улучшенное арканное ружьё"
     },
     "description": {
-      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
-      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно отметить Стресс, чтобы игнорировать этот штраф."
+      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can **mark a Stress** to ignore this penalty.",
+      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно **отметить Стресс**, чтобы игнорировать этот штраф."
     }
   },
   {
@@ -4942,8 +5320,8 @@
       "ru": "Залповый лук"
     },
     "description": {
-      "en": "Spend a Hope to target a group of creatures within range. Targets you succeed against take half damage.",
-      "ru": "Потратьте Надежду, чтобы нацелиться на группу существ в пределах дистанции. Цели, против которых вы преуспели, получают половину урона."
+      "en": "**Spend a Hope** to target a group of creatures within range. Targets you succeed against take half damage.",
+      "ru": "**Потратьте Надежду**, чтобы нацелиться на группу существ в пределах дистанции. Цели, против которых вы преуспели, получают половину урона."
     }
   },
   {
@@ -4987,11 +5365,13 @@
     "slug": "legendary-gambeson-armor",
     "name": {
       "en": "Legendary gambeson armor",
-      "ru": "Легендарный стёганый доспех"
+      "ru": "Легендарный стёганый доспех",
+      "ru-DHM": "Легендарный стеганый доспех"
     },
     "description": {
       "en": "+1 to Evasion.",
-      "ru": "+1 к Уклонению."
+      "ru": "+1 к Уклонению.",
+      "ru-DHM": "+1 к Уклонению"
     }
   },
   {
@@ -4999,7 +5379,8 @@
     "slug": "advanced-tower-shield",
     "name": {
       "en": "Advanced tower shield",
-      "ru": "Продвинутый башенный щит"
+      "ru": "Продвинутый башенный щит",
+      "ru-DHM": "Усиленный башенный щит"
     },
     "description": {
       "en": "-1 to Evasion, +4 to Armor Score.",
@@ -5011,7 +5392,8 @@
     "slug": "bladefare-armor",
     "name": {
       "en": "Bladefare armor",
-      "ru": "Доспех дуэлянта"
+      "ru": "Доспех дуэлянта",
+      "ru-DHM": "Доспех пути меча"
     },
     "description": {
       "en": "",
@@ -5023,7 +5405,8 @@
     "slug": "channeling-armor",
     "name": {
       "en": "Channeling armor",
-      "ru": "Проводящий доспех"
+      "ru": "Проводящий доспех",
+      "ru-DHM": "Проводящий доспех"
     },
     "description": {
       "en": "",
@@ -5035,7 +5418,8 @@
     "slug": "battleaxe",
     "name": {
       "en": "Battleaxe",
-      "ru": "Боевой топор"
+      "ru": "Боевой топор",
+      "ru-DHM": "Секира"
     },
     "description": {
       "en": "",
@@ -5047,11 +5431,13 @@
     "slug": "legendary-chainmail-armor",
     "name": {
       "en": "Legendary chainmail armor",
-      "ru": "Легендарный кольчужный доспех"
+      "ru": "Легендарный кольчужный доспех",
+      "ru-DHM": "Легендарный кольчужный доспех"
     },
     "description": {
       "en": "−1 to Evasion.",
-      "ru": "−1 к Уклонению."
+      "ru": "−1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -5059,7 +5445,8 @@
     "slug": "advanced-spear",
     "name": {
       "en": "Advanced spear",
-      "ru": "Продвинутое копьё"
+      "ru": "Продвинутое копьё",
+      "ru-DHM": "Усиленное копьё"
     },
     "description": {
       "en": "",
@@ -5071,7 +5458,8 @@
     "slug": "spear",
     "name": {
       "en": "Spear",
-      "ru": "Копьё"
+      "ru": "Копьё",
+      "ru-DHM": "Копьё"
     },
     "description": {
       "en": "",
@@ -5095,7 +5483,8 @@
     "slug": "veritas-opal-armor",
     "name": {
       "en": "Veritas opal armor",
-      "ru": "Опаловый доспех Веритаса"
+      "ru": "Опаловый доспех Веритаса",
+      "ru-DHM": "Опаловый доспех истины"
     },
     "description": {
       "en": "",
@@ -5107,7 +5496,8 @@
     "slug": "crossbow",
     "name": {
       "en": "Crossbow",
-      "ru": "Арбалет"
+      "ru": "Арбалет",
+      "ru-DHM": "Арбалет"
     },
     "description": {
       "en": "",
@@ -5119,7 +5509,8 @@
     "slug": "dunamis-silkchain",
     "name": {
       "en": "Dunamis silkchain",
-      "ru": "Шёлковая кольчуга Дунамиса"
+      "ru": "Шёлковая кольчуга Дунамиса",
+      "ru-DHM": "Шелковая кольчуга Дунамис"
     },
     "description": {
       "en": "",
@@ -5131,7 +5522,8 @@
     "slug": "irontree_breastplate_armor",
     "name": {
       "en": "Irontree Breastplate Armor",
-      "ru": "Доспех железного дерева"
+      "ru": "Доспех железного дерева",
+      "ru-DHM": "Нагрудник из железного дерева"
     },
     "description": {
       "en": "",
@@ -5143,7 +5535,8 @@
     "slug": "hand_runes",
     "name": {
       "en": "Hand Runes",
-      "ru": "Руны на руках"
+      "ru": "Руны на руках",
+      "ru-DHM": "Рунические знаки"
     },
     "description": {
       "en": "",
@@ -5155,7 +5548,8 @@
     "slug": "greatstaff",
     "name": {
       "en": "Greatstaff",
-      "ru": "Двуручный посох"
+      "ru": "Двуручный посох",
+      "ru-DHM": "Двуручный посох"
     },
     "description": {
       "en": "",
@@ -5167,7 +5561,8 @@
     "slug": "tyris_soft_armor",
     "name": {
       "en": "Tyris Soft Armor",
-      "ru": "Мягкий доспех Тайриса"
+      "ru": "Мягкий доспех Тайриса",
+      "ru-DHM": "Тихий доспех Тайриса"
     },
     "description": {
       "en": "",
@@ -5191,11 +5586,13 @@
     "slug": "chainmail_armor",
     "name": {
       "en": "Chainmail Armor",
-      "ru": "Кольчужный доспех"
+      "ru": "Кольчужный доспех",
+      "ru-DHM": "Кольчужный доспех"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -5215,7 +5612,8 @@
     "slug": "rapier",
     "name": {
       "en": "Rapier",
-      "ru": "Рапира"
+      "ru": "Рапира",
+      "ru-DHM": "Рапира"
     },
     "description": {
       "en": "",
@@ -5227,7 +5625,8 @@
     "slug": "legendary-leather-armor",
     "name": {
       "en": "Legendary leather armor",
-      "ru": "Легендарный кожаный доспех"
+      "ru": "Легендарный кожаный доспех",
+      "ru-DHM": "Легендарный кожаный доспех"
     },
     "description": {
       "en": "",
@@ -5239,11 +5638,13 @@
     "slug": "legendary-halberd",
     "name": {
       "en": "Legendary halberd",
-      "ru": "Легендарная алебарда"
+      "ru": "Легендарная алебарда",
+      "ru-DHM": "Легендарная алебарда"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5251,11 +5652,13 @@
     "slug": "improved_full_plate_armor",
     "name": {
       "en": "Improved Full Plate Armor",
-      "ru": "Улучшенный латный доспех"
+      "ru": "Улучшенный латный доспех",
+      "ru-DHM": "Улучшенный латный доспех"
     },
     "description": {
       "en": "-2 to Evasion, -1 to Agility.",
-      "ru": "-2 к Уклонению, -1 к Проворности."
+      "ru": "-2 к Уклонению, -1 к Проворности.",
+      "ru-DHM": "−2 к Уклонению и −1 к Проворности"
     }
   },
   {
@@ -5263,11 +5666,13 @@
     "slug": "finehair-bow",
     "name": {
       "en": "Finehair bow",
-      "ru": "Шёлковый лук"
+      "ru": "Шёлковый лук",
+      "ru-DHM": "Изящный лук"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -5275,7 +5680,8 @@
     "slug": "runes-of-fortification",
     "name": {
       "en": "Runes of fortification",
-      "ru": "Руны укрепления"
+      "ru": "Руны укрепления",
+      "ru-DHM": "Защитные руны"
     },
     "description": {
       "en": "",
@@ -5287,11 +5693,13 @@
     "slug": "broadsword",
     "name": {
       "en": "Broadsword",
-      "ru": "Палаш"
+      "ru": "Палаш",
+      "ru-DHM": "Палаш"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -5299,7 +5707,8 @@
     "slug": "improved-tower-shield",
     "name": {
       "en": "Improved tower shield",
-      "ru": "Улучшенный башенный щит"
+      "ru": "Улучшенный башенный щит",
+      "ru-DHM": "Улучшенный башенный щит"
     },
     "description": {
       "en": "-1 to Evasion, +3 to Armor Score.",
@@ -5311,7 +5720,8 @@
     "slug": "hand_crossbow",
     "name": {
       "en": "Hand Crossbow",
-      "ru": "Ручной арбалет"
+      "ru": "Ручной арбалет",
+      "ru-DHM": "Ручной арбалет"
     },
     "description": {
       "en": "",
@@ -5323,11 +5733,13 @@
     "slug": "savior-chainmail",
     "name": {
       "en": "Savior chainmail",
-      "ru": "Кольчуга спасителя"
+      "ru": "Кольчуга спасителя",
+      "ru-DHM": "Кольчужный доспех Спасителя"
     },
     "description": {
       "en": "−1 to all character traits and Evasion.",
-      "ru": "−1 ко всем Характеристикам и Уклонению."
+      "ru": "−1 ко всем Характеристикам и Уклонению.",
+      "ru-DHM": "−1 ко всем атрибутам и Уклонению"
     }
   },
   {
@@ -5335,7 +5747,8 @@
     "slug": "full-fortified-armor",
     "name": {
       "en": "Full fortified armor",
-      "ru": "Укреплённый полный доспех"
+      "ru": "Укреплённый полный доспех",
+      "ru-DHM": "Полный укреплённый доспех"
     },
     "description": {
       "en": "",
@@ -5359,11 +5772,13 @@
     "slug": "bellamoi-fine-armor",
     "name": {
       "en": "Bellamoi fine armor",
-      "ru": "Парадный доспех Белламуа"
+      "ru": "Парадный доспех Белламуа",
+      "ru-DHM": "Изящный доспех Белламой"
     },
     "description": {
       "en": "+1 to Presence.",
-      "ru": "+1 к Влиянию."
+      "ru": "+1 к Влиянию.",
+      "ru-DHM": "+1 к Влиянию"
     }
   },
   {
@@ -5371,7 +5786,8 @@
     "slug": "quarterstaff",
     "name": {
       "en": "Quarterstaff",
-      "ru": "Боевой посох"
+      "ru": "Боевой посох",
+      "ru-DHM": "Боевой посох"
     },
     "description": {
       "en": "",
@@ -5383,7 +5799,8 @@
     "slug": "shortstaff",
     "name": {
       "en": "Shortstaff",
-      "ru": "Короткий посох"
+      "ru": "Короткий посох",
+      "ru-DHM": "Короткий посох"
     },
     "description": {
       "en": "",
@@ -5395,7 +5812,8 @@
     "slug": "harrowbone_armor",
     "name": {
       "en": "Harrowbone Armor",
-      "ru": "Доспех измученных костей"
+      "ru": "Доспех измученных костей",
+      "ru-DHM": "Костяной доспех"
     },
     "description": {
       "en": "",
@@ -5407,7 +5825,8 @@
     "slug": "spiked-shield",
     "name": {
       "en": "Spiked shield",
-      "ru": "Шипастый щит"
+      "ru": "Шипастый щит",
+      "ru-DHM": "Щит с шипами"
     },
     "description": {
       "en": "",
@@ -5419,11 +5838,13 @@
     "slug": "war-scythe",
     "name": {
       "en": "War scythe",
-      "ru": "Боевая коса"
+      "ru": "Боевая коса",
+      "ru-DHM": "Боевая коса"
     },
     "description": {
       "en": "+1 to attack rolls.",
-      "ru": "+1 к броскам атаки."
+      "ru": "+1 к броскам атаки.",
+      "ru-DHM": "+1 к броскам атаки"
     }
   },
   {
@@ -5431,7 +5852,8 @@
     "slug": "greatsword",
     "name": {
       "en": "Greatsword",
-      "ru": "Двуручный меч"
+      "ru": "Двуручный меч",
+      "ru-DHM": "Двуручный меч"
     },
     "description": {
       "en": "-1 to Evasion.",
@@ -5455,7 +5877,8 @@
     "slug": "hallowed_axe",
     "name": {
       "en": "Hallowed Axe",
-      "ru": "Священный топор"
+      "ru": "Священный топор",
+      "ru-DHM": "Освящённый топор"
     },
     "description": {
       "en": "",
@@ -5467,7 +5890,8 @@
     "slug": "tower_shield",
     "name": {
       "en": "Tower Shield",
-      "ru": "Башенный щит"
+      "ru": "Башенный щит",
+      "ru-DHM": "Башенный щит"
     },
     "description": {
       "en": "-1 to Evasion, +2 to Armor score.",
@@ -5479,7 +5903,8 @@
     "slug": "runetan_floating_armor",
     "name": {
       "en": "Runetan Floating Armor",
-      "ru": "Рунетанский парящий доспех"
+      "ru": "Рунетанский парящий доспех",
+      "ru-DHM": "Изменчивый рунический доспех"
     },
     "description": {
       "en": "",
@@ -5491,7 +5916,8 @@
     "slug": "legendary-spear",
     "name": {
       "en": "Legendary spear",
-      "ru": "Легендарное копьё"
+      "ru": "Легендарное копьё",
+      "ru-DHM": "Легендарное копьё"
     },
     "description": {
       "en": "",
@@ -5515,7 +5941,8 @@
     "slug": "dagger",
     "name": {
       "en": "Dagger",
-      "ru": "Кинжал"
+      "ru": "Кинжал",
+      "ru-DHM": "Кинжал"
     },
     "description": {
       "en": "",
@@ -5527,7 +5954,8 @@
     "slug": "glowing_rings",
     "name": {
       "en": "Glowing Rings",
-      "ru": "Светящиеся кольца"
+      "ru": "Светящиеся кольца",
+      "ru-DHM": "Сияющие кольца"
     },
     "description": {
       "en": "",
@@ -5539,7 +5967,8 @@
     "slug": "longsword",
     "name": {
       "en": "Longsword",
-      "ru": "Длинный меч"
+      "ru": "Длинный меч",
+      "ru-DHM": "Длинный меч"
     },
     "description": {
       "en": "",
@@ -5551,11 +5980,13 @@
     "slug": "improved_gambeson_armor",
     "name": {
       "en": "Improved Gambeson Armor",
-      "ru": "Улучшенный стёганый доспех"
+      "ru": "Улучшенный стёганый доспех",
+      "ru-DHM": "Улучшенный стеганый доспех"
     },
     "description": {
       "en": "+1 to Evasion.",
-      "ru": "+1 к Уклонению."
+      "ru": "+1 к Уклонению.",
+      "ru-DHM": "+1 к Уклонению"
     }
   },
   {
@@ -5563,11 +5994,13 @@
     "slug": "advanced-longbow",
     "name": {
       "en": "Advanced longbow",
-      "ru": "Продвинутый длинный лук"
+      "ru": "Продвинутый длинный лук",
+      "ru-DHM": "Усиленный длинный лук"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5575,7 +6008,8 @@
     "slug": "arcane_gauntlets",
     "name": {
       "en": "Arcane Gauntlets",
-      "ru": "Волшебные рукавицы"
+      "ru": "Волшебные рукавицы",
+      "ru-DHM": "Магические рукавицы"
     },
     "description": {
       "en": "",
@@ -5587,11 +6021,13 @@
     "slug": "legendary-full-plate-armor",
     "name": {
       "en": "Legendary full plate armor",
-      "ru": "Легендарный латный доспех"
+      "ru": "Легендарный латный доспех",
+      "ru-DHM": "Легендарный латный доспех"
     },
     "description": {
       "en": "-2 to Evasion, -1 to Agility.",
-      "ru": "-2 к Уклонению, -1 к Проворности."
+      "ru": "-2 к Уклонению, -1 к Проворности.",
+      "ru-DHM": "−2 к Уклонению и −1 к Проворности"
     }
   },
   {
@@ -5599,11 +6035,13 @@
     "slug": "gambeson_armor",
     "name": {
       "en": "Gambeson Armor",
-      "ru": "Стёганый доспех"
+      "ru": "Стёганый доспех",
+      "ru-DHM": "Стеганый доспех"
     },
     "description": {
       "en": "+1 to Evasion.",
-      "ru": "+1 к Уклонению."
+      "ru": "+1 к Уклонению.",
+      "ru-DHM": "+1 к Уклонению"
     }
   },
   {
@@ -5611,7 +6049,8 @@
     "slug": "dualstaff",
     "name": {
       "en": "Dualstaff",
-      "ru": "Двойной посох"
+      "ru": "Двойной посох",
+      "ru-DHM": "Двусторонний посох"
     },
     "description": {
       "en": "",
@@ -5623,11 +6062,13 @@
     "slug": "longbow",
     "name": {
       "en": "Longbow",
-      "ru": "Длинный лук"
+      "ru": "Длинный лук",
+      "ru-DHM": "Длинный лук"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5635,11 +6076,13 @@
     "slug": "legendary-round-shield",
     "name": {
       "en": "Legendary round shield",
-      "ru": "Легендарный круглый щит"
+      "ru": "Легендарный круглый щит",
+      "ru-DHM": "Легендарный круглый щит"
     },
     "description": {
       "en": "+4 to Armor Score.",
-      "ru": "+4 к показателю брони."
+      "ru": "+4 к показателю брони.",
+      "ru-DHM": "+4 к значению брони"
     }
   },
   {
@@ -5647,7 +6090,8 @@
     "slug": "monetts-cloak",
     "name": {
       "en": "Monett's Cloak",
-      "ru": "Плащ Монэтта"
+      "ru": "Плащ Монэтта",
+      "ru-DHM": "Мантия Монетт"
     },
     "description": {
       "en": "",
@@ -5659,11 +6103,13 @@
     "slug": "halberd",
     "name": {
       "en": "Halberd",
-      "ru": "Алебарда"
+      "ru": "Алебарда",
+      "ru-DHM": "Алебарда"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5671,7 +6117,8 @@
     "slug": "elundrian_chain_armor",
     "name": {
       "en": "Elundrian Chain Armor",
-      "ru": "Элундрианский кольчужный доспех"
+      "ru": "Элундрианский кольчужный доспех",
+      "ru-DHM": "Эландрийская кольчуга"
     },
     "description": {
       "en": "",
@@ -5695,11 +6142,13 @@
     "slug": "advanced-gambeson-armor",
     "name": {
       "en": "Advanced gambeson armor",
-      "ru": "Продвинутый стёганый доспех"
+      "ru": "Продвинутый стёганый доспех",
+      "ru-DHM": "Усиленный стеганый доспех"
     },
     "description": {
       "en": "+1 to Evasion.",
-      "ru": "+1 к Уклонению."
+      "ru": "+1 к Уклонению.",
+      "ru-DHM": "+1 к Уклонению"
     }
   },
   {
@@ -5707,7 +6156,8 @@
     "slug": "mace",
     "name": {
       "en": "Mace",
-      "ru": "Булава"
+      "ru": "Булава",
+      "ru-DHM": "Булава"
     },
     "description": {
       "en": "",
@@ -5719,7 +6169,8 @@
     "slug": "legendary-tower-shield",
     "name": {
       "en": "Legendary tower shield",
-      "ru": "Легендарный башенный щит"
+      "ru": "Легендарный башенный щит",
+      "ru-DHM": "Легендарный башенный щит"
     },
     "description": {
       "en": "-1 to Evasion, +5 to Armor Score.",
@@ -5731,11 +6182,13 @@
     "slug": "labrys-axe",
     "name": {
       "en": "Labrys axe",
-      "ru": "Топор Лабрис"
+      "ru": "Топор Лабрис",
+      "ru-DHM": "Секира-лабрис"
     },
     "description": {
       "en": "+1 to Armor Score.",
-      "ru": "+1 к показателю брони."
+      "ru": "+1 к показателю брони.",
+      "ru-DHM": "+1 к значению брони"
     }
   },
   {
@@ -5743,11 +6196,13 @@
     "slug": "legendary-longbow",
     "name": {
       "en": "Legendary longbow",
-      "ru": "Легендарный длинный лук"
+      "ru": "Легендарный длинный лук",
+      "ru-DHM": "Легендарный длинный лук"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5755,11 +6210,13 @@
     "slug": "warhammer",
     "name": {
       "en": "Warhammer",
-      "ru": "Боевой молот"
+      "ru": "Боевой молот",
+      "ru-DHM": "Боевой молот"
     },
     "description": {
       "en": "-1 to Evasion.",
-      "ru": "-1 к Уклонению."
+      "ru": "-1 к Уклонению.",
+      "ru-DHM": "−1 к Уклонению"
     }
   },
   {
@@ -5767,11 +6224,13 @@
     "slug": "improved-halberd",
     "name": {
       "en": "Improved halberd",
-      "ru": "Улучшенная алебарда"
+      "ru": "Улучшенная алебарда",
+      "ru-DHM": "Улучшенная алебарда"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Влиянию."
+      "ru": "−1 к Искусности.",
+      "ru-DHM": "−1 к Искусности."
     }
   },
   {
@@ -5779,11 +6238,13 @@
     "slug": "improved-longbow",
     "name": {
       "en": "Improved longbow",
-      "ru": "Улучшенный длинный лук"
+      "ru": "Улучшенный длинный лук",
+      "ru-DHM": "Улучшенный длинный лук"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5791,7 +6252,8 @@
     "slug": "dragonscale-armor",
     "name": {
       "en": "Dragonscale armor",
-      "ru": "Доспех из драконей чешуи"
+      "ru": "Доспех из драконей чешуи",
+      "ru-DHM": "Доспех из драконьей чешуи"
     },
     "description": {
       "en": "",
@@ -5803,7 +6265,8 @@
     "slug": "sledge-axe",
     "name": {
       "en": "Sledge axe",
-      "ru": "Разрушительный колун"
+      "ru": "Разрушительный колун",
+      "ru-DHM": "Колун-кувалда"
     },
     "description": {
       "en": "-1 to Agility.",
@@ -5815,7 +6278,8 @@
     "slug": "small_dagger",
     "name": {
       "en": "Small Dagger",
-      "ru": "Маленький кинжал"
+      "ru": "Маленький кинжал",
+      "ru-DHM": "Маленький кинжал"
     },
     "description": {
       "en": "",
@@ -5827,11 +6291,13 @@
     "slug": "advanced-halberd",
     "name": {
       "en": "Advanced halberd",
-      "ru": "Продвинутая алебарда"
+      "ru": "Продвинутая алебарда",
+      "ru-DHM": "Усиленная алебарда"
     },
     "description": {
       "en": "-1 to Finesse.",
-      "ru": "-1 к Искусности."
+      "ru": "-1 к Искусности.",
+      "ru-DHM": "−1 к Искусности"
     }
   },
   {
@@ -5839,7 +6305,8 @@
     "slug": "grappler",
     "name": {
       "en": "Grappler",
-      "ru": "Крюк"
+      "ru": "Крюк",
+      "ru-DHM": "Цепной крюк"
     },
     "description": {
       "en": "",
@@ -5851,7 +6318,8 @@
     "slug": "emberwoven-armor",
     "name": {
       "en": "Emberwoven armor",
-      "ru": "Плетённый углями доспех"
+      "ru": "Плетённый углями доспех",
+      "ru-DHM": "Тлеющий доспех"
     },
     "description": {
       "en": "",
@@ -5863,7 +6331,8 @@
     "slug": "wand",
     "name": {
       "en": "Wand",
-      "ru": "Палочка"
+      "ru": "Палочка",
+      "ru-DHM": "Волшебная палочка"
     },
     "description": {
       "en": "",
@@ -5875,7 +6344,8 @@
     "slug": "shortsword",
     "name": {
       "en": "Shortsword",
-      "ru": "Короткий меч"
+      "ru": "Короткий меч",
+      "ru-DHM": "Короткий меч"
     },
     "description": {
       "en": "",
@@ -5887,11 +6357,13 @@
     "slug": "full_plate_armor",
     "name": {
       "en": "Full Plate Armor",
-      "ru": "Латный доспех"
+      "ru": "Латный доспех",
+      "ru-DHM": "Латный доспех"
     },
     "description": {
       "en": "-2 to Evasion, -1 to Agility.",
-      "ru": "-2 к Уклонению, -1 к Проворности."
+      "ru": "-2 к Уклонению, -1 к Проворности.",
+      "ru-DHM": "−2 к Уклонению и −1 к Проворности"
     }
   },
   {
@@ -5899,7 +6371,8 @@
     "slug": "whip",
     "name": {
       "en": "Whip",
-      "ru": "Кнут"
+      "ru": "Кнут",
+      "ru-DHM": "Кнут"
     },
     "description": {
       "en": "",
@@ -5914,8 +6387,8 @@
       "ru": "Продвинутая катана"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -5974,8 +6447,8 @@
       "ru": "Молот-таран"
     },
     "description": {
-      "en": "Once per scene, mark a Stress to move to Far range then make an attack. Gain a +1 bonus to your Proficiency on this attack.",
-      "ru": "Один раз за сцену отметьте Стресс, чтобы переместиться на далёкую дистанцию и совершить атаку с +1 к Мастерству."
+      "en": "Once per scene, **mark a Stress** to move to Far range then make an attack. Gain a +1 bonus to your Proficiency on this attack.",
+      "ru": "Один раз за сцену **отметьте Стресс**, чтобы переместиться на далёкую дистанцию и совершить атаку с +1 к Мастерству."
     }
   },
   {
@@ -5998,8 +6471,8 @@
       "ru": "Солдатская Пика"
     },
     "description": {
-      "en": "When an adversary within this weapon's range deals damage to you, you can mark 2 Stress to force them to mark a Hit Point.",
-      "ru": "Когда противник в пределах дистанции оружия наносит вам урон, можно отметить 2 Стресса, чтобы заставить его отметить Рану."
+      "en": "When an adversary within this weapon's range deals damage to you, you can **mark 2 Stress** to force them to mark a Hit Point.",
+      "ru": "Когда противник в пределах дистанции оружия наносит вам урон, можно **отметить 2 Стресса**, чтобы заставить его отметить Рану."
     }
   },
   {
@@ -6010,8 +6483,8 @@
       "ru": "Продвинутая зачарованная чакра"
     },
     "description": {
-      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
-      "ru": "При броске оружие возвращается в руку. При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
+      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can **mark a Stress** to target another creature within Very Close range of the first target with that attack.",
+      "ru": "При броске оружие возвращается в руку. При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
     }
   },
   {
@@ -6031,7 +6504,7 @@
       "ru": "Продвинутый рунический пистолет"
     },
     "description": {
-      "en": "After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "en": "After you make an attack, roll a d6. On a result of 1, you must **mark a Stress** to reload this weapon before you can fire it again.",
       "ru": "После атаки бросьте d6. При результате 1 необходимо отметить Стресс для перезарядки перед следующим выстрелом."
     }
   },
@@ -6043,8 +6516,8 @@
       "ru": "Продвинутое арканное ружьё"
     },
     "description": {
-      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
-      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно отметить Стресс, чтобы игнорировать этот штраф."
+      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can **mark a Stress** to ignore this penalty.",
+      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно **отметить Стресс**, чтобы игнорировать этот штраф."
     }
   },
   {
@@ -6055,8 +6528,8 @@
       "ru": "Реактивный молот"
     },
     "description": {
-      "en": "On a successful attack, you can spend a Hope to knock the target back to Far range.",
-      "ru": "При успешной атаке можно потратить Надежду, чтобы отбросить цель на далёкую дистанцию."
+      "en": "On a successful attack, you can **spend a Hope** to knock the target back to Far range.",
+      "ru": "При успешной атаке можно **потратить Надежду**, чтобы отбросить цель на далёкую дистанцию."
     }
   },
   {
@@ -6079,8 +6552,8 @@
       "ru": "Дуговой жезл"
     },
     "description": {
-      "en": "Mark any number of Stress to target that many additional creatures in range of the attack.",
-      "ru": "Отметьте любое количество Стресса, чтобы нацелиться на столько же дополнительных существ в пределах дистанции."
+      "en": "**Mark any number of Stress** to target that many additional creatures in range of the attack.",
+      "ru": "**Отметьте любое количество Стресса**, чтобы нацелиться на столько же дополнительных существ в пределах дистанции."
     }
   },
   {
@@ -6091,8 +6564,8 @@
       "ru": "Легендарная катана"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -6175,8 +6648,8 @@
       "ru": "Бек-де-Корбэн"
     },
     "description": {
-      "en": "Before you make an attack roll, you can mark a Stress to use a d20 as your damage die.",
-      "ru": "Перед броском атаки можно отметить Стресс, чтобы использовать d20 как кость урона."
+      "en": "Before you make an attack roll, you can **mark a Stress** to use a d20 as your damage die.",
+      "ru": "Перед броском атаки можно **отметить Стресс**, чтобы использовать d20 как кость урона."
     }
   },
   {
@@ -6199,8 +6672,8 @@
       "ru": "Механический Арбалет"
     },
     "description": {
-      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
-      "ru": "При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах дистанции."
+      "en": "When you make an attack, you can **mark a Stress** to target another creature within range.",
+      "ru": "При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах дистанции."
     }
   },
   {
@@ -6211,7 +6684,7 @@
       "ru": "Аркебуза"
     },
     "description": {
-      "en": "After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "en": "After you make an attack, roll a d6. On a result of 1, you must **mark a Stress** to reload this weapon before you can fire it again.",
       "ru": "После атаки бросьте d6. При результате 1 необходимо отметить Стресс для перезарядки перед следующим выстрелом."
     }
   },
@@ -6244,8 +6717,8 @@
       "ru": "Легендарная зачарованная чакра"
     },
     "description": {
-      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
-      "ru": "При броске оружие возвращается в руку. При атаке можно отметить Стресс, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
+      "en": "When you throw this weapon, it returns to your hand. When you make an attack, you can **mark a Stress** to target another creature within Very Close range of the first target with that attack.",
+      "ru": "При броске оружие возвращается в руку. При атаке можно **отметить Стресс**, чтобы нацелиться на ещё одно существо в пределах близкой дистанции от первой цели."
     }
   },
   {
@@ -6265,7 +6738,7 @@
       "ru": "Легендарный рунический пистолет"
     },
     "description": {
-      "en": "After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "en": "After you make an attack, roll a d6. On a result of 1, you must **mark a Stress** to reload this weapon before you can fire it again.",
       "ru": "После атаки бросьте d6. При результате 1 необходимо отметить Стресс для перезарядки перед следующим выстрелом."
     }
   },
@@ -6277,8 +6750,8 @@
       "ru": "Легендарное арканное ружьё"
     },
     "description": {
-      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
-      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно отметить Стресс, чтобы игнорировать этот штраф."
+      "en": "Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can **mark a Stress** to ignore this penalty.",
+      "ru": "Атака совершается с помехой, если цель в пределах близкой дистанции от вас или вплотную от одного из союзников. Можно **отметить Стресс**, чтобы игнорировать этот штраф."
     }
   },
   {
@@ -6301,8 +6774,8 @@
       "ru": "Великая секира Бога Бури"
     },
     "description": {
-      "en": "Mark any number of Stress to target that many additional creatures in range of the attack.",
-      "ru": "Отметьте любое количество Стресса, чтобы нацелиться на столько же дополнительных существ в пределах дистанции."
+      "en": "**Mark any number of Stress** to target that many additional creatures in range of the attack.",
+      "ru": "**Отметьте любое количество Стресса**, чтобы нацелиться на столько же дополнительных существ в пределах дистанции."
     }
   },
   {
@@ -6313,8 +6786,8 @@
       "ru": "Эфирный цвайхандер"
     },
     "description": {
-      "en": "You must mark a Stress to conjure this weapon. It lasts until the end of the scene.",
-      "ru": "Необходимо отметить Стресс, чтобы вызвать оружие. Оно существует до конца сцены."
+      "en": "You must **mark a Stress** to conjure this weapon. It lasts until the end of the scene.",
+      "ru": "Необходимо **отметить Стресс**, чтобы вызвать оружие. Оно существует до конца сцены."
     }
   },
   {
@@ -6325,8 +6798,8 @@
       "ru": "Гравитационный арбалет"
     },
     "description": {
-      "en": "When you make an attack with this weapon, you can spend a Hope to force all adversaries within Very Close range of the target to make a Reaction Roll (16). Creatures who fail must mark a Stress and are pulled into Melee range of the target.",
-      "ru": "При атаке этим оружием можно потратить Надежду, чтобы все противники в пределах близкой дистанции от цели совершили реакционный бросок (16). При провале они отмечают Стресс и оказываются вплотную от цели."
+      "en": "When you make an attack with this weapon, you can **spend a Hope** to force all adversaries within Very Close range of the target to make a Reaction Roll (16). Creatures who fail must mark a Stress and are pulled into Melee range of the target.",
+      "ru": "При атаке этим оружием можно **потратить Надежду**, чтобы все противники в пределах близкой дистанции от цели совершили реакционный бросок (16). При провале они отмечают Стресс и оказываются вплотную от цели."
     }
   }
 ]

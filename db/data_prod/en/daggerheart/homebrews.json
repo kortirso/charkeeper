@@ -1174,7 +1174,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Earthkin",
-      "ru": "Терран"
+      "ru": "Терран",
+      "ru-DHM": "Террас"
     },
     "description": {
       "en": "Elemental kin whose bodies are made of flesh and earth—rock, crystal, clay, soil, or sand. They age slowly over roughly 300 years and crumble into earth when they die.",
@@ -1186,7 +1187,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Emberkin",
-      "ru": "Игнис"
+      "ru": "Игнис",
+      "ru-DHM": "Игнис"
     },
     "description": {
       "en": "Elemental kin whose bodies are made of flesh and fire, with features that shift and flare with their emotions. They live around 250 years, then briefly blaze bright and burn to ash.",
@@ -1198,7 +1200,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Skykin",
-      "ru": "Аэрис"
+      "ru": "Аэрис",
+      "ru-DHM": "Аэрис"
     },
     "description": {
       "en": "Elemental kin whose bodies are made of flesh and air, with iridescent skin, drifting hair, and clothes stirred by a constant breeze. They live around 300 years and dissolve into air when they die.",
@@ -1210,7 +1213,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Tidekin",
-      "ru": "Акван"
+      "ru": "Акван",
+      "ru-DHM": "Аквас"
     },
     "description": {
       "en": "Elemental kin whose bodies are made of flesh and water, with finlike ears and webbed digits. Their watery features shift with emotion. They live around 300 years and flow away as water when they die.",
@@ -1222,7 +1226,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Gnome",
-      "ru": "Гном"
+      "ru": "Гном",
+      "ru-DHM": "Гном"
     },
     "description": {
       "en": "Small humanoids with conical heads, long arms, and the inherited ability to teleport short distances. They stand around 3 feet tall and live roughly 200 years.",
@@ -1234,7 +1239,8 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Duneborne",
-      "ru": "Пустынное"
+      "ru": "Пустынное",
+      "ru-DHM": "Пустынное"
     },
     "description": {
       "en": "You come from the shifting sands and arid heat of the desert.",
@@ -1246,7 +1252,8 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Freeborne",
-      "ru": "Освобождённое"
+      "ru": "Освобождённое",
+      "ru-DHM": "Освобожденное"
     },
     "description": {
       "en": "You come from a collective once held under tyranny and now liberated, united by the struggle to preserve their culture.",
@@ -1258,11 +1265,13 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Frostborne",
-      "ru": "Морозное"
+      "ru": "Морозное",
+      "ru-DHM": "Морозное"
     },
     "description": {
       "en": "You come from a place of snow and ice.",
-      "ru": "Вы родом из места снегов и льда."
+      "ru": "Вы родом из места снегов и льда.",
+      "ru-DHM": "Вы родом из края снега и льда."
     }
   },
   {
@@ -1270,7 +1279,8 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Hearthborne",
-      "ru": "Сельское"
+      "ru": "Сельское",
+      "ru-DHM": "Умиротворённое"
     },
     "description": {
       "en": "You come from humble origins—a small village or quiet rural corner where families have time to build close bonds.",
@@ -1282,11 +1292,13 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Reborne",
-      "ru": "Забытое"
+      "ru": "Забытое",
+      "ru-DHM": "Утраченное"
     },
     "description": {
       "en": "You were a member of a different community you no longer belong to.",
-      "ru": "Вы были членом другого сообщества, к которому больше не принадлежите."
+      "ru": "Вы были членом другого сообщества, к которому больше не принадлежите.",
+      "ru-DHM": "Вы когда-то были частью другого сообщества, но больше к нему не принадлежите."
     }
   },
   {
@@ -1294,7 +1306,8 @@
     "type": "Daggerheart::Homebrews::Community",
     "title": {
       "en": "Warborne",
-      "ru": "Военное"
+      "ru": "Военное",
+      "ru-DHM": "Военное"
     },
     "description": {
       "en": "You come from a place that is, or was, ravaged by war—civilians in a war zone, soldiers who served together, or citizens of long-warring nations.",
@@ -1330,7 +1343,8 @@
     "type": "Daggerheart::Homebrews::Speciality",
     "title": {
       "en": "Brawler",
-      "ru": "Боец"
+      "ru": "Боец",
+      "ru-DHM": "Боец"
     },
     "description": {
       "en": "Experts in unarmed combat, brawlers hone their bodies into lethal weapons.",
@@ -1342,11 +1356,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Juggernaut",
-      "ru": "Джаггернаут"
+      "ru": "Джаггернаут",
+      "ru-DHM": "Крушитель"
     },
     "description": {
       "en": "Play the Juggernaut if you want to pulverize your opponents with crushing blows.",
-      "ru": "Если хотите сокрушить противников сокрушительными ударами, выбирайте Джаггернаута."
+      "ru": "Если хотите сокрушить противников сокрушительными ударами, выбирайте Джаггернаута.",
+      "ru-DHM": "Выбирайте Крушителя, если хотите сокрушать противников мощными ударами."
     }
   },
   {
@@ -1354,7 +1370,8 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Martial artist",
-      "ru": "Мастер боевых искусств"
+      "ru": "Мастер боевых искусств",
+      "ru-DHM": "Мастер боевых искусств"
     },
     "description": {
       "en": "Focused on combat techniques, it uses a unique Focus system to shift between powerful martial stances.",
@@ -1366,7 +1383,8 @@
     "type": "Daggerheart::Homebrews::Speciality",
     "title": {
       "en": "Witch",
-      "ru": "Ведьма"
+      "ru": "Ведьма",
+      "ru-DHM": "Ведьма"
     },
     "description": {
       "en": "Witches are magical practitioners who commune with the forces of nature and entities from realms beyond.",
@@ -1378,11 +1396,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Hedge",
-      "ru": "Ведунья"
+      "ru": "Ведунья",
+      "ru-DHM": "Ведунья"
     },
     "description": {
       "en": "Play the Hedge if you want to use your craft to empower yourself and your party.",
-      "ru": "Играйте за Ведунью, если хотите использовать свои навыки, чтобы усилить себя и свою команду."
+      "ru": "Играйте за Ведунью, если хотите использовать свои навыки, чтобы усилить себя и свою команду.",
+      "ru-DHM": "Выбирайте **Ведунью**, если хотите использовать своё ремесло, чтобы усилять себя и свой отряд."
     }
   },
   {
@@ -1390,7 +1410,8 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Moon",
-      "ru": "Лунная"
+      "ru": "Лунная",
+      "ru-DHM": "Лунная"
     },
     "description": {
       "en": "Play the Moon if you want to embody celestial power to amplify your magic.",
@@ -1402,7 +1423,8 @@
     "type": "Daggerheart::Homebrews::Speciality",
     "title": {
       "en": "Assassin",
-      "ru": "Ассасин"
+      "ru": "Ассасин",
+      "ru-DHM": "Убийца"
     },
     "description": {
       "en": "Assassins are masters at inflicting deadly injuries with precise strikes.",
@@ -1414,11 +1436,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Poisoners guild",
-      "ru": "Гильдия отравителей"
+      "ru": "Гильдия отравителей",
+      "ru-DHM": "Гильдия отравителей"
     },
     "description": {
       "en": "Play the Poisoners Guild if you want to debilitate your targets with punishing afflictions.",
-      "ru": "Играйте за Гильдию отравителей, если хотите ослабить своих целей с помощью суровых негативных эффектов."
+      "ru": "Играйте за Гильдию отравителей, если хотите ослабить своих целей с помощью суровых негативных эффектов.",
+      "ru-DHM": "Выбирайте Гильдию отравителей, если хотите ослаблять свои цели изнуряющими ядами."
     }
   },
   {
@@ -1426,11 +1450,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Executioners guild",
-      "ru": "Гильдия палачей"
+      "ru": "Гильдия палачей",
+      "ru-DHM": "Гильдия палачей"
     },
     "description": {
       "en": "Play the Executioners Guild if you want to strike down your targets with lethal precision.",
-      "ru": "Играйте за Гильдию палачей, если хотите поражать цели с убийственной точностью."
+      "ru": "Играйте за Гильдию палачей, если хотите поражать цели с убийственной точностью.",
+      "ru-DHM": "Выбирайте Гильдию палачей, если хотите поражать противников со смертельной точностью."
     }
   },
   {
@@ -1438,7 +1464,8 @@
     "type": "Daggerheart::Homebrews::Speciality",
     "title": {
       "en": "Warlock",
-      "ru": "Колдун"
+      "ru": "Колдун",
+      "ru-DHM": "Колдун"
     },
     "description": {
       "en": "Those who've traded their lives — or perhaps even their souls — to an otherworldly patron in exchange for incredible power are known as warlocks.",
@@ -1450,11 +1477,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Pact of the Endless",
-      "ru": "Пакт вечности"
+      "ru": "Пакт вечности",
+      "ru-DHM": "Пакт Вечного"
     },
     "description": {
       "en": "Play the Pact of the Endless if you want to stand strong against enemies and avoid death.",
-      "ru": "Если хотите противостоять врагам и избежать смерти, играйте за Пакт вечности."
+      "ru": "Если хотите противостоять врагам и избежать смерти, играйте за Пакт вечности.",
+      "ru-DHM": "Выбирайте Пакт Вечного, если хотите стойко противостоять врагам и избегать смерти."
     }
   },
   {
@@ -1462,11 +1491,13 @@
     "type": "Daggerheart::Homebrews::Subclass",
     "title": {
       "en": "Pact of the Wrathful",
-      "ru": "Пакт мести"
+      "ru": "Пакт мести",
+      "ru-DHM": "Пакт Неистового"
     },
     "description": {
       "en": "Play the Pact of the Wrathful if you want to destroy those who act against you.",
-      "ru": "Разыграйте Пакт мести, если хотите уничтожить тех, кто действует против вас."
+      "ru": "Разыграйте Пакт мести, если хотите уничтожить тех, кто действует против вас.",
+      "ru-DHM": "Выбирайте Пакт Неистового, если хотите уничтожать тех, кто встанет у вас на пути."
     }
   },
   {
@@ -1474,7 +1505,8 @@
     "type": "Daggerheart::Homebrews::Ancestry",
     "title": {
       "en": "Aetheris",
-      "ru": "Эфирис"
+      "ru": "Эфирис",
+      "ru-DHM": "Этерис"
     },
     "description": {
       "en": "Winged humanoids descended from the angels of the Hallows Above, marked by sacred sigils and a hallowed aura. They live around 350 years and keep a youthful look into old age.",
