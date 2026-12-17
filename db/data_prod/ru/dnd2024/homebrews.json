@@ -1,0 +1,1366 @@
+[
+  {
+    "id": "06986f3c-0341-4f38-a2be-89cc1ce6b43f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Zhentarim Mercenary",
+      "es": "Zhentarim Mercenary",
+      "ru": "Zhentarim Mercenary"
+    },
+    "description": {}
+  },
+  {
+    "id": "bca57c31-bbf8-4aef-b01b-96f2fe5d66e2",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Emerald Enclave Caretaker",
+      "es": "Emerald Enclave Caretaker",
+      "ru": "Emerald Enclave Caretaker"
+    },
+    "description": {}
+  },
+  {
+    "id": "41a1ce2a-795b-4c2a-84db-5bfaad2a1855",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Chondathan Freebooter",
+      "es": "Chondathan Freebooter",
+      "ru": "Chondathan Freebooter"
+    },
+    "description": {}
+  },
+  {
+    "id": "3bee6cd2-0630-4ef7-98b1-a41bfa2f7c84",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Клятва благородных гениев",
+      "ru": "Клятва благородных гениев"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6452e3ae-1c61-45cb-a0a4-42f6cdcb6bd6",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Знаменосец",
+      "ru": "Знаменосец"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "20a06025-6059-41b1-a508-ecf6bca4d9a5",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Shadowmasters Exile",
+      "es": "Shadowmasters Exile",
+      "ru": "Shadowmasters Exile"
+    },
+    "description": {}
+  },
+  {
+    "id": "23701bb4-0c80-4e8b-a9e4-70afed3dd086",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Dead Magic Dweller",
+      "es": "Dead Magic Dweller",
+      "ru": "Dead Magic Dweller"
+    },
+    "description": {}
+  },
+  {
+    "id": "2b142765-a056-43f3-aeb9-3098d3bc2477",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Genie Touched",
+      "es": "Genie Touched",
+      "ru": "Genie Touched"
+    },
+    "description": {}
+  },
+  {
+    "id": "2c817d0b-df90-41a7-a398-1b3a20ed68b6",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Mulhorandi Tomb Raider",
+      "es": "Mulhorandi Tomb Raider",
+      "ru": "Mulhorandi Tomb Raider"
+    },
+    "description": {}
+  },
+  {
+    "id": "2f24387e-6281-456c-9e15-521618b50df3",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Коллегия Луны",
+      "ru": "Коллегия Луны"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "547bc811-159b-4099-b4ed-cb42e9c415bd",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Dragon Cultist",
+      "es": "Dragon Cultist",
+      "ru": "Dragon Cultist"
+    },
+    "description": {}
+  },
+  {
+    "id": "694b2b15-54e6-4296-b410-d5ec259da92f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Flaming Fist Mercenary",
+      "es": "Flaming Fist Mercenary",
+      "ru": "Flaming Fist Mercenary"
+    },
+    "description": {}
+  },
+  {
+    "id": "86a6a9bf-f42c-428b-bd30-448ff53bd692",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Rashemi Wanderer",
+      "es": "Rashemi Wanderer",
+      "ru": "Rashemi Wanderer"
+    },
+    "description": {}
+  },
+  {
+    "id": "8af992df-f997-430e-99d0-290c9897e609",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Mythalkeeper",
+      "es": "Mythalkeeper",
+      "ru": "Mythalkeeper"
+    },
+    "description": {}
+  },
+  {
+    "id": "9681dc18-9965-4859-936d-ef5d9b6baba7",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Knight of the Gauntlet",
+      "es": "Knight of the Gauntlet",
+      "ru": "Knight of the Gauntlet"
+    },
+    "description": {}
+  },
+  {
+    "id": "9ba3a107-0957-4be7-bfe1-d7c41fc9dc9f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Purple Dragon Squire",
+      "es": "Purple Dragon Squire",
+      "ru": "Purple Dragon Squire"
+    },
+    "description": {}
+  },
+  {
+    "id": "ae353414-0326-4811-a303-a6193a25f3de",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Ice Fisher",
+      "es": "Ice Fisher",
+      "ru": "Ice Fisher"
+    },
+    "description": {}
+  },
+  {
+    "id": "d68b854f-00c5-403e-9b94-8f147a8ddf71",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Spellfire Initiate",
+      "es": "Spellfire Initiate",
+      "ru": "Spellfire Initiate"
+    },
+    "description": {}
+  },
+  {
+    "id": "df6b1abf-ef51-45de-b346-5e8c585bd7fa",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Lords' Alliance Vassal",
+      "es": "Lords' Alliance Vassal",
+      "ru": "Lords' Alliance Vassal"
+    },
+    "description": {}
+  },
+  {
+    "id": "e31f09b6-d9fd-46c5-868c-bb69f305ffd8",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Moonwell Pilgrim",
+      "es": "Moonwell Pilgrim",
+      "ru": "Moonwell Pilgrim"
+    },
+    "description": {}
+  },
+  {
+    "id": "e8164780-d52f-4d37-b53c-abfc0b1abbb4",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Harper",
+      "es": "Harper",
+      "ru": "Harper"
+    },
+    "description": {}
+  },
+  {
+    "id": "69374673-70a6-4e83-80ef-04a4177aa6fa",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Crucible Storm Chaser",
+      "ru": "Охотник за бурями Горнила",
+      "ru-AG": "Охотник за бурями Горнила"
+    },
+    "description": {
+      "en": "Reckless courage and a thirst for thrills led you to the Keepers of the Crucible, an organization devoted to studying natural and magical disasters. Whether you are playing with molten glass or racing into the eye of a hurricane, you feel most at home when disaster is only a few steps away.",
+      "ru": "Безрассудная отвага и жажда острых ощущений привели вас к Хранителям горнила — организации, посвятившей себя изучению природных и магических катастроф. Играете ли вы с расплавленным стеклом или мчитесь в око урагана, вы чувствуете себя в своей стихии, когда до беды всего несколько шагов.",
+      "ru-AG": "Безрассудная отвага и жажда острых ощущений привели вас к Хранителям горнила — организации, посвятившей себя изучению природных и магических катастроф. Играете ли вы с расплавленным стеклом или мчитесь в око урагана, вы чувствуете себя в своей стихии, когда до беды всего несколько шагов."
+    }
+  },
+  {
+    "id": "89bd20fe-2cb3-4e86-8310-d62702c4a25a",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Agent of the Ninth Quill",
+      "ru": "Агент Девятого пера",
+      "ru-AG": "Агент Девятого пера"
+    },
+    "description": {
+      "en": "A sharp mind and a talent for breaking and entering led you to the Ninth Quill, a fellowship of thieves, saboteurs, and spies who steal magical knowledge and relics from others. Through exploits ranging from stealing magic items and secret tomes to sabotaging groups of mages, you learned clever techniques and magical tricks that honed your skill as a spy.",
+      "ru": "Острый ум и искусство взлома привели вас в Девятое перо — сообщество воров, диверсантов и шпионов, похищающих у других магические знания и реликвии. В своих авантюрах — от краж магических предметов и тайных фолиантов до диверсий против групп магов — вы освоили хитрые приёмы и магические уловки, оттачивая мастерство шпиона.",
+      "ru-AG": "Острый ум и искусство взлома привели вас в Девятое перо — сообщество воров, диверсантов и шпионов, похищающих у других магические знания и реликвии. В своих авантюрах — от краж магических предметов и тайных фолиантов до диверсий против групп магов — вы освоили хитрые приёмы и магические уловки, оттачивая мастерство шпиона."
+    }
+  },
+  {
+    "id": "7ea2928b-bdc2-4845-8045-1253f07c9f94",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Covenant of the Grave Recruit",
+      "ru": "Новобранец Могильного завета",
+      "ru-AG": "Новобранец Могильного завета"
+    },
+    "description": {
+      "en": "Death has always fascinated you. You studied this grim subject alongside members of the Covenant of the Grave, examining everything macabre and sinister with scholarly precision. Through these studies, you accumulated knowledge of healing, necromancy, and history.",
+      "ru": "Смерть всегда вас завораживала. Вы изучали эту мрачную тему вместе с членами Могильного завета, с научной точностью исследуя всё жуткое и зловещее. Благодаря этим занятиям вы накопили знания о лечении, некромантии и истории.",
+      "ru-AG": "Смерть всегда вас завораживала. Вы изучали эту мрачную тему вместе с членами Могильного завета, с научной точностью исследуя всё жуткое и зловещее. Благодаря этим занятиям вы накопили знания о лечении, некромантии и истории."
+    }
+  },
+  {
+    "id": "aac89164-c044-4b2d-a439-40db298b9191",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Cosmic Dawn Experiment",
+      "ru": "Подопытный Космического рассвета",
+      "ru-AG": "Подопытный Космического рассвета"
+    },
+    "description": {
+      "en": "Experiments conducted by the Heralds of the Cosmic Dawn with transformation magic warped your body. Perhaps you were accidentally caught in one of the organization's experiments, or perhaps you participated willingly, hoping to perfect your body through magical power. Whatever happened, you have learned to turn your unusual anatomy to your advantage.",
+      "ru": "Ваше тело исказили опыты Вестников Космического рассвета с магией превращения. Возможно, вы случайно оказались втянуты в один из экспериментов организации или были её участником и стремились усовершенствовать своё тело с помощью магической силы. Как бы то ни было, вы обращаете свою необычную анатомию себе на пользу.",
+      "ru-AG": "Ваше тело исказили опыты Вестников Космического рассвета с магией превращения. Возможно, вы случайно оказались втянуты в один из экспериментов организации или были её участником и стремились усовершенствовать своё тело с помощью магической силы. Как бы то ни было, вы обращаете свою необычную анатомию себе на пользу."
+    }
+  },
+  {
+    "id": "341d0fae-b95a-43b4-95fc-c420c83bbe6c",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Familiar Trainer",
+      "ru": "Дрессировщик фамильяров",
+      "ru-AG": "Дрессировщик фамильяров"
+    },
+    "description": {
+      "en": "A magical familiar bound its fate to yours when you were a child and remained by your side as you grew. Now you cannot imagine life without your furry—or feathered, scaled, or slimy—friend nearby. You learned to act in concert with your familiar, and whenever adventure brings hardship, it quickly reminds you of life's small joys.",
+      "ru": "Магический фамильяр связал свою судьбу с вашей ещё в детстве и был рядом всё время, пока вы росли. Теперь вы не представляете жизни без своего пушистого — или пернатого, чешуйчатого либо склизкого — друга рядом. Вы научились действовать с фамильяром сообща, и, когда приключения приносят трудности, он тут же напоминает вам о маленьких радостях жизни.",
+      "ru-AG": "Магический фамильяр связал свою судьбу с вашей ещё в детстве и был рядом всё время, пока вы росли. Теперь вы не представляете жизни без своего пушистого — или пернатого, чешуйчатого либо склизкого — друга рядом. Вы научились действовать с фамильяром сообща, и, когда приключения приносят трудности, он тут же напоминает вам о маленьких радостях жизни."
+    }
+  },
+  {
+    "id": "5ee08f5e-e7ab-4d7c-b3f1-110eadffa794",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Bejeweled Conclave Spy",
+      "ru": "Шпион Самоцветного конклава",
+      "ru-AG": "Шпион Самоцветного конклава"
+    },
+    "description": {
+      "en": "To the outside world, you are a courtier, intermediary, or performer. Behind that glittering facade, however, lies a mind sharpened for gathering secrets. Trained by the enchanters of the Bejeweled Conclave, you know how to use charm and wit—along with a little magic—to infiltrate organizations, gather intelligence, and broker deals.",
+      "ru": "Для окружающих вы — придворный, посредник или артист. Но за этим блистательным обликом скрывается ум, отточенный для собирания тайн. Обученные очарователями Самоцветного конклава, вы умеете использовать своё обаяние и остроумие (а также немного магии), чтобы проникать в организации, добывать сведения и заключать сделки.",
+      "ru-AG": "Для окружающих вы — придворный, посредник или артист. Но за этим блистательным обликом скрывается ум, отточенный для собирания тайн. Обученные очарователями Самоцветного конклава, вы умеете использовать своё обаяние и остроумие (а также немного магии), чтобы проникать в организации, добывать сведения и заключать сделки."
+    }
+  },
+  {
+    "id": "901082df-8360-4b9b-8cfd-daf4584ef8ea",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Horizon Weaver Initiate",
+      "ru": "Посвящённый Ткачей горизонта",
+      "ru-AG": "Посвящённый Ткачей горизонта"
+    },
+    "description": {
+      "en": "An insatiable wanderlust took hold of you in your youth. You left home and set out as soon as you were able. On the road, you met adventurous conjurers of the Horizon Weavers, who taught you a few techniques of teleportation magic to aid your travels.",
+      "ru": "В юности вас одолевала неутолимая тяга к странствиям. Вы покинули дом и отправились в путь, как только смогли. В дороге вы встретили любящих приключения воплотителей из Ткачей горизонта, которые обучили вас некоторым приёмам магии телепортации, чтобы помочь в ваших путешествиях.",
+      "ru-AG": "В юности вас одолевала неутолимая тяга к странствиям. Вы покинули дом и отправились в путь, как только смогли. В дороге вы встретили любящих приключения воплотителей из Ткачей горизонта, которые обучили вас некоторым приёмам магии телепортации, чтобы помочь в ваших путешествиях."
+    }
+  },
+  {
+    "id": "1e3727d6-9d08-43d9-805c-2ace3d834580",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Path of the Spiritual Guardian"
+    },
+    "description": {
+      "en": "Barbarians who walk the Path of the Spiritual Guardian call on spirits—whether bestial spirits of nature, spirits of departed ancestors, or spirits of raw elemental power—to guide and protect them. When these Barbarians rage, they contact the realm of the spirits and call on them for aid."
+    }
+  },
+  {
+    "id": "b8d0216d-5bd1-40b1-b924-5679d43666a3",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Seer Apprentice",
+      "ru": "Ученик провидца",
+      "ru-AG": "Ученик провидца"
+    },
+    "description": {
+      "en": "While studying with the Seers of Sea and Sky, you learned to interpret small omens in the clouds overhead and the depths of the sea. The organization's rich network of libraries helped deepen your knowledge, and now you travel the world helping others with both counsel and action.",
+      "ru": "Учась у Провидцев моря и неба, вы научились толковать малые знамения в облаках над головой и морских глубинах. Богатая сеть библиотек организации помогла вам углубить знания, и теперь вы путешествуете по миру, помогая другим советом и делом.",
+      "ru-AG": "Учась у Провидцев моря и неба, вы научились толковать малые знамения в облаках над головой и морских глубинах. Богатая сеть библиотек организации помогла вам углубить знания, и теперь вы путешествуете по миру, помогая другим советом и делом."
+    }
+  },
+  {
+    "id": "6708af6c-dcb9-400c-9e78-445a456aa1ac",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Phantasmic Circus Trouper",
+      "ru": "Артист Фантасмагорического цирка",
+      "ru-AG": "Артист Фантасмагорического цирка"
+    },
+    "description": {
+      "en": "As a performer or circus worker, you found a home among the members of the Phantasmic Circus. Traveling the world and bringing magic and wonder to delighted audiences, you learned a little illusion magic and honed your talents for performance and misdirection.",
+      "ru": "Будучи артистом или рабочим цирка, вы обрели дом среди участников Фантасмагорического цирка. Путешествуя по миру и даря восторженным зрителям магию и чудеса, вы освоили немного магии иллюзий и отточили своё искусство выступать и отводить глаза.",
+      "ru-AG": "Будучи артистом или рабочим цирка, вы обрели дом среди участников Фантасмагорического цирка. Путешествуя по миру и даря восторженным зрителям магию и чудеса, вы освоили немного магии иллюзий и отточили своё искусство выступать и отводить глаза."
+    }
+  },
+  {
+    "id": "3a4a3b9b-a8cf-417f-95a1-2fbfe14b9e54",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Ward of the Sheltering Hands",
+      "ru": "Подопечный Оберегающих дланей",
+      "ru-AG": "Подопечный Оберегающих дланей"
+    },
+    "description": {
+      "en": "Misfortune brought you to the Sheltering Hands, a selfless organization devoted to protecting the vulnerable. The organization helped you back onto your feet and taught you some of its protective magic in the hope that one day you would likewise aid those in need.",
+      "ru": "Беда привела вас к Оберегающим дланям — бескорыстной организации, посвятившей себя защите обездоленных. Организация помогла вам вновь встать на ноги и обучила некоторым приёмам своей защитной магии в надежде, что однажды вы тоже поможете тем, кто попал в беду.",
+      "ru-AG": "Беда привела вас к Оберегающим дланям — бескорыстной организации, посвятившей себя защите обездоленных. Организация помогла вам вновь встать на ноги и обучила некоторым приёмам своей защитной магии в надежде, что однажды вы тоже поможете тем, кто попал в беду."
+    }
+  },
+  {
+    "id": "f636889b-eca6-458f-b4ca-165c364cbc84",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Inquisitive",
+      "ru": "Сыщик",
+      "ru-AG": "Сыщик"
+    },
+    "description": {
+      "en": "Driven by boundless curiosity, you honed your talents for investigation and deduction to explore mysteries, find missing people, recover stolen goods, uncover corruption and conspiracies, and solve crimes. As an inquisitive, you might have worked privately, cooperated with an agency—perhaps one licensed by a dragonmarked house such as Medani or Tharashk—or a major newspaper, or served in law enforcement.",
+      "ru": "Вы отточили таланты расследования и дедукции, питаемые безграничной любознательностью, чтобы исследовать тайны, искать пропавших, возвращать украденное, обнаруживать коррупцию и заговоры и раскрывать преступления. Будучи сыщиком, вы могли заниматься приватной работой, сотрудничать с агентством (вероятно, имеющим лицензию дома метки дракона, такого как Медани или Тарашк) или крупной газетой или работать на правоохранительные органы.",
+      "ru-AG": "Вы отточили таланты расследования и дедукции, питаемые безграничной любознательностью, чтобы исследовать тайны, искать пропавших, возвращать украденное, обнаруживать коррупцию и заговоры и раскрывать преступления. Будучи сыщиком, вы могли заниматься приватной работой, сотрудничать с агентством (вероятно, имеющим лицензию дома метки дракона, такого как Медани или Тарашк) или крупной газетой или работать на правоохранительные органы."
+    }
+  },
+  {
+    "id": "70723524-14b9-4851-bd67-f65e281ab92d",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Kundarak Heir",
+      "ru": "Наследник дома Кундарак",
+      "ru-AG": "Наследник дома Кундарак"
+    },
+    "description": {
+      "en": "As an heir of House Kundarak, you take great pride in your family and its work safeguarding valuables across Khorvaire. Your house has always been a leader among the clans of the Mror Holds. Though no crown rests in its halls, it is renowned for professionalism, honor, and order. You might strive to uphold that reputation at any cost, place your own sense of honor above your family's, or rebel against the house's expectations and earn honor on your own terms.",
+      "ru": "Как наследник дома Кундарак, вы очень гордитесь своей семьёй и её деятельностью — охраной ценностей по всему Хорвайру. Ваш дом всегда был лидером среди кланов Мрор-Холдса. Пускай в его залах и не лежала корона, он славится профессионализмом, честью и порядком. Возможно, вы жаждете всеми силами поддерживать эту репутацию, поставить собственное осознание чести превыше семейного или же восстать против ожиданий дома и заработать свою честь самостоятельно.",
+      "ru-AG": "Как наследник дома Кундарак, вы очень гордитесь своей семьёй и её деятельностью — охраной ценностей по всему Хорвайру. Ваш дом всегда был лидером среди кланов Мрор-Холдса. Пускай в его залах и не лежала корона, он славится профессионализмом, честью и порядком. Возможно, вы жаждете всеми силами поддерживать эту репутацию, поставить собственное осознание чести превыше семейного или же восстать против ожиданий дома и заработать свою честь самостоятельно."
+    }
+  },
+  {
+    "id": "612e6545-311f-4378-8a08-cbb87435889f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Orien Heir",
+      "ru": "Наследник дома Ориен",
+      "ru-AG": "Наследник дома Ориен"
+    },
+    "description": {
+      "en": "Before the Last War, House Orien's influence stretched across Khorvaire, and its trade routes and lightning rails were the circulatory system of a prosperous kingdom. The war severed those vessels, leaving Galifar and House Orien bleeding. Although the house's couriers and suppliers still move goods across both halves of the continent, its foremost goal is to restore the routes through the Mournland. Orien adventurers can serve their house by investigating missing couriers, recovering goods stolen from caravans, and resolving trouble along the lightning rail.",
+      "ru": "До Последней войны влияние дома Ориен покрывало весь Хорвайр, а его торговые пути и грозовые поезда служили кровеносной системой процветающего королевства. Но война перерезала эти сосуды, оставив Галифар и дом Ориен захлёбываться собственной кровью. Хотя курьеры и поставщики дома всё ещё доставляют товары по обеим половинам континента, основная цель дома — восстановить пути сквозь Земли Скорби. Между тем искатели приключений из Ориена могут служить своему дому, расследуя дела о пропаже курьеров, возвращая украденные из караванов товары и разбираясь с неполадками на грозовых рельсах.",
+      "ru-AG": "До Последней войны влияние дома Ориен покрывало весь Хорвайр, а его торговые пути и грозовые поезда служили кровеносной системой процветающего королевства. Но война перерезала эти сосуды, оставив Галифар и дом Ориен захлёбываться собственной кровью. Хотя курьеры и поставщики дома всё ещё доставляют товары по обеим половинам континента, основная цель дома — восстановить пути сквозь Земли Скорби. Между тем искатели приключений из Ориена могут служить своему дому, расследуя дела о пропаже курьеров, возвращая украденные из караванов товары и разбираясь с неполадками на грозовых рельсах."
+    }
+  },
+  {
+    "id": "6a29fe38-d3a8-41f1-9823-006ea24fdeb8",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Phiarlan Heir",
+      "ru": "Наследник дома Фаэрлан",
+      "ru-AG": "Наследник дома Фаэрлан"
+    },
+    "description": {
+      "en": "Though you grew up amid the wealth, fame, and beauty of House Phiarlan, you regard knowledge—and the power it brings—as the greatest treasure of all. You might pursue that power in the guise of a performer or artist, keeping your ears open while entertaining the world with stories, songs, acrobatics, or art. Or you might become involved with the house's secret espionage arm, the Serpentine Table.",
+      "ru": "Пускай, будучи ребёнком дома Фаэрлан, вы видели достаток, славу и красоту, вы считаете знание (и власть, что оно приносит) величайшим из всех сокровищ. Вы можете гнаться за этой властью под ликом артиста или художника, чутко навострив уши, попутно занимая мир рассказами, песнями, акробатикой или искусством. Или можете связаться с тайной шпионской ветвью дома — Змеиным Столом.",
+      "ru-AG": "Пускай, будучи ребёнком дома Фаэрлан, вы видели достаток, славу и красоту, вы считаете знание (и власть, что оно приносит) величайшим из всех сокровищ. Вы можете гнаться за этой властью под ликом артиста или художника, чутко навострив уши, попутно занимая мир рассказами, песнями, акробатикой или искусством. Или можете связаться с тайной шпионской ветвью дома — Змеиным Столом."
+    }
+  },
+  {
+    "id": "5ae3689c-8c33-4191-a627-9549ce404de7",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Tharashk Heir",
+      "ru": "Наследник дома Тарашк",
+      "ru-AG": "Наследник дома Тарашк"
+    },
+    "description": {
+      "en": "While heirs of other houses grow up in luxury, House Tharashk teaches self-reliance from an early age. Your young house makes up for its lack of resources with grit and determination. A great destiny awaits Tharashk, and you will surely play a part in it. Whether in battle or conversation, you have learned to think like a hunter: study your foes, exploit their weaknesses, and do whatever it takes to win.",
+      "ru": "Если наследники прочих домов живут в роскоши, то в доме Тарашк с ранних лет учат полагаться на себя. Нехватку ресурсов ваш молодой дом компенсирует настроем и решимостью. Великая судьба ждёт Тарашк, и вы безусловно сыграете в ней свою роль. Будь то в бою или общении, вы научились изображать охотника: изучать врагов, пользоваться их слабостями и пойти на что угодно ради победы.",
+      "ru-AG": "Если наследники прочих домов живут в роскоши, то в доме Тарашк с ранних лет учат полагаться на себя. Нехватку ресурсов ваш молодой дом компенсирует настроем и решимостью. Великая судьба ждёт Тарашк, и вы безусловно сыграете в ней свою роль. Будь то в бою или общении, вы научились изображать охотника: изучать врагов, пользоваться их слабостями и пойти на что угодно ради победы."
+    }
+  },
+  {
+    "id": "dc4085b5-5ff9-4afb-a34a-aa34f79c327f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Archaeologist",
+      "ru": "Археолог",
+      "ru-AG": "Археолог"
+    },
+    "description": {
+      "en": "You devoted your life to studying forgotten and fallen civilizations, visiting ruins, deciphering written records, and examining surviving works of art. Perhaps you studied at Morgrave University or a similar institution, supplementing library learning with fieldwork among ancient, distant ruins. Some archaeologists seek treasure in pursuit of wealth and glory, but most consider it their calling to learn from the mistakes of the past. Whatever your motives, Eberron's archaeologists combine the education of historians with the cunning of tomb robbers.",
+      "ru": "Вы посвятили всю свою жизнь изучению забытых и павших цивилизаций; посещали руины, расшифровывали письменные записи и осматривали уцелевшие произведения искусства. Возможно, вы учились в Университете Моргрейва или похожем институте и закрепляли изученное в библиотеке полевой работой среди древних, далёких руин. Некоторые археологи ищут сокровища в погоне за богатством и славой, но большинство считает своим призванием учиться на ошибках прошлого. Как бы то ни было, археологи Эберрона сочетают качества образованных историков с хитроумностью расхитителей гробниц.",
+      "ru-AG": "Вы посвятили всю свою жизнь изучению забытых и павших цивилизаций; посещали руины, расшифровывали письменные записи и осматривали уцелевшие произведения искусства. Возможно, вы учились в Университете Моргрейва или похожем институте и закрепляли изученное в библиотеке полевой работой среди древних, далёких руин. Некоторые археологи ищут сокровища в погоне за богатством и славой, но большинство считает своим призванием учиться на ошибках прошлого. Как бы то ни было, археологи Эберрона сочетают качества образованных историков с хитроумностью расхитителей гробниц."
+    }
+  },
+  {
+    "id": "c9f06245-a7c3-4415-8ac1-2f562b387130",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Medani Heir",
+      "ru": "Наследник дома Медани",
+      "ru-AG": "Наследник дома Медани"
+    },
+    "description": {
+      "en": "You are a member of House Medani, and your life revolves around deception—not practicing it, but preventing others from being deceived. You see the world as an intricate web of schemes, plots, and counterplots. As you weigh possibilities, you instinctively sense where threats to your clients might arise and excel at stopping them before they become immediate dangers. Any Deneith mercenary or Tharashk brute can protect someone from an assassin's blade, but only Medani can keep that blade from ever being drawn.",
+      "ru": "Вы член дома Медани, и ваша жизнь вращается вокруг обмана. Однако вы не участвуете в нём, а не позволяете обмануть другим. Вы глядите на мир как на замысловатую паутину интриг, заговоров и контрзаговоров. Оценивая спектр возможностей, вы интуитивно предугадываете, откуда ждать угрозу вашим клиентам, и прекрасно противодействуете им, прежде чем угроза обернётся прямой опасностью. Защитить от клинка убийцы сможет всякий наёмник Денейта или громила Тарашка, но не дать клинку обнажиться — только Медани.",
+      "ru-AG": "Вы член дома Медани, и ваша жизнь вращается вокруг обмана. Однако вы не участвуете в нём, а не позволяете обмануть другим. Вы глядите на мир как на замысловатую паутину интриг, заговоров и контрзаговоров. Оценивая спектр возможностей, вы интуитивно предугадываете, откуда ждать угрозу вашим клиентам, и прекрасно противодействуете им, прежде чем угроза обернётся прямой опасностью. Защитить от клинка убийцы сможет всякий наёмник Денейта или громила Тарашка, но не дать клинку обнажиться — только Медани."
+    }
+  },
+  {
+    "id": "507d3ae6-0e7e-498b-9123-4361170730ad",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Thuranni Heir",
+      "ru": "Наследник дома Туранни",
+      "ru-AG": "Наследник дома Туранни"
+    },
+    "description": {
+      "en": "Given House Thuranni's short history and specialization in espionage, its leaders expect you to advance the house's interests whenever possible. Every step you took during the house's emergence as an independent organization was closely watched. That does not mean every Thuranni heir must spy at the elders' every whim, but even the house's most reclusive artists and artisans must monitor current politics and gather or pass along information when asked.",
+      "ru": "Учитывая недолгую историю дома Туранни и специализацию на шпионаже, лидеры дома ожидают, что вы послужите их интересам при любой возможности. В годы образования дома как независимой организации за каждым вашим шагом пристально наблюдали. Но это не значит, что каждый наследник Туранни обязан шпионить по любой прихоти старейшин. Однако даже самые затворные художники и ремесленники дома должны следить за текущей политической обстановкой и по запросу собрать или передать информацию.",
+      "ru-AG": "Учитывая недолгую историю дома Туранни и специализацию на шпионаже, лидеры дома ожидают, что вы послужите их интересам при любой возможности. В годы образования дома как независимой организации за каждым вашим шагом пристально наблюдали. Но это не значит, что каждый наследник Туранни обязан шпионить по любой прихоти старейшин. Однако даже самые затворные художники и ремесленники дома должны следить за текущей политической обстановкой и по запросу собрать или передать информацию."
+    }
+  },
+  {
+    "id": "97142b47-4f0a-4b56-b4dd-60b34a8d9bed",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Agent",
+      "ru": "Агент дома",
+      "ru-AG": "Агент дома"
+    },
+    "description": {
+      "en": "You are connected to one of the dragonmarked houses, though your mark has not manifested—at least not yet. You might be a member of the family by birth or an employee with no blood ties to the house. You earn your living carrying out the house's business and serve as its hands, feet, and eyes throughout the world. Within the house, you might have old friends, mentors, or rivals, as well as allies and enemies among other houses.",
+      "ru": "Вы связаны с одним из домов метки дракона, но метка у вас (пока что) не проявилась. Вы можете быть членом семейства от рождения или работником дома без каких-либо семейных уз. Вы зарабатываете на жизнь, выполняя поручения дома, и служите его руками, ногами и глазами по всему миру. В доме у вас могут быть старые друзья, наставники или соперники, а также союзники и враги из других домов.",
+      "ru-AG": "Вы связаны с одним из домов метки дракона, но метка у вас (пока что) не проявилась. Вы можете быть членом семейства от рождения или работником дома без каких-либо семейных уз. Вы зарабатываете на жизнь, выполняя поручения дома, и служите его руками, ногами и глазами по всему миру. В доме у вас могут быть старые друзья, наставники или соперники, а также союзники и враги из других домов."
+    }
+  },
+  {
+    "id": "a10bb038-c460-42bd-b04e-8064fd8b33e5",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Vadalis Heir",
+      "ru": "Наследник дома Вадалис",
+      "ru-AG": "Наследник дома Вадалис"
+    },
+    "description": {
+      "en": "You grew up with deep respect for both your family and the natural world. You understand the culture of the Five Nations but refuse to become entangled in other people's games of ambition and status. You know the natural beauty and power of life, the mysteries of birth and death, and the wonders between those two moments. Your knowledge of nature lets you see through the lies of city folk without ever revealing how well you understand their tricks.",
+      "ru": "Вы росли с глубоким уважением как к своему семейству, так и природе. Вы понимаете культуру Пяти Наций, но не вступаете в чужие игры амбиций и статуса. Вы знаете естественную красоту и силу жизни, загадки рождения и смерти и чудеса меж этих двух мгновений. Ваши познания в мире природы позволяют видеть сквозь лжи горожан и никогда не выказывать, насколько хорошо вы понимаете их уловки.",
+      "ru-AG": "Вы росли с глубоким уважением как к своему семейству, так и природе. Вы понимаете культуру Пяти Наций, но не вступаете в чужие игры амбиций и статуса. Вы знаете естественную красоту и силу жизни, загадки рождения и смерти и чудеса меж этих двух мгновений. Ваши познания в мире природы позволяют видеть сквозь лжи горожан и никогда не выказывать, насколько хорошо вы понимаете их уловки."
+    }
+  },
+  {
+    "id": "92b79fb9-7a5c-4eac-831a-66af1de39648",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Ghallanda Heir",
+      "ru": "Наследник дома Галланда",
+      "ru-AG": "Наследник дома Галланда"
+    },
+    "description": {
+      "en": "Through your connection to House Ghallanda, you grew accustomed to comfort, lively conversation, good drink, and fine food. You might be a charming, clever heir who wants nothing more than a pleasant evening by a warm hearth. Or you might be a confidence artist who uses bonds of trust and friendship to bend others to your will. Perhaps you became an adventurer to learn recipes from other ages and cultures, expand your network of useful contacts, or earn enough money to open a tavern of your own.",
+      "ru": "Благодаря связи с домом Галланда вы росли привыкшим к комфорту, оживлённым беседам, хорошей выпивке и вкусной еде. Вы можете быть очаровательным и сообразительным отпрыском дома, которому нужно лишь провести приятный вечер у тёплого очага. Или же вы можете быть аферистом, что при помощи уз доверия и дружбы подчиняет других своей воле. Возможно, вы хотите стать искателем приключений, чтобы научиться готовить блюда других эпох и народов, расширить сеть полезных контактов или заработать достаточно денег на открытие собственной таверны.",
+      "ru-AG": "Благодаря связи с домом Галланда вы росли привыкшим к комфорту, оживлённым беседам, хорошей выпивке и вкусной еде. Вы можете быть очаровательным и сообразительным отпрыском дома, которому нужно лишь провести приятный вечер у тёплого очага. Или же вы можете быть аферистом, что при помощи уз доверия и дружбы подчиняет других своей воле. Возможно, вы хотите стать искателем приключений, чтобы научиться готовить блюда других эпох и народов, расширить сеть полезных контактов или заработать достаточно денег на открытие собственной таверны."
+    }
+  },
+  {
+    "id": "d665e231-bee1-440b-a551-e8871d780030",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Deneith Heir",
+      "ru": "Наследник дома Денейт",
+      "ru-AG": "Наследник дома Денейт"
+    },
+    "description": {
+      "en": "As a scion of House Deneith, you were trained to fight and taught neither to seek trouble nor flee from it. You understand the importance of duty, honor, and the laws that guide society when duty and honor fail. You might have made a name within the house as a minor official's bodyguard, a mercenary, or a marshal hunting fugitives. Now you are ready to claim your rightful place in the most powerful dragonmarked house.",
+      "ru": "Как отпрыска дома Денейт, вас обучали бою, учили не нарываться на передряги, но и не сбегать от них. Вы хорошо помните о важности долга, чести и законов, что руководят обществом, когда долг и честь подводят. Вы могли сделать имя в доме, работая телохранителем какого-нибудь мелкого чиновника, наёмником или маршалом в поисках беглецов. Теперь же вы готовы занять своё законное место в самом могущественном доме метки дракона.",
+      "ru-AG": "Как отпрыска дома Денейт, вас обучали бою, учили не нарываться на передряги, но и не сбегать от них. Вы хорошо помните о важности долга, чести и законов, что руководят обществом, когда долг и честь подводят. Вы могли сделать имя в доме, работая телохранителем какого-нибудь мелкого чиновника, наёмником или маршалом в поисках беглецов. Теперь же вы готовы занять своё законное место в самом могущественном доме метки дракона."
+    }
+  },
+  {
+    "id": "67ae7208-ce5b-4cd2-bca0-75ebd5f4bdb7",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Dracthyr"
+    },
+    "description": {
+      "en": "In ages long past, Neltharion the Earth-Warder-the former leader of the black dragonflight-foresaw a world-shaking conflict and set out to create soldiers for that war."
+    }
+  },
+  {
+    "id": "ba766456-6cbc-45f9-b4a8-7a58ef757e6b",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Lyrandar Heir",
+      "ru": "Наследник дома Лирандар",
+      "ru-AG": "Наследник дома Лирандар"
+    },
+    "description": {
+      "en": "You are an heir of House Lyrandar, so the wind is your ally and the sea and sky are your domain. Despite the terrible damage caused by the Last War, your house stands at the height of its rise, buoyed by mastery of the new technology of airships. You might have spent your early years at sea as a sailor or navigator, a shipwright, or a member of the Raincallers Guild, manipulating weather to irrigate crops and perform similar public works. Or you might have been among the first of your house to take to the skies aboard an airship. Service to the house could take you to the Lhazaar Sea to hunt pirates, to ancient ruins in search of magical technology for binding elementals, or into the Mournland to investigate a crashed airship.",
+      "ru": "Вы наследник дома Лирандар, а потому ветер — ваш союзник, а море и небо — ваши угодья. Несмотря на ужасающий ущерб, причинённый Последней войной, ваш дом находится на пике своего возвышения, поддерживаемый мастерством в области новой технологии — воздушного кораблестроения. Вы могли провести ранние годы в морях, работая матросом или навигатором, корабелом или членом гильдии Призывателей дождя, манипулируя погодой и помогая с орошением посевов и подобным публичным трудом. Или же вы могли быть одним из первых в своём доме, кто воспарил в небеса на борту воздушного корабля. Служба дому может завести вас в Лазаарское море для охоты на пиратов, в древние руины для поисков магической технологии подчинения стихий или в Земли Скорби, где вам предстоит обследовать разбившееся воздушное судно.",
+      "ru-AG": "Вы наследник дома Лирандар, а потому ветер — ваш союзник, а море и небо — ваши угодья. Несмотря на ужасающий ущерб, причинённый Последней войной, ваш дом находится на пике своего возвышения, поддерживаемый мастерством в области новой технологии — воздушного кораблестроения. Вы могли провести ранние годы в морях, работая матросом или навигатором, корабелом или членом гильдии Призывателей дождя, манипулируя погодой и помогая с орошением посевов и подобным публичным трудом. Или же вы могли быть одним из первых в своём доме, кто воспарил в небеса на борту воздушного корабля. Служба дому может завести вас в Лазаарское море для охоты на пиратов, в древние руины для поисков магической технологии подчинения стихий или в Земли Скорби, где вам предстоит обследовать разбившееся воздушное судно."
+    }
+  },
+  {
+    "id": "17bdf01f-7742-45b8-8ee7-5699c14fca13",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Jorasco Heir",
+      "ru": "Наследник дома Джораско",
+      "ru-AG": "Наследник дома Джораско"
+    },
+    "description": {
+      "en": "House Jorasco teaches that illness and disease prey on the living like ghosts, stealing health and longevity. You were trained to fight this affliction with magic and medicine. You know how to use these skills for the benefit of others—and how to secure proper compensation for your work, thereby extending the health and longevity of House Jorasco. You might be a kindly healer with no interest in battle or a dispassionate specialist who knows exactly where to strike to disable or kill an enemy.",
+      "ru": "Учения дома Джораско гласят, что недуг и болезнь охотятся на живых словно призраки, похищая здоровье и долголетие. Вас обучили борьбе с этим ненастьем при помощи магии и медицины. Вы знаете, как использовать эти навыки на благо других; и как всегда получать достойное вознаграждение за свой труд, следовательно, продлевая здоровье и долголетие дома Джораско. Вы можете быть добродушным лекарем, которому нет дела до боя, или беспристрастным специалистом, который точно знает, куда нанести удар, чтобы обездвижить или убить противника.",
+      "ru-AG": "Учения дома Джораско гласят, что недуг и болезнь охотятся на живых словно призраки, похищая здоровье и долголетие. Вас обучили борьбе с этим ненастьем при помощи магии и медицины. Вы знаете, как использовать эти навыки на благо других; и как всегда получать достойное вознаграждение за свой труд, следовательно, продлевая здоровье и долголетие дома Джораско. Вы можете быть добродушным лекарем, которому нет дела до боя, или беспристрастным специалистом, который точно знает, куда нанести удар, чтобы обездвижить или убить противника."
+    }
+  },
+  {
+    "id": "52201c0d-5948-42e9-826a-7554b788be68",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Aberrant Heir",
+      "ru": "Аберрантный наследник",
+      "ru-AG": "Аберрантный наследник"
+    },
+    "description": {
+      "en": "Life became more difficult when your aberrant dragonmark appeared. Perhaps you hid it successfully or managed to avoid unwanted attention. Or perhaps you faced suspicion and fear, even open hostility from a dragonmarked house. You may have formed ties with the criminal organization House Tarkanan, named after one of the most infamous bearers of an aberrant mark, who lived during the War of the Mark some twenty-five centuries ago. Or you might simply struggle to find your path in life, relying only on your wits and the power of your mark.",
+      "ru": "С момента проявления аберрантной метки дракона ваша жизнь стала труднее. Возможно, вы успешно скрывали её или вам удалось избежать лишнего внимания. А может, вы сталкивались с подозрением и страхом или даже прямой враждебностью со стороны дома метки дракона. Вероятно, вы обрели связи с преступной организацией — домом Тарканан (названной в честь одного из самых печально известных носителей аберрантной метки, жившего во времена Войны метки, около двадцати пяти столетий назад). Или же вам тяжело отыскать свой жизненный путь, а потому полагаетесь исключительно на смекалку и силу вашей метки.",
+      "ru-AG": "С момента проявления аберрантной метки дракона ваша жизнь стала труднее. Возможно, вы успешно скрывали её или вам удалось избежать лишнего внимания. А может, вы сталкивались с подозрением и страхом или даже прямой враждебностью со стороны дома метки дракона. Вероятно, вы обрели связи с преступной организацией — домом Тарканан (названной в честь одного из самых печально известных носителей аберрантной метки, жившего во времена Войны метки, около двадцати пяти столетий назад). Или же вам тяжело отыскать свой жизненный путь, а потому полагаетесь исключительно на смекалку и силу вашей метки."
+    }
+  },
+  {
+    "id": "43d141f9-e969-461d-a907-209830d10e71",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Sivis Heir",
+      "ru": "Наследник дома Сивис",
+      "ru-AG": "Наследник дома Сивис"
+    },
+    "description": {
+      "en": "For nearly three thousand years, your family has labored in the service of order. Communication is the cord that binds civilization together, and your ancestors settled disputes between rulers and helped the dragonmarked houses find their place in the world. Few understand how much influence House Sivis has exerted on the modern age, and fewer still realize that a court adviser can hold far more power than the ruler they counsel. While other houses compete for fame and recognition, Sivis plays a long game behind the scenes and preserves order amid the chaos of endless intrigue.",
+      "ru": "На протяжении практически тридцати столетий ваше семейство трудилось на благо порядка. Общение — это жгут, который связывает цивилизацию воедино, и именно ваши предки уладили раздоры владык и помогли домам метки дракона обрести своё место в мире. Немногие осознают влияние, которое дом Сивис оказал на современную эпоху, а ещё меньше — что придворный советник держит в своих руках куда большую власть, чем сам правитель. Пока другие дома соперничают за славу и признание, Сивис играет в долгую партию за кулисами и хранит порядок среди хаоса бесконечных интриг.",
+      "ru-AG": "На протяжении практически тридцати столетий ваше семейство трудилось на благо порядка. Общение — это жгут, который связывает цивилизацию воедино, и именно ваши предки уладили раздоры владык и помогли домам метки дракона обрести своё место в мире. Немногие осознают влияние, которое дом Сивис оказал на современную эпоху, а ещё меньше — что придворный советник держит в своих руках куда большую власть, чем сам правитель. Пока другие дома соперничают за славу и признание, Сивис играет в долгую партию за кулисами и хранит порядок среди хаоса бесконечных интриг."
+    }
+  },
+  {
+    "id": "43a96735-3672-4da5-bbd2-c18f79a5c0b0",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Draenei"
+    },
+    "description": {
+      "en": "Long ago, on the world of Argus, the magically gifted people called eredar drew the attention of Sargeras, the Destroyer of Worlds."
+    }
+  },
+  {
+    "id": "6286b5de-7664-43e9-8940-2b422ee04ef1",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Earthen"
+    },
+    "description": {
+      "en": "The titans created the earthen eons ago in the Forge of Wills, and the earthen helped the titans shape the world of Azeroth so its Worldsoul could flourish."
+    }
+  },
+  {
+    "id": "9c1d5950-889e-4c6c-a3a7-53dfc59293cc",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "House Cannith Heir",
+      "ru": "Наследник дома Каннит",
+      "ru-AG": "Наследник дома Каннит"
+    },
+    "description": {
+      "en": "As a scion of House Cannith, you bear a proud legacy. Cannith creates the wonders of the modern world, and no less is expected of you: you must continue the house's success through innovation, scholarship, enterprise, or diplomacy. Only one thing can stand in your way—the deep wound within the house itself. The sooner the three barons decide which of them is the house's true leader—and you undoubtedly have your own preference—the sooner Cannith can rightfully rise above all other dragonmarked houses.",
+      "ru": "Как отпрыск дома Каннит, вы несёте гордое наследие. Канниты создают чудеса современного мира, а потому от вас ожидают неменьшее: продолжить успех дома посредством инноваций, академических работ, предприятий или дипломатии. Единственное, что способно помешать вам, — глубокая рана внутри собственного дома. Чем раньше три барона определятся, кто из них является истинным предводителем дома (а у вас, без сомнений, есть собственные предпочтения), тем раньше Каннит по праву возвысится над всеми другими домами метки дракона.",
+      "ru-AG": "Как отпрыск дома Каннит, вы несёте гордое наследие. Канниты создают чудеса современного мира, а потому от вас ожидают неменьшее: продолжить успех дома посредством инноваций, академических работ, предприятий или дипломатии. Единственное, что способно помешать вам, — глубокая рана внутри собственного дома. Чем раньше три барона определятся, кто из них является истинным предводителем дома (а у вас, без сомнений, есть собственные предпочтения), тем раньше Каннит по праву возвысится над всеми другими домами метки дракона."
+    }
+  },
+  {
+    "id": "2116a8f9-14c0-44b3-8405-6e20d3376b21",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Mythalkeeper",
+      "ru": "Хранитель мифала",
+      "ru-AG": "Хранитель мифала"
+    },
+    "description": {
+      "en": "Mythals are sources of immense magical power capable of altering the Weave or the very nature of reality. Most were raised in the distant past, and many have since been damaged or fallen dormant. As a mythalkeeper from the Dalelands, your first encounter with this power was likely among the ruins of Myth Drannor. You travel across Faerûn in search of other ruined places of power, hoping to understand the history and might of mythals—or even restore one that has fallen into disrepair.",
+      "ru": "Мифалы — это источники великой магической силы, способные изменять Плетение или саму природу реальности. Большинство из них были воздвигнуты в глубокой древности, и многие с тех пор повреждены или погрузились в спячку. Для вас, хранителя мифала из Долин, первым прикосновением к этой силе, вероятно, стали руины Миф Драннора. Вы странствуете по Фейруну в поисках других разрушенных мест силы, надеясь постичь историю и мощь мифалов или даже восстановить тот, что пришел в негодность.",
+      "ru-AG": "Мифалы — это источники великой магической силы, способные изменять Плетение или саму природу реальности. Большинство из них были воздвигнуты в глубокой древности, и многие с тех пор повреждены или погрузились в спячку. Для вас, хранителя мифала из Долин, первым прикосновением к этой силе, вероятно, стали руины Миф Драннора. Вы странствуете по Фейруну в поисках других разрушенных мест силы, надеясь постичь историю и мощь мифалов или даже восстановить тот, что пришел в негодность."
+    }
+  },
+  {
+    "id": "3d85cd69-03c3-4ea9-af8b-57dd9944cf50",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Lords' Alliance Vassal",
+      "ru": "Вассал Альянса лордов",
+      "ru-AG": "Вассал Альянса лордов"
+    },
+    "description": {
+      "en": "You swore allegiance to one of the cities in the Lords' Alliance. As an agent of the Alliance, you are bound to uphold its principles and tirelessly protect the safety and prosperity of the Sword Coast. You vowed to bring honor and glory to your lord's house, whether by guarding trade routes for a merchant lord of Waterdeep or hunting monsters upriver from Daggerford. Trained in both swordplay and governance, you wield a blade as deftly as a pen.",
+      "ru": "Вы присягнули на верность одному из городов, входящих в Альянс лордов. Как агент Альянса, вы обязаны блюсти его принципы и неустанно заботиться о безопасности и процветании побережья Мечей. Вы поклялись приносить честь и славу дому своего лорда, будь то охрана торговых путей для купеческого лорда Вотердипа или истребление чудовищ в верховьях реки у Даггерфорда. Вы искушены в фехтовании и искусстве управления, а потому владеете клинком так же ловко, как и пером.",
+      "ru-AG": "Вы присягнули на верность одному из городов, входящих в Альянс лордов. Как агент Альянса, вы обязаны блюсти его принципы и неустанно заботиться о безопасности и процветании побережья Мечей. Вы поклялись приносить честь и славу дому своего лорда, будь то охрана торговых путей для купеческого лорда Вотердипа или истребление чудовищ в верховьях реки у Даггерфорда. Вы искушены в фехтовании и искусстве управления, а потому владеете клинком так же ловко, как и пером."
+    }
+  },
+  {
+    "id": "558f74c5-6158-41be-8324-ceb6026a3365",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Dead Magic Dweller",
+      "ru": "Обитатель зон мёртвой магии",
+      "ru-AG": "Обитатель зон мёртвой магии"
+    },
+    "description": {
+      "en": "The dead-magic zones of the Anauroch desert are deadly to spellcasters and monsters whose power depends on magic—which is precisely why you made them your home. Perhaps you are hiding from the Red Wizards, or you incurred the wrath of a powerful genie in Calimshan. Whatever the reason, you decided that life in Anauroch was the lesser evil. After long months or years there, you emerged stronger and wiser, armed with hard-won knowledge of desert medicine and survival in barren lands.",
+      "ru": "Зоны мёртвой магии в пустыне Анорач гибельны для заклинателей и чудовищ, чья сила зависит от магии; именно поэтому вы избрали их своим домом. Возможно, вы скрываетесь от Красных Волшебников или же навлекли на себя гнев могущественного джинна в Калимшане. Так или иначе, вы решили, что жизнь в Анораче — наименьшее из зол. Спустя долгие месяцы или годы вы стали сильнее и мудрее, вооружившись добытыми ценой труда знаниями о пустынной медицине и выживании в бесплодных землях.",
+      "ru-AG": "Зоны мёртвой магии в пустыне Анорач гибельны для заклинателей и чудовищ, чья сила зависит от магии; именно поэтому вы избрали их своим домом. Возможно, вы скрываетесь от Красных Волшебников или же навлекли на себя гнев могущественного джинна в Калимшане. Так или иначе, вы решили, что жизнь в Анораче — наименьшее из зол. Спустя долгие месяцы или годы вы стали сильнее и мудрее, вооружившись добытыми ценой труда знаниями о пустынной медицине и выживании в бесплодных землях."
+    }
+  },
+  {
+    "id": "1d7ead3b-50b0-4320-b9f3-32ca956d7dc3",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Dragon Cultist",
+      "ru": "Последователь Культа Дракона",
+      "ru-AG": "Последователь Культа Дракона"
+    },
+    "description": {
+      "en": "You are an initiate of the Cult of the Dragon. You either found a secret cult cell yourself or were brought to one, where you proved your devotion to the values revered by dragon worshipers: duplicity, secrecy, and resolve. In exchange for your oath of loyalty, the Cult gave you a community of like-minded followers and access to resources that can aid your studies of arcane magic and the occult.",
+      "ru": "Вы посвящённый Культа Дракона. Вы сами отыскали тайную ячейку культа или были приведены туда, где смогли продемонстрировать приверженность ценностям, чтимым драконопоклонниками: двуличию, скрытности и решимости. В обмен на клятву верности Культ предоставил вам общество единомышленников, а также доступ к ресурсам, способным помочь вашим изысканиям в сферах тайной магии и оккультизма.",
+      "ru-AG": "Вы посвящённый Культа Дракона. Вы сами отыскали тайную ячейку культа или были приведены туда, где смогли продемонстрировать приверженность ценностям, чтимым драконопоклонниками: двуличию, скрытности и решимости. В обмен на клятву верности Культ предоставил вам общество единомышленников, а также доступ к ресурсам, способным помочь вашим изысканиям в сферах тайной магии и оккультизма."
+    }
+  },
+  {
+    "id": "69474297-a657-4fb8-b768-04322ed420c3",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Forsaken"
+    },
+    "description": {
+      "en": "The vast undead armies of the Scourge were created by the Burning Legion to prepare Azeroth for its second invasion."
+    }
+  },
+  {
+    "id": "3e9a0bd2-4780-4de0-9ea4-a623c0b47be7",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Genie Touched",
+      "ru": "Отмеченный гением",
+      "ru-AG": "Отмеченный гением"
+    },
+    "description": {
+      "en": "Although genies no longer rule Calimshan, their magic remains widespread in your homeland. Perhaps you accidentally summoned a djinni from a magic lamp, or stumbled upon an oasis guarded by a marid. A dao might have saved you from a cave-in, or you may have struck a bargain with an efreet for fleeting wealth. However your fate became entwined with a genie's, the experience gave you a keen eye, a silver tongue, and a considerable spark of magic.",
+      "ru": "Пускай гении больше не правят Калимшаном, их магия по-прежнему распространена в ваших родных краях. Возможно, вы ненароком призвали джинна из волшебной лампы, а может, наткнулись на оазис, охраняемый маридом. Дао мог спасти вас от обвала, или вы заключили сделку с ифритом ради мимолётного богатства. Как бы ни пересеклась ваша судьба с судьбой гения, этот опыт даровал вам зоркий глаз, подвешенный язык и изрядную толику магии.",
+      "ru-AG": "Пускай гении больше не правят Калимшаном, их магия по-прежнему распространена в ваших родных краях. Возможно, вы ненароком призвали джинна из волшебной лампы, а может, наткнулись на оазис, охраняемый маридом. Дао мог спасти вас от обвала, или вы заключили сделку с ифритом ради мимолётного богатства. Как бы ни пересеклась ваша судьба с судьбой гения, этот опыт даровал вам зоркий глаз, подвешенный язык и изрядную толику магии."
+    }
+  },
+  {
+    "id": "4ceb9c37-ef3a-4c10-bcdf-a60c2de93107",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Shadowmasters Exile",
+      "ru": "Изгнанник Повелителей Теней",
+      "ru-AG": "Изгнанник Повелителей Теней"
+    },
+    "description": {
+      "en": "You trained your entire life to join the Shadowmasters, the mysterious thieves' guild that secretly rules Thesk. Stealth and quick reflexes were only the beginning of your instruction; you also had to cultivate ruthlessness to protect the guild's secrets. One misstep, however, led to your exile from the order. Now you must forge your own path.",
+      "ru": "Всю жизнь вы тренировались, чтобы стать членом Повелителей Теней — таинственной гильдии воров, которая негласно правит Теском. Скрытность и быстрота рефлексов были лишь началом вашего обучения; вам также пришлось отточить в себе беспощадность, дабы обеспечить сохранность секретов гильдии. Однако один неверный шаг привёл к вашему изгнанию из ордена. Теперь вам придётся проложить собственный путь.",
+      "ru-AG": "Всю жизнь вы тренировались, чтобы стать членом Повелителей Теней — таинственной гильдии воров, которая негласно правит Теском. Скрытность и быстрота рефлексов были лишь началом вашего обучения; вам также пришлось отточить в себе беспощадность, дабы обеспечить сохранность секретов гильдии. Однако один неверный шаг привёл к вашему изгнанию из ордена. Теперь вам придётся проложить собственный путь."
+    }
+  },
+  {
+    "id": "07354788-490c-4d95-ba8e-c0c611b7fc1f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Chondathan Freebooter",
+      "ru": "Чондатский флибустьер",
+      "ru-AG": "Чондатский флибустьер"
+    },
+    "description": {
+      "en": "While most young people of Chondath submit to four years of compulsory military service, you rebelled against this authoritarian claim on your life. You renounced your citizenship, cast aside your birth name, and signed on as a free sailor aboard the first ship willing to take you. You have roamed the Vilhon Reach ever since. Though you have never sailed more than a few dozen leagues from shore, that limited range is more than offset by the depth of your connections in local ports and the wealth of experience you have gained.",
+      "ru": "В то время как большинство юношей Чондата покорно принимают четырёхлетний срок обязательной военной службы, вы воспротивились этой авторитарной попытке подчинить вашу жизнь. Вы отреклись от своего подданства, отбросили имя, данное при рождении, и нанялись вольным матросом на первый же корабль, готовый принять вас на борт. С тех пор вы бороздите просторы Вилхонского Предела. И хотя вы никогда не уходили в море дальше, чем на несколько десятков лиг от берега, этот малый радиус с лихвой окупается глубиной ваших связей в местных портах и богатством накопленного опыта.",
+      "ru-AG": "В то время как большинство юношей Чондата покорно принимают четырёхлетний срок обязательной военной службы, вы воспротивились этой авторитарной попытке подчинить вашу жизнь. Вы отреклись от своего подданства, отбросили имя, данное при рождении, и нанялись вольным матросом на первый же корабль, готовый принять вас на борт. С тех пор вы бороздите просторы Вилхонского Предела. И хотя вы никогда не уходили в море дальше, чем на несколько десятков лиг от берега, этот малый радиус с лихвой окупается глубиной ваших связей в местных портах и богатством накопленного опыта."
+    }
+  },
+  {
+    "id": "7ac3ae45-a499-4099-8b3d-58150a72344e",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Rashemi Wanderer",
+      "ru": "Рашеменский странник",
+      "ru-AG": "Рашеменский странник"
+    },
+    "description": {
+      "en": "You spent years wandering the highlands of Rashemen, dangerous windswept wastes scattered with ancient obelisks enchanted to imprison beasts and home to dragons, gnolls, and other deadly creatures. Friends are hard to find in such a lonely land, and you learned to keep strangers at a distance.",
+      "ru": "Вы провели годы, странствуя по высокогорьям Рашемена, опасным, продуваемым всеми ветрами пустошам. Эта земля усеяна древними обелисками, зачарованными для заточения Бестий, и служит домом для драконов, гноллов и других смертоносных тварей. В столь уединённом краю трудно найти друзей, и вы научились держать незнакомцев на расстоянии.",
+      "ru-AG": "Вы провели годы, странствуя по высокогорьям Рашемена, опасным, продуваемым всеми ветрами пустошам. Эта земля усеяна древними обелисками, зачарованными для заточения Бестий, и служит домом для драконов, гноллов и других смертоносных тварей. В столь уединённом краю трудно найти друзей, и вы научились держать незнакомцев на расстоянии."
+    }
+  },
+  {
+    "id": "fc9e9d87-cb6f-4331-9153-02bfa3b63fff",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Emerald Enclave Caretaker",
+      "ru": "Попечитель Изумрудного Анклава",
+      "ru-AG": "Попечитель Изумрудного Анклава"
+    },
+    "description": {
+      "en": "As a caretaker of the Emerald Enclave, you care for those who care for the world. Alone or alongside fellow Enclave members, you learned the skills needed to live in harmony with the land: how to track game, where to gather useful herbs, and even how to predict the weather. You use these talents to preserve the balance between civilization and the wild and to cleanse the world of unnatural creatures.",
+      "ru": "Будучи попечителем Изумрудного Анклава, вы опекаете тех, кто опекает мир. В одиночку или вместе с собратьями по Анклаву вы освоили навыки, необходимые для жизни в гармонии с землёй: как выслеживать дичь, где собирать полезные травы и даже как предсказывать погоду. Вы используете эти таланты, чтобы поддерживать баланс между цивилизацией и дикой природой, а также очищать мир от противоестественных тварей.",
+      "ru-AG": "Будучи попечителем Изумрудного Анклава, вы опекаете тех, кто опекает мир. В одиночку или вместе с собратьями по Анклаву вы освоили навыки, необходимые для жизни в гармонии с землёй: как выслеживать дичь, где собирать полезные травы и даже как предсказывать погоду. Вы используете эти таланты, чтобы поддерживать баланс между цивилизацией и дикой природой, а также очищать мир от противоестественных тварей."
+    }
+  },
+  {
+    "id": "0e7bc6cd-d212-47bc-a4b8-c9a702ffab4f",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Purple Dragon Squire",
+      "ru": "Оруженосец Пурпурного Дракона",
+      "ru-AG": "Оруженосец Пурпурного Дракона"
+    },
+    "description": {
+      "en": "You devoted your life to defending Cormyr and aspire to join the kingdom's elite warriors, the Purple Dragon Knights. Before you can formally enter their ranks, however, you must serve as a squire. You found a liege willing to take you on and teach you the order's ways. Can you embody the ideals of glory, honor, and strength revered by the Purple Dragons and prove yourself worthy of a knight's sword?",
+      "ru": "Вы посвятили свою жизнь защите Кормира и стремитесь вступить в орден элитных воинов королевства — Рыцарей Пурпурного Дракона. Но прежде чем вы получите шанс официально пополнить их ряды, вы должны пройти путь оруженосца. Вы отыскали сюзерена, готового взять вас под своё начало и обучить уставам ордена. Сумеете ли вы воплотить идеалы славы, чести и силы, чтимые Рыцарями Пурпурного Дракона, и доказать, что достойны рыцарского меча?",
+      "ru-AG": "Вы посвятили свою жизнь защите Кормира и стремитесь вступить в орден элитных воинов королевства — Рыцарей Пурпурного Дракона. Но прежде чем вы получите шанс официально пополнить их ряды, вы должны пройти путь оруженосца. Вы отыскали сюзерена, готового взять вас под своё начало и обучить уставам ордена. Сумеете ли вы воплотить идеалы славы, чести и силы, чтимые Рыцарями Пурпурного Дракона, и доказать, что достойны рыцарского меча?"
+    }
+  },
+  {
+    "id": "00152234-90db-4d0d-8d08-eabff00bb6ee",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Ice Fisher",
+      "ru": "Подлёдный рыболов",
+      "ru-AG": "Подлёдный рыболов"
+    },
+    "description": {
+      "en": "You come from a proud line of ice fishers in Ten-Towns, in Icewind Dale. Fishing for knucklehead trout is not the North's most prestigious trade, but it is honest work. You trained your senses to notice the slightest pull on a line, hauled enormous fish through the ice, and gutted enough trout to feed your village many times over. That experience hardened your body and spirit for a life of adventure.",
+      "ru": "Вы происходите из гордого рода подлёдных рыболовов Десяти Городов, что в Долине Ледяного Ветра. Промысел тупоголовой форели — не самое почётное ремесло на Севере, но это честный труд. Вы приучили свои чувства распознавать малейшее натяжение лески, выуживали огромных рыбин из-подо льда и выпотрошили столько форели, что могли бы накормить свою деревню многократно. Этот опыт закалил ваше тело и дух для жизни, полной приключений.",
+      "ru-AG": "Вы происходите из гордого рода подлёдных рыболовов Десяти Городов, что в Долине Ледяного Ветра. Промысел тупоголовой форели — не самое почётное ремесло на Севере, но это честный труд. Вы приучили свои чувства распознавать малейшее натяжение лески, выуживали огромных рыбин из-подо льда и выпотрошили столько форели, что могли бы накормить свою деревню многократно. Этот опыт закалил ваше тело и дух для жизни, полной приключений."
+    }
+  },
+  {
+    "id": "28175bc2-7399-4bec-8b4f-b0ee723f837b",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Moonwell Pilgrim",
+      "ru": "Паломник к лунным колодцам",
+      "ru-AG": "Паломник к лунным колодцам"
+    },
+    "description": {
+      "en": "Like many people of the Moonshae Isles, you grew up revering the blessed land, its unique gods, and the mysterious shrines known as moonwells. As a pilgrim, you set out to visit every such well and commune with its power, whether it appears on a map or not. During your idyllic travels, you collected a treasury of Moonshae folk songs, captured enchanting landscapes on canvas, and even learned a spark of primal magic.",
+      "ru": "Как и многие выходцы с островов Муншей, вы росли в почтении к этой благословенной земле, её уникальным богам и таинственным святилищам, зовущимся лунными колодцами. Став паломником, вы пустились в странствие, дабы посетить каждый такой колодец и соприкоснуться с его силой — нанесён он на карту или нет. В своих идиллических путешествиях вы собрали целую сокровищницу народных песен Муншей, запечатлели на полотнах чарующие пейзажи и даже научились крупице первородной магии.",
+      "ru-AG": "Как и многие выходцы с островов Муншей, вы росли в почтении к этой благословенной земле, её уникальным богам и таинственным святилищам, зовущимся лунными колодцами. Став паломником, вы пустились в странствие, дабы посетить каждый такой колодец и соприкоснуться с его силой — нанесён он на карту или нет. В своих идиллических путешествиях вы собрали целую сокровищницу народных песен Муншей, запечатлели на полотнах чарующие пейзажи и даже научились крупице первородной магии."
+    }
+  },
+  {
+    "id": "2f1f0a8a-fde6-4e06-b9ce-6801ff2ddd99",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Knight of the Gauntlet",
+      "ru": "Рыцарь Перчатки",
+      "ru-AG": "Рыцарь Перчатки"
+    },
+    "description": {
+      "en": "Not everyone who answers the call of a higher power is willing to pore over sacred texts in a stuffy temple apse. You chose the path of a holy warrior and joined the Order of the Gauntlet. As a knight of the Order, you are filled with righteous contempt for the forces of evil, unwavering loyalty to your comrades, and sincere compassion for those who have endured the horrors of war. With a sword in one hand and a holy symbol in the other, you swore never to rest until the light of justice drives the shadow of chaos from the farthest corners of Faerûn.",
+      "ru": "Не все, кто внял зову высших сил, готовы корпеть над священными текстами в душных храмовых апсидах. Вы избрали путь святого воина, вступив в Орден Перчатки. Как рыцарь Ордена, вы преисполнены праведного презрения к силам зла, непоколебимой верности собратьям по оружию и искреннего сострадания к тем, кто пережил ужасы войны. С мечом в одной руке и символом религии в другой, вы поклялись не знать покоя, пока свет правосудия не изгонит тень хаоса из самых дальних уголков Фейруна.",
+      "ru-AG": "Не все, кто внял зову высших сил, готовы корпеть над священными текстами в душных храмовых апсидах. Вы избрали путь святого воина, вступив в Орден Перчатки. Как рыцарь Ордена, вы преисполнены праведного презрения к силам зла, непоколебимой верности собратьям по оружию и искреннего сострадания к тем, кто пережил ужасы войны. С мечом в одной руке и символом религии в другой, вы поклялись не знать покоя, пока свет правосудия не изгонит тень хаоса из самых дальних уголков Фейруна."
+    }
+  },
+  {
+    "id": "99dd550d-24cf-4af8-a3e4-b0392cc4470b",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Zhentarim Mercenary",
+      "ru": "Наёмник Зентарима",
+      "ru-AG": "Наёмник Зентарима"
+    },
+    "description": {
+      "en": "Perhaps you needed money. Perhaps you longed for a family, however questionable. Or perhaps you are simply very good at achieving your goals by any means available. Whatever the reason, you joined the Zhentarim, the most notorious mercenary guild in all the Realms. Although Zhentarim leaders insist that their organization is more family than shadowy syndicate, few families contain so much deceit, favoritism, and corruption. You honed your cunning, reflexes, and skill with a blade to fight your way up the guild's hierarchy.",
+      "ru": "Возможно, вы нуждались в деньгах. Возможно, вы жаждали обрести семью, какой бы сомнительной она ни была. А может, вы просто мастерски добиваетесь цели любыми доступными средствами. Какова бы ни была причина, вы нанялись в Зентарим — самую пресловутую гильдию наёмников во всех Королевствах. И хотя лидеры Зентарима настаивают, что их организация больше похожа на семью, чем на теневой синдикат, мало в какой семье найдётся столько лжи, кумовства и коррупции. Вы оттачивали свою хитрость, реакцию и мастерство владения клинком, чтобы пробить себе путь наверх в иерархии гильдии.",
+      "ru-AG": "Возможно, вы нуждались в деньгах. Возможно, вы жаждали обрести семью, какой бы сомнительной она ни была. А может, вы просто мастерски добиваетесь цели любыми доступными средствами. Какова бы ни была причина, вы нанялись в Зентарим — самую пресловутую гильдию наёмников во всех Королевствах. И хотя лидеры Зентарима настаивают, что их организация больше похожа на семью, чем на теневой синдикат, мало в какой семье найдётся столько лжи, кумовства и коррупции. Вы оттачивали свою хитрость, реакцию и мастерство владения клинком, чтобы пробить себе путь наверх в иерархии гильдии."
+    }
+  },
+  {
+    "id": "edbac12b-020e-49b1-97bb-1c17ac440b7a",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Mechagnome"
+    },
+    "description": {
+      "en": "Many mechagnomes eluded the curse of flesh and remained mechanical."
+    }
+  },
+  {
+    "id": "6720ff41-8619-4113-971c-1f1273f08150",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Mulhorandi Tomb Raider",
+      "ru": "Малхорандский расхититель гробниц",
+      "ru-AG": "Малхорандский расхититель гробниц"
+    },
+    "description": {
+      "en": "You grew up in a land of living god-kings, hearing countless tales of ancient empires and buried cities from an early age. In those legends, Mulhorand was a land overflowing with forgotten riches—priceless treasures waiting for anyone clever and brave enough to find them. You made it your mission to explore your homeland's crypts, tombs, and pyramids and reclaim the relics of your people.",
+      "ru": "Вы выросли в краю живых богов-королей и с малых лет внимали бесчисленным сказаниям о древних империях и погребённых городах. В этих легендах Малхоранд представал страной, переполненной забытыми богатствами — бесценными сокровищами, ждущими любого, кто окажется достаточно хитёр и отважен, чтобы отыскать их. Вы взяли на себя миссию исследовать склепы, гробницы и пирамиды родины, дабы вернуть реликвии своего народа.",
+      "ru-AG": "Вы выросли в краю живых богов-королей и с малых лет внимали бесчисленным сказаниям о древних империях и погребённых городах. В этих легендах Малхоранд представал страной, переполненной забытыми богатствами — бесценными сокровищами, ждущими любого, кто окажется достаточно хитёр и отважен, чтобы отыскать их. Вы взяли на себя миссию исследовать склепы, гробницы и пирамиды родины, дабы вернуть реликвии своего народа."
+    }
+  },
+  {
+    "id": "90c9334a-1838-4a8a-81b0-44aaabc282ab",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Spellfire Initiate",
+      "ru": "Посвящённый в огонь заклятий",
+      "ru-AG": "Посвящённый в огонь заклятий"
+    },
+    "description": {
+      "en": "You carry the gift of spellfire, a rare form of magic that draws on the raw power of the Weave. Wielding spellfire strains the body, so you trained both flesh and mind without rest to master this sacred power.",
+      "ru": "Вы несёте в себе дар огня заклятий — редкую форму магии, черпающую первозданную мощь Плетения. Использование огня заклятий изнуряет тело, а потому вы неустанно тренировали и плоть, и разум, дабы научиться владеть этой священной силой.",
+      "ru-AG": "Вы несёте в себе дар огня заклятий — редкую форму магии, черпающую первозданную мощь Плетения. Использование огня заклятий изнуряет тело, а потому вы неустанно тренировали и плоть, и разум, дабы научиться владеть этой священной силой."
+    }
+  },
+  {
+    "id": "da2643a6-ec8c-4aca-98da-efe6b0bde81e",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Flaming Fist Mercenary",
+      "ru": "Наёмник Пламенного Кулака",
+      "ru-AG": "Наёмник Пламенного Кулака"
+    },
+    "description": {
+      "en": "Baldur's Gate's foremost law-enforcement power, the Flaming Fist, is a mighty mercenary guild that answers to the city's grand duke. You once served in the Flaming Fist, where you learned to stop trouble with a stern look alone and, when necessary, withstand deadly blows. Active and retired Flaming Fist mercenaries are renowned as some of the toughest and most enduring warriors on the Sword Coast, and you strive to uphold that reputation.",
+      "ru": "Главная сила закона Врат Балдура — «Пламенный Кулак» — могучая гильдия наёмников, подчиняющаяся верховному герцогу города. В прошлом вы служили в «Пламенном Кулаке», где научились предотвращать проблемы одним лишь суровым взглядом, а когда требовалось — выдерживать смертельные удары. Наёмники «Пламенного Кулака», действующие или отставные, славятся как одни из самых стойких, самых живучих воинов на всём побережье Мечей, и вы стремитесь поддержать эту славу.",
+      "ru-AG": "Главная сила закона Врат Балдура — «Пламенный Кулак» — могучая гильдия наёмников, подчиняющаяся верховному герцогу города. В прошлом вы служили в «Пламенном Кулаке», где научились предотвращать проблемы одним лишь суровым взглядом, а когда требовалось — выдерживать смертельные удары. Наёмники «Пламенного Кулака», действующие или отставные, славятся как одни из самых стойких, самых живучих воинов на всём побережье Мечей, и вы стремитесь поддержать эту славу."
+    }
+  },
+  {
+    "id": "74e0cfc3-e06a-414a-982b-e9bd8cdce489",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Harper",
+      "ru": "Арфист",
+      "ru-AG": "Арфист"
+    },
+    "description": {
+      "en": "You accepted an invitation to join the Harpers, swore allegiance to their code, and pledged to serve the common good. Like all Harpers, you understand the value of teamwork but also know when it is best to act alone. Veterans of the order taught you their secrets, magical melodies, special passwords, and thieves' sleight of hand, entrusting you to use that knowledge to track and sabotage the forces of evil.",
+      "ru": "Вы приняли приглашение вступить в ряды Арфистов, принеся клятву верности их кодексу и обязавшись служить общему благу. Как и все Арфисты, вы понимаете ценность командной работы, но знаете и те моменты, когда лучше действовать в одиночку. Ветераны ордена обучили вас своим секретам, магическим мелодиям, особым паролям и воровской ловкости рук, доверив вам использовать эти знания, чтобы выслеживать и саботировать силы зла.",
+      "ru-AG": "Вы приняли приглашение вступить в ряды Арфистов, принеся клятву верности их кодексу и обязавшись служить общему благу. Как и все Арфисты, вы понимаете ценность командной работы, но знаете и те моменты, когда лучше действовать в одиночку. Ветераны ордена обучили вас своим секретам, магическим мелодиям, особым паролям и воровской ловкости рук, доверив вам использовать эти знания, чтобы выслеживать и саботировать силы зла."
+    }
+  },
+  {
+    "id": "22123afd-9d5c-420f-ac62-fbd0907e0d14",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Spirit Medium",
+      "ru": "Медиум",
+      "ru-AG": "Медиум"
+    },
+    "description": {
+      "en": "Through strange rituals and fateful encounters, you discovered that you are inexplicably bound to the spirits of the dead and the cursed. Your body serves as a conduit for these souls, granting you insight into the world beyond. Yet the spirits' intentions are not always benevolent, and their gifts come at a terrible price.",
+      "ru": "Посредством странных ритуалов и судьбоносных встреч вы обнаружили, что необъяснимо связаны с духами мёртвых и проклятых. Ваше тело — проводник этих душ, а потому вы наделены проницательностью потустороннего мира. Однако намерения духов не всегда благие, а их дары имеют страшную цену.",
+      "ru-AG": "Посредством странных ритуалов и судьбоносных встреч вы обнаружили, что необъяснимо связаны с духами мёртвых и проклятых. Ваше тело — проводник этих душ, а потому вы наделены проницательностью потустороннего мира. Однако намерения духов не всегда благие, а их дары имеют страшную цену."
+    }
+  },
+  {
+    "id": "6ffa4eac-a2e9-4000-80f9-a407776f8d9c",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Haunted One",
+      "ru": "Преследуемый",
+      "ru-AG": "Преследуемый"
+    },
+    "description": {
+      "en": "You are haunted by events from your past. Whether it was a single horrific incident or a long series of painful moments, you carry the crushing burden of what happened to you. You tried to forget it all and flee as far as you could, but nothing worked. This enemy cannot be cut down with a sword or banished with magic. Even so, you are determined to endure.",
+      "ru": "Вас преследуют события минувшей жизни. Будь то единичное ужасное происшествие или целая череда болезненных моментов, вы носите неподъёмное бремя того, что с вами случилось. Вы пытались обо всём забыть и убежать куда глаза глядят, но всё без толку. Этого врага не зарубишь мечом и не изгонишь магией. Как бы то ни было, вы намерены выстоять против него.",
+      "ru-AG": "Вас преследуют события минувшей жизни. Будь то единичное ужасное происшествие или целая череда болезненных моментов, вы носите неподъёмное бремя того, что с вами случилось. Вы пытались обо всём забыть и убежать куда глаза глядят, но всё без толку. Этого врага не зарубишь мечом и не изгонишь магией. Как бы то ни было, вы намерены выстоять против него."
+    }
+  },
+  {
+    "id": "75f0ec59-87cd-4c0c-a05a-f1a4bc4e98e8",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Mist Wanderer",
+      "ru": "Скитающийся в туманах",
+      "ru-AG": "Скитающийся в туманах"
+    },
+    "description": {
+      "en": "Once, you knew where home was. Then the Mists came and drew you into a Domain of Dread. Ever since, you have wandered between domains and braved the shifting Mists, fighting for the chance to return home. Time spent in these cursed realms has changed you, though you have found some comfort among communities of fellow wanderers in the Mists.",
+      "ru": "Когда-то вы знали, где ваш дом. Но однажды Туманы нагрянули и затянули вас в Домен Ужаса. С тех пор вы блуждаете между доменами и превозмогаете переменчивые Туманы, борясь за право вернуться домой. Времяпрепровождение в этих проклятых царствах изменило вас. Впрочем, вам удалось найти утешение в сообществах таких же скитальцев среди Тумана.",
+      "ru-AG": "Когда-то вы знали, где ваш дом. Но однажды Туманы нагрянули и затянули вас в Домен Ужаса. С тех пор вы блуждаете между доменами и превозмогаете переменчивые Туманы, борясь за право вернуться домой. Времяпрепровождение в этих проклятых царствах изменило вас. Впрочем, вам удалось найти утешение в сообществах таких же скитальцев среди Тумана."
+    }
+  },
+  {
+    "id": "30e14eea-e943-4a6a-a604-c8b99e6bd7aa",
+    "type": "Dnd2024::Homebrews::Background",
+    "title": {
+      "en": "Investigator",
+      "ru": "Следователь",
+      "ru-AG": "Следователь"
+    },
+    "description": {
+      "en": "You ceaselessly seek the truth. Perhaps you witnessed something extraordinary or horrifying and now long to untangle a web of mysteries. Or perhaps you are driven by a desire for honesty and justice for all. Whether confronting local crimes or otherworldly conspiracies, you are determined to uncover what others would rather keep hidden.",
+      "ru": "Вы непрестанно ищете истину. Возможно, вы узрели нечто выдающееся или ужасающее и теперь жаждете расплести паутину тайн. А может, вами движет стремление к всеобщей искренности и справедливости. Будь то местные преступления или потусторонние заговоры, вы нацелены раскрыть то, что другие предпочли бы оставить в тайне.",
+      "ru-AG": "Вы непрестанно ищете истину. Возможно, вы узрели нечто выдающееся или ужасающее и теперь жаждете расплести паутину тайн. А может, вами движет стремление к всеобщей искренности и справедливости. Будь то местные преступления или потусторонние заговоры, вы нацелены раскрыть то, что другие предпочли бы оставить в тайне."
+    }
+  },
+  {
+    "id": "4ba951c1-3050-4650-a4be-32ae3eef6ebc",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Oath of the Ebon Blade"
+    },
+    "description": {
+      "en": "The Oath of the Ebon Blade unites the free death knights of Azeroth."
+    }
+  },
+  {
+    "id": "b0272e0a-bbdf-48dd-b34d-ba666fbaa570",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Demon Hunter"
+    },
+    "description": {
+      "en": "Most Demon Hunters joined Illidan on Outland as he marshaled his forces to battle the Burning Legion. You might have followed a different path, inspired by Illidan rather than directly trained by him, but the result is the same: You have embraced the magic of the Burning Legion with the singular goal of defeating it on Azeroth and every other world."
+    }
+  },
+  {
+    "id": "cfbd1cce-3fc6-4223-af06-ee217e490316",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Warrior of Mystic Brews"
+    },
+    "description": {
+      "en": "Warriors of Mystic Brews move with the jerky, unpredictable movements typical of someone who is intoxicated."
+    }
+  },
+  {
+    "id": "eccb9ab4-0ebe-4ef4-9404-1f12a13eafc7",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Oath of the Holy"
+    },
+    "description": {
+      "en": "The Oath of the Holy unites Paladins who nurture life and use the power of the Light for healing and support."
+    }
+  },
+  {
+    "id": "1f35de85-84b3-4e99-b405-a8253d3576b3",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Discipline Domain"
+    },
+    "description": {
+      "en": "The Discipline Domain focuses on the balance between the Holy Light and its shadowy mirror, the Void. Wielding both powers at once, Clerics who embrace this domain aid their allies and harm their foes, often with a single spell."
+    }
+  },
+  {
+    "id": "1fc27431-193a-421d-b0f3-8537e3558463",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Shadow Domain"
+    },
+    "description": {
+      "en": "The Shadow Domain deals with the powers of shadow and the Void—a sinister mirror of the life-giving powers of the Light. Clerics who embrace these powers can wither their enemies' flesh and debilitate their minds."
+    }
+  },
+  {
+    "id": "a7ca23de-1628-4d3c-8676-2438e2018967",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Swashbuckler"
+    },
+    "description": {
+      "en": "As a Swashbuckler, you focus on the art of the blade, bringing speed, elegance, and charm to your combat style—topped off with an exquisite flourish of panache. You excel in single combat, and your methods make a duel look like a flamboyant performance."
+    }
+  },
+  {
+    "id": "4df5b857-8940-4950-91f7-8d4f6ebb7319",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Path of the Elements"
+    },
+    "description": {
+      "en": "Barbarians who follow the Path of the Elements learn to harness their Rage into a storm of flames, frost, and lightning. When in their Rage, these Barbarians tap into the elemental forces of nature to create powerful magical effects."
+    }
+  },
+  {
+    "id": "2131d60f-b689-4df6-adc5-6e8c55d701df",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Necromancer",
+      "ru": "Некромант",
+      "ru-AG": "Некромант"
+    },
+    "description": {
+      "en": "You explore the forces of life, death, and undeath.",
+      "ru": "Вы изучаете силы жизни, смерти и нежизни.",
+      "ru-AG": "Вы изучаете силы жизни, смерти и нежизни."
+    }
+  },
+  {
+    "id": "8bb0bce9-3840-4574-bd7a-66e6ad5ff9bc",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Goblin"
+    },
+    "description": {
+      "en": "In distant eons, Keeper Mimiron discovered kaja'mite, a strange ore with magical properties, and the Keeper's experiments resulted in the creation of goblins from some unknown precursor species."
+    }
+  },
+  {
+    "id": "7159c309-d25e-49d7-b516-c54ebfe0179d",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Haranir"
+    },
+    "description": {
+      "en": "Haranir are reclusive people who dwell in the magical forests of Harandar, a subterranean realm where the roots of the World Trees grow together."
+    }
+  },
+  {
+    "id": "6fe8db28-0500-425f-beb5-78d2f6db99ef",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Pandaren"
+    },
+    "description": {
+      "en": "The origins of the pandaren are a mystery, but pandaren settled around the Vale of Eternal Blossoms millennia before the Great Sundering."
+    }
+  },
+  {
+    "id": "e90bd810-6d04-4763-820d-fd7c1f8b10e7",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Tauren"
+    },
+    "description": {
+      "en": "The tauren are descended from the yak-like yaungol, who roamed the great plains at the heart of the unbroken continent of Kalimdor millennia before the Great Sundering."
+    }
+  },
+  {
+    "id": "148966e3-91bf-4630-8b0d-0e06fa22b797",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Troll"
+    },
+    "description": {
+      "en": "Trolls are among Azeroth's oldest peoples."
+    }
+  },
+  {
+    "id": "6a761372-d22a-4a26-9cd0-c7653a06a28c",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Vulpera"
+    },
+    "description": {
+      "en": "Vulpera are small, fox-like people native to the deserts of Vol'dun."
+    }
+  },
+  {
+    "id": "464f390f-b8da-4787-90ba-2340e52530db",
+    "type": "Dnd2024::Homebrews::Race",
+    "title": {
+      "en": "Worgen"
+    },
+    "description": {
+      "en": "The worgen curse originated among a sect of night elf druids called the Druids of the Pack during the War of the Satyr, over nine thousand years ago."
+    }
+  },
+  {
+    "id": "0434ce92-8490-4007-aac1-fbd0457a22ea",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "College of the Moon",
+      "ru": "Коллегия Луны",
+      "ru-AG": "Коллегия Луны"
+    },
+    "description": {
+      "en": "The College of the Moon traces its origins to the ancient druidic circles of the Moonshae Isles, who entrusted the first Bards of this tradition with chronicling the stories of the islands and their people.",
+      "ru": "Истоки Коллегии Луны восходят к древним кругам друидов островов Муншей; они доверили первым Бардам этой традиции вести историю островов и их народов.",
+      "ru-AG": "Истоки Коллегии Луны восходят к древним кругам друидов островов Муншей; они доверили первым Бардам этой традиции вести историю островов и их народов."
+    }
+  },
+  {
+    "id": "34fb83fe-7b13-4480-8f85-f9fbf4aa9315",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Arcana Domain",
+      "ru": "Домен магии",
+      "ru-AG": "Домен магии"
+    },
+    "description": {
+      "en": "Magic suffuses the multiverse and fuels both destruction and creation.",
+      "ru": "Магия пронизывает мультивселенную и питает как разрушение, так и созидание.",
+      "ru-AG": "Магия пронизывает мультивселенную и питает как разрушение, так и созидание."
+    }
+  },
+  {
+    "id": "41635c93-a42b-42d6-892b-a32b14102278",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Grave Domain",
+      "ru": "Домен упокоения",
+      "ru-AG": "Домен упокоения"
+    },
+    "description": {
+      "en": "The Grave Domain concerns itself with the boundary between life and death.",
+      "ru": "Домен упокоения опекает границу между жизнью и смертью.",
+      "ru-AG": "Домен упокоения опекает границу между жизнью и смертью."
+    }
+  },
+  {
+    "id": "55bc7f0b-064d-4de3-bfbb-2159b0a14007",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Knowledge Domain",
+      "ru": "Домен знаний",
+      "ru-AG": "Домен знаний"
+    },
+    "description": {
+      "en": "The Knowledge Domain values learning and understanding above all.",
+      "ru": "Домен знаний превыше всего ценит учение и понимание.",
+      "ru-AG": "Домен знаний превыше всего ценит учение и понимание."
+    }
+  },
+  {
+    "id": "f16d53ac-1a50-4a2c-b003-df286855a2af",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Banneret",
+      "ru": "Знаменосец",
+      "ru-AG": "Знаменосец"
+    },
+    "description": {
+      "en": "Bannerets are paragons of valor and leadership who protect the innocent and rally fellow adventurers to the causes of justice and freedom.",
+      "ru": "Знаменосцы — это образцы доблести и лидерства, защищающие невинных и воодушевляющие союзников бороться за свободу и справедливость.",
+      "ru-AG": "Знаменосцы — это образцы доблести и лидерства, защищающие невинных и воодушевляющие союзников бороться за свободу и справедливость."
+    }
+  },
+  {
+    "id": "b7c024ac-811a-41f2-a7a0-eaadef688989",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Oath of the Noble Genies",
+      "ru": "Клятва благородных гениев",
+      "ru-AG": "Клятва благородных гениев"
+    },
+    "description": {
+      "en": "Paladins sworn to the Oath of the Noble Genies revere the forces of the Elemental Planes.",
+      "ru": "Паладины, принесшие Клятву благородным гениям, почитают силы Стихийных планов.",
+      "ru-AG": "Паладины, принесшие Клятву благородным гениям, почитают силы Стихийных планов."
+    }
+  },
+  {
+    "id": "9fb0aed1-6e98-46fe-8004-7a41ef97bb93",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Hollow Warden",
+      "ru": "Полый дозорный",
+      "ru-AG": "Полый дозорный"
+    },
+    "description": {
+      "en": "Legends tell that the most ancient and bloodthirsty terrors lurk deep within the old places of the earth.",
+      "ru": "Легенды гласят, что самые древние и кровожадные твари обитают в древних недрах земли.",
+      "ru-AG": "Легенды гласят, что самые древние и кровожадные твари обитают в древних недрах земли."
+    }
+  },
+  {
+    "id": "73f65c5e-6a01-414d-b6d5-ed0e89f36c4a",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Winter Walker",
+      "ru": "Зимний скиталец",
+      "ru-AG": "Зимний скиталец"
+    },
+    "description": {
+      "en": "Winter Walkers hone their craft in the bleak and frozen wilds of places like Icewind Dale.",
+      "ru": "Зимние скитальцы оттачивают своё мастерство в безжизненных ледяных просторах, вроде Долины Ледяного Ветра.",
+      "ru-AG": "Зимние скитальцы оттачивают своё мастерство в безжизненных ледяных просторах, вроде Долины Ледяного Ветра."
+    }
+  },
+  {
+    "id": "719d7dd3-ec24-4b93-9958-4e59f65a96a7",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Phantom",
+      "ru": "Фантом",
+      "ru-AG": "Фантом"
+    },
+    "description": {
+      "en": "Some Rogues traverse the veil between life and death, shepherding opponents to the grave and slipping through the world as undetectable as a spirit.",
+      "ru": "Некоторые Плуты пересекают грань жизни и смерти, провожают врагов прямиком к могилам и скользят по миру незримо, словно духи.",
+      "ru-AG": "Некоторые Плуты пересекают грань жизни и смерти, провожают врагов прямиком к могилам и скользят по миру незримо, словно духи."
+    }
+  },
+  {
+    "id": "c27b01ed-ac25-4e70-9ff9-253f26749029",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Scion of the Three",
+      "ru": "Наследник Троицы",
+      "ru-AG": "Наследник Троицы"
+    },
+    "description": {
+      "en": "A Scion of the Three draws power from a group of malevolent gods known as the Dead Three: Bane, deity of tyranny; Bhaal, deity of violence and murder; and Myrkul, deity of death.",
+      "ru": "Наследник Троицы получает силы от злых божеств, совместно известных как Мёртвая Троица: Бейн, бог тирании; Баал, бог насилия и убийства; и Миркул, бог смерти.",
+      "ru-AG": "Наследник Троицы получает силы от злых божеств, совместно известных как Мёртвая Троица: Бейн, бог тирании; Баал, бог насилия и убийства; и Миркул, бог смерти."
+    }
+  },
+  {
+    "id": "c1724c97-69f5-4639-8282-48064848d45a",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Shadow Sorcery",
+      "ru": "Теневое чародейство",
+      "ru-AG": "Теневое чародейство"
+    },
+    "description": {
+      "en": "Your innate magic comes from the most nebulous and inscrutable forces of the Shadowfell or from other regions of supernatural darkness.",
+      "ru": "Ваша врождённая магия истекает из самых таинственных и непостижимых сил Царства Теней или других областей сверхъестественной тьмы.",
+      "ru-AG": "Ваша врождённая магия истекает из самых таинственных и непостижимых сил Царства Теней или других областей сверхъестественной тьмы."
+    }
+  },
+  {
+    "id": "04a7597e-3dd4-4bd9-9394-40b2a20208cb",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Spellfire Sorcery",
+      "ru": "Чародейство огня заклятий",
+      "ru-AG": "Чародейство огня заклятий"
+    },
+    "description": {
+      "en": "Your innate power stems from the source of magic itself: the Weave.",
+      "ru": "Ваши врождённые силы проистекают от источника самой магии: Плетения.",
+      "ru-AG": "Ваши врождённые силы проистекают от источника самой магии: Плетения."
+    }
+  },
+  {
+    "id": "90698a37-6723-44da-bbbf-e393f5600f7b",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Undead Patron",
+      "ru": "Покровительство Нежити",
+      "ru-AG": "Покровительство Нежити"
+    },
+    "description": {
+      "en": "You've made a pact with a creature that defies the cycle of life and death: a powerful lich, a vampire, or another entity of undeath.",
+      "ru": "Вы заключили договор с существом, отрицающим цикл жизни и смерти: с могущественным личём, вампиром или иным воплощением несмертия.",
+      "ru-AG": "Вы заключили договор с существом, отрицающим цикл жизни и смерти: с могущественным личём, вампиром или иным воплощением несмертия."
+    }
+  },
+  {
+    "id": "072fd5a2-9521-4801-8329-a23883969ff4",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Bladesinger",
+      "ru": "Певец клинка",
+      "ru-AG": "Певец клинка"
+    },
+    "description": {
+      "en": "Bladesingers master a tradition of wizardry that incorporates swordplay and dance.",
+      "ru": "Певцы клинка совершенствуются в традиции, соединяющей волшебство, фехтование и танец.",
+      "ru-AG": "Певцы клинка совершенствуются в традиции, соединяющей волшебство, фехтование и танец."
+    }
+  },
+  {
+    "id": "807ac682-2ad7-4f63-9f8e-0fa1b81ff018",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Conjurer",
+      "ru": "Воплотитель",
+      "ru-AG": "Воплотитель"
+    },
+    "description": {
+      "en": "A Conjurer considers distance and matter to be flexible guidelines rather than physical laws.",
+      "ru": "Для Воплотителя расстояние и материя — скорее условности, чем непреложные законы природы.",
+      "ru-AG": "Для Воплотителя расстояние и материя — скорее условности, чем непреложные законы природы."
+    }
+  },
+  {
+    "id": "d5d8c1be-9fc4-4e1d-8a23-423aa55b602b",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Enchanter",
+      "ru": "Очарователь",
+      "ru-AG": "Очарователь"
+    },
+    "description": {
+      "en": "An Enchanter's magic clouds or captivates minds.",
+      "ru": "Магия Очарователя затуманивает разум или пленяет его.",
+      "ru-AG": "Магия Очарователя затуманивает разум или пленяет его."
+    }
+  },
+  {
+    "id": "213636ce-1ed4-4883-9bc4-d30c9d8e9f8c",
+    "type": "Dnd2024::Homebrews::Subclass",
+    "title": {
+      "en": "Transmuter",
+      "ru": "Мастер Превращения",
+      "ru-AG": "Мастер Превращения"
+    },
+    "description": {
+      "en": "You study spells that modify energy and matter—to you, the world is eminently mutable.",
+      "ru": "Вы изучаете заклинания, изменяющие энергию и материю: для вас мир податлив и изменчив.",
+      "ru-AG": "Вы изучаете заклинания, изменяющие энергию и материю: для вас мир податлив и изменчив."
+    }
+  }
+]

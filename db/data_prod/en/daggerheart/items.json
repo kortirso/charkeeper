@@ -1,0 +1,5426 @@
+[
+  {
+    "id": "d48921c6-6a21-43a7-8621-ded9c775ab68",
+    "slug": "premium_bedroll",
+    "name": {
+      "en": "Premium Bedroll",
+      "ru": "Первоклассный спальный мешок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "90cb7525-94cb-4e71-8226-1312c6661ff0",
+    "slug": "alistair_torch",
+    "name": {
+      "en": "Alistair’s Torch",
+      "ru": "Факел Алистера"
+    },
+    "description": {
+      "en": "You can light this magic torch at will. The flame's light fills a much larger space than it should, enough to illuminate a cave bright as day.",
+      "ru": "Вы можете зажигать этот магический факел по желанию. Его пламя освещает гораздо большую область, чем должно, — достаточно, чтобы осветить пещеру, как при дневном свете."
+    }
+  },
+  {
+    "id": "6b773e7b-1681-4734-a053-25f9a3a3dbad",
+    "slug": null,
+    "name": {
+      "en": "Cleaver",
+      "ru": "Cleaver"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "d00775bc-d481-44fa-babe-7977ea76ba85",
+    "slug": "manacles",
+    "name": {
+      "en": "Manacles",
+      "ru": "Наручники"
+    },
+    "description": {
+      "en": "This pair of locking cuffs comes with a key.",
+      "ru": "Эта пара наручников с замком поставляется с ключом."
+    }
+  },
+  {
+    "id": "8a8bb143-eb46-446b-ae39-4e40439e2ffd",
+    "slug": "charging_quiver",
+    "name": {
+      "en": "Charging Quiver",
+      "ru": "Заряжающий колчан"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a87fd5eb-f93e-482d-8193-019955f93632",
+    "slug": "glamour_stone",
+    "name": {
+      "en": "Glamour Stone",
+      "ru": "Камень облика"
+    },
+    "description": {
+      "en": "Activate this pebble-sized stone to memorize the appearance of someone you can see. Spend a Hope to magically recreate this guise on yourself as an illusion.",
+      "ru": "Активируйте этот камень размером с гальку, чтобы запомнить внешность кого-то, кого вы видите. Потратьте Надежду, чтобы магическим образом воссоздать этот облик на себе в виде иллюзии."
+    }
+  },
+  {
+    "id": "e43b7be9-9506-4949-b033-6684b7524bcc",
+    "slug": null,
+    "name": {
+      "en": "Cooking Knife",
+      "ru": "Cooking Knife"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "8d4ed57d-afee-42a8-add3-455bd8bef13c",
+    "slug": "piercing_arrows",
+    "name": {
+      "en": "Piercing Arrows",
+      "ru": "Пронзающие стрелы"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "356fe140-2f6c-4d3b-983a-9ce14a28c574",
+    "slug": null,
+    "name": {
+      "en": "Rolling Pin",
+      "ru": "Rolling Pin"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "741cec1f-e1ca-4ab9-822c-73916ab78793",
+    "slug": "woven_net",
+    "name": {
+      "en": "Woven Net",
+      "ru": "Плетёная сеть"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a838f654-1c25-4256-92aa-a33064488f10",
+    "slug": "speaking_orbs",
+    "name": {
+      "en": "Speaking Orbs",
+      "ru": "Разговаривающие сферы"
+    },
+    "description": {
+      "en": "This pair of orbs allows any creatures holding them to communicate with each other across any distance.",
+      "ru": "Эта пара сфер позволяет существам, которые держат их, общаться друг с другом на любом расстоянии."
+    }
+  },
+  {
+    "id": "e888c388-e276-4f95-9c90-d991738172a8",
+    "slug": "suspended_rod",
+    "name": {
+      "en": "Suspended Rod",
+      "ru": "Подвешенный жезл"
+    },
+    "description": {
+      "en": "This flat rod is inscribed with runes. When you activate the rod, it is immediately suspended in place. Until the rod is deactivated, it can't move, doesn't abide by the rules of gravity, and remains in place.",
+      "ru": "Этот плоский жезл исписан рунами. Когда вы активируете жезл, он сразу же зависает на месте. До тех пор, пока жезл не будет деактивирован, он не будет подчинятся законам гравитации и останется на месте."
+    }
+  },
+  {
+    "id": "a1270a17-26f7-4c17-9914-1d2192188d26",
+    "slug": "homing_compasses",
+    "name": {
+      "en": "Homing Compasses",
+      "ru": "Компасы связи"
+    },
+    "description": {
+      "en": "These two compasses point toward each other no matter how far apart they are.",
+      "ru": "Эти два компаса указывают друг на друга, независимо от того, как далеко они находятся друг от друга."
+    }
+  },
+  {
+    "id": "5c058d23-5279-46f0-8305-2fe2511094a6",
+    "slug": null,
+    "name": {
+      "en": "Butcher's Axe",
+      "ru": "Butcher's Axe"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "e46ea55c-621f-488e-b761-1ccbed1ea046",
+    "slug": null,
+    "name": {
+      "en": "Iron Skillet",
+      "ru": "Iron Skillet"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "dfe42842-c6a7-4943-b09d-cdf6c686b171",
+    "slug": "corrector_sprite",
+    "name": {
+      "en": "Corrector Sprite",
+      "ru": "Исправляющий дух"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e1448205-eb8a-49e9-89af-7f9d9d9b811d",
+    "slug": null,
+    "name": {
+      "en": "Pitchfork",
+      "ru": "Pitchfork"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "ab34d829-6433-423b-b219-7986814229c1",
+    "slug": "arcane_prism",
+    "name": {
+      "en": "Arcane Prism",
+      "ru": "Магическая призма"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ab3ff509-ba32-490d-9357-b5312f977c0c",
+    "slug": "phoenix_feather",
+    "name": {
+      "en": "Phoenix Feather",
+      "ru": "Перо феникса"
+    },
+    "description": {
+      "en": "If you have at least one Phoenix Feather on you when you fall unconscious, you gain a +1 bonus to the roll you make to determine whether you gain a scar.",
+      "ru": "Если у вас есть хотя бы одно Перо Феникса, когда вы теряете сознание, вы получаете бонус +1 к броску, который вы совершаете, чтобы определить, получите ли вы шрам."
+    }
+  },
+  {
+    "id": "e31e61f7-6ee1-4c48-8896-a757e04452ec",
+    "slug": null,
+    "name": {
+      "en": "Sharpened Rake",
+      "ru": "Sharpened Rake"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "f583f7d8-3fe2-4be0-a93e-b28c71a28246",
+    "slug": "dual_flask",
+    "name": {
+      "en": "Dual Flask",
+      "ru": "Двойная фляга"
+    },
+    "description": {
+      "en": "This flask can hold two different liquids. You can swap between them by flipping a small switch on the flask's side.",
+      "ru": "В эту флягу можно налить две разные жидкости. Переключаться между ними можно с помощью небольшого переключателя на боковой стороне фляги."
+    }
+  },
+  {
+    "id": "997aed0d-12a7-44ae-b949-000e88d653b4",
+    "slug": "infinite_bag",
+    "name": {
+      "en": "Infinite Bag",
+      "ru": "Бездонная сумка"
+    },
+    "description": {
+      "en": "When you store items in this bag, they are kept in a pocket dimension that never runs out of space. You can retrieve an item at any time.",
+      "ru": "Когда вы храните предметы в этом мешке, они находятся в карманном измерении, где никогда не заканчивается место. Вы можете достать предмет в любое время."
+    }
+  },
+  {
+    "id": "25a7781b-4d1c-42f6-aaf0-dd5797ca8036",
+    "slug": null,
+    "name": {
+      "en": "Slingshot",
+      "ru": "Slingshot"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "4c8508a5-e919-4a6f-a04b-03ebff565591",
+    "slug": null,
+    "name": {
+      "en": "Walking Staff",
+      "ru": "Walking Staff"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "a7e64f0c-8dc0-49fa-b5f9-566d0dc73883",
+    "slug": null,
+    "name": {
+      "en": "Sickle",
+      "ru": "Sickle"
+    },
+    "description": {
+      "en": "When you make an attack, you can mark a Stress to target another creature within range.",
+      "ru": "When you make an attack, you can mark a Stress to target another creature within range."
+    }
+  },
+  {
+    "id": "d16ac672-41ff-4666-ac90-dd99a04e6073",
+    "slug": null,
+    "name": {
+      "en": "Sledgehammer",
+      "ru": "Sledgehammer"
+    },
+    "description": {
+      "en": "On a successful attack, roll an additional damage die and discard the lowest result.",
+      "ru": "On a successful attack, roll an additional damage die and discard the lowest result."
+    }
+  },
+  {
+    "id": "218811cf-16ae-4394-adb7-1d679fea73b3",
+    "slug": "attune_relic",
+    "name": {
+      "en": "Attune Relic",
+      "ru": "Реликвия гармонии"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Instinct. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "2f42b69c-26b2-43c3-b69c-ac9c8d9a5bbb",
+    "slug": "bolster_relic",
+    "name": {
+      "en": "Bolster Relic",
+      "ru": "Реликвия усиления"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Strength. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Силе. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "77eee765-bce1-4b9d-b085-1d87edcdd6bf",
+    "slug": "charm_relic",
+    "name": {
+      "en": "Charm Relic",
+      "ru": "Реликвия очарования"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Presence. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Влиянию. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "c20941ae-3229-4ee7-aab8-4f04ef5b02dc",
+    "slug": null,
+    "name": {
+      "en": "Crop Scythe",
+      "ru": "Crop Scythe"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "f24deaee-8e76-4dd4-a5ba-6bd8488ee7b2",
+    "slug": "control_relic",
+    "name": {
+      "en": "Control Relic",
+      "ru": "Реликвия баланса"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Finesse. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Искусности. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "8181f0cf-dddf-4811-a63a-c94a676ced6a",
+    "slug": "enlighten_potion",
+    "name": {
+      "en": "Enlighten Potion",
+      "ru": "Зелье Прозрения"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Knowledge Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Знаний."
+    }
+  },
+  {
+    "id": "3cb5cbd0-fe74-4a93-9a36-ba5210d91ef9",
+    "slug": "gem_of_might",
+    "name": {
+      "en": "Gem of Might",
+      "ru": "Самоцвет мощи"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Силу при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "90817c98-a0aa-4d6e-b154-964281cae3ad",
+    "slug": "potion_of_stability",
+    "name": {
+      "en": "Potion of Stability",
+      "ru": "Зелье Стабильности"
+    },
+    "description": {
+      "en": "You can drink this potion to choose one additional downtime move.",
+      "ru": "Вы можете выпить это зелье, чтобы выбрать одно дополнительное действие привала."
+    }
+  },
+  {
+    "id": "3eea5ab3-bb3e-45bd-9d23-5e36a4f280a2",
+    "slug": null,
+    "name": {
+      "en": "Forge Poker",
+      "ru": "Forge Poker"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "e6344246-2418-4fb2-a88a-c29fc088bb44",
+    "slug": "lakestrider_boots",
+    "name": {
+      "en": "Lakestrider Boots",
+      "ru": "Ботинки хождения по воде"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5217d6b3-70b6-43d7-a321-2b2c8ecc6e26",
+    "slug": "varik_leaves",
+    "name": {
+      "en": "Varik Leaves",
+      "ru": "Листья Варика"
+    },
+    "description": {
+      "en": "You can eat these paired leaves to immediately gain 2 Hope.",
+      "ru": "Вы можете съесть эти спаренные листья, чтобы сразу получить 2 Надежды."
+    }
+  },
+  {
+    "id": "6a263243-8282-40e6-a54e-5dea1ff40a61",
+    "slug": "gem_of_precision",
+    "name": {
+      "en": "Gem of Precision",
+      "ru": "Самоцвет точности"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот драгоценный камень к оружию, что позволит вам использовать Искусность при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "95197d63-a2b8-4a3e-9a1a-da1069956e44",
+    "slug": "gem_audacity",
+    "name": {
+      "en": "Gem of Audacity",
+      "ru": "Самоцвет дерзости"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Влияние при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "a108d3fc-25e9-49c6-b357-78a3d4254358",
+    "slug": "stride_potion",
+    "name": {
+      "en": "Stride Potion",
+      "ru": "Зелье Быстрого Шага"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Agility Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Проворности."
+    }
+  },
+  {
+    "id": "b95cd593-b6a1-4b39-a32a-8f93c6780029",
+    "slug": "control_potion",
+    "name": {
+      "en": "Control Potion",
+      "ru": "Зелье Баланса"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Finesse Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Искусности."
+    }
+  },
+  {
+    "id": "d6c961b4-53e5-4f61-afe5-80c9eaacefda",
+    "slug": "flickerfly_pendant",
+    "name": {
+      "en": "Flickerfly Pendant",
+      "ru": "Кулон светлячка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d1fbdd34-8225-4387-9aa1-49430a1df623",
+    "slug": null,
+    "name": {
+      "en": "Fishing Rod",
+      "ru": "Fishing Rod"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "c4ff9466-fcf3-4909-b785-afde7d627f41",
+    "slug": "replication_parchment",
+    "name": {
+      "en": "Replication Parchment",
+      "ru": "Пергамент копирования"
+    },
+    "description": {
+      "en": "By touching this piece of parchment to another, you can perfectly copy the second parchment's contents. Once used, this parchment becomes mundane paper.",
+      "ru": "Прикоснувшись этим пергаментом к другому, вы можете идеально скопировать содержимое второго пергамента. После использования этот пергамент становится обычной бумагой."
+    }
+  },
+  {
+    "id": "a6dd232e-4420-4a07-85ec-03880f0ca0de",
+    "slug": "major_charm_potion",
+    "name": {
+      "en": "Major Charm Potion",
+      "ru": "Большое зелье очарования"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Presence until your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Влиянию до следующего отдыха."
+    }
+  },
+  {
+    "id": "09b68c8b-219e-4258-be1f-abbb98846a65",
+    "slug": "improved_grindletooth_vanom",
+    "name": {
+      "en": "Improved Grindletooth Venom",
+      "ru": "Улучшенный Яд Скрежетозуба"
+    },
+    "description": {
+      "en": "You can apply this venom to a weapon that deals physical damage to add a d8 to your next damage roll with that weapon.",
+      "ru": "Вы можете нанести этот яд на оружие, наносящее физический урон, чтобы добавить 1d8 к вашему следующему броску урона этим оружием."
+    }
+  },
+  {
+    "id": "e1dd7ed4-b28f-41a6-a39c-8b922e33295a",
+    "slug": "redthorn_saliva",
+    "name": {
+      "en": "Redthorn Saliva",
+      "ru": "Слюна красношипа"
+    },
+    "description": {
+      "en": "You can apply this saliva to a weapon that deals physical damage to add a d12 to your next damage roll with that weapon.",
+      "ru": "Вы можете нанести эту слюну на оружие, наносящее физический урон, чтобы добавить 1d12 к вашему следующему броску урона этим оружием."
+    }
+  },
+  {
+    "id": "122f6827-6a2a-4776-8d70-49bfd43270ea",
+    "slug": "vial_of_darksmoke",
+    "name": {
+      "en": "Vial of Darksmoke",
+      "ru": "Флакон с Чёрным Дымом"
+    },
+    "description": {
+      "en": "When an adversary attacks you, use this vial and roll a number of d6s equal to your Agility. Add the highest result to your Evasion against the attack.",
+      "ru": "Когда противник атакует вас, используйте этот флакон и бросьте количество d6, равное вашей Проворности. Добавьте самый высокий результат к вашему Уклонению от этой атаки."
+    }
+  },
+  {
+    "id": "5184d298-94f5-4b05-8b87-c90c7dd2bfb4",
+    "slug": "blood_of_the_yorgi",
+    "name": {
+      "en": "Blood of the Yorgi",
+      "ru": "Кровь Йорги"
+    },
+    "description": {
+      "en": "You can drink this blood to disappear from where you are and immediately reappear at a point you can see within Very Far range.",
+      "ru": "Вы можете выпить эту кровь, чтобы исчезнуть с того места, где вы находитесь, и сразу же появиться в точке, которую вы можете видеть в пределах Очень Далекой дистанции."
+    }
+  },
+  {
+    "id": "94836405-c124-49a3-a838-571069fe69c2",
+    "slug": "homet_secret_potion",
+    "name": {
+      "en": "Homet’s Secret Potion",
+      "ru": "Секретное зелье Хомета"
+    },
+    "description": {
+      "en": "After drinking this potion, the next successful attack you make critically succeeds.",
+      "ru": "После выпивания этого зелья следующий успешный бросок на атаку вместо этого получает критический успех"
+    }
+  },
+  {
+    "id": "f55ec6eb-20c2-4422-ad6f-f3fd924454bf",
+    "slug": "morphing_clay",
+    "name": {
+      "en": "Morphing Clay",
+      "ru": "Глина Перевоплощения"
+    },
+    "description": {
+      "en": "You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest.",
+      "ru": "Вы можете потратить Надежду, чтобы использовать эту глину, изменив свое лицо настолько, что вас не узнают до следующего отдыха."
+    }
+  },
+  {
+    "id": "450f7c8b-a073-443b-9be4-e3a854c95f99",
+    "slug": "ogre_musk",
+    "name": {
+      "en": "Ogre Musk",
+      "ru": "Мускус Огра"
+    },
+    "description": {
+      "en": "You can use this musk to prevent anyone from tracking you by mundane or magical means until your next rest.",
+      "ru": "Вы можете использовать этот мускус, чтобы никто не смог отследить вас обычными или магическими средствами до вашего следующего отдыха."
+    }
+  },
+  {
+    "id": "f759ee25-f356-48d1-b294-553b34aebb32",
+    "slug": "wingsprout",
+    "name": {
+      "en": "Wingsprout",
+      "ru": "Крылокорень"
+    },
+    "description": {
+      "en": "You gain magic wings that allow you to fly for a number of minutes equal to your level.",
+      "ru": "Вы получаете волшебные крылья, которые позволяют вам летать в течение минут, равных вашему уровню."
+    }
+  },
+  {
+    "id": "64a33ac7-ec58-470d-8914-a230a1bfe3cc",
+    "slug": null,
+    "name": {
+      "en": "Firework Launcher",
+      "ru": "Firework Launcher"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "f9a4faf2-128d-40f5-b157-16ae2f254dd5",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Boomerang",
+      "ru": "Enchanted Boomerang"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "d0c94e14-3265-42b2-a246-98f681e29db9",
+    "slug": "major_arcane_shard",
+    "name": {
+      "en": "Major Arcane Shard",
+      "ru": "Большой Мистический Осколок"
+    },
+    "description": {
+      "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 4d20 magic damage.",
+      "ru": "Вы можете совершить Бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 4d20 урона от магии."
+    }
+  },
+  {
+    "id": "57f9e618-be98-4455-86df-be98a5dab9c0",
+    "slug": "mythic_dust",
+    "name": {
+      "en": "Mythic Dust",
+      "ru": "Мифическая Пыль"
+    },
+    "description": {
+      "en": "You can apply this dust to a weapon that deals magic damage to add a d12 to your next damage roll with that weapon.",
+      "ru": "Вы можете нанести эту пыль на оружие, наносящее магический урон, чтобы добавить d12 к вашему следующему броску урона этим оружием."
+    }
+  },
+  {
+    "id": "ef1a36cc-1273-44cc-a98b-e4df00e3ac6d",
+    "slug": "sun_tree_sap",
+    "name": {
+      "en": "Sun Tree Sap",
+      "ru": "Сок Солнечного Древа"
+    },
+    "description": {
+      "en": "Consume this sap to roll a d6. On a result of 5–6, clear 2 HP. On a result of 2–4, clear 3 Stress. On a result of 1, see through the veil of death and return changed, gaining one scar.",
+      "ru": "Потребите этот сок, чтобы бросить 1d6. При результате в 5–6, очистите 2 Раны. При результате в 2–4, очистите 3 Стресса. При результате в 1, загляните сквозь завесу смерти и вернитесь измененным, получив один шрам."
+    }
+  },
+  {
+    "id": "11c71a01-4e6e-4a5a-885d-0e20ede2ed37",
+    "slug": "mirror_of_marigold",
+    "name": {
+      "en": "Mirror of Marigold",
+      "ru": "Зеркало Мэригольд"
+    },
+    "description": {
+      "en": "When you take damage, you can spend a Hope to negate that damage, after which the mirror shatters.",
+      "ru": "Когда вы получаете урон, вы можете потратить Надежду, чтобы отменить этот урон, после чего зеркало разбивается."
+    }
+  },
+  {
+    "id": "b0a3b7b8-36c0-4238-9c5b-1421ee778abc",
+    "slug": "death_tea",
+    "name": {
+      "en": "Death Tea",
+      "ru": "Чай Смерти"
+    },
+    "description": {
+      "en": "After you drink this tea, you instantly kill your target when you critically succeed on an attack. If you don't critically succeed on an attack before your next long rest, you die.",
+      "ru": "После того, как вы выпьете этот чай, вы мгновенно убиваете свою цель, когда выбрасываете критический успех на атаку. Если вы не наносите критически успешный удар до вашего следующего продолжительного отдыха, вы умираете."
+    }
+  },
+  {
+    "id": "04b74691-f1cc-4c21-acf5-992c7cf5a82c",
+    "slug": "grindletooth_vanom",
+    "name": {
+      "en": "Grindletooth Venom",
+      "ru": "Яд Скрежетозуба"
+    },
+    "description": {
+      "en": "You can apply this venom to a weapon that deals physical damage to add a d6 to your next damage roll with that weapon.",
+      "ru": "Вы можете нанести этот яд на оружие, наносящее физический урон, чтобы добавить 1d6 к вашему следующему броску урона этим оружием."
+    }
+  },
+  {
+    "id": "12fa7264-bb1b-4b21-9344-6a341958f804",
+    "slug": "sweet_moss",
+    "name": {
+      "en": "Sweet Moss",
+      "ru": "Сладкий Мох"
+    },
+    "description": {
+      "en": "You can consume this moss during a rest to clear 1d4 HP or 1d4 Stress.",
+      "ru": "Вы можете съесть этот мох во время отдыха, чтобы очистить 1d4 Раны или 1d4 Стресса."
+    }
+  },
+  {
+    "id": "ddf83e68-ab59-49e2-a163-7d5c06c93888",
+    "slug": "jar_of_lost_voices",
+    "name": {
+      "en": "Jar of Lost Voices",
+      "ru": "Банка Потерянных Голосов"
+    },
+    "description": {
+      "en": "You can open this jar to release a deafening echo of voices for a number of minutes equal to your Instinct. Creatures within Far range unprepared for the sound take 6d8 magic damage.",
+      "ru": "Вы можете открыть эту банку, чтобы выпустить оглушающее эхо голосов на количество минут, равное вашему Инстинкту. Существа в пределах Далекой дистанции, не подготовленные к звуку, получают 6d8 урона от магии."
+    }
+  },
+  {
+    "id": "df53f326-50f6-4044-898d-b8583a135b35",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Broomstick",
+      "ru": "Enchanted Broomstick"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "df8b98ca-255c-48a3-8f7a-7faeaae75aee",
+    "slug": "shrinking_potion",
+    "name": {
+      "en": "Shrinking Potion",
+      "ru": "Зелье Уменьшения"
+    },
+    "description": {
+      "en": "You can drink this potion to halve your size until you choose to drop this form or your next rest. While in this form, you have a +2 situation bonus to Agility and a −1 situation penalty to your Proficiency.",
+      "ru": "Вы можете выпить это зелье, чтобы уменьшить свой размер вдвое, пока не решите отказаться от этой формы или не сделаете следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Проворности и ситуативный штраф -1 к Мастерству."
+    }
+  },
+  {
+    "id": "e285fd72-c510-4cc7-a377-00b29aca6aa4",
+    "slug": "bridge_seed",
+    "name": {
+      "en": "Bridge Seed",
+      "ru": "Семя Крепкого Моста"
+    },
+    "description": {
+      "en": "Thick vines grow from your location to a point of your choice within Far range, allowing you to climb up or across them. The vines dissipate on your next short rest.",
+      "ru": "Толстые лианы растут от вашего местоположения до выбранной вами точки в пределах Далекой дистанции, позволяя вам подниматься по ним вверх или перебираться через них. Лианы исчезают после вашего следующего короткого отдыха."
+    }
+  },
+  {
+    "id": "e4a7ec39-86bb-4ded-ac27-a3dbbec24603",
+    "slug": "growing_potion",
+    "name": {
+      "en": "Growing Potion",
+      "ru": "Зелье Роста"
+    },
+    "description": {
+      "en": "You can drink this potion to double your size until you choose to drop this form or your next rest. While in this form, you have a +2 situation bonus to Strength and a +1 situation bonus to your Proficiency.",
+      "ru": "Вы можете выпить это зелье, чтобы удвоить свой размер, пока не решите отказаться от этой формы или не наступит следующий отдых. В этой форме вы получаете ситуативный бонус +2 к Силе и +1 к Мастерству."
+    }
+  },
+  {
+    "id": "f74f18c5-7f9f-48df-a299-5d396d10dfb9",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Hammer",
+      "ru": "Enchanted Hammer"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "cd73490c-b85d-492d-aa0d-85fd2448b9a9",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Mop",
+      "ru": "Enchanted Mop"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "f041b7c8-b492-4ad7-95a2-9f909f6378af",
+    "slug": null,
+    "name": {
+      "en": "Large Fork",
+      "ru": "Large Fork"
+    },
+    "description": {
+      "en": "+2 to primary weapon damage to targets within Melee range.",
+      "ru": "+2 to primary weapon damage to targets within Melee range."
+    }
+  },
+  {
+    "id": "2115d555-b1ad-4597-b1e8-221d40fe3886",
+    "slug": "round_shield",
+    "name": {
+      "en": "Round Shield",
+      "ru": "Круглый щит"
+    },
+    "description": {
+      "en": "+1 to Armor Score.",
+      "ru": "+1 к показателю брони."
+    }
+  },
+  {
+    "id": "b0e08f41-8b7f-4994-930b-108f1ba29011",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Scissors",
+      "ru": "Enchanted Scissors"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "6a792dba-5c61-4b19-b18e-e1343714f525",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Forge Lighter",
+      "ru": "Enchanted Forge Lighter"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "2ff2c50a-9270-4dc6-8723-773d57d87107",
+    "slug": "scepter",
+    "name": {
+      "en": "Scepter",
+      "ru": "Скипетр"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d4523589-7a80-4473-bc3b-3101b3b5ab09",
+    "slug": null,
+    "name": {
+      "en": "Sparkling Staff",
+      "ru": "Sparkling Staff"
+    },
+    "description": {
+      "en": "On a successful attack, roll an additional damage die and discard the lowest result.",
+      "ru": "On a successful attack, roll an additional damage die and discard the lowest result."
+    }
+  },
+  {
+    "id": "793294bf-e887-4aab-915a-475f1ff5add2",
+    "slug": null,
+    "name": {
+      "en": "Festival Whip",
+      "ru": "Festival Whip"
+    },
+    "description": {
+      "en": "Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "ru": "Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
+    }
+  },
+  {
+    "id": "84277c6f-db9f-4384-ba80-9eb656727139",
+    "slug": null,
+    "name": {
+      "en": "Enchanted Kite",
+      "ru": "Enchanted Kite"
+    },
+    "description": {
+      "en": "This weapon can also be used with these statistics — Presence, Melee, d10.",
+      "ru": "This weapon can also be used with these statistics — Presence, Melee, d10."
+    }
+  },
+  {
+    "id": "0b37055a-8243-41ae-9387-c682632e2e87",
+    "slug": "tent",
+    "name": {
+      "en": "Tent",
+      "ru": "Палатка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "096dc0de-dfcb-4bd1-b713-03769c1e1030",
+    "slug": "snap_powder",
+    "name": {
+      "en": "Snap Powder",
+      "ru": "Взрывной Порошок"
+    },
+    "description": {
+      "en": "Mark a Stress and clear a HP.",
+      "ru": "Отметьте Стресс, чтобы очистить Рану."
+    }
+  },
+  {
+    "id": "31dcbdbe-b103-477c-a7ad-3221f455109e",
+    "slug": null,
+    "name": {
+      "en": "Baking Tray Breastplate",
+      "ru": "Baking Tray Breastplate"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "7db7f868-5ba4-4964-af37-3884f59889b0",
+    "slug": null,
+    "name": {
+      "en": "Paring Knife",
+      "ru": "Paring Knife"
+    },
+    "description": {
+      "en": "+2 to primary weapon damage to targets within Melee range.",
+      "ru": "+2 to primary weapon damage to targets within Melee range."
+    }
+  },
+  {
+    "id": "85b952ea-59dd-4c0d-8a8c-a320a378f140",
+    "slug": "rope",
+    "name": {
+      "en": "Rope",
+      "ru": "Верёвка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "89058297-b9e5-49f2-baf2-b126c29d34b0",
+    "slug": null,
+    "name": {
+      "en": "Revolver",
+      "ru": "Revolver"
+    },
+    "description": {
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
+    }
+  },
+  {
+    "id": "92358df7-0a58-4721-b500-e93c14e9e0e5",
+    "slug": null,
+    "name": {
+      "en": "Revolver",
+      "ru": "Revolver"
+    },
+    "description": {
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
+    }
+  },
+  {
+    "id": "ab3fe07c-19c3-4d85-a500-8618914865f9",
+    "slug": "bedroll",
+    "name": {
+      "en": "Bedroll",
+      "ru": "Спальник"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d7a1149c-9c0a-4b9d-97c0-9a6c5646166c",
+    "slug": "torch",
+    "name": {
+      "en": "Torch",
+      "ru": "Факел"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f102b88c-f2d6-4f58-bd7f-3a2ec064545f",
+    "slug": null,
+    "name": {
+      "en": "Whisk Wand",
+      "ru": "Whisk Wand"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "fcdd1627-6fbc-46d1-adc1-ceb93bdc590b",
+    "slug": null,
+    "name": {
+      "en": "Rifle",
+      "ru": "Rifle"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "ru": "Spend 2 Hope to gain advantage on an attack roll."
+    }
+  },
+  {
+    "id": "eb5650a0-0e82-4d17-b781-f4f117217560",
+    "slug": null,
+    "name": {
+      "en": "Small Revolver",
+      "ru": "Small Revolver"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
+    }
+  },
+  {
+    "id": "7693a4fb-9606-4305-8a4a-f80931f8d526",
+    "slug": null,
+    "name": {
+      "en": "Barrel Lid Shield",
+      "ru": "Barrel Lid Shield"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "87795c1e-7aed-42fc-900d-0903c9b31a41",
+    "slug": null,
+    "name": {
+      "en": "Small Revolver",
+      "ru": "Small Revolver"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
+    }
+  },
+  {
+    "id": "fb00241b-0891-429e-b4c1-926e1d2015ad",
+    "slug": null,
+    "name": {
+      "en": "Flare Launcher",
+      "ru": "Flare Launcher"
+    },
+    "description": {
+      "en": "This weapon temporarily lights up the area the flare lands in.",
+      "ru": "This weapon temporarily lights up the area the flare lands in."
+    }
+  },
+  {
+    "id": "369033d4-dbc9-4555-aedf-f58ef7758bd2",
+    "slug": null,
+    "name": {
+      "en": "Shotgun",
+      "ru": "Shotgun"
+    },
+    "description": {
+      "en": "When you make an attack, target all creatures in front of you within range.",
+      "ru": "When you make an attack, target all creatures in front of you within range."
+    }
+  },
+  {
+    "id": "77bedb8b-3aef-44f3-b840-2e5846c9c536",
+    "slug": null,
+    "name": {
+      "en": "Revolver",
+      "ru": "Revolver"
+    },
+    "description": {
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
+    }
+  },
+  {
+    "id": "7ad35c6c-6d6b-40cc-87d2-8946fff0e7dc",
+    "slug": null,
+    "name": {
+      "en": "Shotgun",
+      "ru": "Shotgun"
+    },
+    "description": {
+      "en": "When you make an attack, target all creatures in front of you within range.",
+      "ru": "When you make an attack, target all creatures in front of you within range."
+    }
+  },
+  {
+    "id": "95d49c56-11fd-43ff-a09d-df97d6e6130e",
+    "slug": "gill_salve",
+    "name": {
+      "en": "Gill Salve",
+      "ru": "Жаберная мазь"
+    },
+    "description": {
+      "en": "You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.",
+      "ru": "Вы можете нанести эту мазь на шею, чтобы дышать под водой в течение минут, равных вашему уровню."
+    }
+  },
+  {
+    "id": "a444851c-b320-49a8-9398-c1b16ec0ffaf",
+    "slug": null,
+    "name": {
+      "en": "Revolver",
+      "ru": "Revolver"
+    },
+    "description": {
+      "en": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens.",
+      "ru": "Place 6 Ammo tokens on your character sheet. Spend 1 Ammo token to make an attack. You can mark a Stress to regain spent Ammo tokens."
+    }
+  },
+  {
+    "id": "1c381e8c-ee4d-499c-afb7-8c5c37f1e37f",
+    "slug": "mythic_dust_recipe",
+    "name": {
+      "en": "Mythic Dust Recipe",
+      "ru": "Рецепт Мифической Пыли"
+    },
+    "description": {
+      "en": "As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust.",
+      "ru": "В качестве действия привала вы можете использовать горсть мелкой золотой пыли для создания Мифической Пыли."
+    }
+  },
+  {
+    "id": "478aa9c7-eacb-4fec-b211-f34501baae91",
+    "slug": "ring_of_silence",
+    "name": {
+      "en": "Ring of Silence",
+      "ru": "Кольцо тишины"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3dfc9b60-8235-444b-bd28-42de01c37248",
+    "slug": "minor_stamina_potion_recipe",
+    "name": {
+      "en": "Minor Stamina Potion Recipe",
+      "ru": "Рецепт Малого Зелья Выносливости"
+    },
+    "description": {
+      "en": "As a downtime move, you can use the bone of a creature to craft a Minor Stamina Potion.",
+      "ru": "В качестве действия Привала вы можете использовать кость существа для создания Малого Зелья Выносливости."
+    }
+  },
+  {
+    "id": "cebfb651-359d-4f88-9d9b-74577a76fabc",
+    "slug": "wand",
+    "name": {
+      "en": "Wand",
+      "ru": "Волшебная палочка"
+    },
+    "description": {
+      "en": "Spells you cast with a Range greater than 1 have their range increase by 5 Spaces.",
+      "ru": "Если заклинание имеет дальность больше 1, то эта дальность увеличивается на 5 квадратов."
+    }
+  },
+  {
+    "id": "f8d06fb0-352a-496c-8c90-909c07c7832f",
+    "slug": "vial_of_darksmore_recipe",
+    "name": {
+      "en": "Vial of Darksmoke Recipe",
+      "ru": "Рецепт Флакона с Чёрным Дымом"
+    },
+    "description": {
+      "en": "As a downtime move, you can mark a Stress to craft a Vial of Darksmoke.",
+      "ru": "В качестве действия во время Привала вы можете отметить Стресс, чтобы изготовить Флакон с Чёрным Дымом."
+    }
+  },
+  {
+    "id": "fdfdc658-4a64-4358-b8a7-3408cbe18f9e",
+    "slug": null,
+    "name": {
+      "en": "Shotgun",
+      "ru": "Shotgun"
+    },
+    "description": {
+      "en": "When you make an attack, target all creatures in front of you within range.",
+      "ru": "When you make an attack, target all creatures in front of you within range."
+    }
+  },
+  {
+    "id": "47747df3-c437-4f2a-83e1-1415762b9600",
+    "slug": null,
+    "name": {
+      "en": "Rifle",
+      "ru": "Rifle"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "ru": "Spend 2 Hope to gain advantage on an attack roll."
+    }
+  },
+  {
+    "id": "b072aee4-32e5-4146-baa4-344ef691255f",
+    "slug": null,
+    "name": {
+      "en": "Small Revolver",
+      "ru": "Small Revolver"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
+    }
+  },
+  {
+    "id": "c2bd00f0-70ab-4b97-8fb7-83fcf5fbc5e9",
+    "slug": null,
+    "name": {
+      "en": "Shotgun",
+      "ru": "Shotgun"
+    },
+    "description": {
+      "en": "When you make an attack, target all creatures in front of you within range.",
+      "ru": "When you make an attack, target all creatures in front of you within range."
+    }
+  },
+  {
+    "id": "e678bb5c-923e-4ca3-a602-9b414e225aaa",
+    "slug": null,
+    "name": {
+      "en": "Rifle",
+      "ru": "Rifle"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "ru": "Spend 2 Hope to gain advantage on an attack roll."
+    }
+  },
+  {
+    "id": "97d05c59-87dc-465e-9906-4393f0d2a1dc",
+    "slug": null,
+    "name": {
+      "en": "Rifle",
+      "ru": "Rifle"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain advantage on an attack roll.",
+      "ru": "Spend 2 Hope to gain advantage on an attack roll."
+    }
+  },
+  {
+    "id": "585471bd-04cb-4d08-bac4-3644dd1d122c",
+    "slug": "improved-greatsword",
+    "name": {
+      "en": "Improved greatsword",
+      "ru": "Улучшенный двуручный меч"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "5c7178fb-d62c-4746-b129-4bacd9aff3b6",
+    "slug": "finehair-bow",
+    "name": {
+      "en": "Finehair bow",
+      "ru": "Шёлковый лук"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "80c8df9a-32e4-4cc5-a588-12f48ba78a60",
+    "slug": "primer-shard",
+    "name": {
+      "en": "Primer shard",
+      "ru": "Осколок Основания"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "362388f3-9b0e-478e-9ac0-f1ed1bcc1117",
+    "slug": "7c8f8cd9-4e0e-4638-a084-df2097afe1a6",
+    "name": {
+      "en": "Кинжал",
+      "ru": "Кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "81866648-a9aa-41dd-bde5-0e307adbc2a2",
+    "slug": "clay_companion",
+    "name": {
+      "en": "Clay Companion",
+      "ru": "Глиняный спутник"
+    },
+    "description": {
+      "en": "When you sculpt this ball of clay into a clay animal companion, it behaves as that animal. For example, a clay spider can spin clay webs, while a clay bird can fly. The clay companion retains memory and identity across different shapes, but they can adopt new mannerisms with each form.",
+      "ru": "Когда вы лепите из этого шарика глины глиняного животного-компаньона, он ведет себя как это животное. Например, глиняный паук может плести глиняные паутины, а глиняная птица может летать. Глиняные компаньоны сохраняют память и индивидуальность при изменении формы, но могут приобретать новые манеры поведения."
+    }
+  },
+  {
+    "id": "85d4409a-e6a3-449e-9b9f-7cbead1ebc89",
+    "slug": "hopekeeper_locket",
+    "name": {
+      "en": "Hopekeeper Locket",
+      "ru": "Медальон хранения надежд"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c2f73de1-c433-4dcc-828c-46883df2ec8e",
+    "slug": "portal_seed",
+    "name": {
+      "en": "Portal Seed",
+      "ru": "Семя портала"
+    },
+    "description": {
+      "en": "You can plant this seed in the ground to grow a portal in that spot. The portal is ready to use in 24 hours. You can use this portal to travel to any other location where you planted a portal seed. A portal can be destroyed by dealing any amount of magic damage to it.",
+      "ru": "Вы можете посадить это семя в землю, чтобы вырастить портал в этом месте. Портал будет готов к использованию через 24 часа. Вы можете использовать этот портал для перемещения в любое другое место, где вы посадили другое семя портала. Портал можно уничтожить, нанеся ему любое количество магического урона."
+    }
+  },
+  {
+    "id": "cb586f9a-0ae2-49fb-aaf6-68cc069474fe",
+    "slug": "major_stamina_potion",
+    "name": {
+      "en": "Major Stamina Potion",
+      "ru": "Большое зелье выносливости"
+    },
+    "description": {
+      "en": "Clear 1d4+2 Stress.",
+      "ru": "Очистите 1d4+2 Стресса."
+    }
+  },
+  {
+    "id": "d34c2667-150b-407b-abf2-d0d1dc030a92",
+    "slug": "honing_relic",
+    "name": {
+      "en": "Honing Relic",
+      "ru": "Реликвия наставления"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to an Experience of your choice. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Опыту по вашему выбору. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "bae0a281-db68-404c-981b-e7e142a231d2",
+    "slug": "sleeping_sap",
+    "name": {
+      "en": "Sleeping Sap",
+      "ru": "Усыпляющий сок"
+    },
+    "description": {
+      "en": "You can drink this potion to fall asleep for a full night's rest. You clear all Stress upon waking.",
+      "ru": "Вы можете выпить это зелье, чтобы заснуть и хорошо отдохнуть всю ночь. Проснувшись, вы очищаете весь Стресс."
+    }
+  },
+  {
+    "id": "3f31587c-cf45-4b88-b6ed-55c07c5b037e",
+    "slug": "advanced-dagger",
+    "name": {
+      "en": "Advanced dagger",
+      "ru": "Продвинутый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "766df8c3-4fdd-4887-ab66-ddf1d585dd1e",
+    "slug": "fusion-gloves",
+    "name": {
+      "en": "Fusion gloves",
+      "ru": "Перчатки Слияния"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b423f68c-6252-41a0-8bb5-1689efb8de3e",
+    "slug": "legendary-dagger",
+    "name": {
+      "en": "Legendary dagger",
+      "ru": "Легендарный кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7d3694d6-bd24-491d-9b31-c2057ac604bc",
+    "slug": "dripfang_poison",
+    "name": {
+      "en": "Dripfang Poison",
+      "ru": "Яд Каплезуба"
+    },
+    "description": {
+      "en": "A creature who consumes this poison takes 8d10 direct magic damage.",
+      "ru": "Существо, которое потребляет этот яд, получает 8d10 прямого магического урона."
+    }
+  },
+  {
+    "id": "97b8e298-d4ad-4216-ab8d-029d2f5da25c",
+    "slug": "arcane_gauntlets",
+    "name": {
+      "en": "Arcane Gauntlets",
+      "ru": "Волшебные рукавицы"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "2cb2fd34-9a9e-4ee7-bf40-cb6f5b0385f8",
+    "slug": "bolster_potion",
+    "name": {
+      "en": "Bolster Potion",
+      "ru": "Зелье Усиления"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Strength Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Силы."
+    }
+  },
+  {
+    "id": "33cb2bfe-87bc-40cf-ac2b-1d723afbf2a0",
+    "slug": "gem_of_sagacity",
+    "name": {
+      "en": "Gem of Sagacity",
+      "ru": "Самоцвет рассудительности"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Знание при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "aa1ff544-ca39-457b-bba2-3a81e0716073",
+    "slug": "enlighten_relic",
+    "name": {
+      "en": "Enlighten Relic",
+      "ru": "Реликвия прозрения"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Knowledge. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Знаниям. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "e5ab8fd3-d1c7-4c85-8ae1-94e5158d87b5",
+    "slug": "stride_relic",
+    "name": {
+      "en": "Stride Relic",
+      "ru": "Реликвия быстрого шага"
+    },
+    "description": {
+      "en": "You gain a +1 situation bonus to your Agility. You can only carry one relic.",
+      "ru": "Вы получаете ситуативный бонус +1 к Проворности. Вы можете носить только одну реликвию."
+    }
+  },
+  {
+    "id": "87e216a6-e387-41ea-839a-329896bd432c",
+    "slug": "charm_potion",
+    "name": {
+      "en": "Charm Potion",
+      "ru": "Зелье Очарования"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Presence Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Влияния."
+    }
+  },
+  {
+    "id": "851c2c3a-3f29-4f0d-be0d-7812f565f442",
+    "slug": "minor_health_potion",
+    "name": {
+      "en": "Minor Health Potion",
+      "ru": "Малое зелье лечения"
+    },
+    "description": {
+      "en": "Clear 1d4 HP.",
+      "ru": "Излечите 1d4 Ран."
+    }
+  },
+  {
+    "id": "ac38c3e7-dad6-4cc4-95c4-e6ec987a24aa",
+    "slug": "attune_potion",
+    "name": {
+      "en": "Attune Potion",
+      "ru": "Зелье Гармонии"
+    },
+    "description": {
+      "en": "You gain a +1 bonus to your next Instinct Roll.",
+      "ru": "Вы получаете бонус +1 к следующему броску Инстинкта."
+    }
+  },
+  {
+    "id": "9c0b12c7-49e5-4cd0-b9c9-ca93f391560b",
+    "slug": "vial_of_moondrip",
+    "name": {
+      "en": "Vial of Moondrip",
+      "ru": "Флакон с Лунной Каплей"
+    },
+    "description": {
+      "en": "When you drink the contents of this vial, you can see in total darkness until your next rest.",
+      "ru": "Выпив содержимое этого флакона, вы сможете видеть в полной темноте до следующего отдыха."
+    }
+  },
+  {
+    "id": "9f8ff53b-9ce9-4af9-b27e-388d650cfd9d",
+    "slug": "gem_of_insight",
+    "name": {
+      "en": "Gem of Insight",
+      "ru": "Самоцвет чутья"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Инстинкт при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "a8c875e5-d59b-4115-b9e1-337ce1f7d408",
+    "slug": "shard_of_memory",
+    "name": {
+      "en": "Shard of Memory",
+      "ru": "Осколок памяти"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "fa9f67e8-46a4-4471-93f2-ed2833e9bd19",
+    "slug": "minor_stamina_potion",
+    "name": {
+      "en": "Minor Stamina Potion",
+      "ru": "Малое зелье выносливости"
+    },
+    "description": {
+      "en": "Clear 1d4 Stress.",
+      "ru": "Очистите 1d4 Стресса."
+    }
+  },
+  {
+    "id": "a7a87edd-71ca-4512-a86e-717603adce3b",
+    "slug": "stardrop",
+    "name": {
+      "en": "Stardrop",
+      "ru": "Звёздная Капля"
+    },
+    "description": {
+      "en": "You can use this stardrop to summon a hailstorm of comets that deals 8d20 physical damage to all targets within Very Far range.",
+      "ru": "Вы можете использовать эту звездную каплю, чтобы вызвать град комет, который наносит 8d20 физического урона всем целям в пределах Очень Далекой дистанции."
+    }
+  },
+  {
+    "id": "0ef85966-55db-46d9-b8d9-8f7505f8efd5",
+    "slug": "major_stride_potion",
+    "name": {
+      "en": "Major Stride Potion",
+      "ru": "Большое Зелье Быстрого Шага"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Agility until your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Проворности до следующего отдыха."
+    }
+  },
+  {
+    "id": "2098b22d-b9d1-45f4-b484-3173c8fa4fc4",
+    "slug": "stamina_potion",
+    "name": {
+      "en": "Stamina Potion",
+      "ru": "Зелье выносливости"
+    },
+    "description": {
+      "en": "Clear 1d4+1 Stress.",
+      "ru": "Очистите 1d4+1 Стресса."
+    }
+  },
+  {
+    "id": "21d9e3c8-5e10-408e-9b40-1085598df889",
+    "slug": "jumping_root",
+    "name": {
+      "en": "Jumping Root",
+      "ru": "Прыгающий Корень"
+    },
+    "description": {
+      "en": "Eat this root to leap up to Far range once without needing to roll.",
+      "ru": "Съешь этот корень, чтобы один раз прыгнуть на Далекую дистанцию без необходимости бросать кость."
+    }
+  },
+  {
+    "id": "3450c8cc-6173-4fa3-842e-f5d03db516c3",
+    "slug": "major_enlighten_potion",
+    "name": {
+      "en": "Major Enlighten Potion",
+      "ru": "Большое Зелье Прозрения"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Knowledge until your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Знаниям до следующего отдыха."
+    }
+  },
+  {
+    "id": "8a5b7a9e-7070-486c-b5c7-17d7c7ae0d5a",
+    "slug": "major_control_potion",
+    "name": {
+      "en": "Major Control Potion",
+      "ru": "Большое Зелье Самоконтроля"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Finesse until your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Искусности до следующего отдыха."
+    }
+  },
+  {
+    "id": "c4474117-8d7a-4857-82e6-6827854de3b5",
+    "slug": "major_bolster_potion",
+    "name": {
+      "en": "Major Bolster Potion",
+      "ru": "Большое Зелье Усиления"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Strengt huntil your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Силе до следующего отдыха."
+    }
+  },
+  {
+    "id": "dccfaebc-0b85-4f2c-bcfb-52408cc3c198",
+    "slug": "health_potion",
+    "name": {
+      "en": "Health Potion",
+      "ru": "Зелье лечения"
+    },
+    "description": {
+      "en": "Clear 1d4+1 HP.",
+      "ru": "Излечите 1d4+1 Ран."
+    }
+  },
+  {
+    "id": "6ab172e6-ae3a-409c-b872-cb06dd9061a3",
+    "slug": "gecko_gloves",
+    "name": {
+      "en": "Gecko Gloves",
+      "ru": "Перчатки геккона"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6dd6716e-0107-4f26-a066-ac363f469084",
+    "slug": "skeleton_key",
+    "name": {
+      "en": "Skeleton Key",
+      "ru": "Скелетный ключ"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "82b59eeb-e2f5-482b-8e0f-d179ef8b9e17",
+    "slug": "ring_of_resistance",
+    "name": {
+      "en": "Ring of Resistance",
+      "ru": "Кольцо сопротивления"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c19e4baf-6e2d-4c88-9156-5232db093a2a",
+    "slug": "lorekeeper",
+    "name": {
+      "en": "Lorekeeper",
+      "ru": "Хранитель знаний"
+    },
+    "description": {
+      "en": "You can store the name and details of up to three hostile creatures inside this book. You gain a +1 bonus to action rolls against those creatures.",
+      "ru": "Вы можете сохранить в этой книге имена и подробные сведения о трех враждебных существах. Вы получаете бонус +1 к броскам действия против этих существ."
+    }
+  },
+  {
+    "id": "0d2ab030-0b7b-4dab-99bb-ba2300579deb",
+    "slug": "featherbone",
+    "name": {
+      "en": "Featherbone",
+      "ru": "Пёрышковая Кость"
+    },
+    "description": {
+      "en": "You can use this bone to control your falling speed for a number of minutes equal to your level.",
+      "ru": "Используйте, чтобы замедлить своё падение на количество минут, равное твоему уровню."
+    }
+  },
+  {
+    "id": "a6f8c1fa-951e-42e3-a384-bce094ffb13a",
+    "slug": "fire_jar",
+    "name": {
+      "en": "Fire Jar",
+      "ru": "Банка с огнём"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a8cf3fce-5a1e-4f16-b5be-a9a90a9023a5",
+    "slug": "companion_case",
+    "name": {
+      "en": "Companion Case",
+      "ru": "Футляр для компаньона"
+    },
+    "description": {
+      "en": "This case can fit a small animal companion. While the companion is inside, the animal and case are immune to all damage and harmful effects.",
+      "ru": "В этот футляр можно поместить маленького животного-компаньона. Пока он внутри, оба неуязвимы ко всем видам урона и эффектам."
+    }
+  },
+  {
+    "id": "d0dc04e6-2142-46ee-8c4c-98baee70d01a",
+    "slug": "calming_pendant",
+    "name": {
+      "en": "Calming Pendant",
+      "ru": "Успокаивающий кулон"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d5399ce4-8001-494e-8d05-a71b5aef0a76",
+    "slug": "piper_whistle",
+    "name": {
+      "en": "Piper Whistle",
+      "ru": "Пронзительная свирель"
+    },
+    "description": {
+      "en": "This handcrafted whistle has a distinctive sound. When you blow this whistle, its piercing tone can be heard within a 1-mile radius.",
+      "ru": "Эта свирель ручной работы имеет характерный звук. Когда вы дуете в этот свисток, его пронзительный звук слышен в радиусе 1 километра."
+    }
+  },
+  {
+    "id": "5037df6c-6419-4375-956f-c99af6491dc6",
+    "slug": "major_health_potion",
+    "name": {
+      "en": "Major Health Potion",
+      "ru": "Большое зелье лечения"
+    },
+    "description": {
+      "en": "Clear 1d4+2 HP.",
+      "ru": "Излечите 1d4+2 Ран."
+    }
+  },
+  {
+    "id": "485aa1ea-e674-42e8-a586-307f47eec2fe",
+    "slug": "acidpaste",
+    "name": {
+      "en": "Acidpaste",
+      "ru": "Кислотная Паста"
+    },
+    "description": {
+      "en": "This paste eats away walls and other surfaces in bright flashes.",
+      "ru": "Паста прожигает стены и другие поверхности яркими вспышками."
+    }
+  },
+  {
+    "id": "4ddbd788-3fcd-4b85-9b51-ab84d022e498",
+    "slug": "bonding_honey",
+    "name": {
+      "en": "Bonding Honey",
+      "ru": "Склеивающий мёд"
+    },
+    "description": {
+      "en": "This honey can be used to glue two objects together permanently.",
+      "ru": "Этот мед можно использовать для постоянного склеивания двух предметов."
+    }
+  },
+  {
+    "id": "6b329bec-dc2b-461b-8b6c-0b7262d3dfd0",
+    "slug": "feast_of_xuria",
+    "name": {
+      "en": "Feast of Xuria",
+      "ru": "Пир Ксурии"
+    },
+    "description": {
+      "en": "You can eat this meal to clear all HP and Stress and gain 1d4 Hope.",
+      "ru": "Вы можете съесть эту еду, чтобы исцелить все Раны и Стресс и получить 1d4 Надежды."
+    }
+  },
+  {
+    "id": "ba2185ce-3774-4227-8dde-011cec5a8cef",
+    "slug": "blinding_orb",
+    "name": {
+      "en": "Blinding Orb",
+      "ru": "Ослепляющая Сфера"
+    },
+    "description": {
+      "en": "You can activate this orb to create a flash of bright light. All targets within Close range become Vulnerable until they mark HP.",
+      "ru": "Вы можете активировать эту сферу, чтобы создать вспышку яркого света. Все цели в пределах Средней дистанции становятся Уязвимыми , пока не отметят Рану."
+    }
+  },
+  {
+    "id": "e545fff4-9de2-4c70-a68a-40721f094378",
+    "slug": "dragonbloom_tea",
+    "name": {
+      "en": "Dragonbloom Tea",
+      "ru": "Чай Драконьего Цветка"
+    },
+    "description": {
+      "en": "You can drink this tea to unleash a fiery breath attack. Make an Instinct Roll against all adversaries in front of you within Close range. Targets you succeed against take d20 physical damage using your Proficiency.",
+      "ru": "Вы можете выпить этот чай, чтобы совершить атаку огненным дыханием. Сделайте Бросок Инстинкта против всех противников перед вами в пределах Средней дистанции. Цели, против которых вы преуспели, получают d20 физического урона, равного вашему Мастерству."
+    }
+  },
+  {
+    "id": "11462f4c-a27f-45c4-9e36-4ee6e9e9b0a4",
+    "slug": "bladefare-armor",
+    "name": {
+      "en": "Bladefare armor",
+      "ru": "Доспех дуэлянта"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "498d190d-8271-4918-9b7f-a4f4eba5357c",
+    "slug": "advanced-quarterstaff",
+    "name": {
+      "en": "Advanced quarterstaff",
+      "ru": "Продвинутый боевой посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "49e95d39-5334-4bd5-abba-41dcda4964f6",
+    "slug": "improved-arcane-gauntlets",
+    "name": {
+      "en": "Improved arcane gauntlets",
+      "ru": "Улучшенные магические наручи"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "54d3315d-93ea-4154-9945-3952e4e49ccd",
+    "slug": "improved-glowing-rings",
+    "name": {
+      "en": "Improved glowing rings",
+      "ru": "Улучшенные сияющие кольца"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6a92f818-8547-48bc-b96a-fc6933fcf84d",
+    "slug": "ego-blade",
+    "name": {
+      "en": "Ego blade",
+      "ru": "Клинок Эго"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "73812d99-f27a-4eef-bf5d-2ef2d12de362",
+    "slug": "scepter-of-elias",
+    "name": {
+      "en": "Scepter of Elias",
+      "ru": "Скипетр Элиаса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "76102d6e-7c76-45f2-9a9e-96367be81fed",
+    "slug": "elder-bow",
+    "name": {
+      "en": "Elder bow",
+      "ru": "Лук Древности"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9ec5f049-8db2-4401-ba88-9be8f1c41882",
+    "slug": "devouring-dagger",
+    "name": {
+      "en": "Devouring dagger",
+      "ru": "Пожирающий кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "afa59f21-6068-4a2a-b21a-2779689afd2c",
+    "slug": "improved-hand-runes",
+    "name": {
+      "en": "Improved hand runes",
+      "ru": "Улучшенные наручные руны"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "be7298fa-3abd-4548-813d-af580a4a16be",
+    "slug": "improved-wand",
+    "name": {
+      "en": "Improved wand",
+      "ru": "Улучшенная волшебная палочка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "fa66a9c0-369e-4122-b31e-ebfef416fcd1",
+    "slug": "hammer-of-exota",
+    "name": {
+      "en": "Hammer of Exota",
+      "ru": "Молот Экзоты"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ff6f70ce-64d2-4ad0-b545-612dbe2bc77f",
+    "slug": "yutari-bloodbow",
+    "name": {
+      "en": "Yutari bloodbow",
+      "ru": "Кровавый лук Ютари"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f892289f-e76a-4c92-ab55-a4a3c466588a",
+    "slug": "legendary-scepter",
+    "name": {
+      "en": "Legendary scepter",
+      "ru": "Легендарный скипетр"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6ccbbfff-e358-484b-bdfb-3266f6cd1973",
+    "slug": "bladed-whip",
+    "name": {
+      "en": "Bladed whip",
+      "ru": "Клинковый кнут"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "2a5e43b2-49a9-47e8-b1a6-e0abdbfeb834",
+    "slug": "greatbow",
+    "name": {
+      "en": "Greatbow",
+      "ru": "Большой лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5428b81e-c03d-40e1-9b5e-ab6ea7188511",
+    "slug": "improved-scepter",
+    "name": {
+      "en": "Improved scepter",
+      "ru": "Улучшенный скипетр"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "55b2c4b3-974c-43da-a705-04c48bdbedf0",
+    "slug": "improved-dualstaff",
+    "name": {
+      "en": "Improved dualstaff",
+      "ru": "Улучшенный двойной посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "77081a03-1485-42e9-a18b-a94f86a8b632",
+    "slug": "improved-returning-blade",
+    "name": {
+      "en": "Improved returning blade",
+      "ru": "Улучшенный возвращающийся клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "8a8e4b94-20d0-42f9-ac60-6e8821c67e75",
+    "slug": "improved-hallowed-axe",
+    "name": {
+      "en": "Improved hallowed axe",
+      "ru": "Улучшенный священный топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b72fac07-2f63-4c0b-86d2-10bf2c3bae52",
+    "slug": "blunderbuss",
+    "name": {
+      "en": "Blunderbuss",
+      "ru": "Мушкетон"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b86c30a1-62b5-4b55-8671-854ae5857b40",
+    "slug": "improved-shortstaff",
+    "name": {
+      "en": "Improved shortstaff",
+      "ru": "Улучшенный короткий посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d22d87da-9a49-4e9a-94d9-83d78ebe1946",
+    "slug": "urok-broadsword",
+    "name": {
+      "en": "Urok broadsword",
+      "ru": "Палаш Урока"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d409aa83-31b1-441c-b8d5-50b7c178578f",
+    "slug": "improved-greatstaff",
+    "name": {
+      "en": "Improved greatstaff",
+      "ru": "Улучшенный двуручный посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "bf1a3ca2-9085-4cdd-978c-e9eb4f3d9546",
+    "slug": "improved-crossbow",
+    "name": {
+      "en": "Improved crossbow",
+      "ru": "Улучшенный арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "09cfaa9f-53fd-4ca2-99fe-6b523bd0bcd6",
+    "slug": "improved-mace",
+    "name": {
+      "en": "Improved mace",
+      "ru": "Улучшенная булава"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0c33fee9-89ad-4e9c-93b2-dcb09f28b7d6",
+    "slug": "improved-cutlass",
+    "name": {
+      "en": "Improved cutlass",
+      "ru": "Улучшенная сабля"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1c352e80-6d70-4b4a-88e6-627a2c6d4431",
+    "slug": "gilded-falchion",
+    "name": {
+      "en": "Gilded falchion",
+      "ru": "Позолоченный фальшион"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4ede2578-e73c-4aa6-8663-f7623b14552a",
+    "slug": "improved-battleaxe",
+    "name": {
+      "en": "Improved battleaxe",
+      "ru": "Улучшенная секира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4f526b94-3cc7-4f1d-b4f1-4089fd704d4e",
+    "slug": "improved-shortbow",
+    "name": {
+      "en": "Improved shortbow",
+      "ru": "Улучшенный короткий лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "640ce3be-c333-4efc-a453-2b135af7976e",
+    "slug": "improved-dagger",
+    "name": {
+      "en": "Improved dagger",
+      "ru": "Улучшенный кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "75dd0df9-6e74-4de5-a593-45de3b2b8899",
+    "slug": "steelforged-halberd",
+    "name": {
+      "en": "Steelforged halberd",
+      "ru": "Стальная алебарда"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b02d250b-8242-4c87-9677-96ae654d1977",
+    "slug": "improved-quarterstaff",
+    "name": {
+      "en": "Improved quarterstaff",
+      "ru": "Улучшенный боевой посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0bf2850c-bb41-4550-ac9c-11b1e938bb92",
+    "slug": "improved-grappler",
+    "name": {
+      "en": "Improved grappler",
+      "ru": "Улучшенный крюк"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b1b8e771-5ffe-4c02-addf-bb18560e2c88",
+    "slug": "improved-shortsword",
+    "name": {
+      "en": "Improved shortsword",
+      "ru": "Улучшенный короткий меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4e9e1fe8-a0d4-4453-8983-328ed3939776",
+    "slug": "improved-hand-crossbow",
+    "name": {
+      "en": "Improved hand crossbow",
+      "ru": "Улучшенный ручной арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "aea32113-5870-4220-b091-91d54b0f86d8",
+    "slug": "blessed-anlace",
+    "name": {
+      "en": "Blessed anlace",
+      "ru": "Благословенный клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "be04f752-bc7c-4779-9ac8-b9178d0b2244",
+    "slug": "improved-small-dagger",
+    "name": {
+      "en": "Improved small dagger",
+      "ru": "Улучшенный малый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "caf05f0f-c1cc-4b2d-b398-b0c0de4292df",
+    "slug": "returning-axe",
+    "name": {
+      "en": "Returning axe",
+      "ru": "Возвращающийся топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d4e01c6b-161f-4db8-92b4-603aed0377b2",
+    "slug": "ilmaris-rifle",
+    "name": {
+      "en": "Ilmari's rifle",
+      "ru": "Винтовка Ильмари"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f86b5cb4-e159-4e1c-b327-16419431c69a",
+    "slug": "improved-whip",
+    "name": {
+      "en": "Improved whip",
+      "ru": "Улучшенный хлыст"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1121b853-ffaf-472f-9b5f-c4dc63205eda",
+    "slug": "advanced-shortstaff",
+    "name": {
+      "en": "Advanced shortstaff",
+      "ru": "Продвинутый короткий посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3e725b72-07a2-433f-a1cd-c8ed1394043e",
+    "slug": "advanced-hand-runes",
+    "name": {
+      "en": "Advanced hand runes",
+      "ru": "Продвинутые наручные руны"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5d1e237e-c0a1-4b4b-a538-722418142640",
+    "slug": "advanced-scepter",
+    "name": {
+      "en": "Advanced scepter",
+      "ru": "Продвинутый скипетр"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "81655a93-bba1-4223-81fb-aca0dbeb3222",
+    "slug": "advanced-glowing-rings",
+    "name": {
+      "en": "Advanced glowing rings",
+      "ru": "Продвинутые сияющие кольца"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "905832b3-f5f4-4943-8214-34e58d978665",
+    "slug": "mage-orb",
+    "name": {
+      "en": "Mage orb",
+      "ru": "Магическая сфера"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "906b4bd0-6493-468d-ab2b-0e3b68f087a6",
+    "slug": "gilded-bow",
+    "name": {
+      "en": "Gilded bow",
+      "ru": "Позолоченный лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a0f0031c-314f-4f26-975a-50939dfb1bcf",
+    "slug": "advanced-hallowed-axe",
+    "name": {
+      "en": "Advanced hallowed axe",
+      "ru": "Продвинутый священный топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ccbf3ca5-6527-4bf0-be56-ea1d227345cf",
+    "slug": "widogast-pendant",
+    "name": {
+      "en": "Widogast pendant",
+      "ru": "Кулон Видогаста"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d17c894c-2011-43c6-92ba-d9e8aee9ec15",
+    "slug": "advanced-returning-blade",
+    "name": {
+      "en": "Advanced returning blade",
+      "ru": "Продвинутый возвращающийся клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d9a484ac-2beb-4b8e-9e09-dd502841be5d",
+    "slug": "firestaff",
+    "name": {
+      "en": "Firestaff",
+      "ru": "Посох Огня"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "efe149bf-cf7c-4bd4-86e2-6d29ad9a55ae",
+    "slug": "advanced-arcane-gauntlets",
+    "name": {
+      "en": "Advanced arcane gauntlets",
+      "ru": "Продвинутые магические наручи"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f272dc7b-dfd3-451d-8421-57ca30f3b9b9",
+    "slug": "advanced-wand",
+    "name": {
+      "en": "Advanced wand",
+      "ru": "Продвинутая волшебная палочка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "fd4cf8cc-93c2-42c9-9587-49c08a8f3b62",
+    "slug": "advanced-greatstaff",
+    "name": {
+      "en": "Advanced greatstaff",
+      "ru": "Продвинутый двуручный посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9e8108c6-b271-4ab2-8ce8-c232b523093b",
+    "slug": "advanced-mace",
+    "name": {
+      "en": "Advanced mace",
+      "ru": "Продвинутая булава"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "252ae2aa-b709-4dcc-bb69-ca345c2d3b93",
+    "slug": "flickerfly-blade",
+    "name": {
+      "en": "Flickerfly blade",
+      "ru": "Клинок Светлячка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4f5e98e1-2457-4a96-9c49-a27a518642a4",
+    "slug": "advanced-cutlass",
+    "name": {
+      "en": "Advanced cutlass",
+      "ru": "Продвинутая сабля"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5aa797b5-c374-41f7-8c66-39d3c9891073",
+    "slug": "advanced-battleaxe",
+    "name": {
+      "en": "Advanced battleaxe",
+      "ru": "Продвинутая секира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6d377ba7-470d-4058-bc3c-16a20a2796f2",
+    "slug": "legendary-hallowed-axe",
+    "name": {
+      "en": "Legendary hallowed axe",
+      "ru": "Легендарный священный топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "899a16c1-525b-4070-a4b4-1feda0d8f36d",
+    "slug": "advanced-crossbow",
+    "name": {
+      "en": "Advanced crossbow",
+      "ru": "Продвинутый арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "921f33ea-d29b-45d8-8d48-8364e1faced3",
+    "slug": "advanced-rapier",
+    "name": {
+      "en": "Advanced rapier",
+      "ru": "Продвинутая рапира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "cae990a0-dc06-44bd-95c8-540d47608f53",
+    "slug": "runes-of-ruination",
+    "name": {
+      "en": "Runes of ruination",
+      "ru": "Руны погибели"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "dc13628d-c472-4912-9363-e932f35143fa",
+    "slug": "axe-of-fortunis",
+    "name": {
+      "en": "Axe of Fortunis",
+      "ru": "Секира Фортуниса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e419e2bd-c4af-4364-9ead-4157ff86509e",
+    "slug": "retractable-saber",
+    "name": {
+      "en": "Retractable saber",
+      "ru": "Выдвижная сабля"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ef8160bc-17a4-46f8-9995-458f2de03927",
+    "slug": "double-flail",
+    "name": {
+      "en": "Double flail",
+      "ru": "Двойной цеп"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "8248206e-27e8-47ba-a8cf-a07fa2a4b792",
+    "slug": "legendary-quarterstaff",
+    "name": {
+      "en": "Legendary quarterstaff",
+      "ru": "Легендарный боевой посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "2e84a25c-ff15-4abc-b640-7e9d0f338b1b",
+    "slug": "spiked-bow",
+    "name": {
+      "en": "Spiked bow",
+      "ru": "Шипастый лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "8e4fa473-8ca0-4462-b4c3-e1320acbfbba",
+    "slug": "buckler",
+    "name": {
+      "en": "Buckler",
+      "ru": "Баклер"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3c403982-3b11-4bd8-8603-c8647d3f810d",
+    "slug": "advanced-shortsword",
+    "name": {
+      "en": "Advanced shortsword",
+      "ru": "Продвинутый короткий меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5507f887-dba8-49b2-af4a-0d18143ae8ea",
+    "slug": "meridian-cutlass",
+    "name": {
+      "en": "Meridian cutlass",
+      "ru": "Сабля Меридиана"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5739cf8b-ac8a-41d5-826c-305bf2fae743",
+    "slug": "black-powder-revolver",
+    "name": {
+      "en": "Black powder revolver",
+      "ru": "Револьвер на чёрном порохе"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "dfb149e1-8c69-4d9a-a79b-90ed4147d92d",
+    "slug": "advanced-grappler",
+    "name": {
+      "en": "Advanced grappler",
+      "ru": "Продвинутый крюк"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b90e7caf-b905-471b-a61e-cedce04a2e8c",
+    "slug": "legendary-dualstaff",
+    "name": {
+      "en": "Legendary dualstaff",
+      "ru": "Легендарный двойной посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1047e020-e163-4c87-a729-196e8f42c902",
+    "slug": "legendary-wand",
+    "name": {
+      "en": "Legendary wand",
+      "ru": "Легендарная волшебная палочка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1f07122f-7ad7-471e-8520-3aca41e28d8b",
+    "slug": "legendary-arcane-gauntlets",
+    "name": {
+      "en": "Legendary arcane gauntlets",
+      "ru": "Легендарные магические наручи"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4784af82-3706-4a18-a613-ffa0c0843c8b",
+    "slug": "advanced-hand-crossbow",
+    "name": {
+      "en": "Advanced hand crossbow",
+      "ru": "Продвинутый ручной арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "52eac70a-9e48-493d-8049-03dc13f730e6",
+    "slug": "hand-sling",
+    "name": {
+      "en": "Hand sling",
+      "ru": "Ручная праща"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "650e1330-e9fb-418c-bc9f-979c6bced9c7",
+    "slug": "legendary-hand-runes",
+    "name": {
+      "en": "Legendary hand runes",
+      "ru": "Легендарные наручные руны"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6c3023b6-9fd0-4cb5-9377-0137a5254d94",
+    "slug": "advanced-small-dagger",
+    "name": {
+      "en": "Advanced small dagger",
+      "ru": "Продвинутый малый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7ca8806a-016b-4400-a7e8-1a98765dca41",
+    "slug": "legendary-glowing-rings",
+    "name": {
+      "en": "Legendary glowing rings",
+      "ru": "Легендарные сияющие кольца"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ba68a594-2680-4b5d-a9b1-d4a60049a299",
+    "slug": "legendary-returning-blade",
+    "name": {
+      "en": "Legendary returning blade",
+      "ru": "Легендарный возвращающийся клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "bbac8c7f-3903-4ae9-a19e-44874f6270c8",
+    "slug": "advanced-whip",
+    "name": {
+      "en": "Advanced whip",
+      "ru": "Продвинутый хлыст"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "be1031c7-91d4-4dd2-bc6c-9be31d18d401",
+    "slug": "powered-gauntlet",
+    "name": {
+      "en": "Powered gauntlet",
+      "ru": "Усиленная рукавица"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c524da8f-a86b-4768-821e-678ec00d3340",
+    "slug": "midas-scythe",
+    "name": {
+      "en": "Midas scythe",
+      "ru": "Коса Мидаса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "2227c710-0906-4298-8630-bb4c85edcea3",
+    "slug": "floating-bladeshards",
+    "name": {
+      "en": "Floating bladeshards",
+      "ru": "Парящие осколки клинка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3fa9398d-5294-4d3d-801f-f7a7d9b1d12d",
+    "slug": "legendary-cutlass",
+    "name": {
+      "en": "Legendary cutlass",
+      "ru": "Легендарная сабля"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "54e1af40-ab8f-444f-a39d-460518bb806f",
+    "slug": "siphoning-gauntlets",
+    "name": {
+      "en": "Siphoning gauntlets",
+      "ru": "Поглощающие рукавицы"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "77371e10-60da-4697-8e30-91e5f5941fb0",
+    "slug": "legendary-rapier",
+    "name": {
+      "en": "Legendary rapier",
+      "ru": "Легендарная рапира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9adc9c76-4fb1-4122-bcbe-78306e0f7620",
+    "slug": "legendary-mace",
+    "name": {
+      "en": "Legendary mace",
+      "ru": "Легендарная булава"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c16a3ea3-31f0-4c5e-a1e5-2b3cb60b2ff2",
+    "slug": "curved-dagger",
+    "name": {
+      "en": "Curved dagger",
+      "ru": "Изогнутый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c6bb6e05-3c9d-496d-8568-8fde0f5f2477",
+    "slug": "legendary-shortstaff",
+    "name": {
+      "en": "Legendary shortstaff",
+      "ru": "Легендарный короткий посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ca3c138f-86c2-4d1a-adce-a62b73763462",
+    "slug": "legendary-greatstaff",
+    "name": {
+      "en": "Legendary greatstaff",
+      "ru": "Легендарный двуручный посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f3749132-ab57-437e-8525-c82926563606",
+    "slug": "bloodstaff",
+    "name": {
+      "en": "Bloodstaff",
+      "ru": "Посох крови"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f70eba8d-3df4-4874-87a6-84271e91a5a3",
+    "slug": "magus-revolver",
+    "name": {
+      "en": "Magus revolver",
+      "ru": "Револьвер Магуса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f7556af1-c2f3-43e9-b17e-e226bd6b8b69",
+    "slug": "legendary-crossbow",
+    "name": {
+      "en": "Legendary сrossbow",
+      "ru": "Легендарный арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "fa270d69-4a96-4911-8014-75024e7d9833",
+    "slug": "legendary-battleaxe",
+    "name": {
+      "en": "Legendary battleaxe",
+      "ru": "Легендарная секира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5ac68fb1-ed87-4d9f-b571-48ef0bd48905",
+    "slug": "ricochet-axes",
+    "name": {
+      "en": "Ricochet axes",
+      "ru": "Топоры Рикошета"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "948d8622-aa87-4acf-bcda-b446d4f182c6",
+    "slug": "legendary-shortbow",
+    "name": {
+      "en": "Legendary shortbow",
+      "ru": "Легендарный короткий лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e99c7ee7-2e9f-400b-bc55-943413036e66",
+    "slug": "impact-gauntlet",
+    "name": {
+      "en": "Impact gauntlet",
+      "ru": "Ударная перчатка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "186825e0-c8ff-492e-b4e7-3d400a3b6cc0",
+    "slug": "hand-cannon",
+    "name": {
+      "en": "Hand cannon",
+      "ru": "Ручная пушка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1a6718e4-14e0-4948-ab14-7cdeef875f36",
+    "slug": "dual-ended-sword",
+    "name": {
+      "en": "Dual-ended sword",
+      "ru": "Обоюдоострый меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "31523c68-3178-49d3-96bd-77c7eec5f9c1",
+    "slug": "extended-polearm",
+    "name": {
+      "en": "Extended polearm",
+      "ru": "Удлинённая глефа"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "195e4380-9b5c-4d94-99f6-e2d162e8926e",
+    "slug": "knuckle-claws",
+    "name": {
+      "en": "Knuckle claws",
+      "ru": "Наручные когти"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "34c38820-f996-43a6-a8d5-c786656aaec0",
+    "slug": "legendary-hand-crossbow",
+    "name": {
+      "en": "Legendary hand crossbow",
+      "ru": "Легендарный ручной арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3fc12c7c-13ad-4de0-809a-eed850285c1c",
+    "slug": "legendary-small-dagger",
+    "name": {
+      "en": "Legendary small dagger",
+      "ru": "Легендарный малый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ab7c54de-ac53-4020-90ce-17708bc6d4d5",
+    "slug": "braveshield",
+    "name": {
+      "en": "Braveshield",
+      "ru": "Щит храбреца"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "46679d08-e6cf-4d82-9f69-f47b7668e2d9",
+    "slug": "legendary-grappler",
+    "name": {
+      "en": "Legendary grappler",
+      "ru": "Легендарный крюк"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "500b2f34-e703-4f6a-a2dc-acd26eaf8b9a",
+    "slug": "bloodstone",
+    "name": {
+      "en": "Bloodstone",
+      "ru": "Кровавый камень"
+    },
+    "description": {
+      "en": "You can attach this stone to a weapon that doesn't already have a feature. The weapon gains the following feature. Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
+      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет этой особенности. Оружие получает следующую особенность. Жестокое: Когда вы выбрасываете максимальное значение на кости урона, бросьте дополнительную кость урона."
+    }
+  },
+  {
+    "id": "8ed476f7-fa92-4f1a-9b59-ffb41f514ae3",
+    "slug": "legendary-shortsword",
+    "name": {
+      "en": "Legendary shortsword",
+      "ru": "Легендарный короткий меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "73b4ac9a-3dc6-4069-a68a-727ededb040d",
+    "slug": "weapon4",
+    "name": {
+      "en": "Fangs",
+      "ru": "Клыки"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "689f69f8-402b-42e9-99e8-c8a4112aae22",
+    "slug": "gem_of_alacrity",
+    "name": {
+      "en": "Gem of Alacrity",
+      "ru": "Самоцвет проворства"
+    },
+    "description": {
+      "en": "You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon.",
+      "ru": "Вы можете прикрепить этот самоцвет к оружию, что позволит вам использовать Проворность при совершении атаки этим оружием."
+    }
+  },
+  {
+    "id": "17fd7cbe-96c5-4bd3-8938-879aeaa4fcec",
+    "slug": "improved-longsword",
+    "name": {
+      "en": "Improved longsword",
+      "ru": "Улучшенный длинный меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3e4ca3f5-0ebf-42fe-a6a6-b5587e62222f",
+    "slug": "legendary-longsword",
+    "name": {
+      "en": "Legendary longsword",
+      "ru": "Легендарный длинный меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a45d5995-ad31-4c5f-ae4c-bb6a04dc9297",
+    "slug": "advanced-longsword",
+    "name": {
+      "en": "Advanced longsword",
+      "ru": "Продвинутый длинный меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b974b42f-c148-499b-b18c-59dd3b6e5a92",
+    "slug": "major_attune_potion",
+    "name": {
+      "en": "Major Attune Potion",
+      "ru": "Большое Зелье Гармонии"
+    },
+    "description": {
+      "en": "You gain a +1 situative bonus to your Instinct until your next rest.",
+      "ru": "Вы получаете ситуативный бонус +1 к Инстинкту до следующего отдыха."
+    }
+  },
+  {
+    "id": "ae438943-18b7-44f1-b460-c4bcbc397f89",
+    "slug": "9df6cc18-744e-4e22-9f4e-645d1197ff5b",
+    "name": {
+      "en": "Advanced battleaxe",
+      "ru": "Advanced battleaxe"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "bb150d4c-1e94-43a5-81b0-1f0ce5bd1ea8",
+    "slug": "0400ad4e-2247-4a7c-bad8-4584800e4bb5",
+    "name": {
+      "en": "Advanced hallowed axe",
+      "ru": "Advanced hallowed axe"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0a4ca61c-cce2-4d72-a835-224db377c83e",
+    "slug": null,
+    "name": {
+      "en": "Table Shield",
+      "ru": "Table Shield"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "0a96d36d-9827-4e08-84b0-8fb0737cc54e",
+    "slug": "improved-rapier",
+    "name": {
+      "en": "Improved rapier",
+      "ru": "Улучшенная рапира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0c45f4c6-65a3-4d67-b799-16b6060c6ed5",
+    "slug": "wand-of-enthrallment",
+    "name": {
+      "en": "Wand of enthrallment",
+      "ru": "Палочка очарования"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0cb4a5f4-50d7-484e-9bf5-56233f133eeb",
+    "slug": "swinging-ropeblade",
+    "name": {
+      "en": "Swinging ropeblade",
+      "ru": "Шэнбяо"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "10d54050-3664-42cc-80cf-4270fb4f7f4b",
+    "slug": "glider",
+    "name": {
+      "en": "Glider",
+      "ru": "Парашют"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "14889c1b-b42f-4262-9189-b04d2f2c7bb9",
+    "slug": "hopehold_flare",
+    "name": {
+      "en": "Hopehold Flare",
+      "ru": "Вспышка Надежды"
+    },
+    "description": {
+      "en": "When you use this flare, allies within Close range roll a d6 when they spend a Hope. On a result of 6, they gain the effect of that Hopewithout spending it. The flare lasts until the end of the scene.",
+      "ru": "Когда вы зажигаете эту вспышку, союзники в пределах Средней дистанции бросают 1d6, когда тратят Надежду. При результате 6 они получают эффект Надежды без ее траты. Вспышка действует до конца сцены."
+    }
+  },
+  {
+    "id": "159bdf5f-1670-4d72-a92a-c3fcf7dd4f3f",
+    "slug": "weapon3",
+    "name": {
+      "en": "I am the weapon",
+      "ru": "Я и есть оружие"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "17a81d63-6d57-4565-a718-7fe50f83e8b9",
+    "slug": "wand-of-essek",
+    "name": {
+      "en": "Wand of Essek",
+      "ru": "Палочка Эссека"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "982df3d0-fb27-47aa-8cf3-e68cdb2cf1a1",
+    "slug": "legendary-greatsword",
+    "name": {
+      "en": "Legendary greatsword",
+      "ru": "Легендарный двуручный меч"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "18744c61-3b04-4ff0-b1a0-a751d6fc562d",
+    "slug": "legendary-whip",
+    "name": {
+      "en": "Legendary whip",
+      "ru": "Легендарный хлыст"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1b63ffd5-d121-4b50-b257-4175ff7c7276",
+    "slug": "knuckle-blades",
+    "name": {
+      "en": "Knuckle blades",
+      "ru": "Кастеты с лезвиями"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1d596385-fac1-4a6a-9be5-eb7668d6ad19",
+    "slug": "circle_of_the_void",
+    "name": {
+      "en": "Circle of the Void",
+      "ru": "Круг Пустоты"
+    },
+    "description": {
+      "en": "Mark a Stress to create a void that extends up to Farrange. No magic can be cast inside the void, and creatures within the void are immune to magic damage.",
+      "ru": "Отметьте Стресс чтобы создать пустоту, которая распространяется на Далекую дистанцию. Внутри пустоты нельзя использовать магию, а существа, находящиеся в ней, имеют иммунитет к магическому урону."
+    }
+  },
+  {
+    "id": "20a0a64d-4bec-4e60-9a64-42265397890b",
+    "slug": "hammer-of-wrath",
+    "name": {
+      "en": "Hammer of wrath",
+      "ru": "Молот гнева"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "249dcd6c-a6c9-4342-9297-d1eaa9c15dc9",
+    "slug": "ghostblade",
+    "name": {
+      "en": "Ghostblade",
+      "ru": "Призрачный клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "991bafaf-3569-4445-95b3-cde29a4d34ca",
+    "slug": "legendary-full-plate-armor",
+    "name": {
+      "en": "Legendary full plate armor",
+      "ru": "Легендарный латный доспех"
+    },
+    "description": {
+      "en": "-2 to Evasion, -1 to Agility.",
+      "ru": "-2 к Уклонению, -1 к Проворности."
+    }
+  },
+  {
+    "id": "2fe989fe-9608-4d25-95d4-299a7ecd61f8",
+    "slug": "sword-of-light-and-flame",
+    "name": {
+      "en": "Sword of Light & Flame",
+      "ru": "Клинок Света и Пламени"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "31b2a356-df83-4ef6-a31c-30d841e6ff7b",
+    "slug": null,
+    "name": {
+      "en": "Small Revolver",
+      "ru": "Small Revolver"
+    },
+    "description": {
+      "en": "Spend 2 Hope to gain a +4 bonus to primary weapon damage.",
+      "ru": "Spend 2 Hope to gain a +4 bonus to primary weapon damage."
+    }
+  },
+  {
+    "id": "3457ba4d-fa1d-4975-a951-02789ae9e9f2",
+    "slug": "belt_of_unity",
+    "name": {
+      "en": "Belt of Unity",
+      "ru": "Пояс единства"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "394ddbac-159e-4dbe-a1a0-f03b97a35d61",
+    "slug": null,
+    "name": {
+      "en": "Towline Hook",
+      "ru": "Towline Hook"
+    },
+    "description": {
+      "en": "On a successful attack, you can pull the target into Melee range with you.",
+      "ru": "On a successful attack, you can pull the target into Melee range with you."
+    }
+  },
+  {
+    "id": "9a5b6e1a-3220-468d-9811-095998db39c3",
+    "slug": "gambeson_armor",
+    "name": {
+      "en": "Gambeson Armor",
+      "ru": "Стёганый доспех"
+    },
+    "description": {
+      "en": "+1 to Evasion.",
+      "ru": "+1 к Уклонению."
+    }
+  },
+  {
+    "id": "9a6a17bc-6d61-480a-916c-e35cdd285a5a",
+    "slug": "advanced-warhammer",
+    "name": {
+      "en": "Advanced warhammer",
+      "ru": "Продвинутый боевой молот"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "9b0f7b52-7c23-4a38-a8df-fde178aadd6b",
+    "slug": "dualstaff",
+    "name": {
+      "en": "Dualstaff",
+      "ru": "Двойной посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9c1ac90e-1a6e-4d2a-a21e-7a3a34ddeb3b",
+    "slug": "longbow",
+    "name": {
+      "en": "Longbow",
+      "ru": "Длинный лук"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "02f46313-68e7-4fe7-8b58-eafa5ecad8b2",
+    "slug": "advanced-shortbow",
+    "name": {
+      "en": "Advanced shortbow",
+      "ru": "Продвинутый короткий лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "03c52f64-09e0-452f-ac0d-d2d634f94ea9",
+    "slug": "arcane_clock",
+    "name": {
+      "en": "Arcane Cloak",
+      "ru": "Мистический плащ"
+    },
+    "description": {
+      "en": "A creature with a Spellcast trait wearing this cloak can adjust its color, texture, and size at will.",
+      "ru": "Существо с чертой Заклинателя, носящее этот плащ, может изменять его цвет, текстуру и размер по своему желанию."
+    }
+  },
+  {
+    "id": "00035fdb-0706-45c8-bb62-6714fad01cc5",
+    "slug": "armor_stitcher",
+    "name": {
+      "en": "Armor Stitcher",
+      "ru": "Доспешный сшиватель"
+    },
+    "description": {
+      "en": "You can use this stitcher to spend any number of Hope and clear that many Armor Slots.",
+      "ru": "Вы можете использовать этот швейный аппарат, чтобы потратить любое количество Надежды и очистить столько же Ячеек Брони."
+    }
+  },
+  {
+    "id": "05c75800-870e-4a21-a6cc-7acd45dc5694",
+    "slug": "channelstone",
+    "name": {
+      "en": "Channelstone",
+      "ru": "Проводящий камень"
+    },
+    "description": {
+      "en": "You can use this stone to take a spell or grimoire from your vault, use it once, and return it to your vault.",
+      "ru": "Вы можете использовать этот камень, чтобы взять заклинание или гримуар из своего хранилища, использовать его один раз и вернуть в хранилище."
+    }
+  },
+  {
+    "id": "06853145-f1d1-46f2-a728-dd7615946874",
+    "slug": "advanced-dualstaff",
+    "name": {
+      "en": "Advanced dualstaff",
+      "ru": "Продвинутый двойной посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0788f336-16c8-424d-8fed-3b11e61d3af2",
+    "slug": "casting-sword",
+    "name": {
+      "en": "Casting sword",
+      "ru": "Колдующий меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "086da163-6930-4b21-8570-9d2ea896e34d",
+    "slug": null,
+    "name": {
+      "en": "Exploding Potions",
+      "ru": "Exploding Potions"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "3c1dc9e0-5c6c-4dfd-afff-f06f2dc51a8a",
+    "slug": "knowledge_stone",
+    "name": {
+      "en": "Knowledge Stone",
+      "ru": "Камень знаний"
+    },
+    "description": {
+      "en": "If you die while holding this stone, an ally can take a card from your loadout to place in their loadout or vault. After they take this knowledge, the stone crumbles.",
+      "ru": "Если вы погибаете, имея при себе этот камень, союзник может взять карту из вашего инвентаря и поместить ее в свой инвентарь или хранилище. После того, как он возьмет это знание, камень рассыпается."
+    }
+  },
+  {
+    "id": "3dd39346-6188-4b68-b087-bbeff2025438",
+    "slug": "unstable_arcane_shard",
+    "name": {
+      "en": "Unstable Arcane Shard",
+      "ru": "Нестабильный Мистический Осколок"
+    },
+    "description": {
+      "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 1d20 magic damage.",
+      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, против которых вы преуспели, получают 1d20 урона от магии."
+    }
+  },
+  {
+    "id": "460291d6-2a77-4ef5-a083-377ed4dc6d50",
+    "slug": "talon-blades",
+    "name": {
+      "en": "Talon blades",
+      "ru": "Клинки-Когти"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "51ffb71d-36e3-4153-ae18-09082b1521b9",
+    "slug": "empty_chest",
+    "name": {
+      "en": "Empty Chest",
+      "ru": "Пустой сундук"
+    },
+    "description": {
+      "en": "This magical chest appears empty. When you speak a specific trigger word or action and open the chest, you can see the items stored within it.",
+      "ru": "Этот магический сундук кажется пустым. Скажите ключевое слово или сделайте условное действие — и вы увидите хранимые внутри вещи."
+    }
+  },
+  {
+    "id": "9d402ae9-f4c9-422e-afe6-df020ae0d56d",
+    "slug": "legendary-round-shield",
+    "name": {
+      "en": "Legendary round shield",
+      "ru": "Легендарный круглый щит"
+    },
+    "description": {
+      "en": "+4 to Armor Score.",
+      "ru": "+4 к показателю брони."
+    }
+  },
+  {
+    "id": "7d1b1ff8-42d8-4a33-b825-03c9183a4445",
+    "slug": "bag_of_ficklesand",
+    "name": {
+      "en": "Bag of Ficklesand",
+      "ru": "Мешочек своенравного песка"
+    },
+    "description": {
+      "en": "You can convince this small bag of sand to be much heavier or lighter with a successful Presence Roll (10). Additionally, on a successful Finesse Roll (10), you can blow a bit of sand into a target's face to make them temporarily Vulnerable.",
+      "ru": "Вы можете убедить этот маленький мешок с песком, чтобы он стал намного тяжелее или легче, успешно выполнив бросок на Влияние (10). Кроме того, при успешном броске на Искусность (10) вы можете выдуть немного песка в лицо цели, чтобы временно сделать ее Уязвимой."
+    }
+  },
+  {
+    "id": "8029dbfb-ebfd-430d-b067-37ef44d89f4f",
+    "slug": "valorstone",
+    "name": {
+      "en": "Valorstone",
+      "ru": "Камень доблести"
+    },
+    "description": {
+      "en": "You can attach this stone to armor that doesn't already have a feature. The armor gains the following feature. Resilient: Before you mark your last Armor Slot, roll a d6. On a result of 6, reduce the severity by one threshold without marking an Armor Slot.",
+      "ru": "Вы можете прикрепить этот камень к доспеху, который еще не имеет свойств. Доспех получает следующее свойство. Устойчивое: Перед тем, как отметить последнюю Ячейку Брони, бросьте 1d6. При результате в 6 уменьшите тяжесть урона на один порог, не отмечая Ячейку Брони."
+    }
+  },
+  {
+    "id": "9d4c306b-3d09-4a3d-970f-ef2b9fc7861b",
+    "slug": "monetts-cloak",
+    "name": {
+      "en": "Monett's Cloak",
+      "ru": "Плащ Монэтта"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "85a1beee-d0b3-4c3d-a78a-7f74d59abd40",
+    "slug": "parrying-dagger",
+    "name": {
+      "en": "Parrying dagger",
+      "ru": "Парирующий кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "88da749c-11da-4e84-9e72-e90ddfb97cea",
+    "slug": "greatstone",
+    "name": {
+      "en": "Greatstone",
+      "ru": "Самоцвет великана"
+    },
+    "description": {
+      "en": "You can attach this stone to a weapon that doesn't already have a feature. The weapon gains the following feature. Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "ru": "Вы можете прикрепить этот камень к оружию, которое еще не имеет особенности. Оружие получает следующую особенность. Мощное: При успешной атаке бросьте дополнительную кость урона и отбросьте результат, который меньше всего."
+    }
+  },
+  {
+    "id": "8afb910a-893b-467e-b54a-45bec3e7a082",
+    "slug": "ring_of_unbreakable_resolve",
+    "name": {
+      "en": "Ring of Unbreakable Resolve",
+      "ru": "Кольцо несокрушимой решимости"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "92defff6-c2c6-471c-b806-ce0a45385c89",
+    "slug": "weapon2",
+    "name": {
+      "en": "Powerhouse",
+      "ru": "Мощь во плоти"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "958eb5a9-b0e0-43d8-baaf-3a45228b0994",
+    "slug": "minor_health_potion_recipe",
+    "name": {
+      "en": "Minor Health Potion Recipe",
+      "ru": "Рецепт Малого Зелья Лечения"
+    },
+    "description": {
+      "en": "As a downtime move, you can use a vial of blood to craft a Minor Health Potion.",
+      "ru": "В качестве действия Привала вы можете использовать флакон с кровью для создания Малого Зелья Лечения."
+    }
+  },
+  {
+    "id": "9b936454-b7ae-4078-9e65-a5441c4426ad",
+    "slug": "elusive_amulet",
+    "name": {
+      "en": "Elusive Amulet",
+      "ru": "Амулет скрытности"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "b35eb09c-fd39-4fdf-b8f3-ab3c72b7e6c2",
+    "slug": "airblade_charm",
+    "name": {
+      "en": "Airblade Charm",
+      "ru": "Амулет воздушного клинка"
+    },
+    "description": {
+      "en": "You can attach this charm to a weapon with a Melee range. Three times per rest, you can activate the charm and attack a target within Close range.",
+      "ru": "Вы можете прикрепить этот амулет к оружию с дистанцией Вплотную. Три раза за отдых вы можете активировать амулет и атаковать цель в пределах Средней дистанции."
+    }
+  },
+  {
+    "id": "c7281e35-0818-425b-a5bc-9bf77b83cba4",
+    "slug": "box_of_many_goods",
+    "name": {
+      "en": "Box of Many Goods",
+      "ru": "Коробка многих вещей"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d3f9a7b6-4ea5-4222-bc1d-7e1d82494de1",
+    "slug": "improved_arcane_shard",
+    "name": {
+      "en": "Improved Arcane Shard",
+      "ru": "Улучшенный мистический осколок"
+    },
+    "description": {
+      "en": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 2d20 magic damage.",
+      "ru": "Вы можете совершить бросок Искусности, чтобы бросить этот осколок в группу противников в пределах Далекой дистанции. Цели, по которым вы успешно бросили, получают 2d20 урона от магии."
+    }
+  },
+  {
+    "id": "f3c36188-3698-4c3d-9634-65159534edf2",
+    "slug": "paragon_chain",
+    "name": {
+      "en": "Paragon’s Chain",
+      "ru": "Цепь парагона"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9eb11d55-221d-42b6-a06e-6d5a35530782",
+    "slug": "improved-round-shield",
+    "name": {
+      "en": "Improved round shield",
+      "ru": "Улучшенный круглый щит"
+    },
+    "description": {
+      "en": "+2 to Armor Score.",
+      "ru": "+2 к показателю брони."
+    }
+  },
+  {
+    "id": "2d189ed7-171d-45cf-8130-c56e2caaaa83",
+    "slug": null,
+    "name": {
+      "en": "Fangs",
+      "ru": "Клыки"
+    },
+    "description": {
+      "en": "Fangs.",
+      "ru": "Клыки."
+    }
+  },
+  {
+    "id": "12b825c1-555d-4506-aef3-e7efd59e3d70",
+    "slug": null,
+    "name": {
+      "en": "Brawler's Strike",
+      "ru": "Удар бойца"
+    },
+    "description": {
+      "en": "Your barehanded attacks are as strong as any blade.",
+      "ru": "Ваши удары голыми руками так же сильны, как и удары любым клинком."
+    }
+  },
+  {
+    "id": "9ec854b5-598c-4753-ab7c-431fcc5f4f33",
+    "slug": "halberd",
+    "name": {
+      "en": "Halberd",
+      "ru": "Алебарда"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "a113a4a4-b168-43c6-8de6-accb68543caf",
+    "slug": "elundrian_chain_armor",
+    "name": {
+      "en": "Elundrian Chain Armor",
+      "ru": "Элундрианский кольчужный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a2cf47b6-cae4-4a6a-b0a5-579434359aae",
+    "slug": null,
+    "name": {
+      "en": "Leather Apron",
+      "ru": "Leather Apron"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "0477214b-4a83-4c9f-917a-f1f111d0ff8b",
+    "slug": "legendary-gambeson-armor",
+    "name": {
+      "en": "Legendary gambeson armor",
+      "ru": "Легендарный стёганый доспех"
+    },
+    "description": {
+      "en": "+1 to Evasion.",
+      "ru": "+1 к Уклонению."
+    }
+  },
+  {
+    "id": "04ea6682-04d4-4ec1-963b-874f119214df",
+    "slug": "advanced-tower-shield",
+    "name": {
+      "en": "Advanced tower shield",
+      "ru": "Продвинутый башенный щит"
+    },
+    "description": {
+      "en": "-1 to Evasion, +4 to Armor Score.",
+      "ru": "-1 к Уклонению, +4 к показателю брони."
+    }
+  },
+  {
+    "id": "06c1fbd4-de0c-44f1-b8ac-a2e1b961c10e",
+    "slug": "returning_blade",
+    "name": {
+      "en": "Returning Blade",
+      "ru": "Возвращающийся клинок"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "13e9fdc8-6462-4894-a20a-ae8c31715ee2",
+    "slug": "shortbow",
+    "name": {
+      "en": "Shortbow",
+      "ru": "Короткий лук"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "149a6b65-0ca7-4e00-ab28-6842139e11ca",
+    "slug": "advanced-chainmail-armor",
+    "name": {
+      "en": "Advanced chainmail armor",
+      "ru": "Продвинутый кольчужный доспех"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "1a87f24a-e238-4dc3-a5d2-4715143c4e28",
+    "slug": "cutlass",
+    "name": {
+      "en": "Cutlass",
+      "ru": "Сабля"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1c042b19-e46d-4e8b-9916-87aba62b4690",
+    "slug": "advanced-greatsword",
+    "name": {
+      "en": "Advanced greatsword",
+      "ru": "Продвинутый двуручный меч"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "245bf0ab-cb51-435a-a2bb-41d1a9f094e9",
+    "slug": "channeling-armor",
+    "name": {
+      "en": "Channeling armor",
+      "ru": "Проводящий доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "2484e2bd-bf22-438e-a57b-d995c5df4b5e",
+    "slug": "battleaxe",
+    "name": {
+      "en": "Battleaxe",
+      "ru": "Боевой топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "707413a4-15b2-4fa2-a229-f83b9c98af2a",
+    "slug": "bellamoi-fine-armor",
+    "name": {
+      "en": "Bellamoi fine armor",
+      "ru": "Парадный доспех Белламуа"
+    },
+    "description": {
+      "en": "+1 to Presence.",
+      "ru": "+1 к Влиянию."
+    }
+  },
+  {
+    "id": "2e02e6af-626e-4993-bf67-a02b7fc42294",
+    "slug": "improved_chainmail_armor",
+    "name": {
+      "en": "Improved Chainmail Armor",
+      "ru": "Улучшенный кольчужный доспех"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "2e3f6e40-051c-4cd1-8cd3-377109954b6e",
+    "slug": "legendary-chainmail-armor",
+    "name": {
+      "en": "Legendary chainmail armor",
+      "ru": "Легендарный кольчужный доспех"
+    },
+    "description": {
+      "en": "−1 to Evasion.",
+      "ru": "−1 к Уклонению."
+    }
+  },
+  {
+    "id": "309daedc-d65e-4bc0-b836-e6e3ae0dccaf",
+    "slug": "advanced-spear",
+    "name": {
+      "en": "Advanced spear",
+      "ru": "Продвинутое копьё"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "31045a7b-c21e-43a6-b914-411847654c7b",
+    "slug": "spear",
+    "name": {
+      "en": "Spear",
+      "ru": "Копьё"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3426407b-00f5-49d9-b162-0bbb6fa9d93a",
+    "slug": "aantari-bow",
+    "name": {
+      "en": "Aantari bow",
+      "ru": "Лук Аантари"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "344396f7-a21b-481c-bbdc-67a95bbe7e65",
+    "slug": "improved-spear",
+    "name": {
+      "en": "Improved spear",
+      "ru": "Улучшенное копьё"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3a005b8e-f826-4580-bfad-e1e763eab063",
+    "slug": "f5a1074d-9089-4cf1-bb29-6a28a49c6922",
+    "name": {
+      "en": "valorbones",
+      "ru": "valorbones"
+    },
+    "description": {
+      "en": "-2 to Evasion, -1 to Agility.",
+      "ru": "-2 к Уклонению, -1 к Проворности."
+    }
+  },
+  {
+    "id": "3cd39a7e-ed6d-46fb-b8a9-ea6fdfb5fd6e",
+    "slug": "advanced-full-plate-armor",
+    "name": {
+      "en": "Advanced full plate armor",
+      "ru": "Продвинутый латный доспех"
+    },
+    "description": {
+      "en": "-2 to Evasion, -1 to Agility.",
+      "ru": "-2 к Уклонению, -1 к Проворности."
+    }
+  },
+  {
+    "id": "3d59f30c-2933-4150-824b-e28189b66985",
+    "slug": "veritas-opal-armor",
+    "name": {
+      "en": "Veritas opal armor",
+      "ru": "Опаловый доспех Веритаса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3f6f5a10-2fce-49d5-bf09-4e7bb5ac9960",
+    "slug": "crossbow",
+    "name": {
+      "en": "Crossbow",
+      "ru": "Арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4059fadb-011e-4d0c-919a-c487fee505de",
+    "slug": "thistlebow",
+    "name": {
+      "en": "Thistlebow",
+      "ru": "Колючий лук"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "412d0cd3-d894-417f-b6e5-16272675946c",
+    "slug": "legendary-warhammer",
+    "name": {
+      "en": "Legendary warhammer",
+      "ru": "Легендарный боевой молот"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "423bcfcc-bbaa-4e9a-8b4d-7f5e54110109",
+    "slug": "dunamis-silkchain",
+    "name": {
+      "en": "Dunamis silkchain",
+      "ru": "Шёлковая кольчуга Дунамиса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a4d1b47d-e0c2-4925-ba38-3e2fdbda1bde",
+    "slug": "advanced-gambeson-armor",
+    "name": {
+      "en": "Advanced gambeson armor",
+      "ru": "Продвинутый стёганый доспех"
+    },
+    "description": {
+      "en": "+1 to Evasion.",
+      "ru": "+1 к Уклонению."
+    }
+  },
+  {
+    "id": "45266e32-cf69-45d9-a670-fd12a78d5903",
+    "slug": "irontree_breastplate_armor",
+    "name": {
+      "en": "Irontree Breastplate Armor",
+      "ru": "Доспех железного дерева"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4649b7c0-1ad4-4cf9-9518-954096627f45",
+    "slug": "greatstaff",
+    "name": {
+      "en": "Greatstaff",
+      "ru": "Двуручный посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4d9b1bcd-47d8-421d-aa8f-e9c160369aa9",
+    "slug": "b822e478-4b96-418f-b619-c4bde3946fae",
+    "name": {
+      "en": "Кинжал",
+      "ru": "Кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "50269ff2-a152-4ff2-91a8-e1f009d7b170",
+    "slug": "tyris_soft_armor",
+    "name": {
+      "en": "Tyris Soft Armor",
+      "ru": "Мягкий доспех Тайриса"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "520e0fba-299f-4221-b163-54656fc6245c",
+    "slug": "chainmail_armor",
+    "name": {
+      "en": "Chainmail Armor",
+      "ru": "Кольчужный доспех"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "52cfc984-6276-4b2d-aa0d-c4745ba1c701",
+    "slug": null,
+    "name": {
+      "en": "Tree Bark Armor",
+      "ru": "Tree Bark Armor"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "709ebdf0-f5a2-4681-98ec-2d5759fa798f",
+    "slug": "quarterstaff",
+    "name": {
+      "en": "Quarterstaff",
+      "ru": "Боевой посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "564b777c-821e-4153-8b42-b9177a26a232",
+    "slug": "rapier",
+    "name": {
+      "en": "Rapier",
+      "ru": "Рапира"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "56cfbe99-93e9-4c38-bf30-05d04591406b",
+    "slug": "legendary-leather-armor",
+    "name": {
+      "en": "Legendary leather armor",
+      "ru": "Легендарный кожаный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5864cb46-02a9-4a9a-ae98-8e4612c3153c",
+    "slug": "legendary-halberd",
+    "name": {
+      "en": "Legendary halberd",
+      "ru": "Легендарная алебарда"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "5b591e3d-fc3d-4d0d-9011-87bfeecaff87",
+    "slug": "improved_full_plate_armor",
+    "name": {
+      "en": "Improved Full Plate Armor",
+      "ru": "Улучшенный латный доспех"
+    },
+    "description": {
+      "en": "-2 to Evasion, -1 to Agility.",
+      "ru": "-2 к Уклонению, -1 к Проворности."
+    }
+  },
+  {
+    "id": "5cdd1b9b-b8e5-4a27-8dd8-624e910fdcc1",
+    "slug": "runes-of-fortification",
+    "name": {
+      "en": "Runes of fortification",
+      "ru": "Руны укрепления"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "601bebde-323d-4bda-afdd-dacd76686bae",
+    "slug": "broadsword",
+    "name": {
+      "en": "Broadsword",
+      "ru": "Палаш"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "60a7c4db-da95-4784-8c37-fc4263886db8",
+    "slug": "improved-tower-shield",
+    "name": {
+      "en": "Improved tower shield",
+      "ru": "Улучшенный башенный щит"
+    },
+    "description": {
+      "en": "-1 to Evasion, +3 to Armor Score.",
+      "ru": "-1 к Уклонению, +3 к показателю брони."
+    }
+  },
+  {
+    "id": "6130069b-5c7c-456f-b8c5-396eef59c08c",
+    "slug": "advanced-broadsword",
+    "name": {
+      "en": "Advanced broadsword",
+      "ru": "Продвинутый палаш"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "65046807-184f-4605-b8f3-3e7e2da79fe7",
+    "slug": "hand_crossbow",
+    "name": {
+      "en": "Hand Crossbow",
+      "ru": "Ручной арбалет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "70cfd6c9-5b4b-472d-832d-14b0480772c2",
+    "slug": "shortstaff",
+    "name": {
+      "en": "Shortstaff",
+      "ru": "Короткий посох"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "693171ef-d13a-42dd-9468-1bb4a85fb6a5",
+    "slug": "savior-chainmail",
+    "name": {
+      "en": "Savior chainmail",
+      "ru": "Кольчуга спасителя"
+    },
+    "description": {
+      "en": "−1 to all character traits and Evasion.",
+      "ru": "−1 ко всем Характеристикам и Уклонению."
+    }
+  },
+  {
+    "id": "6a7db474-1b6b-466a-8bc1-f245c544d18c",
+    "slug": "full-fortified-armor",
+    "name": {
+      "en": "Full fortified armor",
+      "ru": "Укреплённый полный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6de186bd-5a21-4e77-bd07-2e760f1d80f6",
+    "slug": "spiked-plate-armor",
+    "name": {
+      "en": "Spiked plate armor",
+      "ru": "Шипованный латный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7038de83-56eb-4d55-843f-f74c44d9aa69",
+    "slug": "elemental_breath",
+    "name": {
+      "en": "Elemental Breath",
+      "ru": "Элементальное Дыхание"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "79429ce6-1811-4a1f-8d73-c0c9117ab28f",
+    "slug": "harrowbone_armor",
+    "name": {
+      "en": "Harrowbone Armor",
+      "ru": "Доспех измученных костей"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7c08164d-0b1b-4ef8-9064-7c5e2be24dda",
+    "slug": "spiked-shield",
+    "name": {
+      "en": "Spiked shield",
+      "ru": "Шипастый щит"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7e9a7ba1-6ea7-482d-a027-78972cbde91e",
+    "slug": "war-scythe",
+    "name": {
+      "en": "War scythe",
+      "ru": "Боевая коса"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "80cff8b4-3560-4ee1-a92b-a2cb5bd94999",
+    "slug": "greatsword",
+    "name": {
+      "en": "Greatsword",
+      "ru": "Двуручный меч"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "812a36df-b8b8-4a08-8cd4-8f8b2c79e568",
+    "slug": "keepers-staff",
+    "name": {
+      "en": "Keepers staff",
+      "ru": "Посох Хранителя"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "85afbd2f-9a96-49c4-927f-3277c9ccc182",
+    "slug": "advanced-round-shield",
+    "name": {
+      "en": "Advanced round shield",
+      "ru": "Продвинутый круглый щит"
+    },
+    "description": {
+      "en": "+3 to Armor Score.",
+      "ru": "+3 к показателю брони."
+    }
+  },
+  {
+    "id": "8762366c-e90d-4a14-a3db-c0a6bd324715",
+    "slug": "hallowed_axe",
+    "name": {
+      "en": "Hallowed Axe",
+      "ru": "Священный топор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "8a9ecfbd-a90c-4ce2-906c-0af4b4173922",
+    "slug": "tower_shield",
+    "name": {
+      "en": "Tower Shield",
+      "ru": "Башенный щит"
+    },
+    "description": {
+      "en": "-1 to Evasion, +2 to Armor score.",
+      "ru": "-1 к Уклонению, +2 к показателю брони."
+    }
+  },
+  {
+    "id": "8da42b78-55e2-4004-8c36-741fcbdaa076",
+    "slug": "legendary-broadsword",
+    "name": {
+      "en": "Legendary broadsword",
+      "ru": "Легендарный палаш"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "8e089718-7e11-4a4b-8786-709aff0c44e3",
+    "slug": "runetan_floating_armor",
+    "name": {
+      "en": "Runetan Floating Armor",
+      "ru": "Рунетанский парящий доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "9042dfd0-6112-4875-95c7-46eb48b42e4d",
+    "slug": "legendary-spear",
+    "name": {
+      "en": "Legendary spear",
+      "ru": "Легендарное копьё"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "91b3de41-927d-41aa-8a38-e2c095d2a6eb",
+    "slug": "dagger",
+    "name": {
+      "en": "Dagger",
+      "ru": "Кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "925c9be7-2a82-4aa1-bf68-b9fd2b340cde",
+    "slug": "glowing_rings",
+    "name": {
+      "en": "Glowing Rings",
+      "ru": "Светящиеся кольца"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "93fc5e7e-55f7-4a48-abe3-88cbc26fc413",
+    "slug": "longsword",
+    "name": {
+      "en": "Longsword",
+      "ru": "Длинный меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "96654ccd-61f0-4ac0-8e18-1b9bd93cb79d",
+    "slug": "improved_gambeson_armor",
+    "name": {
+      "en": "Improved Gambeson Armor",
+      "ru": "Улучшенный стёганый доспех"
+    },
+    "description": {
+      "en": "+1 to Evasion.",
+      "ru": "+1 к Уклонению."
+    }
+  },
+  {
+    "id": "976a9f6c-a217-4c73-ab4a-cd7662a8767f",
+    "slug": "advanced-longbow",
+    "name": {
+      "en": "Advanced longbow",
+      "ru": "Продвинутый длинный лук"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "97a8dc79-f2b6-4ff0-8d60-311bf66e9291",
+    "slug": "long_tongue",
+    "name": {
+      "en": "Long Tongue",
+      "ru": "Длинный Язык"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a7bf532b-bd31-48a7-be67-654ba0afc575",
+    "slug": "mace",
+    "name": {
+      "en": "Mace",
+      "ru": "Булава"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a7deb38c-6b66-46a7-8392-11c22b4ba724",
+    "slug": "advanced-leather-armor",
+    "name": {
+      "en": "Advanced leather armor",
+      "ru": "Продвинутый кожаный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "aba6cee6-6133-44a3-a1a1-0d06fdc871dc",
+    "slug": "legendary-tower-shield",
+    "name": {
+      "en": "Legendary tower shield",
+      "ru": "Легендарный башенный щит"
+    },
+    "description": {
+      "en": "-1 to Evasion, +5 to Armor Score.",
+      "ru": "-1 к Уклонению, +5 к показателю брони."
+    }
+  },
+  {
+    "id": "ac3090b7-2c64-4c37-86e4-78e1ce4d4cf3",
+    "slug": "labrys-axe",
+    "name": {
+      "en": "Labrys axe",
+      "ru": "Топор Лабрис"
+    },
+    "description": {
+      "en": "+1 to Armor Score.",
+      "ru": "+1 к показателю брони."
+    }
+  },
+  {
+    "id": "b10cd5c2-b6a8-417d-8d32-00dfe5eca4d1",
+    "slug": "bravesword",
+    "name": {
+      "en": "Bravesword",
+      "ru": "Меч храбрости"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "b6fb5cac-46f4-4fcf-987f-c8ca4f4930c1",
+    "slug": "legendary-longbow",
+    "name": {
+      "en": "Legendary longbow",
+      "ru": "Легендарный длинный лук"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "bbd070ea-6c02-47c2-9e75-0560b7ba6d1b",
+    "slug": "improved-broadsword",
+    "name": {
+      "en": "Improved broadsword",
+      "ru": "Улучшенный палаш"
+    },
+    "description": {
+      "en": "+1 to attack rolls.",
+      "ru": "+1 к броскам атаки."
+    }
+  },
+  {
+    "id": "c0933f26-4c19-4155-83a0-a3f76811d906",
+    "slug": "hand_runes",
+    "name": {
+      "en": "Hand Runes",
+      "ru": "Руны на руках"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c173c505-0c43-436e-af67-e05332a3a629",
+    "slug": "warhammer",
+    "name": {
+      "en": "Warhammer",
+      "ru": "Боевой молот"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "c542e00d-072f-44db-8b0a-2c09d1d8733e",
+    "slug": "improved-halberd",
+    "name": {
+      "en": "Improved halberd",
+      "ru": "Улучшенная алебарда"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Влиянию."
+    }
+  },
+  {
+    "id": "e76ef818-5437-4fb7-9815-4c3bee9761ee",
+    "slug": "wand",
+    "name": {
+      "en": "Wand",
+      "ru": "Палочка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c83efb9f-e4e2-494b-aae0-f9bf58561dac",
+    "slug": "improved-longbow",
+    "name": {
+      "en": "Improved longbow",
+      "ru": "Улучшенный длинный лук"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "cba6c0e0-b90a-42be-b9d1-d0d921aac06e",
+    "slug": "dragonscale-armor",
+    "name": {
+      "en": "Dragonscale armor",
+      "ru": "Доспех из драконей чешуи"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "cd7a916b-5182-4d59-a112-6824727c09c8",
+    "slug": "sledge-axe",
+    "name": {
+      "en": "Sledge axe",
+      "ru": "Разрушительный колун"
+    },
+    "description": {
+      "en": "-1 to Agility.",
+      "ru": "-1 к Проворности."
+    }
+  },
+  {
+    "id": "d216346b-1eb6-481b-b93d-dcf1ac5e9279",
+    "slug": "improved_leather_armor",
+    "name": {
+      "en": "Improved Leather Armor",
+      "ru": "Улучшенный кожаный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d5152383-be2f-410f-b840-ece954e599f1",
+    "slug": "small_dagger",
+    "name": {
+      "en": "Small Dagger",
+      "ru": "Маленький кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d6d6b449-457e-4d1e-a744-2a6a17ba9735",
+    "slug": null,
+    "name": {
+      "en": "Quilted Clothing",
+      "ru": "Quilted Clothing"
+    },
+    "description": {
+      "en": null,
+      "ru": null
+    }
+  },
+  {
+    "id": "d75ce57e-08a7-4a3d-948b-38ca21520374",
+    "slug": "advanced-halberd",
+    "name": {
+      "en": "Advanced halberd",
+      "ru": "Продвинутая алебарда"
+    },
+    "description": {
+      "en": "-1 to Finesse.",
+      "ru": "-1 к Искусности."
+    }
+  },
+  {
+    "id": "db03ab75-c356-4bcb-8094-c32c3cb93ba3",
+    "slug": "grappler",
+    "name": {
+      "en": "Grappler",
+      "ru": "Крюк"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "db1fe017-8e4c-424d-936d-c6c3c820dc8d",
+    "slug": "emberwoven-armor",
+    "name": {
+      "en": "Emberwoven armor",
+      "ru": "Плетённый углями доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e2243763-c439-4904-bb47-6c0f9fd8a73d",
+    "slug": "leather_armor",
+    "name": {
+      "en": "Leather Armor",
+      "ru": "Кожаный доспех"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e25a63b3-6b44-4fed-b181-4dce016726b5",
+    "slug": "rosewild_armor",
+    "name": {
+      "en": "Rosewild Armor",
+      "ru": "Доспех дикой розы"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e8474636-7165-4b74-8d6d-7cd6a8bf1d8f",
+    "slug": "shortsword",
+    "name": {
+      "en": "Shortsword",
+      "ru": "Короткий меч"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "ed9ea27f-a6ca-4a28-937e-7bce275d9827",
+    "slug": "improved-warhammer",
+    "name": {
+      "en": "Improved warhammer",
+      "ru": "Улучшенный боевой молот"
+    },
+    "description": {
+      "en": "-1 to Evasion.",
+      "ru": "-1 к Уклонению."
+    }
+  },
+  {
+    "id": "eee3c46d-b026-4c29-ad9d-bd3278477b99",
+    "slug": "6eb894f8-20e3-4d97-81a4-78f8c2db75c8",
+    "name": {
+      "en": "Leather Armor",
+      "ru": "Leather Armor"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f3a36415-4f26-4c5f-b0fe-788bf8565d0d",
+    "slug": "full_plate_armor",
+    "name": {
+      "en": "Full Plate Armor",
+      "ru": "Латный доспех"
+    },
+    "description": {
+      "en": "-2 to Evasion, -1 to Agility.",
+      "ru": "-2 к Уклонению, -1 к Проворности."
+    }
+  },
+  {
+    "id": "fb3efc07-0a6f-4e7e-9d8d-2b6b5155accd",
+    "slug": "whip",
+    "name": {
+      "en": "Whip",
+      "ru": "Кнут"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d2ecefed-d291-4c6e-b692-484620c6b1f7",
+    "slug": null,
+    "name": {
+      "en": "Mage Robes",
+      "ru": "Мантия мага"
+    },
+    "description": {
+      "en": "**Enchanted**: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "ru": "**Зачарованная**: Получите бонус к порогам урона, равный вашему атрибуту магии."
+    }
+  },
+  {
+    "id": "7d1c3885-3501-4e7f-83e0-3163fb90d311",
+    "slug": null,
+    "name": {
+      "en": "Brigandine Armor",
+      "ru": "Бригантина"
+    },
+    "description": {
+      "en": "**Lined**: **Mark a Stress** to negate Minor damage.",
+      "ru": "**Проложенная**: **Отметьте Стресс**, чтобы игнорировать незначительный урон."
+    }
+  },
+  {
+    "id": "949e9bb3-50d6-4cdc-9e32-e91e20d69412",
+    "slug": null,
+    "name": {
+      "en": "Scale Mail Armor",
+      "ru": "Чешуйчатый доспех"
+    },
+    "description": {
+      "en": "**Cumbersome**: −1 to Finesse",
+      "ru": "**Неудобный**: −1 к Искусности."
+    }
+  },
+  {
+    "id": "6b12afeb-4597-4af1-a41e-eb5ca15fed2c",
+    "slug": null,
+    "name": {
+      "en": "Banded Armor",
+      "ru": "Полосовой доспех"
+    },
+    "description": {
+      "en": "**Bulky**: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "ru": "**Массивный**: −1 к Уклонению; при получении тяжёлого урона необходимо отметить Стресс."
+    }
+  },
+  {
+    "id": "6acb6e1f-7c99-478b-9638-e7c9283dd96c",
+    "slug": null,
+    "name": {
+      "en": "Improved Mage Robes",
+      "ru": "Улучшенная мантия мага"
+    },
+    "description": {
+      "en": "**Enchanted**: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "ru": "**Зачарованная**: Получите бонус к порогам урона, равный вашему атрибуту магии."
+    }
+  },
+  {
+    "id": "953bb1fb-5a0a-47c2-8763-1799c7fd8260",
+    "slug": null,
+    "name": {
+      "en": "Improved Brigandine Armor",
+      "ru": "Улучшенная бригантина"
+    },
+    "description": {
+      "en": "**Lined**: **Mark a Stress** to negate Minor damage.",
+      "ru": "**Проложенная**: **Отметьте Стресс**, чтобы игнорировать незначительный урон."
+    }
+  },
+  {
+    "id": "212dab9f-57c8-4a6e-9868-3c0f60eaa421",
+    "slug": null,
+    "name": {
+      "en": "Improved Scale Mail Armor",
+      "ru": "Улучшенный чешуйчатый доспех"
+    },
+    "description": {
+      "en": "**Cumbersome**: −1 to Finesse",
+      "ru": "**Неудобный**: −1 к Искусности."
+    }
+  },
+  {
+    "id": "0973cd6c-bcbb-4465-90ae-f243295ea8ac",
+    "slug": null,
+    "name": {
+      "en": "Improved Banded Armor",
+      "ru": "Улучшенный полосовой доспех"
+    },
+    "description": {
+      "en": "**Bulky**: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "ru": "**Массивный**: −1 к Уклонению; при получении тяжёлого урона необходимо отметить Стресс."
+    }
+  },
+  {
+    "id": "5f65392c-c9ad-4142-a761-200be06e70c1",
+    "slug": null,
+    "name": {
+      "en": "Enchanter's Robes",
+      "ru": "Мантия чародея"
+    },
+    "description": {
+      "en": "**Mnemonic**: Once per scene, you can recall a domain card from your vault without paying its Recall Cost.",
+      "ru": "**Мнемоническая**: Один раз за сцену можно извлечь карту домена из хранилища без оплаты стоимости извлечения."
+    }
+  },
+  {
+    "id": "9ed590c0-bad9-4c1d-9e14-8860076973c4",
+    "slug": null,
+    "name": {
+      "en": "Hawkguard's Mantle",
+      "ru": "Мантия Ястребиной Стражи"
+    },
+    "description": {
+      "en": "**Gliding**: You can glide up to Far range and are immune to damage from falling.",
+      "ru": "**Планирующая**: Можно планировать на далёкую дистанцию и иммунны к урону от падения."
+    }
+  },
+  {
+    "id": "4c8e0039-2cf4-4979-9855-05493f0e5a77",
+    "slug": null,
+    "name": {
+      "en": "Spidersilk Tunic",
+      "ru": "Туника из паучьего шёлка"
+    },
+    "description": {
+      "en": "**Wall-Crawling**: +1 Evasion; you can walk on walls as easily as on the ground.",
+      "ru": "**Хождение по Стенам**: +1 к Уклонению; можно ходить по стенам так же легко, как по земле."
+    }
+  },
+  {
+    "id": "f4e26402-dce5-4919-a052-1ae1afd66f34",
+    "slug": null,
+    "name": {
+      "en": "Stormthread Habit",
+      "ru": "Облачение из штормнитей"
+    },
+    "description": {
+      "en": "**Absorbing**: Once per scene when you take magic damage, you can clear an Armor Slot.",
+      "ru": "**Поглощающее**: Один раз за сцену при получении магического урона можно снять Ячейку Брони."
+    }
+  },
+  {
+    "id": "d4c2b1ba-fdc8-4a3d-99b0-8e6eb7b61202",
+    "slug": null,
+    "name": {
+      "en": "Wyrdwood Splint Armor",
+      "ru": "Ламинарный доспех из Вирдвуда"
+    },
+    "description": {
+      "en": "**Quick-Striding**: You can't be *Restrained* and can move up to Far range as part of an action roll.",
+      "ru": "**Быстроногое**: Нельзя стать *Схваченным*; в рамках броска действия можно переместиться на далёкую дистанцию."
+    }
+  },
+  {
+    "id": "e9d46141-b368-43a6-8cbe-a2d4abe8f8be",
+    "slug": null,
+    "name": {
+      "en": "Trollhide Cuirass",
+      "ru": "Кираса из троллевой шкуры"
+    },
+    "description": {
+      "en": "**Self-Healing**: When you take a rest, clear an Armor Slot.",
+      "ru": "**Самовосстанавливающаяся**: Во время отдыха снимите Ячейку Брони."
+    }
+  },
+  {
+    "id": "98779076-ab45-467f-a765-caa58fd0f339",
+    "slug": null,
+    "name": {
+      "en": "Gilded Sunplate",
+      "ru": "Золочёный солнечный нагрудник"
+    },
+    "description": {
+      "en": "**Resplendent**: Once per scene when you spend Hope, you can clear an Armor Slot.",
+      "ru": "**Лучезарный**: Один раз за сцену при трате Надежды можно снять Ячейку Брони."
+    }
+  },
+  {
+    "id": "d5285165-4a4c-4116-add3-3cccc2da8895",
+    "slug": null,
+    "name": {
+      "en": "Advanced Mage Robes",
+      "ru": "Продвинутая мантия мага"
+    },
+    "description": {
+      "en": "**Enchanted**: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "ru": "**Зачарованная**: Получите бонус к порогам урона, равный вашему атрибуту магии."
+    }
+  },
+  {
+    "id": "d9d6f188-385d-45a4-bce1-15e4b98dd527",
+    "slug": null,
+    "name": {
+      "en": "Advanced Brigandine Armor",
+      "ru": "Продвинутая бригантина"
+    },
+    "description": {
+      "en": "**Lined**: **Mark a Stress** to negate Minor damage.",
+      "ru": "**Проложенная**: **Отметьте Стресс**, чтобы игнорировать незначительный урон."
+    }
+  },
+  {
+    "id": "2625dd43-f922-4322-b1b0-941e1dd2c131",
+    "slug": null,
+    "name": {
+      "en": "Advanced Scale Mail Armor",
+      "ru": "Продвинутый чешуйчатый доспех"
+    },
+    "description": {
+      "en": "**Cumbersome**: −1 to Finesse",
+      "ru": "**Неудобный**: −1 к Искусности."
+    }
+  },
+  {
+    "id": "b8e07bf5-b020-4d77-ae67-ead130c9b01f",
+    "slug": null,
+    "name": {
+      "en": "Advanced Banded Armor",
+      "ru": "Продвинутый полосовой доспех"
+    },
+    "description": {
+      "en": "**Bulky**: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "ru": "**Массивный**: −1 к Уклонению; при получении тяжёлого урона необходимо отметить Стресс."
+    }
+  },
+  {
+    "id": "2c1f651a-c6e3-44e7-b0e0-822377c8e20f",
+    "slug": null,
+    "name": {
+      "en": "Granminster's Finery",
+      "ru": "Щегольской наряд Гранминстера"
+    },
+    "description": {
+      "en": "**Magnificent**: Gain a bonus to your Armor Score equal to your Presence.",
+      "ru": "**Великолепный**: Получите бонус к Броне, равный Влиянию."
+    }
+  },
+  {
+    "id": "df42fc44-025b-400e-ac87-4bc1c90dea2d",
+    "slug": null,
+    "name": {
+      "en": "Astral Raiment",
+      "ru": "Астральное облачение"
+    },
+    "description": {
+      "en": "**Stellar**: **Mark a Stress** to gain advantage on a Spellcast roll.",
+      "ru": "**Звёздное**: **Отметьте Стресс**, чтобы получить преимущество на бросок заклинания."
+    }
+  },
+  {
+    "id": "4d802320-3929-44b2-9601-0f4388f50b67",
+    "slug": null,
+    "name": {
+      "en": "Cloverweave Cloak",
+      "ru": "Плащ клеверного плетения"
+    },
+    "description": {
+      "en": "**Fortune-Favored**: Once per scene, you can change a failure with Hope into a success with Fear.",
+      "ru": "**Удачливый**: Один раз за сцену можно превратить провал с Надеждой в успех со Страхом."
+    }
+  },
+  {
+    "id": "346b3a82-782a-4d5a-afcb-cf3492598e27",
+    "slug": null,
+    "name": {
+      "en": "Skywarden's Lamellar",
+      "ru": "Ламинарный доспех Небесного Стража"
+    },
+    "description": {
+      "en": "**Vigilant**: +2 to Evasion",
+      "ru": "**Бдительный**: +2 к Уклонению."
+    }
+  },
+  {
+    "id": "7f65b40b-2bbb-4e78-9196-7e3f094c6ba2",
+    "slug": null,
+    "name": {
+      "en": "Bloodstone Plate Armor",
+      "ru": "Латный доспех с кровяным камнем"
+    },
+    "description": {
+      "en": "**Bloodthirsty**: When you critically succeed on a weapon attack within Melee range, clear a Hit Point.",
+      "ru": "**Кровожадный**: При критическом успехе на атаке вплотную снимите Рану."
+    }
+  },
+  {
+    "id": "976039f4-5b37-4d04-9ca9-aef0bc70e350",
+    "slug": null,
+    "name": {
+      "en": "Deep-Forged Coral Armor",
+      "ru": "Доспех из глубинного коралла"
+    },
+    "description": {
+      "en": "**Aquatic**: You can breathe underwater and gain advantage on Agility Rolls while submerged.",
+      "ru": "**Водный**: Можно дышать под водой; преимущество на броски Проворности под водой."
+    }
+  },
+  {
+    "id": "3e6775e3-0ce3-44e2-83ae-458ac389b3e8",
+    "slug": null,
+    "name": {
+      "en": "Legendary Mage Robes",
+      "ru": "Легендарная мантия мага"
+    },
+    "description": {
+      "en": "**Enchanted**: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "ru": "**Зачарованная**: Получите бонус к порогам урона, равный вашему атрибуту магии."
+    }
+  },
+  {
+    "id": "a4d092b4-91dd-4bce-bcf8-2efc029fe4f1",
+    "slug": null,
+    "name": {
+      "en": "Legendary Brigandine Armor",
+      "ru": "Легендарная бригантина"
+    },
+    "description": {
+      "en": "**Lined**: **Mark a Stress** to negate Minor damage.",
+      "ru": "**Проложенная**: **Отметьте Стресс**, чтобы игнорировать незначительный урон."
+    }
+  },
+  {
+    "id": "0210089d-5ada-4c51-a3fc-732f9142407c",
+    "slug": null,
+    "name": {
+      "en": "Legendary Scale Mail Armor",
+      "ru": "Легендарный чешуйчатый доспех"
+    },
+    "description": {
+      "en": "**Cumbersome**: −1 to Finesse",
+      "ru": "**Неудобный**: −1 к Искусности."
+    }
+  },
+  {
+    "id": "28f9f739-0579-43ba-9840-37483d5f5b51",
+    "slug": null,
+    "name": {
+      "en": "Legendary Banded Armor",
+      "ru": "Легендарный полосовой доспех"
+    },
+    "description": {
+      "en": "**Bulky**: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "ru": "**Массивный**: −1 к Уклонению; при получении тяжёлого урона необходимо отметить Стресс."
+    }
+  },
+  {
+    "id": "cb54f92e-f3e6-48f1-935c-38f46da80136",
+    "slug": null,
+    "name": {
+      "en": "Darkweave Shroud",
+      "ru": "Тёмноплетёный саван"
+    },
+    "description": {
+      "en": "**Ghostwalker**: Once per rest, **mark a Stress** to move up to Close range through solid objects.",
+      "ru": "**Духоход**: Один раз за отдых **отметьте Стресс**, чтобы переместиться на среднюю дистанцию сквозь твёрдые объекты."
+    }
+  },
+  {
+    "id": "f54d53fa-a23c-4501-958c-431cb08d7322",
+    "slug": null,
+    "name": {
+      "en": "Godbound Laminar",
+      "ru": "Ламинарный доспех, связанный Богом"
+    },
+    "description": {
+      "en": "**Divine**: When you mark an Armor Slot, gain a Hope.",
+      "ru": "**Божественный**: При отметке Ячейки Брони получите Надежду."
+    }
+  },
+  {
+    "id": "f2d6ed37-ebdc-4d2f-bba0-e2c6bd794828",
+    "slug": null,
+    "name": {
+      "en": "Circle-Forged Dreadplate",
+      "ru": "Доспех круговой закалки"
+    },
+    "description": {
+      "en": "**Accursed**: When you mark any number of Hit Points from an attack, roll a d4. On a result of 4, the attacker must mark an equal number of Stress.",
+      "ru": "**Проклятый**: При отметке Ран от атаки бросьте d4. При результате 4 атакующий должен отметить равное количество Стресса."
+    }
+  },
+  {
+    "id": "bc611c60-57f0-4a20-827a-280ba9c1a7ec",
+    "slug": null,
+    "name": {
+      "en": "Rune-Forged Exosuit",
+      "ru": "Рунический экзоскелет"
+    },
+    "description": {
+      "en": "**Attuned**: The maximum number of domain cards in your loadout is reduced by one, but you gain a bonus to your damage thresholds equal to your tier.",
+      "ru": "**Настроенный**: Максимум карт домена в снаряжении уменьшается на одну, но пороги урона получают бонус, равный тиру."
+    }
+  },
+  {
+    "id": "7ad6f396-7eed-493b-a39f-6646fab0230f",
+    "slug": null,
+    "name": {
+      "en": "Hallowed Heroplate",
+      "ru": "Освящённый героический нагрудник"
+    },
+    "description": {
+      "en": "**Blessed**: Once per long rest, you can spend any number of Hope before you make the Risk It All death move. You gain a bonus to the result of your Hope Die equal to the number of Hope spent.",
+      "ru": "**Благословлённый**: Один раз за долгий отдых перед ходом **Ва-Банк** можно потратить любое количество Надежды. Кость Надежды получает бонус, равный количеству потраченной Надежды."
+    }
+  },
+  {
+    "id": "07e0c563-a7f3-4897-b538-f7d773940891",
+    "slug": null,
+    "name": {
+      "en": "Resonant Harness",
+      "ru": "Резонирующая упряжь"
+    },
+    "description": {
+      "en": "**Vitreous**: When you would take Severe or greater damage, you can mark 2 Armor Slots to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.",
+      "ru": "**Стеклянный**: При получении тяжёлого или большего урона можно отметить 2 Ячейки Брони, чтобы игнорировать его. Если вы так делаете, пороги урона снижаются на 5 до ремонта доспеха ходом привала."
+    }
+  },
+  {
+    "id": "91186612-ce27-4baa-abb8-f6890cb8e264",
+    "slug": "6a8dbb01-44af-49c4-8537-9e1659dbe36f",
+    "name": {
+      "en": "Mace",
+      "ru": "Mace"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  }
+]

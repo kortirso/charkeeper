@@ -1,0 +1,1219 @@
+[
+  {
+    "id": "974b7281-3190-473a-b714-dda6f82d2bed",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Skybreaker",
+      "ru": "Неболом"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "70be2181-1af1-4ba2-b7f1-41ac0779be1c",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Stoneward",
+      "ru": "Камнестраж"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "cb2cd574-6c62-4053-8efe-cad156b9c5f4",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Truthwatcher",
+      "ru": "Правдогляд"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "7b141556-68af-4cb8-a81a-9740652869b3",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Terris Dominances"
+    },
+    "description": {
+      "en": "Terris Dominance is a mountainous tundra at the northern edge of the Empire."
+    }
+  },
+  {
+    "id": "0b1b5d7e-1b86-4d76-9660-c41e42ddbf4f",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Outer Dominances"
+    },
+    "description": {
+      "en": "The Final Empire's control wanes in the Outer Dominances."
+    }
+  },
+  {
+    "id": "098b82a4-461e-4327-8a85-af576b6141dc",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Elendel"
+    },
+    "description": {
+      "en": "The largest city on Scadrial, Elendel sits on the site of the Final Ascension and is a hub for commerce and invention."
+    }
+  },
+  {
+    "id": "e1f160a7-f634-4c4f-9583-276ef4bb3857",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Koloss-Blooded"
+    },
+    "description": {
+      "en": "Koloss-blooded children grow up in the worlds of both peoples."
+    }
+  },
+  {
+    "id": "b7a1dea6-02c3-416d-ab58-b0fa0e8d8d28",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Malwish"
+    },
+    "description": {
+      "en": "The Malwish nation is home to one of five peoples who populate the Southern Continent of Scadrial."
+    }
+  },
+  {
+    "id": "ea6bacdf-b9c9-429d-baee-37e72bd9712e",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Edgedancer",
+      "ru": "Гранетанцор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "8a90bddd-9303-409d-a76c-813952b07bc4",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Elsecaller",
+      "ru": "Инозватель"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1b12bdf7-f87f-47fc-8283-4502f4c87c44",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Lightweaver",
+      "ru": "Светоплет"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "f7fb85e0-97f3-4270-9786-f43ba7571654",
+    "type": "Cosmere::Homebrews::Setting",
+    "title": {
+      "en": "Roshar",
+      "ru": "Рошар"
+    },
+    "description": {
+      "en": "Wracked by an endless cycle of supernatural storms and devastated by eons of conflict, Roshar is a harsh world.",
+      "ru": "Рошар — суровый мир, израненный бесконечным циклом сверхъестественных бурь и веками войн."
+    }
+  },
+  {
+    "id": "3f15d0c7-5ee2-4213-ac22-3d1a9c262796",
+    "type": "Cosmere::Homebrews::Setting",
+    "title": {
+      "en": "Scadrial (Era 1)",
+      "ru": "Скадриаль (Эра 1)"
+    },
+    "description": {
+      "en": "The Lord Ruler's Final Empire is an oppressive and hierarchical state.",
+      "ru": "Последняя империя правителя — это деспотичное и иерархическое государство."
+    }
+  },
+  {
+    "id": "bdeda4fd-3541-45b4-b55e-d6994185f1e0",
+    "type": "Cosmere::Homebrews::Setting",
+    "title": {
+      "en": "Scadrial (Era 2)",
+      "ru": "Скадриаль (Эра 2)"
+    },
+    "description": {
+      "en": "The rise of industry and capital has opened a chasm between the rich and poor that must be challenged.",
+      "ru": "Развитие промышленности и капитала создало пропасть между богатыми и бедными, которую необходимо преодолеть."
+    }
+  },
+  {
+    "id": "bc6ec191-312e-44c4-8958-d28b44269306",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Investigator",
+      "ru": "Investigator"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6337da75-b2cf-4eee-bd0f-a5248a99da86",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Spy",
+      "ru": "Spy"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "cc5fc872-690c-4aad-8293-27ae30a6641a",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Thief",
+      "ru": "Thief"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "a6a559e4-3332-4042-9f7a-41519c720d04",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Diplomat",
+      "ru": "Diplomat"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "16fc1cd1-6341-4371-8b4f-68d52f4c9e83",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Faithful",
+      "ru": "Faithful"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e0d38159-781c-49e8-b975-06302dfb8f74",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Mentor",
+      "ru": "Mentor"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "1035dbbb-e889-46a7-bb94-ce6250ba15e4",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Archer",
+      "ru": "Archer"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3f119011-34c7-4185-a7f2-037d64d442e1",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Assassin",
+      "ru": "Assassin"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d267d984-657c-4b00-8316-8ca064f545e4",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Tracker",
+      "ru": "Tracker"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5fe3d668-89d2-43b6-98e1-cda0cd626d83",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Champion",
+      "ru": "Champion"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "d3cc478d-6c70-4457-9357-d43ec52e1c88",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Officer",
+      "ru": "Officer"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "5ff82b24-ba7c-4fc9-aa62-716ec4ae3d5d",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Politico",
+      "ru": "Politico"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c75f3169-c936-4d53-8949-a6b2d8c0e248",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Dustbringer",
+      "ru": "Пыленосец"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4e131055-5213-4e17-b3db-e768dfec4148",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Willshaper",
+      "ru": "Волеформатор"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "4943ff72-5ff0-4884-b87e-3adfda93cb2c",
+    "type": "Cosmere::Homebrews::InvestedPath",
+    "title": {
+      "en": "Windrunner",
+      "ru": "Ветробегун"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c2edefde-eb5d-4034-922a-d43dbe76a4c2",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Abrasion",
+      "ru": "Абразия"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "3bab5a64-673b-437d-b053-abd87261cf38",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Adhesion",
+      "ru": "Адгезия"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "c6e9f6e5-ee20-46b8-ba30-b17a415e1de2",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Cohesion",
+      "ru": "Когезия"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "95caac7a-90a1-491a-8afd-6a23340475c5",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Division",
+      "ru": "Расщепление"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "6e445945-4776-40f4-9593-422009a32634",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Gravitation",
+      "ru": "Гравитация"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "74c475ec-6732-4eb0-b476-0141e88c64a5",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Illumination",
+      "ru": "Иллюминация"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "82989d34-0009-4c08-9629-78fda6b130a1",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Progression",
+      "ru": "Прогрессия"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "150c1f36-562b-403a-a2e8-cd83227211b1",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Tension",
+      "ru": "Напряжение"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "e5e09a3a-a98f-4edd-9c4a-8438ecb04cd6",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Transformation",
+      "ru": "Трансформация"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "10c81c76-50ba-48bc-8724-f5b96fc521b2",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Transportation",
+      "ru": "Транспортация"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "27ea9ec8-e723-4e67-a2e7-573e973a9e17",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Alethi",
+      "ru": "Алети"
+    },
+    "description": {}
+  },
+  {
+    "id": "5bdd7a86-b7f2-43de-88ba-b8293147e3f9",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Azish",
+      "ru": "Азиш"
+    },
+    "description": {}
+  },
+  {
+    "id": "9765945e-f7ff-4d48-b620-e7d3f000e6b4",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Herdazian",
+      "ru": "Гердазиец"
+    },
+    "description": {}
+  },
+  {
+    "id": "7e0288c1-a48b-4c55-9438-0b87cea52887",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Iriali",
+      "ru": "Ириали"
+    },
+    "description": {}
+  },
+  {
+    "id": "e24c618b-0f50-429e-b490-144784ede2ff",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Kharbranthian",
+      "ru": "Харбрантиец"
+    },
+    "description": {}
+  },
+  {
+    "id": "d42368cc-fe25-4080-8e71-c4d937f799c6",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Listener",
+      "ru": "Слушатель"
+    },
+    "description": {}
+  },
+  {
+    "id": "b88e0aa1-c2de-4776-87f6-c7624c03832e",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Natan",
+      "ru": "Натанец"
+    },
+    "description": {}
+  },
+  {
+    "id": "930aafb9-b66b-4a88-8c5f-d133ee3d6333",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Reshi",
+      "ru": "Реши"
+    },
+    "description": {}
+  },
+  {
+    "id": "6f175704-7a57-4859-969d-0d01b92b0215",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Shin",
+      "ru": "Шинец"
+    },
+    "description": {}
+  },
+  {
+    "id": "6ce47577-17d3-4dcb-9d4a-b7534d0a84f3",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Thaylen",
+      "ru": "Тайленец"
+    },
+    "description": {}
+  },
+  {
+    "id": "8db0c4be-c380-426b-bb62-f3f80e95fe69",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Unkalaki",
+      "ru": "Ункалаки"
+    },
+    "description": {}
+  },
+  {
+    "id": "d4d045b9-1131-4a13-9b14-893657d38491",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Veden",
+      "ru": "Веденец"
+    },
+    "description": {}
+  },
+  {
+    "id": "49d0a4f4-0176-495f-b2f4-f1e726a2dd79",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Wayfarer",
+      "ru": "Скиталец"
+    },
+    "description": {}
+  },
+  {
+    "id": "c2bc62f2-b235-4d4e-a350-d2d2b2445426",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Skaa"
+    },
+    "description": {
+      "en": "The skaa are the largest ethnic group in the Final Empire."
+    }
+  },
+  {
+    "id": "f6d4860d-c898-4c34-8e20-34268a23d088",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Luthadel"
+    },
+    "description": {
+      "en": "Luthadel is the largest Scadrian city and the seat of the Lord Ruler."
+    }
+  },
+  {
+    "id": "6c91c5c5-77db-4831-926e-65465e0bcfcc",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Inner Dominances"
+    },
+    "description": {
+      "en": "The cultural hegemony of the nobility over the skaa defines life in these regions."
+    }
+  },
+  {
+    "id": "ab159838-7666-4d4a-acf3-35a7e8d7617e",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Outer Cities"
+    },
+    "description": {
+      "en": "The outer cities encompass large population centers such as Bilming and New Seran as well as small settlements such as Doriel, Drypost, Dryport, and Garmet."
+    }
+  },
+  {
+    "id": "e3a39139-0521-4bbc-8d99-c177a260106f",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "The Roughs"
+    },
+    "description": {
+      "en": "Past the mountain ranges of the Elendel Basin, the Roughs are a swath of frontier land that's desolate by comparison."
+    }
+  },
+  {
+    "id": "8824c97a-7084-4beb-9217-382331f863b9",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Terris Enclaves"
+    },
+    "description": {
+      "en": "Several Terris enclaves exist across the Elendel Basin, though the largest and most influential is the Village in Elendel."
+    }
+  },
+  {
+    "id": "39fa6b29-71c6-483a-961c-6c8bffae05c7",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Kandra Homeland"
+    },
+    "description": {
+      "en": "During the reign of the Lord Ruler, the kandra Homeland is an underground haven with sprawling tunnels, large caverns, and cozy chambers."
+    }
+  },
+  {
+    "id": "759d0f9b-9ac0-4faa-b02f-eb67ff46aaa2",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "High Society"
+    },
+    "description": {
+      "en": "In the Final Empire, nobles conduct business and politics during lavish balls, at dining tables, and in smoking rooms."
+    }
+  },
+  {
+    "id": "518e0db5-e982-438a-8cab-6317fa80aa96",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Underworld"
+    },
+    "description": {
+      "en": "The exploitation of the skaa has driven the emergence of a thriving underworld."
+    }
+  },
+  {
+    "id": "7383d915-3f53-41de-b194-51c8725200aa",
+    "type": "Cosmere::Homebrews::Culture",
+    "title": {
+      "en": "Wayfarer"
+    },
+    "description": {
+      "en": "There have always been Scadrians who live a life of travel, driven by occupation, exile, or tourism."
+    }
+  },
+  {
+    "id": "05f14a78-9a56-4b8b-b940-addcc56b4d04",
+    "type": "Cosmere::Homebrews::Ancestry",
+    "title": {
+      "en": "Kandra"
+    },
+    "description": {
+      "en": "Created as immortal spies by the Lord Ruler, kandra are mistwraiths who were granted sapience via two Hemalurgic spikes called Blessings."
+    }
+  },
+  {
+    "id": "8e858447-75f4-4f8b-8273-707bbce754fe",
+    "type": "Cosmere::Homebrews::Ancestry",
+    "title": {
+      "en": "Koloss-Blooded"
+    },
+    "description": {
+      "en": "The koloss-blooded people are descended from the koloss of the Final Empire."
+    }
+  },
+  {
+    "id": "c57b7171-dc3f-4a0e-9fae-e8cb143f1270",
+    "type": "Cosmere::Homebrews::Ancestry",
+    "title": {
+      "en": "Singer",
+      "ru": "Певец"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    }
+  },
+  {
+    "id": "0b978875-e2b9-4fc7-8ccb-2f682238dba7",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Duelist"
+    },
+    "description": {
+      "en": "In the inner circles of the elite, skilled Duelists contend for glory and political sway, wielding their weapons with brutal grace."
+    }
+  },
+  {
+    "id": "33e1017e-5493-4f04-9d7a-b3e86b84d96f",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Shardbearer"
+    },
+    "description": {
+      "en": "Warriors fortunate enough to own Shardblades and Shardplate serve as Shardbearers. "
+    }
+  },
+  {
+    "id": "5003ad2d-e389-4644-b6c6-09d11b327945",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Strategist"
+    },
+    "description": {
+      "en": "Always three steps ahead, Strategists know timing is everything and make it work to their benefit."
+    }
+  },
+  {
+    "id": "77af786c-3c27-4fcb-9f2a-9b32c1bd802b",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Rebel"
+    },
+    "description": {
+      "en": "Rebels embody the people's discontent, fighting for reform and buoying hope."
+    }
+  },
+  {
+    "id": "a0c09b20-78cd-4821-ae15-422ee6a19d21",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Surgeon"
+    },
+    "description": {
+      "en": "Qualified Surgeons apply their knowledge and empathy to heal the unwell and save lives."
+    }
+  },
+  {
+    "id": "da064bce-b511-4860-954a-db69e97c662c",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Artifabrian"
+    },
+    "description": {
+      "en": "Combining science, engineering, and artistry, Artifabrians use polestones and metal casings to construct fabrials that perform precise functions."
+    }
+  },
+  {
+    "id": "f122baa0-afea-4b7d-adda-fd8206d6fade",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Soldier"
+    },
+    "description": {
+      "en": "The most common of fighting forces, Soldiers form the bulk of Roshar's massive armies."
+    }
+  },
+  {
+    "id": "0f974d2b-142d-4512-a65e-d5ddd61385c8",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Hazekiller"
+    },
+    "description": {
+      "en": "Trained and outfitted specifically to combat enemy Allomancers."
+    }
+  },
+  {
+    "id": "6b05cea9-6fc0-43d8-8fd4-55a52f98a85e",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Gunslinger"
+    },
+    "description": {
+      "en": "Gunslingers figure that two guns are better than one."
+    }
+  },
+  {
+    "id": "b251ceae-5f4d-4c45-bef7-792f0100e95d",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Inventor"
+    },
+    "description": {
+      "en": "Inventors take pride in optimizing and embellishing their creations."
+    }
+  },
+  {
+    "id": "b49520bb-959f-4389-8b63-bcc7bab6b652",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Grifter"
+    },
+    "description": {
+      "en": "Untethered by standard moral codes, Grifters know the best lies have truth to them."
+    }
+  },
+  {
+    "id": "bde640a7-4d99-4140-b977-a9977450773d",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Sharpshooter"
+    },
+    "description": {
+      "en": "Sharpshooter offers their allies invaluable support in nearly any conflict—albeit from a cautious distance."
+    }
+  },
+  {
+    "id": "cf36f553-842d-4bb4-9b89-40936ffeb1b8",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Mastermind"
+    },
+    "description": {
+      "en": "Masterminds use their knack for strategy and planning to enable their team to accomplish great things."
+    }
+  },
+  {
+    "id": "eabcfd98-d661-4587-9d3e-8282fbf1a83a",
+    "type": "Cosmere::Homebrews::Specialization",
+    "title": {
+      "en": "Brawler"
+    },
+    "description": {
+      "en": "Brawlers relish the challenge of being outnumbered."
+    }
+  },
+  {
+    "id": "39b45192-9749-494f-a9a9-83a32dde0c24",
+    "type": "Cosmere::Homebrews::Path",
+    "title": {
+      "en": "Misting"
+    },
+    "description": {
+      "en": "Mistings are by far the most common type of Metalborn across both eras."
+    }
+  },
+  {
+    "id": "a2824941-44c9-4139-8dff-f0c3ed891738",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Atium Allomancy"
+    },
+    "description": {
+      "en": "Atium Allomancy causes you to see **atium shadows** of all the people and objects in sight, projecting the many immediate futures possible for those people and objects."
+    }
+  },
+  {
+    "id": "d9995c3c-76f3-43eb-972a-6ce00e6adfd9",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Iron Allomancy"
+    },
+    "description": {
+      "en": "Iron Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects."
+    }
+  },
+  {
+    "id": "ec9a85aa-bac7-4970-8d6a-3f01030ad6d6",
+    "type": "Cosmere::Homebrews::Path",
+    "title": {
+      "en": "Mistborn"
+    },
+    "description": {
+      "en": "Mistborn are the most iconic and legendary Metalborn of Scadrial."
+    }
+  },
+  {
+    "id": "2102c271-4bf6-4eaa-9022-4b4a6d95b602",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Zinc Allomancy"
+    },
+    "description": {
+      "en": "Zinc Allomancy subtly enflames the emotions of others nearby, encouraging them to act on those emotions while believing it's their idea."
+    }
+  },
+  {
+    "id": "30340225-30be-440c-a8f1-2efc79cf634d",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Steel Allomancy"
+    },
+    "description": {
+      "en": "Steel Allomancy allows you to see blue lines extending from your center of mass to that of nearby metal objects."
+    }
+  },
+  {
+    "id": "3abc026a-1ef6-488e-9f98-b2d650befabf",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Brass Allomancy"
+    },
+    "description": {
+      "en": "Brass Allomancy subtly dampens the emotions of people nearby, encouraging them to act against those emotions while believing it's their idea."
+    }
+  },
+  {
+    "id": "3b691da0-005c-4653-bc61-80afc4dbdf3b",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Bendalloy Allomancy"
+    },
+    "description": {
+      "en": "Bendalloy Allomancy forms a time bubble around you, within which time passes more quickly than outside the bubble."
+    }
+  },
+  {
+    "id": "5b778d5a-ae76-4b60-afee-2746183d430f",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Cadmium Allomancy"
+    },
+    "description": {
+      "en": "Cadmium Allomancy forms a time bubble around you, within which time passes more slowly than outside the bubble."
+    }
+  },
+  {
+    "id": "7a03802a-8ef0-4417-ad75-2d6414f3f26b",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Pewter Allomancy"
+    },
+    "description": {
+      "en": "Pewter Allomancy significantly increases your physical capabilities and your constitution."
+    }
+  },
+  {
+    "id": "9ded4637-aa95-4b02-b44e-ad85e3948969",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Nicrosil Allomancy"
+    },
+    "description": {
+      "en": "Nicrosil Allomancy allows you to touch a Metalborn who's using an Invested ability, causing their entire reserve of power to instantly and explosively expend itself."
+    }
+  },
+  {
+    "id": "acb4bc2c-3015-4682-b1bc-74aaa59fb233",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Chromium Allomancy"
+    },
+    "description": {
+      "en": "Chromium Allomancy allows you to touch Metalborn or other characters who have Invested abilities, instantly depleting their reserve of power and leaving only a sudden coldness."
+    }
+  },
+  {
+    "id": "be30afa1-d174-4ba0-bef7-ce2729a88205",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Copper Allomancy"
+    },
+    "description": {
+      "en": "Copper Allomancy creates an invisible cloud around you that prevents others from detecting Investiture used by anyone inside your coppercloud."
+    }
+  },
+  {
+    "id": "d5b650a6-90e0-4318-9c5a-27d69a695619",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Gold Allomancy"
+    },
+    "description": {
+      "en": "Gold Allomancy causes you to see shadowy projections of yourself."
+    }
+  },
+  {
+    "id": "dad39828-5323-4340-9a27-9c9e7f83307a",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Electrum Allomancy"
+    },
+    "description": {
+      "en": "Electrum Allomancy causes you to see **electrum shadows** projecting from you, representing many immediate futures possible for you."
+    }
+  },
+  {
+    "id": "dd22f3cd-1921-4859-a3c6-0311c88e43a4",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Bronze Allomancy"
+    },
+    "description": {
+      "en": "Bronze Allomancy causes you to sense rhythmic drumlike pulses from nearby kinetic Investiture."
+    }
+  },
+  {
+    "id": "e2afb27f-fddc-4e14-a66e-3ded25030bcf",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Duralumin Allomancy"
+    },
+    "description": {
+      "en": "When burned while using another power, Duralumin Allomancy flares through your entire Investiture reserve in an instantaneous burst."
+    }
+  },
+  {
+    "id": "e9d51515-7174-46f4-a851-810d70fc45d3",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Tin Allomancy"
+    },
+    "description": {
+      "en": "Tin Allomancy allows you to powerfully enhance your senses."
+    }
+  },
+  {
+    "id": "b0895233-bfe6-42f3-b27b-437e69f40337",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Aluminum Feruchemy"
+    },
+    "description": {
+      "en": "Aluminum Feruchemy allows you to store your spiritual Identity in your aluminummind."
+    }
+  },
+  {
+    "id": "1c91bfab-3a25-4524-aa38-2400cab8215a",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Zinc Feruchemy"
+    },
+    "description": {
+      "en": "Zinc Feruchemy enables you to store mental speed in your zincmind."
+    }
+  },
+  {
+    "id": "21c29a41-c137-459b-9d50-695969b3d66f",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Tin Feruchemy"
+    },
+    "description": {
+      "en": "Tin Feruchemy grants you the ability to store your senses—typically hearing, sight, smell, taste, and touch—in your tinmind."
+    }
+  },
+  {
+    "id": "2357fa8c-3843-470f-b47e-214401344515",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Bendalloy Feruchemy"
+    },
+    "description": {
+      "en": "Bendalloy Feruchemy allows you to store nutrition and hydration in your bendalloymind."
+    }
+  },
+  {
+    "id": "2b01819f-bfcb-433d-82e2-38919c9f3215",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Bronze Feruchemy"
+    },
+    "description": {
+      "en": "You can use Bronze Feruchemy to store wakefulness in your bronzemind; this is the only known Feruchemical trait that can be stored while sleeping."
+    }
+  },
+  {
+    "id": "36c97422-2b56-47e5-a6b3-058311898602",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Nicrosil Feruchemy"
+    },
+    "description": {
+      "en": "Through Nicrosil Feruchemy, you can store your very ability to wield Investiture."
+    }
+  },
+  {
+    "id": "39e5f306-76d6-4ab9-a987-4f7a4f46a031",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Electrum Feruchemy"
+    },
+    "description": {
+      "en": "Electrum Feruchemy enables you to store determination in your electrummind."
+    }
+  },
+  {
+    "id": "3aa41917-eb24-4efa-9a2d-369160cde88b",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Steel Feruchemy"
+    },
+    "description": {
+      "en": "Steel Feruchemy enables you to store physical speed in your steelmind."
+    }
+  },
+  {
+    "id": "4bd8b659-08d8-4df4-aeee-97c2f23f24ff",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Iron Feruchemy"
+    },
+    "description": {
+      "en": "Iron Feruchemy enables you to store your physical weight in your ironmind."
+    }
+  },
+  {
+    "id": "4c84dfbd-ee84-4189-9c56-78268cf01ee3",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Cadmium Feruchemy"
+    },
+    "description": {
+      "en": "Through Cadmium Feruchemy, you can store breath."
+    }
+  },
+  {
+    "id": "5c0efbe9-9a04-464d-aa85-24c3e4918caf",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Duralumin Feruchemy"
+    },
+    "description": {
+      "en": "Through Duralumin Feruchemy, you can store spiritual Connection."
+    }
+  },
+  {
+    "id": "5dd77fde-53a8-44f9-90a6-113d252decca",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Copper Feruchemy"
+    },
+    "description": {
+      "en": "Copper Feruchemy allows you to store and retrieve memories from your coppermind."
+    }
+  },
+  {
+    "id": "7a2affdb-829d-463e-ad61-db6f0d68494c",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Chromium Feruchemy"
+    },
+    "description": {
+      "en": "Chromium Feruchemy grants the ability to store spiritual Fortune in your chromiummind."
+    }
+  },
+  {
+    "id": "8892ab91-c5c3-4cc7-aa8c-352d111a426b",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Atium Feruchemy"
+    },
+    "description": {
+      "en": "Through Atium Feruchemy, you can store your youth in your atiummind."
+    }
+  },
+  {
+    "id": "bddded88-c882-49de-9145-7f9d8ef8847c",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Brass Feruchemy"
+    },
+    "description": {
+      "en": "Brass Feruchemy enables the storing of your body's warmth in your brassmind."
+    }
+  },
+  {
+    "id": "bdf5e78f-a0c0-4ad7-a2cc-aab0315085fd",
+    "type": "Cosmere::Homebrews::InvestedArt",
+    "title": {
+      "en": "Gold Feruchemy"
+    },
+    "description": {
+      "en": "Through Gold Feruchemy, you can store health in your goldmind."
+    }
+  },
+  {
+    "id": "59f12913-3e28-4f01-a70e-f63869a4eb74",
+    "type": "Cosmere::Homebrews::Path",
+    "title": {
+      "en": "Feruchemist"
+    },
+    "description": {
+      "en": "Full Feruchemists can use the metalminds of every Feruchemical metal, storing many of their traits in preparation for tapping them later."
+    }
+  },
+  {
+    "id": "0e6ce634-9db5-450d-b4ba-c360e7434790",
+    "type": "Cosmere::Homebrews::Path",
+    "title": {
+      "en": "Twinborn"
+    },
+    "description": {
+      "en": "The Twinborn of Era 2 have both Allomantic and Feruchemical heritage, allowing them to wield both an Allomantic power and a Feruchemical power."
+    }
+  },
+  {
+    "id": "ed5a6ff5-0738-4128-a8a9-aecb1058c64a",
+    "type": "Cosmere::Homebrews::Path",
+    "title": {
+      "en": "Ferring"
+    },
+    "description": {
+      "en": "After the Catacendre, a new type of Metalborn began to appear: Ferrings, who can use only one Feruchemical power."
+    }
+  }
+]

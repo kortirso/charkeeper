@@ -167,18 +167,27 @@ end
 file_content = File.read('db/data/pathfinder2/class.json')
 data_hash = JSON.parse(file_content)
 
-data_hash = data_hash.map do |item|
-  {
-    title: { en: item['name'], ru: item['rus_name'] },
-    description: { en: item['text'], ru: item['rus_text'] },
-    kind: 'static',
-    origin_values: item['traits'].split(', ').map(&:downcase),
-    level: item['level']
-  }
-end
+
+
+data_hash = Cosmere::Feat.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).hashable_pluck(:id, :slug, :origin, :title, :description)
 
 beautified_json_string = JSON.pretty_generate(data_hash)
-File.open('db/data/pathfinder2/class_2.json', 'w') do |file|
+File.open('db/data_prod/en/cosmere/feats.json', 'w') do |file|
+  file.write(beautified_json_string)
+end
+
+
+data_hash = Cosmere::Item.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).hashable_pluck(:id, :slug, :name, :description)
+
+beautified_json_string = JSON.pretty_generate(data_hash)
+File.open('db/data_prod/en/cosmere/items.json', 'w') do |file|
+  file.write(beautified_json_string)
+end
+
+data_hash = Homebrew.where(user_id: [nil, "64de04ab-795e-473d-9672-2dadf86e65be"]).where(type: ['Cosmere::Homebrews::Ancestry', 'Cosmere::Homebrews::Culture', 'Cosmere::Homebrews::InvestedArt', 'Cosmere::Homebrews::InvestedPath', 'Cosmere::Homebrews::Path', 'Cosmere::Homebrews::Setting', 'Cosmere::Homebrews::Specialization']).hashable_pluck(:id, :type, :title, :description)
+
+beautified_json_string = JSON.pretty_generate(data_hash)
+File.open('db/data_prod/en/cosmere/homebrews.json', 'w') do |file|
   file.write(beautified_json_string)
 end
 

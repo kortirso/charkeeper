@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "8649100b-9c67-4339-84c1-aa60141941ed",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Ghost (Void)",
+      "ru": "Призрак (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "a5529797-1863-4778-93e8-573909670d25",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Demigod (Void)",
+      "ru": "Полубог (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "b3b9907c-38af-4271-82bd-ee56b3fa134c",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Shapeshifter (Void)",
+      "ru": "Перевёртыш (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "f2a870b6-ed2b-471b-b778-1a0ea49765dd",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Reanimated (Void)",
+      "ru": "Оживший (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "fd28b16c-1a31-4334-8f36-61bdaab94f8a",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Vampire (Void)",
+      "ru": "Вампир (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "525b7671-ef4e-42b8-a302-ff0280d716aa",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Werewolf (Void)",
+      "ru": "Оборотень (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "5448bb7d-1423-446f-ba05-303aee460dcb",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Reborne (Void)",
+      "ru": "Забытое (Void)"
+    },
+    "description": {
+      "en": "You were once a member of another community, but you can no longer remember it.",
+      "ru": "Вы некогда принадлежали другому сообществу, но больше этого не помните."
+    }
+  },
+  {
+    "id": "caa4a74e-e846-4caa-9149-68ae72f7f637",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Frostborne (Void)",
+      "ru": "Морозное (Void)"
+    },
+    "description": {
+      "en": "Being part of a frostborne community means you come from a place of snow and ice.",
+      "ru": "Принадлежность к морозному сообществу означает, что вы выросли среди снегов и льдов."
+    }
+  },
+  {
+    "id": "3faa2e12-e72d-4afc-a0b7-54a9bb317b86",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Witch (Void)",
+      "ru": "Ведьма (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "8b6530fe-9c47-4c4c-b25f-46b905fcc854",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Brawler (Void)",
+      "ru": "Боец (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "a6e5bb51-80d6-474b-9b23-44ab8a2ef554",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Assassin (Void)",
+      "ru": "Ассасин (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "5c857b3e-64bf-428a-959c-5f8904711c1d",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Warlock (Void)",
+      "ru": "Колдун (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "26762258-7b49-49a8-9f42-bf36cd5b3b41",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Hedge (Void)",
+      "ru": "Ведунья (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "22aaa01b-cb13-42c0-a9d1-cac4aebfe983",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Pact of the Endless (Void)",
+      "ru": "Пакт вечности (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "5dea3d87-1dfa-4f77-aae1-15dca4e36532",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Moon (Void)",
+      "ru": "Лунная (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "e78ca267-de4e-4cf6-9f59-2914faa6b704",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Order of the Mutant (Void)",
+      "ru": "Орден мутанта (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "d075ccd9-bcd0-4096-aa43-10a1dff3013f",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Pact of the Wrathful (Void)",
+      "ru": "Пакт мести (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "49ff6a09-f8f0-4cb1-b785-cc220b835f43",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Duelist",
+      "ru": "Дуэлянт"
+    },
+    "description": {
+      "en": "Play the Duelist if you prefer to fight your foes one on one, without ever breaking a sweat.",
+      "ru": "Играйте за Дуэлянта, если предпочитаете сражаться с врагами один на один, никогда не прилагая особых усилий."
+    }
+  },
+  {
+    "id": "f72a8c40-f28c-4762-8d4d-85efa4a01e13",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Ruffian",
+      "ru": "Головорез"
+    },
+    "description": {
+      "en": "Play the Ruffian if you are not afraid to use dirty tactics to win your battles.",
+      "ru": "Играйте за Головореза, если вы не боитесь использовать грязные тактики для победы в бою."
+    }
+  },
+  {
+    "id": "f537a957-cf72-4fe8-bb8a-a031779ad412",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Warborne (Void)",
+      "ru": "Военное (Void)"
+    },
+    "description": {
+      "en": "Being part of a warborne community means you come from a place that is, or was, ravaged by war.",
+      "ru": "Принадлежность к военному сообществу означает, что вы выросли в землях, опалённых войной — прошлой или всё ещё бушующей."
+    }
+  },
+  {
+    "id": "15ce58f4-887a-4db0-9db3-b9180f93201c",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Dreamweaver",
+      "ru": "Ткач снов"
+    },
+    "description": {
+      "en": "Play the Dreamweaver if you want to turn stress into strength and disrupt the minds of your enemies.",
+      "ru": "Играйте за Ткача снов, если хотите превратить стресс в силу и дезориентировать умы своих врагов."
+    }
+  },
+  {
+    "id": "d98787da-4052-477f-858d-67401895c341",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Tidekin (Void)",
+      "ru": "Акван (Void)"
+    },
+    "description": {
+      "en": "Tidekin are descended from water elementals. They are humanoids whose bodies are a combination of flesh and water.",
+      "ru": "Акваны происходят от водных элементалей. Это гуманоиды, чьи тела состоят из плоти и воды."
+    }
+  },
+  {
+    "id": "be252c63-0414-4c9a-b860-ace1f174b977",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Centaur",
+      "ru": "Кентавр"
+    },
+    "description": {
+      "en": "Centaurs are humanoids with the lower body of a horse. These come in a wide variety of skin and fur colors.",
+      "ru": "Кентавры — это человекоподобные существа с нижней частью тела лошади. Они бывают самых разных цветов кожи и шерсти."
+    }
+  },
+  {
+    "id": "bf5d9dbe-a459-4a86-a7bd-ba120392aaa4",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Minotaur",
+      "ru": "Минотавр"
+    },
+    "description": {
+      "en": "Minotaurs are large creatures whose appearance is reminiscent of a bull or cow. They have large horns that grow from their heads.",
+      "ru": "Минотавры — это крупные существа, внешне напоминающие быка или корову. У них большие рога, растущие из головы."
+    }
+  },
+  {
+    "id": "d9bc65be-3c3f-42ee-a5f3-35dcf7c0bfee",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Earthkin (Void)",
+      "ru": "Терран (Void)"
+    },
+    "description": {
+      "en": "Earthkin are descended from earth elementals. They are humanoids whose bodies are a combination of flesh and earth.",
+      "ru": "Терраны происходят от земных элементалей. Это гуманоиды, чьи тела состоят из плоти и камня."
+    }
+  },
+  {
+    "id": "dd307355-5367-4bec-ad4e-be01958db94c",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Aetheris (Void)",
+      "ru": "Эфирис (Void)"
+    },
+    "description": {
+      "en": "Aetheris are humanoids who possess radiant auras and glowing eyes. They are the descendants of celestials from the Hallows Above.",
+      "ru": "Эфирисы — гуманоиды, обладающие сияющей аурой и светящимися глазами. Они являются потомками небожителей из Верхних Святынь."
+    }
+  },
+  {
+    "id": "e35a4471-768b-49d8-a1ea-1bda2fa10750",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Duneborne (Void)",
+      "ru": "Пустынное (Void)"
+    },
+    "description": {
+      "en": "Being part of a duneborne community means you've made a home among the shifting sands and arid climate of the desert.",
+      "ru": "Принадлежность к пустынному сообществу означает, что вы обрели дом среди сменяющихся песков и засушливого климата пустыни."
+    }
+  },
+  {
+    "id": "afda96de-34db-4377-b788-677ac4da7b48",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Freeborne (Void)",
+      "ru": "Освобождённое (Void)"
+    },
+    "description": {
+      "en": "Being part of a freeborne community means you're from a collective that lived under tyrannical rule and is now liberated.",
+      "ru": "Принадлежность к освобождённому сообществу означает, что вы происходите из народа, который жил под гнётом и обрел освобождение."
+    }
+  },
+  {
+    "id": "f90108d6-e3ea-4bd1-b510-cba442d29abe",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Kobold",
+      "ru": "Кобольд"
+    },
+    "description": {
+      "en": "Kobolds resemble small humanoid dragons with tiny wings and create very tightly-knitted communities.",
+      "ru": "Кобольды напоминают маленьких человекоподобных драконов с крошечными крыльями и образуют очень сплоченные сообщества."
+    }
+  },
+  {
+    "id": "85e9a3ff-09c4-461b-91ab-9878bf3d0949",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Gnome (Void)",
+      "ru": "Гном (Void)"
+    },
+    "description": {
+      "en": "Gnomes are small humanoids most easily recognized by their dense musculature, long arms, and large facial features.",
+      "ru": "Гномы — низкорослые гуманоиды, легко узнаваемые по плотной мускулатуре, длинным рукам и крупным чертам лица."
+    }
+  },
+  {
+    "id": "86700542-58be-4d01-993c-4d652f4b938e",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Oracle",
+      "ru": "Оракул"
+    },
+    "description": {
+      "en": "Your source of divine power isn't that of prayer and preaching—it comes from something beyond. You can see beyond the Mortal Realm to gain access to sacred truths and dark secrets, circumventing the scope of deities. Your power comes with a terrible price: either a curse that grows stronger the more you draw upon it, or your very own lifeforce.",
+      "ru": "Ваш источник божественной силы — не молитва и проповедь, а нечто потустороннее. Вы можете видеть за пределами Царства Смертных, чтобы получить доступ к священным истинам и темным тайнам, минуя власть божеств. Ваша сила имеет ужасную цену: либо проклятие, которое становится сильнее по мере того, как вы к ней обращаетесь, либо ваша собственная жизненная сила."
+    }
+  },
+  {
+    "id": "8a56739e-3eb5-48cf-a3a4-1b552eb310e4",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "The Antiquarian",
+      "ru": "Антиквар"
+    },
+    "description": {
+      "en": "Play the Antiquarian if you want to use information to bolster your allies.",
+      "ru": "Выбирайте роль Антиквара, если хотите использовать информацию для укрепления своих союзников."
+    }
+  },
+  {
+    "id": "9a67fa1a-15cc-4915-9fba-4d71ddb001af",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Crimson Harbinger",
+      "ru": "Багровый вестник"
+    },
+    "description": {
+      "en": "Play this if you want constant damage and sheer brutality.",
+      "ru": "Играйте за этот подкласс, если хотите постоянного урона и абсолютной жестокости."
+    }
+  },
+  {
+    "id": "bc152e56-9975-48eb-a545-6b5fae2c43c1",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Blood Reaver",
+      "ru": "Кровавый жнец"
+    },
+    "description": {
+      "en": "Blood Reavers are predators forged of steel and shadow. Every tremor of doubt, every drop of fear fuels their Bloodforge, tempering their strikes into ruinous blows. Whether they stand drenched in blood or vanish into the gloom, one truth remains — when a Blood Reaver is near,fear is never wasted.",
+      "ru": "Кровавые жнецы — хищники, закалённые в стали и тени. Каждая дрожь сомнения, каждая капля страха питают их **Кровавую кузницу**, закаляя их удары в разрушительные. Стоят ли они, облитые кровью, или исчезают во мраке, одна истина остаётся неизменной — когда рядом Кровавый жнец, страх никогда не пропадает даром."
+    }
+  },
+  {
+    "id": "cfaca70f-f00c-462b-b181-e3a75db4781d",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Investigator",
+      "ru": "Следователь"
+    },
+    "description": {
+      "en": "Entering into investigation is more than just looking for clues. It's knowing what the clues truly mean. Whether it's from an ancient tome, a scroll deep within a dragon's hoard, or someone deep in hiding, an investigator will eventual find what they're looking for. And they will wield that knowledge for the better of themselves and those around them.",
+      "ru": "Расследование – это не просто поиск улик. Это понимание истинного смысла этих улик. Будь то древний фолиант, свиток из сокровищницы дракона или информация от человека, скрывающегося в укрытии, следователь в конце концов найдет то, что ищет. И он будет использовать эти знания во благо себе и окружающим."
+    }
+  },
+  {
+    "id": "d1bf5f79-9078-416c-80a8-70d51c7cc763",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Martyr",
+      "ru": "Мученик"
+    },
+    "description": {
+      "en": "Play the Martyr if you want to make vital sacrifices to gain powerful boons.",
+      "ru": "Выбирайте роль Мученика, если хотите принести важные жертвы ради получения могущественных преимуществ."
+    }
+  },
+  {
+    "id": "e66558a2-e418-4e58-b56b-4bcb179584cf",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Shadowfang",
+      "ru": "Пожиратель теней"
+    },
+    "description": {
+      "en": "Play this if you want control, counter-attacks, and shadowdriven disruption.",
+      "ru": "Играйте этим подклассом, если вам нужен контроль, контратаки и разрушительные действия с помощью теней."
+    }
+  },
+  {
+    "id": "7074c8c3-d450-4587-baf8-616b7ef06c93",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Spiritcaller",
+      "ru": "Призыватель духов"
+    },
+    "description": {
+      "en": "Play the Spiritcaller if you want to bind spirits into physical totems and wield their blessings.",
+      "ru": "Играйте за Призывателя духов, если хотите привязывать духов к физическим тотемам и использовать их благословения."
+    }
+  },
+  {
+    "id": "1d20345b-6262-4b30-9e9d-076917b89fc4",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Poisoners guild (Void)",
+      "ru": "Гильдия отравителей (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "4494d8db-2c71-479a-919e-3212fa2781b5",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Executioners guild (Void)",
+      "ru": "Гильдия палачей (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "4ae677ca-170a-49d5-a09b-45f8d59d3d44",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Juggernaut (Void)",
+      "ru": "Джаггернаут (Void)"
+    },
+    "description": {}
+  },
+  {
+    "id": "7e0a4346-059c-4e84-ae6b-ffb37ae924f6",
+    "type": "Daggerheart::Homebrews::Domain",
+    "title": {
+      "en": "Blood (Void)",
+      "ru": "Кровь (Void)"
+    },
+    "description": {
+      "en": "The Blood Domain focuses on hemocraft, vitality manipulation, and forbidden magic.",
+      "ru": "Домен Крови специализируется на гемомагии, манипулировании жизненной энергией и запретной магии."
+    }
+  },
+  {
+    "id": "84cc3309-ef7c-4a97-b177-3e7b7a369fdf",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Necromancy (Void)",
+      "ru": "Некромант (Void)"
+    },
+    "description": {
+      "en": "The Necromancy specialization centers on manipulating life, death, and spiritual energies.",
+      "ru": "Некромантия сосредоточена на управлении энергиями жизни, смерти и духовной энергией."
+    }
+  },
+  {
+    "id": "9bcaa73e-058a-4541-af1c-90b28eba7594",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Theurgy (Void)",
+      "ru": "Теург (Void)"
+    },
+    "description": {
+      "en": "This subclass focuses on summoning celestial entities, angels, and divine manifestations to aid you in combat and utility.",
+      "ru": "Этот подкласс специализируется на призывании небесных сущностей, ангелов и божественных проявлений, которые помогут вам в бою и в выполнении вспомогательных задач."
+    }
+  },
+  {
+    "id": "fc34bcd0-93cb-49d1-b43a-35a688f803e3",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Order of the Lycan (Void)",
+      "ru": "Орден ликана (Void)"
+    },
+    "description": {
+      "en": "It revolves around channeling and controlling lycanthropy through hemocraft to gain enhanced combat abilities, heightened senses, and a specialized hybrid form.",
+      "ru": "В основе сюжета лежит управление ликантропией с помощью гемокрафта для получения улучшенных боевых способностей, обостренных чувств и особой гибридной формы."
+    }
+  },
+  {
+    "id": "7806ca13-87ec-47f9-b9d7-275a4bad62be",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Blood Hunter (Void)",
+      "ru": "Кровавый охотник (Void)"
+    },
+    "description": {
+      "en": "As a blood hunter, you harness the power of hemocraft (that is, blood magic) in your relentless pursuit of evil creatures.",
+      "ru": "Будучи охотником за кровью, вы используете силу гемокрафта (то есть магии крови) в своей неустанной охоте на злых существ."
+    }
+  },
+  {
+    "id": "18829572-596a-441a-9c3e-f76df681d92d",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Summoner (Void)",
+      "ru": "Призыватель (Void)"
+    },
+    "description": {
+      "en": "As a summoner, you harness your occult training to call forth and command otherworldly entities that act on your behalf.",
+      "ru": "Как призыватель, вы используете свои оккультные знания, чтобы вызывать и командовать потусторонними сущностями, которые действуют от вашего имени."
+    }
+  },
+  {
+    "id": "5b6c4921-80a5-4885-a0af-e1f9ca2043d7",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Deadly",
+      "ru": "Смертельная"
+    },
+    "description": {
+      "en": "When you deal Severe damage, the target marks an additional HP.",
+      "ru": "Когда вы наносите Тяжелый урон, цель отмечает дополнительную Рану."
+    }
+  },
+  {
+    "id": "957e66ac-4642-43f6-bdc4-53c8ba1b8d1c",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Grappling",
+      "ru": "Захватная"
+    },
+    "description": {
+      "en": "On a successful attack, you can **spend a Focus** to make the target temporarily *Restrained*.",
+      "ru": "При успешной атаке вы можете **потратить Концентрацию**, чтобы временно *Обездвижить* цель."
+    }
+  },
+  {
+    "id": "a8a156ee-f3e8-4fbc-a003-47c9612f428a",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Quick",
+      "ru": "Быстрая"
+    },
+    "description": {
+      "en": "When making an attack roll, **spend a Focus** to include an additional target within range.",
+      "ru": "При совершении Броска Атаки **потратьте Концентрацию**, чтобы поразить дополнительную цель в пределах дистанции."
+    }
+  },
+  {
+    "id": "a935ce41-0b86-4887-b193-0a4c28ef5126",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Immovable",
+      "ru": "Неподвижная"
+    },
+    "description": {
+      "en": "Gain a +2 bonus to your damage thresholds and you cannot be moved unwillingly.",
+      "ru": "Получите +2 бонус к вашим порогам урона. Вас нельзя сдвинуть против вашей воли."
+    }
+  },
+  {
+    "id": "b878edcf-8cce-482e-809e-8233a7fcf350",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Steady",
+      "ru": "Устойчивая"
+    },
+    "description": {
+      "en": "Gain a -1 penalty to your Evasion. When you deal damage on a successful attack, roll an additional damage die and drop the lowest.",
+      "ru": "Получите штраф -1 к Уклонению. При нанесении урона от успешной атаки, бросьте дополнительную кость урона и отбросьте наименьший результат."
+    }
+  },
+  {
+    "id": "c9eccb34-7382-439f-9e07-31720dda6211",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Hindering",
+      "ru": "Ограничивающая"
+    },
+    "description": {
+      "en": "On a successful attack, you can **spend a Focus** to make the target temporarily *Hindered*. While *Hindered*, their attack rolls have a -2 penalty.",
+      "ru": "При успешной атаке вы можете **потратить Концентрацию**, чтобы временно *Ограничить* цель. Пока цель *Ограничена*, ее броски атаки получают штраф -2."
+    }
+  },
+  {
+    "id": "cafc0f7d-86b4-43b0-b81b-ac3ff643ba32",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Defensive",
+      "ru": "Защитная"
+    },
+    "description": {
+      "en": "Attack rolls against you have disadvantage unless the adversary marks a Stress.",
+      "ru": "Броски Атаки против вас имеют Помеху, если противник не решит отметить Стресс."
+    }
+  },
+  {
+    "id": "e6636112-1176-4366-91cf-f0b774a54c99",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Brutal",
+      "ru": "Брутальная"
+    },
+    "description": {
+      "en": "When you roll the maximum value on a damage die, roll an additional damage die.",
+      "ru": "Когда вы выбрасываете максимальное значение на кости урона, бросьте дополнительную кость урона."
+    }
+  },
+  {
+    "id": "e6b61f01-47d5-4a36-a50d-722850a0a672",
+    "type": "Daggerheart::Homebrews::Mechanic",
+    "title": {
+      "en": "Martial Form (Void)",
+      "ru": "Боевая форма (Void)"
+    },
+    "description": {
+      "en": "**Spend a Focus** to activate or shift into a diff erent stance. It lasts until you mark your last Hit Point, you take Severe damage, the scene ends, or you shift into another martial stance.",
+      "ru": "**Потратьте Концентрацию**, чтобы встать в стойку до тех пор, пока вы не получите Тяжелый урон, не закончится сцена, не отметите последнюю Рану или не вы встанете в другую стойку."
+    }
+  },
+  {
+    "id": "121da2f4-f37e-4a93-bb7b-976a4bf9dd92",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Deflecting",
+      "ru": "Отражающая"
+    },
+    "description": {
+      "en": "When you are targeted by an attack, you can **spend 2 Focus** to gain a bonus to your Evasion equal to your Armor Score against the attack.",
+      "ru": "Когда вы становитесь целью атаки, вы можете **потратить 2 Концентрации**, чтобы получить бонус к Уклонению, равный вашему Показателю Брони против этой атаки."
+    }
+  },
+  {
+    "id": "1a5f6ec5-24ac-4066-81d4-e879e75c1dd1",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Nimble",
+      "ru": "Ловкая"
+    },
+    "description": {
+      "en": "When an adversary makes a successful attack roll against you, you can **spend a number of Focus** up to your Tier. Roll a number of d6s equal to 1 + the Focus spent. If any of the dice values match, you take no damage from the attack.",
+      "ru": "Когда противник совершает успешный бросок атаки по вам, вы можете потратить **количество Концентрации, равное вашему Рангу**. Бросьте количество костей d6, равное количеству потраченной Концентрации + 1. Если значения каких-либо костей совпадают, вы не получаете урона от этой атаки."
+    }
+  },
+  {
+    "id": "1cd47e1c-b8f8-41c9-a3e8-d56011c0666c",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Dueling",
+      "ru": "Дуэльная"
+    },
+    "description": {
+      "en": "Gain advantage on attack rolls when there are no other adversaries or allies in Very Close range of you or your target.",
+      "ru": "Получите преимущество для бросков атаки, когда нет других противников или союзников в пределах Близкой дистанции от вас или вашей цели."
+    }
+  },
+  {
+    "id": "2fbb4b3d-8a53-4e3a-ab1e-d249e928be84",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Infuriating",
+      "ru": "Яростная"
+    },
+    "description": {
+      "en": "On a successful attack, the target becomes *Furious*. While *Furious*, they are *Vulnerable* and have a -2 penalty to their attack rolls. They can only clear *Furious* by succeeding on an attack against you.",
+      "ru": "При успешной атаке цель становится *Разъяренной*. Пока цель *Разъярена*, она *Уязвима* и получает штраф -2 к броскам атаки. Цель может снять *Разъяренность*, только если она успешно вас атакует."
+    }
+  },
+  {
+    "id": "39028977-4f7a-4111-9b87-d132b8d79065",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Devastating",
+      "ru": "Разрушительная"
+    },
+    "description": {
+      "en": "**Spend a Focus** before your attack roll to use d20s as your damage dice instead.",
+      "ru": "**Потратьте Концентрацию** перед броском атаки, чтобы использовать d20 в качестве костей урона."
+    }
+  },
+  {
+    "id": "472343d7-a803-4a5e-995e-c0f6e1ba834c",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Otherworldly",
+      "ru": "Неземная"
+    },
+    "description": {
+      "en": "You can choose whether to do Physical or Magic damage.",
+      "ru": "Вы можете выбрать, будет ли ваш тип урона Физический или Магический."
+    }
+  },
+  {
+    "id": "4af50158-0206-4e08-b9ef-f8c897b7e97a",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Compounding",
+      "ru": "Комбинированная"
+    },
+    "description": {
+      "en": "When you roll the maximum value on a Combo Die, increase the size of the subsequent Combo Dice you roll for the attack (at a maximum of d12s).",
+      "ru": "Когда вы выбрасываете максимальное значение на Кости Комбо, увеличьте ступень последующих Костей Комбо, которые вы выбрасываете для атаки (максимум d12)."
+    }
+  },
+  {
+    "id": "813632ee-c64d-4838-8052-6809281e1d27",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Sweeping",
+      "ru": "Широкая"
+    },
+    "description": {
+      "en": "Your attack targets all adversaries within Very Close range. Deal half damage to all targets you succeed against.",
+      "ru": "Ваша атака нацелена на всех противников в пределах Близкой дистанции. Нанесите половину урона всем целям, против которых атака успешна."
+    }
+  },
+  {
+    "id": "aac7cb96-a22d-4b6d-b679-1624d5bad05f",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Crushing",
+      "ru": "Сокрушающая"
+    },
+    "description": {
+      "en": "When you roll a 1 on a damage die, it can be treated as the highest value on the die instead.",
+      "ru": "Когда вы выбрасываете 1 на кости урона, она может считаться как самое высокое значение на этой кости."
+    }
+  },
+  {
+    "id": "dba1c741-a63c-437b-97ca-83b9c77bd8ce",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Inexorable",
+      "ru": "Непреклонная"
+    },
+    "description": {
+      "en": "Attacks against you have disadvantage if you have more than two adversaries within Melee of you.",
+      "ru": "Атаки против вас имеют помеху, если у вас более двух противников Вплотную к вам."
+    }
+  },
+  {
+    "id": "eac95719-4b56-45cb-b70f-7cee0254b8b5",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Scary",
+      "ru": "Страшная"
+    },
+    "description": {
+      "en": "Successful attacks also force the target to mark a Stress.",
+      "ru": "Успешные атаки также заставляют цель отметить Стресс."
+    }
+  },
+  {
+    "id": "f639283e-b956-4e08-8452-727ee396a23d",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Favored",
+      "ru": "Избранная"
+    },
+    "description": {
+      "en": "Add the trait of your choice to your damage roll.",
+      "ru": "Добавьте характеристику по вашему выбору к вашему броску урона."
+    }
+  },
+  {
+    "id": "14e16650-c0da-4037-bffc-a579f5988e73",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Discerning",
+      "ru": "Проницательная"
+    },
+    "description": {
+      "en": "You may choose the target of your attack after making your attack roll. The GM will tell you who the attack would succeed against.",
+      "ru": "Вы можете выбрать цель своей атаки после того, как совершите бросок атаки. Мастер скажет вам, против кого атака будет успешной."
+    }
+  },
+  {
+    "id": "fd606fee-de49-4d9a-b543-7ef6c4fed4b9",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Martial artist (Void)",
+      "ru": "Мастер боевых искусств (Void)"
+    },
+    "description": {
+      "en": "Focused on combat techniques, it uses a unique Focus system to shift between powerful martial stances.",
+      "ru": "Сосредоточившись на боевых приемах, Мастер боевых искусств использует уникальную систему Концентрации для переключения между мощными боевыми стойками."
+    }
+  },
+  {
+    "id": "047c9e8e-fb6d-455f-84aa-afbc2c6623a2",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Precise",
+      "ru": "Точная"
+    },
+    "description": {
+      "en": "Gain a +1 bonus to your attack rolls.",
+      "ru": "Получите бонус +1 к Броскам Атаки."
+    }
+  },
+  {
+    "id": "0714b944-f36a-4d83-92ba-794ed903882d",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Sheltering",
+      "ru": "Укрывающая"
+    },
+    "description": {
+      "en": "When you mark an Armor Slot, it reduces damage for you and all allies within Melee range of you who took the same damage.",
+      "ru": "Когда вы отмечаете Ячейку Брони, она уменьшает урон для вас и всех союзников, находящихся Вплотную, которые получили тот же урон."
+    }
+  },
+  {
+    "id": "0e6d9218-43fc-47cd-a2dc-587fd0c863b5",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Invigorating",
+      "ru": "Энергичная"
+    },
+    "description": {
+      "en": "When you make a successful attack, roll a d4. On a 4, gain a Focus.",
+      "ru": "Когда вы совершаете успешную атаку, бросьте d4. При выпадении 4, получите Концентрацию."
+    }
+  },
+  {
+    "id": "045554bd-7ede-46d5-9591-ca59d2c499cf",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Skykin (Void)",
+      "ru": "Аэрис (Void)"
+    },
+    "description": {
+      "en": "Skykin are descended from air elementals. They are humanoids whose bodies are a combination of flesh and air.",
+      "ru": "Аэрисы происходят от воздушных элементалей. Это гуманоиды, чьи тела сотканы из плоти и воздуха."
+    }
+  },
+  {
+    "id": "2fab5dee-e2fb-496b-bd3f-b44314a15ae7",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Cursebound",
+      "ru": "Проклятый"
+    },
+    "description": {
+      "en": "Play the Cursebound if you want to draw additional power from your **Oracular Font**-weal or woe.",
+      "ru": "Играйте Проклятым, если хотите извлечь дополнительную силу из своего **Вещего текста**."
+    }
+  },
+  {
+    "id": "4d26e9b6-3ae1-4f5c-94cc-2541d2a0fcd0",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Shaman",
+      "ru": "Шаман"
+    },
+    "description": {
+      "en": "Shamans are intermediaries between the seen and the unseen, blending ancient traditions with personal rituals passed down through spirit or blood. They carry the weight of ancestral knowledge in bark, bone, and breath, calling on powers both revered and feared. Some work in service of their community, others wander alone, led by whispers only they can hear.",
+      "ru": "Шаманы — это посредники между видимым и невидимым, сочетающие древние традиции с личными ритуалами, передаваемыми по духу или крови. Они несут в себе груз знаний предков, заключенный в коре, костях и дыхании, призывая силы, которые одновременно почитаются и внушают страх. Некоторые служат своей общине, другие странствуют в одиночестве, ведомые шепотом, который слышат только они."
+    }
+  },
+  {
+    "id": "cf38f572-ba98-4e8d-bc92-ebc2b99207df",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Avian",
+      "ru": "Авиан"
+    },
+    "description": {
+      "en": "Avian looks like humanoid birds and are correspondingly versatile. Some are more reminiscent of birds of prey such as eagles, owls or falcons, others look like woodpeckers, herons or seagulls. While most of them are not capable of true flight, a majority of them still have a dense plumage, which is reminiscent of mighty wings.",
+      "ru": "Авианы внешне напоминают человекоподобных птиц и, соответственно, обладают разносторонней морфологией. Некоторые больше похожи на хищных птиц, таких как орлы, совы или соколы, другие — на дятлов, цапель или чаек. Хотя большинство из них не способны к настоящему полёту, у большинства всё же густое оперение, напоминающее могучие крылья."
+    }
+  },
+  {
+    "id": "e869467b-3b94-4cd7-82e0-c26fbc683a4b",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Swashbuckler",
+      "ru": "Сорвиголова"
+    },
+    "description": {
+      "en": "Swashbucklers know how to blend swordplay with flair, dodging and deflecting while laughing heartily. Their lives are half told, half fought, and filled with duels, taunts and stolen kisses.",
+      "ru": "Лихие воины умеют сочетать фехтование с изяществом, уклоняясь и отражая удары, при этом от души смеясь. Их жизнь наполовину состоит из хвастовства, наполовину полна сражений, дуэлей, насмешек и украденных поцелуев."
+    }
+  },
+  {
+    "id": "bab01249-7bb7-41ac-a860-b6a57bd63439",
+    "type": "Daggerheart::Homebrews::Mechanic",
+    "title": {
+      "en": "Martial Form",
+      "ru": "Боевая форма"
+    },
+    "description": {
+      "en": "**Spend a Focus** to activate or shift into a diff erent stance. It lasts until you mark your last Hit Point, you take Severe damage, the scene ends, or you shift into another martial stance.",
+      "ru": "**Потратьте Концентрацию**, чтобы встать в стойку до тех пор, пока вы не получите Тяжелый урон, не закончится сцена, не отметите последнюю Рану или не вы встанете в другую стойку."
+    }
+  },
+  {
+    "id": "0c34c5ed-ebc8-49d9-bad6-0b83e973199b",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Favored",
+      "ru": "Избранная"
+    },
+    "description": {
+      "en": "Add the trait of your choice to your damage roll.",
+      "ru": "Добавьте характеристику по вашему выбору к вашему броску урона."
+    }
+  },
+  {
+    "id": "449a3c16-5fc4-4e65-b9fb-759556db1ad4",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Invigorating",
+      "ru": "Энергичная"
+    },
+    "description": {
+      "en": "When you make a successful attack, roll a d4. On a 4, gain a Focus.",
+      "ru": "Когда вы совершаете успешную атаку, бросьте d4. При выпадении 4, получите Концентрацию."
+    }
+  },
+  {
+    "id": "2460658c-3e4d-4a56-9548-d40d05047684",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Quick",
+      "ru": "Быстрая"
+    },
+    "description": {
+      "en": "When making an attack roll, **spend a Focus** or **mark a Stress** to include an additional target within range.",
+      "ru": "При совершении Броска Атаки **потратьте Концентрацию** или **отметьте Стресс**, чтобы поразить дополнительную цель в пределах дистанции."
+    }
+  },
+  {
+    "id": "118e22b6-248f-4edd-b2c7-54549ecbac2b",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Reliable",
+      "ru": "Надёжная"
+    },
+    "description": {
+      "en": "Gain a +1 bonus to your attack rolls.",
+      "ru": "Получите бонус +1 к Броскам Атаки."
+    }
+  },
+  {
+    "id": "eda20464-8845-445e-8547-76a4821cbc68",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Aggressive",
+      "ru": "Агрессивная"
+    },
+    "description": {
+      "en": "Gain a -1 penalty to your Evasion. When you deal damage on a successful attack, roll an additional damage die and drop the lowest.",
+      "ru": "Получите штраф -1 к Уклонению. При нанесении урона от успешной атаки, бросьте дополнительную кость урона и отбросьте наименьший результат."
+    }
+  },
+  {
+    "id": "9db33060-a620-4a75-bb38-ed90adec5ba3",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Anchored",
+      "ru": "Неподвижная"
+    },
+    "description": {
+      "en": "Gain a +2 bonus to your damage thresholds and you cannot be moved unwillingly.",
+      "ru": "Получите +2 бонус к вашим порогам урона. Вас нельзя сдвинуть против вашей воли."
+    }
+  },
+  {
+    "id": "d1440409-1fb9-45c6-aa5f-ddc908862ee7",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Defensive",
+      "ru": "Защитная"
+    },
+    "description": {
+      "en": "Attack rolls targeting you from within Melee range have disadvantage unless the attacker marks a Stress to negate the disadvantage.",
+      "ru": "Броски Атаки против вас от атак вплотную имеют помеху, если противник не решит отметить Стресс."
+    }
+  },
+  {
+    "id": "55dd17b2-9752-44fb-8c14-7be8129229ac",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Otherworldly",
+      "ru": "Неземная"
+    },
+    "description": {
+      "en": "You can choose whether to do Physical or Magic damage.",
+      "ru": "Вы можете выбрать, будет ли ваш тип урона Физический или Магический."
+    }
+  },
+  {
+    "id": "450b05cc-5a41-4164-99a9-896ad4b256c5",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Grappling",
+      "ru": "Захватная"
+    },
+    "description": {
+      "en": "On a successful attack within Melee range, you can **spend a Focus** or **mark a Stress** to temporarily Restrain the target or throw the target up to Close range.",
+      "ru": "При успешной атаке вплотную вы можете **потратить Концентрацию** или **отметить Стресс**, чтобы временно *Обездвижить* цель или отбросить её в пределах средней дистанции."
+    }
+  },
+  {
+    "id": "ef320cc5-0408-4e79-8414-3fa0044598a6",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Scary",
+      "ru": "Страшная"
+    },
+    "description": {
+      "en": "Successful attacks also force the target to mark a Stress.",
+      "ru": "Успешные атаки также заставляют цель отметить Стресс."
+    }
+  },
+  {
+    "id": "5985ea1e-dff5-40f2-a5dc-cd80beefedee",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Stable",
+      "ru": "Стабильная"
+    },
+    "description": {
+      "en": "You can **spend a Focus** instead of an Armor Slot to reduce damage.",
+      "ru": "Вы можете **потратить Концентрацию** вместо Ячеек брони, чтобы уменьшить урон."
+    }
+  },
+  {
+    "id": "eb7ebf0a-e6d0-4cd9-8976-eaf75468c85d",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Vigilant",
+      "ru": "Бдительная"
+    },
+    "description": {
+      "en": "When you are targeted by an attack, you can **mark a Stress** to gain a d6 bonus to your Evasion against the attack.",
+      "ru": "Вы можете **потратить Стресс**, чтобы получить бонус d6 у уклонению против атаки против вас."
+    }
+  },
+  {
+    "id": "76c47c44-b566-4c41-982d-9d1a6ccb24e7",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Crushing",
+      "ru": "Сокрушающая"
+    },
+    "description": {
+      "en": "When you deal Severe damage, you can **spend a Hope** to force the target to mark an additional Hit Point.",
+      "ru": "Когда вы наносите Тяжелый урон, вы можете **потратить Надежду** цель отмечает дополнительную Рану."
+    }
+  },
+  {
+    "id": "571e1693-400f-41a8-bffb-86c4e6fa6957",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Exacting",
+      "ru": "Суровая"
+    },
+    "description": {
+      "en": "When you roll a 1 on a damage die, you can treat it as the highest value on the die instead.",
+      "ru": "Если при выпадении 1 при броске урона вы можете считать это значение наибольшим из выпавших на кубике."
+    }
+  },
+  {
+    "id": "640e010f-002b-4f1b-940b-a61234d94e2a",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Honed",
+      "ru": "Заточенная"
+    },
+    "description": {
+      "en": "**Spend a Focus** before you make an attack roll to gain a +1 bonus to your Proficiency for that attack.",
+      "ru": "**Потратьте Концентрацию** перед броском атаки, чтобы получить бонус +1 к вашему мастерству для этой атаки."
+    }
+  },
+  {
+    "id": "c36ac9b6-23cc-48dc-baa5-df0e109a583b",
+    "type": "Daggerheart::Homebrews::MechanicItem",
+    "title": {
+      "en": "Isolating",
+      "ru": "Изолирующая"
+    },
+    "description": {
+      "en": "Gain advantage on attack rolls when there are no other creatures within Very Close range of you or your target.",
+      "ru": "Получите преимущество при бросках атаки, если в пределах очень близкого расстояния от вас или вашей цели нет других существ."
+    }
+  },
+  {
+    "id": "832bcaba-4653-4d00-939a-abbe63432f68",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Demigod",
+      "ru": "Полубог"
+    },
+    "description": {
+      "en": "Mortals with the blood of gods in their veins, gaining power from divine parentage, a great feat, or a god's gift. All possess a subtle luminosity; no two demigods look the same.",
+      "ru": "Смертные, в чьих жилах течёт кровь богов, обретающие силу благодаря божественному происхождению, великому подвигу или дару бога. Все обладают едва уловимым сиянием; двух одинаковых полубогов не существует."
+    }
+  },
+  {
+    "id": "f739c439-f3dc-4ac6-a7cd-0e9c3e1a9fad",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Ghost",
+      "ru": "Призрак"
+    },
+    "description": {
+      "en": "Spirits of the once-living bound to the Mortal Realm, able to shift between physical and incorporeal states. When a ghost fulfills the purpose keeping it here, it passes through the veil of death.",
+      "ru": "Духи некогда живших, привязанные к Смертному Миру, способные переходить между телесным и бесплотным состоянием. Выполнив удерживающую его цель, призрак уходит за Завесу Смерти."
+    }
+  },
+  {
+    "id": "63b187a7-a431-4465-b7fe-d167861309d1",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Reanimated",
+      "ru": "Воскрешённый"
+    },
+    "description": {
+      "en": "Corpses brought back to life as undead, bound to their decaying bodies through spell, ritual, or arcane experiment. Many endure lingering agony from their death or a second life forced upon them.",
+      "ru": "Трупы, возвращённые к жизни как нежить, привязанные к своим разлагающимся телам заклинанием, ритуалом или арканным экспериментом. Многие испытывают затяжную агонию от своей гибели или навязанной второй жизни."
+    }
+  },
+  {
+    "id": "aa829fff-cf8a-4b8a-a6b2-285b6ad5d8b0",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Shapeshifter",
+      "ru": "Перевёртыш"
+    },
+    "description": {
+      "en": "Creatures who can change their physical form into any ancestry. One trait never changes across their forms, and they can't copy a specific person—they become themselves in a new body.",
+      "ru": "Существа, способные менять физический облик на любую родословную. Одна черта не меняется ни в одной форме, и они не могут скопировать конкретного человека — они становятся собой, но в новом теле."
+    }
+  },
+  {
+    "id": "d2e1441e-8c32-4c66-bc8b-38085fb512c4",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Vampire",
+      "ru": "Вампир"
+    },
+    "description": {
+      "en": "Undead with sharp fangs who feed on the blood of the living. Vampires are made, not born, through a bite and exchange of blood, an occult ritual, or other mysterious means.",
+      "ru": "Нежить с острыми клыками, питающаяся кровью живых. Вампиров не рождают — их создают укусом и обменом крови, оккультным ритуалом или иными таинственными методами."
+    }
+  },
+  {
+    "id": "d3c48558-6ecb-4936-ae91-d4d3edc23d37",
+    "type": "Daggerheart::Homebrews::Transformation",
+    "title": {
+      "en": "Werewolf",
+      "ru": "Оборотень"
+    },
+    "description": {
+      "en": "Creatures who transform into massive supernatural wolves—by birth, curse, or another werewolf's bite. In wolf form they wrestle with hunting instinct and rage, needing great discipline to spare their loved ones.",
+      "ru": "Существа, превращающиеся в огромных сверхъестественных волков — по рождению, из-за проклятия или укуса другого оборотня. В волчьей форме они борются с охотничьим инстинктом и яростью, и им нужна огромная самодисциплина, чтобы не навредить близким."
+    }
+  },
+  {
+    "id": "84ccd8cd-609c-4d99-9f5e-677f63cc7ff4",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Emberkin (Void)",
+      "ru": "Игнис (Void)"
+    },
+    "description": {
+      "en": "Emberkin are descended from fire elementals. They are humanoids whose bodies are a combination of flesh and fire.",
+      "ru": "Игнисы происходят от огненных элементалей. Это гуманоиды, чьи тела сотканы из плоти и огня."
+    }
+  },
+  {
+    "id": "ba6b1260-6183-4f8f-90dd-8699634d0832",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Earthkin",
+      "ru": "Терран"
+    },
+    "description": {
+      "en": "Elemental kin whose bodies are made of flesh and earth—rock, crystal, clay, soil, or sand. They age slowly over roughly 300 years and crumble into earth when they die.",
+      "ru": "Стихийные родственники, чьи тела состоят из плоти и земли — камня, кристаллов, глины, почвы или песка. Стареют медленно на протяжении около 300 лет и рассыпаются в землю после смерти."
+    }
+  },
+  {
+    "id": "9ef902c1-8451-4125-9092-8108e0c20a97",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Emberkin",
+      "ru": "Игнис"
+    },
+    "description": {
+      "en": "Elemental kin whose bodies are made of flesh and fire, with features that shift and flare with their emotions. They live around 250 years, then briefly blaze bright and burn to ash.",
+      "ru": "Стихийные родственники, чьи тела состоят из плоти и огня; их черты меняются и вспыхивают вместе с эмоциями. Живут около 250 лет, а умирая — ненадолго вспыхивают ярко и сгорают дотла."
+    }
+  },
+  {
+    "id": "126eaa90-b722-4766-9a47-a7d143f2b5e4",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Skykin",
+      "ru": "Аэрис"
+    },
+    "description": {
+      "en": "Elemental kin whose bodies are made of flesh and air, with iridescent skin, drifting hair, and clothes stirred by a constant breeze. They live around 300 years and dissolve into air when they die.",
+      "ru": "Стихийные родственники, чьи тела состоят из плоти и воздуха; переливающаяся кожа, парящие волосы и одежда, трепещущая на лёгком ветру. Живут около 300 лет и растворяются в воздухе после смерти."
+    }
+  },
+  {
+    "id": "a1743673-cd24-4407-aab6-b97de5ef65f8",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Tidekin",
+      "ru": "Акван"
+    },
+    "description": {
+      "en": "Elemental kin whose bodies are made of flesh and water, with finlike ears and webbed digits. Their watery features shift with emotion. They live around 300 years and flow away as water when they die.",
+      "ru": "Стихийные родственники, чьи тела состоят из плоти и воды; плавниковидные уши и перепонки между пальцами. Их водные черты меняются под воздействием эмоций. Живут около 300 лет и растворяются в воде после смерти."
+    }
+  },
+  {
+    "id": "b81f9864-8522-474f-80e4-82c7d32dec11",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Gnome",
+      "ru": "Гном"
+    },
+    "description": {
+      "en": "Small humanoids with conical heads, long arms, and the inherited ability to teleport short distances. They stand around 3 feet tall and live roughly 200 years.",
+      "ru": "Небольшие гуманоиды с конической головой, длинными руками и наследуемой способностью телепортироваться на короткие расстояния. Ростом около 90 см, живут примерно 200 лет."
+    }
+  },
+  {
+    "id": "a1b95810-4a6b-40d2-bcb3-d581bb9e065a",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Duneborne",
+      "ru": "Пустынное"
+    },
+    "description": {
+      "en": "You come from the shifting sands and arid heat of the desert.",
+      "ru": "Вы родом из зыбучих песков и засушливого зноя пустыни."
+    }
+  },
+  {
+    "id": "6016cff3-7283-4024-8654-f7d3ea0d03a8",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Freeborne",
+      "ru": "Освобождённое"
+    },
+    "description": {
+      "en": "You come from a collective once held under tyranny and now liberated, united by the struggle to preserve their culture.",
+      "ru": "Вы выходец из коллектива, некогда жившего под тираническим гнётом, а ныне освобождённого, объединённого борьбой за сохранение своей культуры."
+    }
+  },
+  {
+    "id": "7026f1b1-1971-4b2e-ab04-65fa6f244733",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Frostborne",
+      "ru": "Морозное"
+    },
+    "description": {
+      "en": "You come from a place of snow and ice.",
+      "ru": "Вы родом из места снегов и льда."
+    }
+  },
+  {
+    "id": "97e9cdf9-e5ad-4005-b7cf-3381aeac7694",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Hearthborne",
+      "ru": "Сельское"
+    },
+    "description": {
+      "en": "You come from humble origins—a small village or quiet rural corner where families have time to build close bonds.",
+      "ru": "Вы родом из скромных краёв — небольшой деревни или тихого сельского уголка, где у семей есть время развивать тесные связи."
+    }
+  },
+  {
+    "id": "9b0ee9ea-5b52-4052-b629-b1dae0c128e3",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Reborne",
+      "ru": "Забытое"
+    },
+    "description": {
+      "en": "You were a member of a different community you no longer belong to.",
+      "ru": "Вы были членом другого сообщества, к которому больше не принадлежите."
+    }
+  },
+  {
+    "id": "b3dfbba4-96a0-45d1-b4db-3a662c76933e",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Warborne",
+      "ru": "Военное"
+    },
+    "description": {
+      "en": "You come from a place that is, or was, ravaged by war—civilians in a war zone, soldiers who served together, or citizens of long-warring nations.",
+      "ru": "Вы родом из места, опустошённого или опустошаемого войной — мирные жители в зоне боёв, служившие вместе солдаты или граждане десятилетиями воюющих наций."
+    }
+  },
+  {
+    "id": "f1572fe0-8e4d-4c9f-9e52-9ace4a8bfa48",
+    "type": "Daggerheart::Homebrews::Community",
+    "title": {
+      "en": "Hearthborne (Void)",
+      "ru": "Сельское (Void)"
+    },
+    "description": {
+      "en": "Coming from a hearthborne community means you come from humble origins, having lived in a small village or the countryside.",
+      "ru": "Принадлежность к сельскому сообществу означает, что вы происходите из скромных деревень и хуторов, где всё держится на близости и заботе."
+    }
+  },
+  {
+    "id": "db233fed-cdd8-472d-9d46-175dacd599a3",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Order of the Specter (Void)",
+      "ru": "Орден призрака (Void)"
+    },
+    "description": {
+      "en": "It allows characters to harness hemocraft to enter a realm between the living and the dead.",
+      "ru": "Это позволяет персонажам использовать гемокрафт для проникновения в царство между живыми и мертвыми."
+    }
+  },
+  {
+    "id": "dea42240-a485-4137-917c-cff0d29c885c",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Brawler",
+      "ru": "Боец"
+    },
+    "description": {
+      "en": "Experts in unarmed combat, brawlers hone their bodies into lethal weapons.",
+      "ru": "Мастера рукопашного боя, бойцы превращают свои тела в смертоносное оружие."
+    }
+  },
+  {
+    "id": "29fa027e-469e-4c3e-a914-e2ed332f801a",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Juggernaut",
+      "ru": "Джаггернаут"
+    },
+    "description": {
+      "en": "Play the Juggernaut if you want to pulverize your opponents with crushing blows.",
+      "ru": "Если хотите сокрушить противников сокрушительными ударами, выбирайте Джаггернаута."
+    }
+  },
+  {
+    "id": "d6455af3-9198-4edc-8e42-088e27f8cba3",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Martial artist",
+      "ru": "Мастер боевых искусств"
+    },
+    "description": {
+      "en": "Focused on combat techniques, it uses a unique Focus system to shift between powerful martial stances.",
+      "ru": "Сосредоточившись на боевых приемах, Мастер боевых искусств использует уникальную систему Концентрации для переключения между мощными боевыми стойками."
+    }
+  },
+  {
+    "id": "41d1c5ca-1eba-437b-ab8d-035c73e8c912",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Witch",
+      "ru": "Ведьма"
+    },
+    "description": {
+      "en": "Witches are magical practitioners who commune with the forces of nature and entities from realms beyond.",
+      "ru": "Ведьмы — это практикующие магию существа, которые общаются с силами природы и сущностями из потусторонних миров."
+    }
+  },
+  {
+    "id": "d061a6a8-6b18-4461-ad5d-c0b8181ae30b",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Hedge",
+      "ru": "Ведунья"
+    },
+    "description": {
+      "en": "Play the Hedge if you want to use your craft to empower yourself and your party.",
+      "ru": "Играйте за Ведунью, если хотите использовать свои навыки, чтобы усилить себя и свою команду."
+    }
+  },
+  {
+    "id": "50a24a87-47b1-4430-9176-e1be0c7ed045",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Moon",
+      "ru": "Лунная"
+    },
+    "description": {
+      "en": "Play the Moon if you want to embody celestial power to amplify your magic.",
+      "ru": "Если вы хотите олицетворить небесную силу и усилить свою магию, играйте за Лунную ведьму."
+    }
+  },
+  {
+    "id": "f912d2f2-f624-44de-8649-cf5bf5b80dac",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Assassin",
+      "ru": "Ассасин"
+    },
+    "description": {
+      "en": "Assassins are masters at inflicting deadly injuries with precise strikes.",
+      "ru": "Ассасины — мастера нанесения смертельных ранений точными ударами."
+    }
+  },
+  {
+    "id": "6343482b-dd7b-4a69-b62b-b49f7f056d8f",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Poisoners guild",
+      "ru": "Гильдия отравителей"
+    },
+    "description": {
+      "en": "Play the Poisoners Guild if you want to debilitate your targets with punishing afflictions.",
+      "ru": "Играйте за Гильдию отравителей, если хотите ослабить своих целей с помощью суровых негативных эффектов."
+    }
+  },
+  {
+    "id": "7341add2-7e82-4558-8894-0fa9aeedf9cb",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Executioners guild",
+      "ru": "Гильдия палачей"
+    },
+    "description": {
+      "en": "Play the Executioners Guild if you want to strike down your targets with lethal precision.",
+      "ru": "Играйте за Гильдию палачей, если хотите поражать цели с убийственной точностью."
+    }
+  },
+  {
+    "id": "9273181f-8083-4a1e-8def-5933cdf8c5b8",
+    "type": "Daggerheart::Homebrews::Speciality",
+    "title": {
+      "en": "Warlock",
+      "ru": "Колдун"
+    },
+    "description": {
+      "en": "Those who've traded their lives — or perhaps even their souls — to an otherworldly patron in exchange for incredible power are known as warlocks.",
+      "ru": "Тех, кто продал свою жизнь — или, возможно, даже душу — потустороннему покровителю в обмен на невероятную силу, называют колдунами."
+    }
+  },
+  {
+    "id": "3e37bee2-aa85-4730-b245-22c7f3f55e57",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Pact of the Endless",
+      "ru": "Пакт вечности"
+    },
+    "description": {
+      "en": "Play the Pact of the Endless if you want to stand strong against enemies and avoid death.",
+      "ru": "Если хотите противостоять врагам и избежать смерти, играйте за Пакт вечности."
+    }
+  },
+  {
+    "id": "4f594af2-c86d-4180-b281-eb8d5a1e939a",
+    "type": "Daggerheart::Homebrews::Subclass",
+    "title": {
+      "en": "Pact of the Wrathful",
+      "ru": "Пакт мести"
+    },
+    "description": {
+      "en": "Play the Pact of the Wrathful if you want to destroy those who act against you.",
+      "ru": "Разыграйте Пакт мести, если хотите уничтожить тех, кто действует против вас."
+    }
+  },
+  {
+    "id": "83e6ad15-85b0-424a-8401-7b9314c46532",
+    "type": "Daggerheart::Homebrews::Ancestry",
+    "title": {
+      "en": "Aetheris",
+      "ru": "Эфирис"
+    },
+    "description": {
+      "en": "Winged humanoids descended from the angels of the Hallows Above, marked by sacred sigils and a hallowed aura. They live around 350 years and keep a youthful look into old age.",
+      "ru": "Крылатые гуманоиды, потомки ангелов Высших Чертогов, отмеченные священными знаками и освящённой аурой. Живут около 350 лет и сохраняют юношеский облик даже в старости."
+    }
+  }
+]
