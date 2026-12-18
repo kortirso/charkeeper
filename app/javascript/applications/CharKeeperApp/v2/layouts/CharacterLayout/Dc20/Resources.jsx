@@ -7,25 +7,40 @@ import { updateCharacterAttributesRequest } from '../../../components/substances
 
 const TRANSLATION = {
   en: {
+    bloodied: 'Bloodied',
+    dead: 'Dead',
+    deathsDoor: "Death's Door",
     decrease: 'Decrease',
     grit: 'Grit',
+    healthy: 'Healthy',
     increase: 'Increase',
     mana: 'Mana',
-    rest: 'Rest points'
+    rest: 'Rest points',
+    wellBloodied: 'Well-Bloodied'
   },
   ru: {
+    bloodied: 'Ранен',
+    dead: 'Мёртв',
+    deathsDoor: 'При смерти',
     decrease: 'Уменьшить',
     grit: 'Очки решимости',
+    healthy: 'Здоров',
     increase: 'Увеличить',
     mana: 'Мана',
-    rest: 'Очки отдыха'
+    rest: 'Очки отдыха',
+    wellBloodied: 'Тяжело ранен'
   },
   es: {
+    bloodied: 'Sangrando',
+    dead: 'Muerto',
+    deathsDoor: 'A punto de morir',
     decrease: 'Reducir',
     grit: 'Puntos de temple',
+    healthy: 'Saludable',
     increase: 'Aumentar',
     mana: 'Maná',
-    rest: 'Puntos de descanso'
+    rest: 'Puntos de descanso',
+    wellBloodied: 'Desangrado'
   }
 };
 
@@ -36,6 +51,19 @@ export const Dc20Resources = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const health = () => props.character.health || {};
+  const healthStatus = createMemo(() => {
+    const { current, temp, bloodied, well_bloodied, death_threshold } = health();
+    if (current == null) return;
+
+    const total = Number(current) + Number(temp ?? 0);
+    if (total > bloodied) return i18n().healthy;
+    if (total > well_bloodied) return i18n().bloodied;
+    if (total > 0) return i18n().wellBloodied;
+    if (total > death_threshold) return i18n().deathsDoor;
+
+    return i18n().dead;
+  });
+
   const resources = () => [
     ['mana_points', i18n().mana, props.character.mana_points],
     ['rest_points', i18n().rest, props.character.rest_points],
@@ -90,6 +118,7 @@ export const Dc20Resources = (props) => {
         value={health().current}
         maximum={health().max}
         temporary={health().temp}
+        status={healthStatus()}
         onDamage={damageHealth}
         onHeal={Number(health().current || 0) < Number(health().max || 0) ? healHealth : undefined}
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}

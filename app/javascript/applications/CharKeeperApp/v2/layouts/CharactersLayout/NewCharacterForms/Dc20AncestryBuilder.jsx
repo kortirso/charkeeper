@@ -69,7 +69,7 @@ const TRANSLATION = {
 };
 
 export const Dc20AncestryBuilder = (props) => {
-  const [useStandard, setUseStandard] = createSignal(true);
+  const [useStandard, setUseStandard] = createSignal(!props.editing); // eslint-disable-line solid/reactivity
   const [standardAncestry, setStandardAncestry] = createSignal(undefined);
   const [showDescription, setShowDescription] = createSignal(false);
 
@@ -79,16 +79,20 @@ export const Dc20AncestryBuilder = (props) => {
 
   const features = () => props.features || [];
   const selectedFeats = () => props.value?.ancestry_feats || {};
+
   const standardAncestries = createMemo(() => Object.fromEntries(
     Object.entries(config.ancestries).filter(([, ancestry]) => ancestry.default !== false)
   ));
+
   const availableAncestries = createMemo(() => Object.entries(config.ancestries).filter(
     ([slug]) => features().some((feature) => feature.origin_value === slug)
   ));
+
   const selectedFeatures = createMemo(() => Object.entries(selectedFeats()).flatMap(([ancestry, slugs]) => (
     slugs.map((slug) => features().find((feature) => feature.origin_value === ancestry && feature.slug === slug))
   )).filter(Boolean));
-  const pointsLeft = createMemo(() => 5 - selectedFeatures().reduce((sum, feature) => sum + feature.price, 0));
+
+  const pointsLeft = createMemo(() => (props.pointBudget ?? 5) - selectedFeatures().reduce((sum, feature) => sum + feature.price, 0));
   const minorTraits = createMemo(() => selectedFeatures().filter((feature) => feature.price === 0).length);
   const negativeTraits = createMemo(() => selectedFeatures().filter((feature) => feature.price < 0).length);
 
@@ -96,12 +100,13 @@ export const Dc20AncestryBuilder = (props) => {
     .filter((feature) => feature.origin_value === ancestry && (!group || feature.info?.group === group))
     .sort((left, right) => left.price - right.price || left.title.localeCompare(right.title));
 
-  const selectedCount = (feature) => selectedFeats()[feature.origin_value]
-    ?.filter((slug) => slug === feature.slug).length || 0;
+  const selectedCount = (feature) => selectedFeats()[feature.origin_value]?.filter((slug) => slug === feature.slug).length || 0;
   const selectedAncestryCount = (ancestry) => selectedFeats()[ancestry]?.length || 0;
+
   const canAdd = (feature) => {
     if (feature.price === 0) return minorTraits() < 1;
     if (feature.price < 0) return negativeTraits() < 2;
+
     return true;
   };
 
@@ -111,10 +116,12 @@ export const Dc20AncestryBuilder = (props) => {
 
     if (amount > 0) {
       if (!canAdd(feature)) return;
+
       current.push(feature.slug);
     } else {
       const index = current.indexOf(feature.slug);
       if (index < 0) return;
+
       current.splice(index, 1);
     }
 
@@ -184,8 +191,10 @@ export const Dc20AncestryBuilder = (props) => {
   );
 
   return (
-    <section class="inset-panel">
-      <Checkbox checked={useStandard()} label={i18n().standardAncestry} onChange={toggleStandard} />
+    <>
+      <Show when={!props.editing}>
+        <Checkbox checked={useStandard()} label={i18n().standardAncestry} onChange={toggleStandard} />
+      </Show>
       <Show
         when={!useStandard()}
         fallback={
@@ -199,23 +208,29 @@ export const Dc20AncestryBuilder = (props) => {
         }
       >
         <div class="dc20-ancestry-builder-header">
-          <h3>{i18n().customAncestry}</h3>
+          <Show when={!props.editing}><h3>{i18n().customAncestry}</h3></Show>
           <span>{i18n().ancestryPoints}: {pointsLeft()}</span>
         </div>
         <Checkbox checked={showDescription()} label={i18n().showDescription} onChange={setShowDescription} />
-        <Show when={props.features !== undefined} fallback={<p class="dc20-ancestry-builder-state">{i18n().loading}</p>}>
-          <Show when={features().length > 0} fallback={<p class="dc20-ancestry-builder-state">{i18n().empty}</p>}>
-            <div class="dc20-ancestry-groups">
+        <Show
+          when={props.features !== undefined}
+          fallback={<p class="dc20-ancestry-builder-state">{i18n().loading}</p>}
+        >
+          <Show
+            when={features().length > 0}
+            fallback={<p class="dc20-ancestry-builder-state">{i18n().empty}</p>}
+          >
+            <div class="dc20-option-groups">
               <For each={availableAncestries()}>
                 {([ancestry, values]) =>
-                  <details class="dc20-ancestry-group">
+                  <details class="dc20-option-group">
                     <summary>
                       <span>{localize(values.name, locale())}</span>
                       <Show when={selectedAncestryCount(ancestry) > 0}>
-                        <span class="dc20-ancestry-group-count">{selectedAncestryCount(ancestry)}</span>
+                        <span class="dc20-option-group-count">{selectedAncestryCount(ancestry)}</span>
                       </Show>
                     </summary>
-                    <div class="dc20-ancestry-group-content">
+                    <div class="dc20-option-group-content">
                       <Show
                         when={values.default === false}
                         fallback={<For each={featuresFor(ancestry)}>{renderFeature}</For>}
@@ -239,6 +254,6 @@ export const Dc20AncestryBuilder = (props) => {
           </Show>
         </Show>
       </Show>
-    </section>
+    </>
   );
 };

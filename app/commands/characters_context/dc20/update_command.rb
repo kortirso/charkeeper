@@ -89,7 +89,7 @@ module CharactersContext
           optional(:selected_features).hash
           optional(:ancestry_feats).hash
           optional(:ancestry_points).filled(:integer)
-          optional(:resistances).filled(:array)
+          optional(:resistances).value(:array)
           optional(:spell_class).filled(:string)
           optional(:spell_filter).hash do
             optional(:source).maybe(:string)
@@ -103,11 +103,18 @@ module CharactersContext
 
       private
 
-      def lock_key(input) = "character_update_#{input[:character].id}"
+      def lock_key(input) = input[:character].update_lock_key
       def lock_time = 0
 
+      def validate_content(input)
+        form_id = input[:wild_form]
+        return if form_id.nil? || input[:character].children.dc20_wild_form.exists?(form_id)
+
+        [I18n.t('not_found')]
+      end
+
       def do_prepare(input) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
-        data = input[:character].data
+        data = input[:character].reload.data
 
         if input.key?(:ancestry_feats)
           input[:ancestries] = input[:ancestry_feats].keys

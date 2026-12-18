@@ -1,8 +1,7 @@
 import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
-import { ChevronDown } from '../../../assets';
-import { Button, Checkbox, Input, Select } from '../../../components';
+import { Button, Checkbox, DisclosureCard, Input, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { isSuccessResponse, localize } from '../../../helpers';
 import { createBonusRequest, fetchBonusesRequest, removeBonusRequest, updateBonusRequest } from './api';
@@ -13,12 +12,10 @@ const TRANSLATION = {
     add: 'Add bonus',
     addModifier: 'Add modifier',
     cancel: 'Cancel',
-    collapse: 'Collapse bonus',
     comment: 'Bonus name',
     delete: 'Delete',
     edit: 'Edit',
     empty: 'There are no bonuses yet.',
-    expand: 'Expand bonus',
     formula: 'Formula',
     formulaHelp: 'You can use numbers, math, variables, comparisons and Dentaku functions. Examples: 2 * level; IF(level >= 5, 2, 1); MAX(1, level); SUM(1, level); ROUND(level / 2).',
     inactive: 'Bonus is inactive',
@@ -32,12 +29,10 @@ const TRANSLATION = {
     add: 'Добавить бонус',
     addModifier: 'Добавить модификатор',
     cancel: 'Отмена',
-    collapse: 'Свернуть бонус',
     comment: 'Название бонуса',
     delete: 'Удалить',
     edit: 'Изменить',
     empty: 'Бонусов пока нет.',
-    expand: 'Раскрыть бонус',
     formula: 'Формула',
     formulaHelp: 'Можно использовать числа, математические операции, переменные, сравнения и функции Dentaku. Примеры: 2 * level; IF(level >= 5, 2, 1); MAX(1, level); SUM(1, level); ROUND(level / 2).',
     inactive: 'Бонус неактивен',
@@ -51,12 +46,10 @@ const TRANSLATION = {
     add: 'Añadir bonificación',
     addModifier: 'Añadir modificador',
     cancel: 'Cancelar',
-    collapse: 'Contraer bonificación',
     comment: 'Nombre de la bonificación',
     delete: 'Eliminar',
     edit: 'Editar',
     empty: 'Todavía no hay bonificaciones.',
-    expand: 'Expandir bonificación',
     formula: 'Fórmula',
     formulaHelp: 'Puedes usar números, operaciones matemáticas, variables, comparaciones y funciones de Dentaku. Ejemplos: 2 * level; IF(level >= 5, 2, 1); MAX(1, level); SUM(1, level); ROUND(level / 2).',
     inactive: 'La bonificación está inactiva',
@@ -285,45 +278,31 @@ export const Bonuses = (props) => {
             <div class="bonus-list">
               <For each={bonuses()}>
                 {(bonus) =>
-                  <article class="feat-card bonus-card" classList={{ expanded: isExpanded(bonus), passive: !bonus.enabled }}>
-                    <div class="feat-heading">
-                      <button type="button" class="feat-expand" onClick={() => toggleExpanded(bonus)}>
-                        <span class="feat-title">
-                          <strong>{bonus.comment}</strong>
-                        </span>
-                      </button>
-                      <div class="feat-actions">
-                        <Button size="small" variant="ghost" onClick={() => openEdit(bonus)}>{i18n().edit}</Button>
-                        <Button size="small" variant="danger" disabled={pending()} onClick={() => remove(bonus.id)}>{i18n().delete}</Button>
-                        <button
-                          type="button"
-                          class="feat-chevron-button"
-                          aria-label={isExpanded(bonus) ? i18n().collapse : i18n().expand}
-                          aria-expanded={isExpanded(bonus)}
-                          onClick={() => toggleExpanded(bonus)}
-                        >
-                          <ChevronDown class="disclosure-chevron" />
-                        </button>
-                      </div>
+                  <DisclosureCard
+                    title={bonus.comment}
+                    expanded={isExpanded(bonus)}
+                    passive={!bonus.enabled}
+                    disabled={pending()}
+                    editLabel={`${i18n().edit} «${bonus.comment}»`}
+                    deleteLabel={`${i18n().delete} «${bonus.comment}»`}
+                    onToggle={() => toggleExpanded(bonus)}
+                    onEdit={() => openEdit(bonus)}
+                    onDelete={() => remove(bonus.id)}
+                  >
+                    <div class="feat-modifiers">
+                      <For each={Object.entries(bonus.value || {})}>
+                        {([key, values]) =>
+                          <span>{mapping()[key] || key}: {values.value}</span>
+                        }
+                      </For>
                     </div>
-                    <Show when={isExpanded(bonus)}>
-                      <div class="bonus-card-content">
-                        <div class="feat-modifiers">
-                          <For each={Object.entries(bonus.value || {})}>
-                            {([key, values]) =>
-                              <span>{mapping()[key] || key}: {values.value}</span>
-                            }
-                          </For>
-                        </div>
-                        <Checkbox
-                          checked={bonus.enabled}
-                          disabled={pending()}
-                          label={bonus.enabled ? i18n().active : i18n().inactive}
-                          onChange={() => toggle(bonus)}
-                        />
-                      </div>
-                    </Show>
-                  </article>
+                    <Checkbox
+                      checked={bonus.enabled}
+                      disabled={pending()}
+                      label={bonus.enabled ? i18n().active : i18n().inactive}
+                      onChange={() => toggle(bonus)}
+                    />
+                  </DisclosureCard>
                 }
               </For>
             </div>

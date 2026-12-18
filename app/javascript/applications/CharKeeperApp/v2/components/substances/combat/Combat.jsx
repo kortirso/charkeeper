@@ -27,6 +27,8 @@ const TRANSLATION = {
     roll: 'Roll attack and damage',
     settings: 'Distance units',
     showSquares: 'Squares',
+    showSpaces: 'Spaces',
+    spaces: 'sp.',
     squares: 'sq',
     thrownRoll: 'Roll thrown attack and damage'
   },
@@ -46,6 +48,8 @@ const TRANSLATION = {
     roll: 'Бросить атаку и урон',
     settings: 'Единицы дистанции',
     showSquares: 'Квадраты',
+    showSpaces: 'Клетки',
+    spaces: 'кл.',
     squares: 'кв',
     thrownRoll: 'Бросить метательную атаку и урон'
   },
@@ -65,6 +69,8 @@ const TRANSLATION = {
     roll: 'Tirar ataque y daño',
     settings: 'Unidades de distancia',
     showSquares: 'Casillas',
+    showSpaces: 'Espacios',
+    spaces: 'esp.',
     squares: 'cas',
     thrownRoll: 'Tirar ataque arrojadizo y daño'
   }
@@ -93,6 +99,7 @@ const FALLOUT_RANGES = {
 };
 
 const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
+const isDiceBonus = (value) => /^\d*d\d+$/i.test(value ?? '');
 
 export const Combat = (props) => {
   const [tagInfo, setTagInfo] = createSignal();
@@ -113,7 +120,7 @@ export const Combat = (props) => {
 
   const distanceOptions = createMemo(() => ({
     ...(provider() === 'daggerheart' ? { narrative: i18n().narrative } : {}),
-    showSquares: i18n().showSquares,
+    showSquares: provider() === 'dc20' ? i18n().showSpaces : i18n().showSquares,
     imperial: i18n().imperial,
     metric: i18n().metric
   }));
@@ -173,20 +180,25 @@ export const Combat = (props) => {
 
     if (distanceMode() === 'imperial') return `${converted} ${i18n().feet}`;
     if (distanceMode() === 'metric') return `${converted} ${i18n().meters}`;
-    return `${converted} ${i18n().squares}`;
+    return `${converted} ${provider() === 'dc20' ? i18n().spaces : i18n().squares}`;
   };
 
   const damage = (attack) => {
+    const base = attack.damage ?? '—';
+    if (isDiceBonus(attack.damage_bonus)) return `${base}+${attack.damage_bonus}`;
+
     const bonus = Number(attack.damage_bonus || 0);
-    return `${attack.damage ?? '—'}${bonus === 0 ? '' : signed(bonus)}`;
+    return Number.isFinite(bonus) && bonus !== 0 ? `${base}${signed(bonus)}` : base;
   };
 
   const damageScenario = (attack) => {
-    if (!String(attack.damage ?? '').toLowerCase().includes('d')) return undefined;
+    const hasDiceBonus = isDiceBonus(attack.damage_bonus);
+    const formula = hasDiceBonus ? damage(attack) : attack.damage;
+    if (!String(formula ?? '').toLowerCase().includes('d')) return undefined;
 
     return {
-      formula: attack.damage,
-      bonus: Number(attack.damage_bonus || 0),
+      formula,
+      bonus: hasDiceBonus ? 0 : Number(attack.damage_bonus || 0),
       deadly: attack.tooltips?.deadly,
       fatal: attack.tooltips?.fatal
     };
@@ -289,6 +301,9 @@ export const Combat = (props) => {
                     </Show>
                   </div>
                 </div>
+                <Show when={props.attackNotice?.(attack)}>
+                  {(notice) => <p class="combat-notice">{notice()}</p>}
+                </Show>
                 <div class="combat-attack-stats">
                   <span><small>{i18n().damage}</small><strong>{damage(attack)}</strong></span>
                   <Show when={attack.attacks}>

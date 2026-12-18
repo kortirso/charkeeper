@@ -178,6 +178,7 @@ export const CharacterHealth = (props) => {
   const [amount, setAmount] = createSignal(1);
 
   const i18n = () => localize(TRANSLATION, locale());
+  const label = () => props.label || i18n().health;
 
   const value = () => Math.max(1, Number(amount()) || 1);
 
@@ -185,7 +186,7 @@ export const CharacterHealth = (props) => {
     <section class="character-health-panel">
       <div class="character-health-layout">
         <div class="character-health-summary">
-          <SectionHeading title={props.label || i18n().health}>
+          <SectionHeading title={props.status ? `${label()} (${props.status})` : label()}>
             {props.action}
           </SectionHeading>
           <div class="character-health-value">

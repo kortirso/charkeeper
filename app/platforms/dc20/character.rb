@@ -84,6 +84,8 @@ module Dc20
 
     attribute :data, Dc20::CharacterData.to_type
 
+    def update_lock_key = "character_update_#{id}"
+
     def decorator(simple: false, version: nil)
       Dc20Decorator.new.call(character: self, simple: simple, version: version)
     end

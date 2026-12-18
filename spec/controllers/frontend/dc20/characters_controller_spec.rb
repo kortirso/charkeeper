@@ -36,4 +36,61 @@ describe Frontend::Dc20::CharactersController do
       end
     end
   end
+
+  describe 'PATCH#update' do
+    let(:character) { Dc20::Character.find(create(:dc20_character, user: user_session.user).id) }
+    let(:wild_form) { create :dc20_wild_form, parent: character, user: user_session.user }
+
+    it 'marks active wild form traits and returns their selected counts', :aggregate_failures do
+      trait = Dc20::Feat.create!(
+        slug: 'keen_senses', title: { en: 'Keen Senses' }, description: { en: 'Keen senses.' },
+        origin: 'ancestry', origin_value: 'beastborn', kind: 'static'
+      )
+      wild_form.feats.create!(feat: trait)
+
+      patch :update, params: {
+        id: character.id, character: { wild_form: wild_form.id }, charkeeper_access_token: access_token, version: '0.5.19'
+      }, as: :json
+
+      expect(response).to have_http_status :ok
+      expect(response.parsed_body.dig('character', 'features')).to include(
+        a_hash_including('slug' => trait.slug, 'origin' => 'ancestry', 'wild_form' => true, 'amount' => 2)
+      )
+    end
+
+    it 'returns to natural form from a previously selected wild form', :aggregate_failures do
+      character.update!(data: character.data.attributes.merge('wild_form' => wild_form.id))
+
+      patch :update, params: {
+        id: character.id, character: { wild_form: nil }, charkeeper_access_token: access_token, version: '0.5.19'
+      }, as: :json
+
+      expect(response).to have_http_status :ok
+      expect(response.parsed_body.dig('character', 'wild_form')).to be_nil
+      expect(character.reload.data.wild_form).to be_nil
+    end
+
+    it 'rejects selection of a deleted wild form', :aggregate_failures do
+      form_id = wild_form.id
+      wild_form.destroy!
+
+      patch :update, params: {
+        id: character.id, character: { wild_form: form_id }, charkeeper_access_token: access_token, version: '0.5.19'
+      }, as: :json
+
+      expect(response).to have_http_status :unprocessable_content
+      expect(character.reload.data.wild_form).to be_nil
+    end
+
+    it 'clears the last manual resistance', :aggregate_failures do
+      character.update!(data: character.data.attributes.merge('resistances' => [%w[fire resist half]]))
+
+      patch :update, params: {
+        id: character.id, character: { resistances: [] }, charkeeper_access_token: access_token, version: '0.5.19'
+      }, as: :json
+
+      expect(response).to have_http_status :ok
+      expect(character.reload.data.resistances).to eq([])
+    end
+  end
 end

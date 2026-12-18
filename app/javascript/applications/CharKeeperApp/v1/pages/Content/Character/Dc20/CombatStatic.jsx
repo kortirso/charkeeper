@@ -22,8 +22,8 @@ const TRANSLATION = {
     precision: 'ТЗ',
     area: 'ПЗ',
     attack: 'Атаки',
-    spell_check: 'Заклинания',
-    martial_check: 'Приёмы'
+    spell_check: 'Проверка заклинания',
+    martial_check: 'Проверка ближнего боя'
   },
   es:{
     combatMastery: 'Maestría',

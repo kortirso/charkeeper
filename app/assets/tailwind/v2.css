@@ -225,7 +225,7 @@
 }
 
 .leveling-summary > div {
-  @apply flex min-h-20 flex-col rounded-xl bg-canvas p-3;
+  @apply flex flex-col rounded-xl bg-canvas p-3;
 }
 
 .leveling-summary span,
@@ -1185,6 +1185,10 @@
   @apply stack-1 rounded-xl border border-border bg-canvas p-3;
 }
 
+.cthulhu-backstory-section .character-detail-card {
+  @apply bg-surface-raised;
+}
+
 .character-detail-card-primary {
   @apply border-accent/40 bg-accent-soft;
 }
@@ -1488,7 +1492,7 @@
   @apply rounded-xl border border-dashed border-border p-5 text-center text-sm text-muted;
 }
 
-.notes, .equipment, .bonuses {
+.notes, .equipment, .bonuses, .wild-forms {
   @apply stack-2 min-h-0 flex-1;
 }
 
@@ -2021,11 +2025,46 @@
   @apply hover:bg-canvas focus-visible:focus-outline;
 }
 
+.disclosure-card-heading {
+  @apply flex items-stretch;
+}
+
+.disclosure-card-toggle {
+  @apply flex min-h-11 min-w-0 flex-1 items-center justify-between gap-3 rounded-l-xl px-3 py-2 text-left text-sm text-foreground;
+  @apply break-words;
+}
+
+.disclosure-card-toggle > span {
+  @apply min-w-0;
+}
+
+.disclosure-card-action {
+  @apply flex w-11 shrink-0 items-center justify-center border-l border-border text-muted;
+  @apply enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.disclosure-card-toggle, .disclosure-card-action {
+  @apply cursor-pointer enabled:hover:bg-accent-soft focus-visible:relative focus-visible:z-10 focus-visible:focus-outline;
+}
+
+.disclosure-card-heading > button:last-child {
+  @apply rounded-r-xl;
+}
+
+.feat-card.expanded .disclosure-card-heading > button {
+  @apply rounded-b-none;
+}
+
+.disclosure-card-delete {
+  @apply enabled:hover:text-danger;
+}
+
 .disclosure-chevron {
   @apply size-4 shrink-0 text-muted transition-transform;
 }
 
 .feat-chevron-button[aria-expanded='true'] .disclosure-chevron,
+.disclosure-card-toggle[aria-expanded='true'] .disclosure-chevron,
 .select-trigger-open .disclosure-chevron {
   @apply rotate-180;
 }
@@ -2149,10 +2188,6 @@
 
 .bonus-remove-modifier {
   @apply w-full sm:size-9 sm:px-0;
-}
-
-.bonus-card-content, .note-card-content {
-  @apply stack-3 border-t border-border px-3 py-3;
 }
 
 .notes-list {
@@ -2897,28 +2932,36 @@
   @apply text-xs text-muted;
 }
 
-.dc20-ancestry-groups {
+.dc20-option-groups {
   @apply stack-2;
 }
 
-.dc20-ancestry-group {
+.dc20-options {
+  @apply flex flex-col gap-2;
+}
+
+.dc20-option-group {
   @apply rounded-lg border border-border bg-surface;
 }
 
-.dc20-ancestry-group > summary {
+.dc20-option-group > summary {
   @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-foreground;
   @apply hover:bg-accent-soft focus-visible:focus-outline;
 }
 
-.dc20-ancestry-group > summary::-webkit-details-marker {
+.dc20-option-group[open] > summary {
+  @apply rounded-b-none;
+}
+
+.dc20-option-group > summary::-webkit-details-marker {
   display: none;
 }
 
-.dc20-ancestry-group-count {
+.dc20-option-group-count {
   @apply flex min-w-6 items-center justify-center rounded-full bg-accent-soft px-1.5 py-0.5 text-xs text-accent;
 }
 
-.dc20-ancestry-group-content {
+.dc20-option-group-content {
   @apply stack-3 border-t border-border p-3;
 }
 
@@ -2932,6 +2975,10 @@
 
 .dc20-ancestry-feature {
   @apply flex flex-col gap-1.5;
+}
+
+.dc20-ancestry-feature .checkbox-label {
+  @apply text-base font-medium;
 }
 
 .dc20-ancestry-stepper {
@@ -2948,6 +2995,10 @@
 
 .dc20-ancestry-feature-description {
   @apply pl-7 text-xs leading-5 text-muted;
+}
+
+.dc20-ancestry-feature-description.markdown-content strong {
+  @apply text-sm;
 }
 
 .dc20-ancestry-feature-description > * + * {
@@ -3053,4 +3104,96 @@
 
 .nimble-attribute-hint {
   @apply block text-warning;
+}
+
+.dc20-panel {
+  @apply stack-3;
+}
+
+.dc20-panel-actions {
+  @apply flex flex-wrap items-center justify-end gap-2;
+}
+
+.dc20-inline-form {
+  @apply flex flex-wrap items-end gap-3;
+}
+
+.dc20-inline-form > .field {
+  @apply min-w-32 flex-1;
+}
+
+.dc20-wild-form-traits {
+  @apply stack-2;
+}
+
+.dc20-option-row {
+  @apply flex items-center justify-between gap-3 text-sm text-foreground;
+}
+
+.dc20-detail {
+  @apply text-sm text-muted;
+}
+
+.dc20-damage-result {
+  @apply flex min-w-28 flex-col rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent;
+}
+
+.dc20-damage-result strong {
+  @apply text-lg tabular-nums;
+}
+
+.combat-notice {
+  @apply text-sm text-warning;
+}
+
+.dc20-option-group > .dc20-spell-summary {
+  @apply flex-wrap gap-y-1;
+}
+
+.dc20-spell-summary-meta {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+}
+
+.dc20-spell-summary-meta .dc20-detail {
+  @apply text-xs;
+}
+
+.dc20-enhancements {
+  @apply rounded-lg border border-border bg-canvas text-sm;
+}
+
+.dc20-enhancements > h3 {
+  @apply border-b border-border px-3 py-2 font-medium text-foreground;
+}
+
+.dc20-enhancements > ul {
+  @apply divide-y divide-border;
+}
+
+.dc20-enhancement {
+  @apply stack-1 px-3 py-2.5;
+}
+
+.dc20-enhancement-heading {
+  @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-1;
+}
+
+.dc20-enhancement-heading > strong {
+  @apply font-medium text-foreground;
+}
+
+.dc20-enhancement > p {
+  @apply whitespace-pre-line leading-6 text-muted;
+}
+
+.dc20-spell-filter-panel {
+  @apply stack-2;
+}
+
+.dc20-spell-filters {
+  @apply gap-1.5;
+}
+
+.dc20-spell-filters .domain-filter {
+  @apply min-h-7 px-2 py-1 text-xs;
 }

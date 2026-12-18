@@ -173,6 +173,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     )
     @result['damages'] = calc_resistances
     @result['attacks'] = calc_attacks
+    @result['untrained_equipment'] = calc_untrained_equipment
     @result['features'] = apply_features
     @result['cantrips'] = 0
     @result['precision_defense'] = { default: pd_base, heavy: pd_base + 5, brutal: pd_base + 10 }
@@ -182,6 +183,19 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['speeds'] = speeds.transform_values { |item| item&.zero? ? speeds['ground'] : item }.compact
     @result['wild_form_available'] = available_features_slugs.include?('wild_form')
     @result['wild_forms'] = find_wild_forms
+  end
+
+  def calc_untrained_equipment
+    return [] if wild_form
+
+    active_items.filter_map do |item|
+      type =
+        case item[:items_kind]
+        when 'armor', 'shield' then item.dig(:items_info, 'type')
+        when 'focus' then 'focuses' if item.dig(:states, 'hands').to_i.positive?
+        end
+      type if combat_expertise.exclude?(type)
+    end.uniq
   end
 
   def calc_attacks
@@ -307,6 +321,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       features_text: [],
       notes: item[:notes] || [],
       ready_to_use: item.dig(:states, 'hands').to_i.positive?,
+      weapon_untrained: combat_expertise.exclude?('weapon'),
       tags: item.dig(:items_info, 'damage_types').index_with { |type| I18n.t("tags.dc20.weapon.title.#{type}") },
       modifiers: transform_modifiers(item[:items_modifiers]).merge(transform_modifiers(item[:modifiers]))
     }
@@ -501,13 +516,15 @@ class Dc20Decorator < ApplicationDecoratorV2
 
   def apply_features
     available_features.filter_map do |feature|
-      next if feature.feat.kind == 'hidden'
+      next if feature.feat.kind == 'hidden' || feature.feat.origin == ::Dc20::Feat::SPELL_ORIGIN
 
       feature_payload(feature).merge(used_count: feature.used_count)
     end
   end
 
   def feature_payload(feature) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength
+    form_feature = feature.character_id == wild_form
+    feature_counts = form_feature ? current_wild_form.data.ancestry_features : ancestry_features
     limit =
       feature.feat.info['limit'] ? formula.call(formula: feature.feat.info['limit'], variables: final_formula_variables) : nil
     {
@@ -519,6 +536,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       description: update_feature_description(feature),
       origin: feature.feat.origin,
       origin_value: feature.feat.origin_value,
+      wild_form: form_feature,
       price: feature.feat.price,
       info: feature.feat.info,
       continious: feature.feat.continious,
@@ -530,7 +548,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       tokens: feature.tokens,
       tokens_max: feature.tokens ? feature.feat.tokens['limit'] : nil,
       options: feature.feat.options,
-      amount: (wild_form ? current_wild_form.data.ancestry_features : ancestry_features)[feature.feat.slug].to_i,
+      amount: feature_counts[feature.feat.slug].to_i,
       modifiers: feature.feat.continious && !feature.active ? nil : transform_modifiers(feature.feat.modifiers)
     }.compact
   end

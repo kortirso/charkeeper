@@ -3,6 +3,7 @@ import { createStore } from 'solid-js/store';
 
 import { Campfire, ChevronDown, CombatRest, LongCampfire, Moon, Picnic } from '../../../assets';
 import { Button, Checkbox, Input, Select, TextArea } from '../../../components';
+import { Dc20Enhancements, Dc20Range } from './Dc20FeatDetails';
 import { useAppLocale, useAppState } from '../../../context';
 import { isSuccessResponse, localize, readFromCache, writeToCache } from '../../../helpers';
 import { createCharacterRollRequest } from '../rolls/api';
@@ -88,7 +89,8 @@ const TRANSLATION = {
       subclass: 'Subclass',
       subrace: 'Subrace',
       surge: 'Surges',
-      transformation: 'Transformation'
+      transformation: 'Transformation',
+      wildForm: 'Wild form'
     }
   },
   ru: {
@@ -152,7 +154,7 @@ const TRANSLATION = {
       feat: 'Черты',
       general: 'Общие',
       legacy: 'Наследие',
-      maneuver: 'Манёвры',
+      maneuver: 'Приёмы',
       mechanic: 'Механики',
       other: 'Другое',
       path: 'Путь',
@@ -165,7 +167,8 @@ const TRANSLATION = {
       subclass: 'Подкласс',
       subrace: 'Подраса',
       surge: 'Всплески',
-      transformation: 'Трансформация'
+      transformation: 'Трансформация',
+      wildForm: 'Дикая форма'
     }
   },
   es: {
@@ -242,7 +245,8 @@ const TRANSLATION = {
       subclass: 'Subclase',
       subrace: 'Subraza',
       surge: 'Oleadas',
-      transformation: 'Transformación'
+      transformation: 'Transformación',
+      wildForm: 'Forma salvaje'
     }
   }
 };
@@ -282,7 +286,7 @@ const GROUPS = {
   dc20: [
     ['personal', ['character']], ['ancestry', ['ancestry', 'base_ancestry']],
     ['class', ['class', 'class_additional', 'class_flavor', 'talent']], ['subclass', ['subclass', 'subclass_flavor']],
-    ['maneuver', ['maneuver']]
+    ['maneuver', ['maneuver']], ['wildForm', ['wild_form']]
   ],
   nimble: [
     ['personal', ['character']], ['ancestry', ['ancestry']], ['class', ['class']], ['subclass', ['subclass']]
@@ -320,6 +324,7 @@ export const Feats = (props) => {
 
   const character = () => props.character;
   const feats = () => character()?.features || [];
+  const featOrigin = (feat) => feat.wild_form ? 'wild_form' : feat.origin;
   const knownOrigins = () => (GROUPS[character()?.provider] || []).flatMap(([, origins]) => origins);
   const modifierMapping = createMemo(() => props.mapping ? localize(props.mapping, locale()) : {});
 
@@ -348,9 +353,9 @@ export const Feats = (props) => {
     const definitions = GROUPS[character()?.provider] || [];
     const providerOrigins = definitions.flatMap(([, origins]) => origins);
     const result = definitions
-      .filter(([id, origins]) => id === 'personal' || feats().some((feat) => origins.includes(feat.origin)))
+      .filter(([id, origins]) => id === 'personal' || feats().some((feat) => origins.includes(featOrigin(feat))))
       .map(([id, origins]) => ({ id, origins, title: i18n().groups[id] }));
-    if (feats().some((feat) => !providerOrigins.includes(feat.origin))) {
+    if (feats().some((feat) => !providerOrigins.includes(featOrigin(feat)))) {
       result.push({ id: 'other', origins: [], title: i18n().groups.other });
     }
     return result;
@@ -361,8 +366,8 @@ export const Feats = (props) => {
   });
 
   const featBelongsToGroup = (feat, group) => group.id === 'other'
-    ? !knownOrigins().includes(feat.origin)
-    : group.origins.includes(feat.origin);
+    ? !knownOrigins().includes(featOrigin(feat))
+    : group.origins.includes(featOrigin(feat));
 
   const featsInGroup = (group) => feats().filter((feat) => featBelongsToGroup(feat, group));
   const hiddenFeatsInGroup = (group) => settings().showPassive
@@ -382,7 +387,7 @@ export const Feats = (props) => {
     });
   });
 
-  const sourceTitle = (feat) => groups().find((group) => group.origins.includes(feat.origin))?.title || i18n().other;
+  const sourceTitle = (feat) => groups().find((group) => group.origins.includes(featOrigin(feat)))?.title || i18n().other;
   const isExpanded = (feat) => settings().expandAll || expandedIds().includes(feat.id);
   const toggleExpanded = (feat) => setExpandedIds((current) => current.includes(feat.id)
     ? current.filter((id) => id !== feat.id)
@@ -625,6 +630,7 @@ export const Feats = (props) => {
           <For each={filteredFeats()}>
             {(feat) => {
               const RefreshIcon = REFRESH_ICONS[feat.limit_refresh];
+              const dc20Maneuver = () => character()?.provider === 'dc20' && feat.origin === 'maneuver';
 
               return (
                 <article
@@ -724,6 +730,7 @@ export const Feats = (props) => {
                           <Button size="small" disabled={saving() || feat.tokens >= tokensMax(feat)} onClick={() => updateState(feat, { tokens: feat.tokens + 1 })}>+</Button>
                         </div>
                       </Show>
+                      <Show when={dc20Maneuver()}><Dc20Range value={feat.info?.range} /></Show>
                       <p class="markdown-content feat-description" innerHTML={feat.description || ''} />{/* eslint-disable-line solid/no-innerhtml */}
                       <Switch>
                         <Match when={feat.kind === 'text'}>
@@ -801,8 +808,13 @@ export const Feats = (props) => {
                       <Show when={feat.continious}>
                         <Checkbox label={i18n().active} checked={feat.active} disabled={saving()} onChange={(active) => updateState(feat, { active })} />
                       </Show>
-                      <Show when={feat.info?.range}><p class="feat-detail">{localize(feat.info.range, locale())}</p></Show>
-                      <Show when={feat.info?.enhancements?.length > 0}>
+                      <Show when={dc20Maneuver()}>
+                        <Dc20Enhancements items={feat.info?.enhancements} />
+                      </Show>
+                      <Show when={!dc20Maneuver() && feat.info?.range}>
+                        <p class="feat-detail">{localize(feat.info.range, locale())}</p>
+                      </Show>
+                      <Show when={!dc20Maneuver() && feat.info?.enhancements?.length > 0}>
                         <div class="feat-enhancements">
                           <For each={feat.info.enhancements}>
                             {(enhancement) =>

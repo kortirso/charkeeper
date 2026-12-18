@@ -32,7 +32,7 @@ const TRANSLATION = {
     hours: 'hours',
     minutes: 'minutes',
     self: 'Self',
-    squares: 'spaces',
+    spaces: 'spaces',
     enhancements: 'Enhancements',
     onlyAvailableSpells: 'Only available spells',
     prices: {
@@ -87,7 +87,7 @@ const TRANSLATION = {
     hours: 'часов',
     minutes: 'минут',
     self: 'На себя',
-    squares: 'квадратов',
+    spaces: 'кл.',
     enhancements: 'Улучшения',
     onlyAvailableSpells: 'Только доступные заклинания',
     prices: {
@@ -142,7 +142,7 @@ const TRANSLATION = {
     hours: 'horas',
     minutes: 'minutos',
     self: 'a sí mismo',
-    squares: 'espacios',
+    spaces: 'espacios',
     enhancements: 'Mejoras',
     onlyAvailableSpells: 'Solo hechizos disponibles',
     prices: {
@@ -293,7 +293,7 @@ export const Dc20Spells = (props) => {
   const renderSpellRange = (range) => {
     if (range === 'self') return localize(TRANSLATION, locale()).self;
 
-    return `${range} ${localize(TRANSLATION, locale()).squares}`;
+    return `${range} ${localize(TRANSLATION, locale()).spaces}`;
   }
 
   const renderSpellDuration = (duration) => {

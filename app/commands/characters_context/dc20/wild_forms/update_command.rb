@@ -33,9 +33,11 @@ module CharactersContext
         end
 
         def do_persist(input)
-          input[:wild_form].update!(input.slice(:name, :data))
+          ::Dc20::WildForm.transaction do
+            input[:wild_form].update!(input.slice(:name, :data))
 
-          refresh_feats(input) if input.key?(:ancestry_features)
+            refresh_feats(input) if input.key?(:ancestry_features)
+          end
 
           { result: input[:wild_form] }
         end

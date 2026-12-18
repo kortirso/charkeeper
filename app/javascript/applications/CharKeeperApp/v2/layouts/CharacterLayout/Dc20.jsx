@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, Dc20Equipment, Dc20General, Dc20Resources } from '../../layouts';
+import { Character, Dc20CombatSummary, Dc20Equipment, Dc20General, Dc20Leveling, Dc20Spells, Dc20WildForms } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -12,6 +12,9 @@ const TRANSLATION = {
     feats: 'Feats',
     bonuses: 'Bonuses',
     equipment: 'Equipment',
+    spells: 'Spells',
+    wildForms: 'Wild Forms',
+    weaponTraining: 'Weapon training is required to use weapon enhancements.',
     notes: 'Notes'
   },
   ru: {
@@ -20,6 +23,9 @@ const TRANSLATION = {
     feats: 'Черты',
     bonuses: 'Бонусы',
     equipment: 'Экипировка',
+    spells: 'Заклинания',
+    wildForms: 'Дикая форма',
+    weaponTraining: 'Для улучшений этого оружия требуется владение оружием.',
     notes: 'Заметки'
   },
   es: {
@@ -28,6 +34,9 @@ const TRANSLATION = {
     feats: 'Dotes',
     bonuses: 'Bonificaciones',
     equipment: 'Equipo',
+    spells: 'Conjuros',
+    wildForms: 'Forma salvaje',
+    weaponTraining: 'Las mejoras de esta arma requieren entrenamiento.',
     notes: 'Notas'
   }
 };
@@ -63,10 +72,10 @@ const MAPPING = {
     agi: 'Ловкость',
     int: 'Интеллект',
     cha: 'Харизма',
-    'attribute_saves.mig': 'Спасбросок Мощи',
-    'attribute_saves.agi': 'Спасбросок Ловкости',
-    'attribute_saves.int': 'Спасбросок Интеллекта',
-    'attribute_saves.cha': 'Спасбросок Харизмы',
+    'attribute_saves.mig': 'Спас мощи',
+    'attribute_saves.agi': 'Спас ловкости',
+    'attribute_saves.int': 'Спас интеллекта',
+    'attribute_saves.cha': 'Спас харизмы',
     pd_base: 'Точечная защита',
     ad_base: 'Площадная защита',
     initiative: 'Инициатива',
@@ -79,7 +88,7 @@ const MAPPING = {
     damage: 'Урон',
     max_stamina_points: 'Очки выносливости',
     max_mana_points: 'Очки маны',
-    maneuver_points: 'Очки манёвров',
+    maneuver_points: 'Очки приёмов',
     max_health: 'Очки здоровья',
     spells: 'Количество заклинаний'
   },
@@ -117,9 +126,15 @@ export const Dc20 = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Dc20General },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: Dc20Resources, config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: {
+      summary: Dc20CombatSummary,
+      config: { maxAdvantage: 10, rangeUnit: 'squares' },
+      attackNotice: (attack) => attack.weapon_untrained ? i18n().weaponTraining : undefined
+    } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
+    { id: 'spells', label: i18n().spells, component: Dc20Spells, when: (character) => character?.mana_points?.max > 0 },
     { id: 'equipment', label: i18n().equipment, component: Dc20Equipment, props: { mapping: MAPPING } },
+    { id: 'wildForms', label: i18n().wildForms, component: Dc20WildForms, when: (character) => character?.wild_form_available },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['mig', 'agi', 'int', 'cha', 'prime', 'level', 'combat_mastery', 'no_armor']
@@ -127,5 +142,5 @@ export const Dc20 = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
+  return <Character character={props.character} tabs={tabs()} levelingComponent={Dc20Leveling} onCharacterUpdated={props.onCharacterUpdated} />;
 };

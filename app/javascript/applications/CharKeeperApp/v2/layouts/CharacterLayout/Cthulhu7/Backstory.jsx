@@ -128,15 +128,13 @@ export const Cthulhu7Backstory = (props) => {
         <div class="character-details-grid">
           <For each={BACKSTORY_FIELDS}>
             {(field) =>
-              <div class="character-detail-editor">
-                <TextArea
-                  label={i18n()[field]}
-                  maxlength="200"
-                  rows="3"
-                  value={backstory()[field]}
-                  onInput={(value) => setBackstory({ ...backstory(), [field]: value })}
-                />
-              </div>
+              <TextArea
+                label={i18n()[field]}
+                maxlength="200"
+                rows="3"
+                value={backstory()[field]}
+                onInput={(value) => setBackstory({ ...backstory(), [field]: value })}
+              />
             }
           </For>
         </div>

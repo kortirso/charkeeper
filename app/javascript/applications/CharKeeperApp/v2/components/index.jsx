@@ -1,6 +1,7 @@
 export * from './atoms';
 
 export * from './molecules/DetailCard';
+export * from './molecules/DisclosureCard';
 export * from './molecules/SectionEditActions';
 export * from './molecules/SectionHeading';
 
@@ -18,6 +19,7 @@ export * from './substances/character/CharacterSettings';
 export * from './substances/character/Resources';
 
 export * from './substances/feats/Feats';
+export * from './substances/feats/Dc20FeatDetails';
 export * from './substances/equipment/Equipment';
 export * from './substances/equipment/Currency';
 export * from './substances/combat/Combat';

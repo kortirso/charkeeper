@@ -16,6 +16,7 @@ const TRANSLATION = {
     primary: 'Ready to use',
     additional: 'Reserve',
     showSquares: 'Show square distance',
+    showSpaces: 'Show distance in spaces',
     narrative: 'Narrative distance',
     imperial: 'Imperial distance',
     metric: 'Metric distance',
@@ -33,6 +34,7 @@ const TRANSLATION = {
       long: 'Long'
     },
     squares: 'sq',
+    spaces: 'sp.',
     feet: 'ft',
     meters: 'm',
     attacks: 'Attks'
@@ -44,6 +46,7 @@ const TRANSLATION = {
     primary: 'Подготовленное',
     additional: 'Запасное',
     showSquares: 'Дистанция в квадратах',
+    showSpaces: 'Дистанция в клетках',
     narrative: 'Нарративная дистанция',
     imperial: 'Имперская система',
     metric: 'Метрическая система',
@@ -61,6 +64,7 @@ const TRANSLATION = {
       long: 'Дальняя'
     },
     squares: 'кв',
+    spaces: 'кл.',
     feet: 'фт',
     meters: 'м',
     attacks: 'Атак'
@@ -72,6 +76,7 @@ const TRANSLATION = {
     primary: 'Listo para usar',
     additional: 'Reserva',
     showSquares: 'Mostrar distancia en cuadrados',
+    showSpaces: 'Mostrar distancia en espacios',
     narrative: 'Distancia narrativa',
     imperial: 'Sistema imperial',
     metric: 'Sistema métrico',
@@ -89,6 +94,7 @@ const TRANSLATION = {
       long: 'Largo'
     },
     squares: 'cuad',
+    spaces: 'esp.',
     feet: 'ft',
     meters: 'm',
     attacks: 'Atqs'
@@ -144,7 +150,7 @@ export const Combat = (props) => {
 
     return {
       ...result,
-      'showSquares': i18n().showSquares,
+      'showSquares': character().provider === 'dc20' ? i18n().showSpaces : i18n().showSquares,
       'imperial': i18n().imperial,
       'metric': i18n().metric
     };
@@ -217,7 +223,7 @@ export const Combat = (props) => {
     if (settings()[provider] === 'imperial') return `${result} ${i18n().feet}`;
     if (settings()[provider] === 'metric') return `${result} ${i18n().meters}`;
 
-    return `${result} ${i18n().squares}`;
+    return `${result} ${provider === 'dc20' ? i18n().spaces : i18n().squares}`;
   }
 
   const renderFalloutAttackDice = (attack) => {

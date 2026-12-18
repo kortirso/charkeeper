@@ -144,10 +144,18 @@ describe Frontend::CharactersController do
       context 'for dc20' do
         let!(:character) { create :dc20_character, user: user_session.user }
 
-        it 'returns data' do
+        it 'returns features without learned spells', :aggregate_failures do
+          maneuver = Dc20::Feat.create!(slug: 'trip', origin: Dc20::Feat::MANEUVER_ORIGIN, kind: 'static')
+          spell = Dc20::Feat.create!(
+            slug: 'absorb_elements', origin: Dc20::Feat::SPELL_ORIGIN, origin_value: 'elemental', kind: 'static'
+          )
+          create :character_feat, character: character, feat: maneuver
+          create :character_feat, character: character, feat: spell
+
           get :show, params: { id: character.id, charkeeper_access_token: access_token }
 
           expect(response).to have_http_status :ok
+          expect(response.parsed_body.dig('character', 'features').pluck('slug')).to contain_exactly(maneuver.slug)
         end
       end
 
