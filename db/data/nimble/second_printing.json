@@ -1,0 +1,1196 @@
+{
+  "items": {
+    "greatmaul": {
+      "info": {
+        "damage": "3d4"
+      }
+    },
+    "greatsword": {
+      "info": {
+        "damage": "1d12"
+      }
+    },
+    "short_sword": {
+      "data": {
+        "price": 15
+      },
+      "info": {
+        "alternative_weapon_skill": "str"
+      }
+    },
+    "mithril_plate": {
+      "name": {
+        "en": "Adamantine Plate",
+        "ru": "Адамантиновые латы"
+      }
+    },
+    "spear": {
+      "name": {
+        "en": "Great Spear",
+        "ru": "Длинное копьё"
+      },
+      "data": {
+        "price": 60
+      }
+    },
+    "short_spear": {
+      "new": true,
+      "kind": "weapon",
+      "name": {
+        "en": "Spear",
+        "ru": "Копьё"
+      },
+      "data": {
+        "price": 10
+      },
+      "info": {
+        "type": "melee",
+        "reach": 2,
+        "burden": 2,
+        "damage": "1d6",
+        "tooltips": [],
+        "damage_type": "pierce",
+        "weapon_skill": "str",
+        "one_handed_str": 2
+      },
+      "description": {
+        "en": "Wield in two hands, or in one hand if your STR is at least 2.",
+        "ru": "Используется в двух руках. При СИЛ 2 или выше можно держать в одной."
+      }
+    },
+    "crossbow": {
+      "info": {
+        "damage": "4d4"
+      }
+    },
+    "longsword": {
+      "info": {
+        "one_handed_str": 2
+      }
+    },
+    "javelins": {
+      "info": {
+        "tooltips": []
+      }
+    },
+    "medical_kit": {
+      "new": true,
+      "kind": "item",
+      "charges": 1,
+      "data": {
+        "price": 20
+      },
+      "name": {
+        "en": "Medical Kit",
+        "ru": "Набор лекаря"
+      },
+      "description": {
+        "en": "Single use. During a Field Rest, treat one Wound.",
+        "ru": "Одно применение. Во время полевого отдыха лечит одну рану."
+      }
+    }
+  },
+  "feats": {
+    "flame_dart": {
+      "info": {
+        "range": "10",
+        "damage_bonus": "spell_scaling * 5"
+      },
+      "description_eval_variables": {
+        "bonus": "spell_scaling * 5"
+      }
+    },
+    "ignite": {
+      "info": {
+        "range": "10"
+      }
+    },
+    "heart_fire": {
+      "info": {
+        "range": "4 + spell_scaling * 2"
+      },
+      "description": {
+        "en": "Once per round, give an ally within Range an action. Casting as a reaction costs 1 mana. Range increases by 2 every five levels.",
+        "ru": "Раз за раунд дайте союзнику в пределах дальности действие. Для применения реакцией потратьте 1 ману. Дальность растёт на 2 каждые пять уровней."
+      }
+    },
+    "enchant_weapon": {
+      "info": {
+        "range": "8"
+      },
+      "description": {
+        "en": "Concentration, up to 1 minute. A weapon within Reach 8 deals +{{key|KEY}} damage once per turn and inflicts Smoldering on a crit. Upcast: +{{key|KEY}} damage.",
+        "ru": "Концентрация до минуты. Оружие в пределах 8 клеток раз за ход наносит +{{key|KEY}} урона и при крите накладывает «Тление». Усиление: +{{key|KEY}} урона."
+      }
+    },
+    "flame_barrier": {
+      "info": {
+        "time": "0,a",
+        "target": "aoe",
+        "range": "1"
+      },
+      "description": {
+        "en": "Cast while Defending. Whenever you are attacked this round, all creatures within Reach 1 take 10 + KEY damage and become Smoldering. Upcast: add KEY damage or 1 Reach.",
+        "ru": "Применяется при защите. Когда вас атакуют в этом раунде, все существа в пределах 1 клетки получают 10 + KEY урона и начинают тлеть. Усиление: +KEY урона или +1 досягаемости."
+      }
+    },
+    "pyroclasm": {
+      "info": {},
+      "description": {
+        "en": "Other creatures in Reach take 2d20+10 damage, halved on a successful DEX save. Smoldering creatures fail the save. Upcast: advantage 1 and +1 Reach.",
+        "ru": "Другие существа в пределах досягаемости получают 2d20+10 урона, при успешном спасброске DEX — половину. Тлеющие существа проваливают спасбросок. Усиление: преимущество 1 и +1 досягаемость."
+      }
+    },
+    "fiery_embrace": {
+      "info": {
+        "range": "10"
+      },
+      "description": {
+        "en": "Concentration, up to 1 minute. One ally in Reach 10 gains Enchant Weapon. Enemies in Reach become Smoldering, and effects cannot end that condition while you maintain concentration. Upcast: +1 ally and +2 Reach.",
+        "ru": "Концентрация до минуты. Один союзник в пределах 10 клеток получает эффект «Зачаровать оружие». Враги в зоне начинают тлеть, и эффекты не снимают «Тление», пока вы сохраняете концентрацию. Усиление: +1 союзник и +2 досягаемости."
+      }
+    },
+    "dragonform": {
+      "description": {
+        "en": "Transform into a Huge dragon. Gain 3 actions, a fly speed of 12, {{level|LVL}} Defense, {{hp|10×LVL}} temp HP.\n\n**Tooth & Claw**. Action: (Reach 2) 1d20+{{level|LVL}} damage (ignoring armor). Inflicts Smoldering.\n\n**Immolating Breath**. 2 Actions: (Reach: Cone 10). DEX save against your spell save DC, {{key|KEY}}d20 damage, half on save. Smoldering targets fail.\n\nYou can maintain this form for as long as the temp HP granted by this spell remain (max. 10 minutes). When it ends, you drop to 0 HP.",
+        "ru": "Превратись в огромного дракона. Получите 3 действия, скорость полёта 12, {{level|LVL}} Защиты, {{hp|10×LVL}} временных ОЗ.\n\n**Зуб и коготь**. Действие: (Дальность 2) 1d20+{{level|LVL}} урона (игнорирование брони). Вызывает *тление*.\n\n**Сжигающее дыхание**. 2 действия: (Дальность: конус 10). спасбросок DEX против УС ваших заклинаний, {{key|KEY}}d20 урона, половина при успехе. *Тлеющие* существа автоматически проваливают спас.\n\nВы можете поддерживать эту форму пока не иссякнут временные ОЗ от этого заклинания (до 10 минут). После заклинания ваши ОЗ падают до 0."
+      }
+    },
+    "cryosleep": {
+      "info": {
+        "time": "1,a",
+        "range": "6",
+        "target": "special",
+        "damage": "1d6",
+        "roll_type": "effect"
+      },
+      "description": {
+        "en": "Roll a d6. Until the encounter ends, you may substitute the result for a die rolled within Reach 6, treating it as the original die. Upcast: +1 Reach and roll another d6, ultimately keeping one.",
+        "ru": "Бросьте d6. До конца столкновения можно заменить результат одного куба в пределах 6 клеток своим результатом. Усиление: +1 досягаемость и дополнительный d6, из которых оставляете один."
+      },
+      "title": {
+        "en": "Omenrime",
+        "ru": "Иней предзнаменования"
+      }
+    },
+    "frost_shield": {
+      "info": {
+        "time": "0,a"
+      },
+      "description": {
+        "en": "Cast while Defending. Gain {{key|2×KEY}} temporary HP until your next turn begins. Each additional mana adds 5 temporary HP.",
+        "ru": "Применяется при защите. Вы получаете {{key|2×KEY}} временных хитов до начала следующего хода. Каждая дополнительная мана даёт ещё 5 временных хитов."
+      }
+    },
+    "arctic_annihilation": {
+      "info": {
+        "damage": "d66",
+        "roll_type": "effect"
+      },
+      "description": {
+        "en": "Choose any targets within Reach to encase in ice. They are immune to damage and negative effects until their next turn. All other targets in Reach take d66 damage; survivors must pass a STR save or be Incapacitated for one round. You must Safe Rest for a week before casting again.",
+        "ru": "Выберите любые цели в зоне и заключите их в лёд. До их следующего хода они невосприимчивы к урону и отрицательным эффектам. Остальные цели получают d66 урона; выжившие при провале спасброска STR недееспособны один раунд. После применения нужен недельный безопасный отдых."
+      }
+    },
+    "arctic_blast": {
+      "info": {
+        "range": "4"
+      },
+      "description": {
+        "en": "Cone 4. Deal 4d6+10 damage. It becomes difficult terrain until your next turn ends. Hampered survivors are Restrained until their next turn ends. Upcast: +1 Reach.",
+        "ru": "Конус 4. Нанесите 4d6+10 урона. Зона становится труднопроходимой до конца вашего следующего хода. Выжившие в затруднении обездвижены до конца своего следующего хода. Усиление: +1 досягаемость."
+      }
+    },
+    "zap": {
+      "info": {
+        "range": "8",
+        "damage": "1d8",
+        "damage_bonus": "4 + spell_scaling * 6"
+      },
+      "description": {
+        "en": "Range 8. Deal 1d8+4 damage, plus 6 for every five levels. On a miss, you take half the damage instead.",
+        "ru": "Дальность 8. Нанесите 1d8+4 урона и ещё 6 за каждые пять уровней. При промахе вместо этого получите половину урона."
+      }
+    },
+    "arc_lightning": {
+      "info": {
+        "target": "multi",
+        "roll_type": "attack"
+      },
+      "description": {
+        "en": "Deal 3d8 damage to the target and the next closest creature. This may be the caster. Upcast: +4 damage.",
+        "ru": "Нанесите 3d8 урона цели и ближайшему к ней существу. Им может быть сам заклинатель. Усиление: +4 урона."
+      }
+    },
+    "alacrity": {
+      "info": {
+        "time": "0,a",
+        "range": null
+      },
+      "description": {
+        "en": "Once per turn, teleport up to your Speed and become Charged. You can cast this while Defending after taking damage. Upcast: +4 spaces.",
+        "ru": "Раз за ход телепортируйтесь на расстояние до своей Скорости и получите заряд. Можно применить при защите после получения урона. Усиление: +4 клетки."
+      }
+    },
+    "stormlash": {
+      "info": {
+        "range": "12"
+      },
+      "description": {
+        "en": "Line 12. Deal 3d8+4 damage. Survivors who fail a STR save fall Prone. Metal-clad targets take +10 damage and save with disadvantage. Upcast: +4 damage.",
+        "ru": "Линия 12. Нанесите 3d8+4 урона. Выжившие, провалившие спасбросок STR, падают ничком. Цели в металлических доспехах получают ещё 10 урона и совершают спасбросок с помехой. Усиление: +4 урона."
+      }
+    },
+    "electrickery": {
+      "info": {},
+      "description": {
+        "en": "When an ally is attacked, teleport them away. A creature within Range 8 takes their place and becomes the target if it fails a WIL save. Costs 1 action while Charged, ending that condition. Upcast: +2 Range.",
+        "ru": "Когда союзника атакуют, телепортируйте его. Существо в пределах 8 клеток занимает его место и становится целью атаки, если провалит спасбросок WIL. С зарядом стоит 1 действие и снимает заряд. Усиление: +2 дальности."
+      }
+    },
+    "electrocharge": {
+      "info": {
+        "range": "4"
+      },
+      "description": {
+        "en": "Concentration, up to 1 minute. A creature within Reach 4 becomes Charged, gains +1 maximum action and +5 Defense, doubles its Speed, and has advantage on DEX saves. Upcast: +4 Range.",
+        "ru": "Концентрация до минуты. Существо в пределах 4 клеток получает заряд, +1 к максимуму действий, +5 к Защите, двойную Скорость и преимущество на спасброски DEX. Усиление: +4 дальности."
+      }
+    },
+    "ride_the_lightning": {
+      "info": {
+        "range": "12"
+      },
+      "description": {
+        "en": "Teleport within 12 spaces to a visible location, swapping with a willing creature there. Adjacent creatures take d88 damage and are knocked back 2 spaces. Those pushed at least 2 spaces are also Prone, Dazed, and Deafened. Upcast: +1 knockback.",
+        "ru": "Телепортируйтесь в видимое место в пределах 12 клеток, поменявшись местами с согласным существом. Соседние существа получают d88 урона и отталкиваются на 2 клетки. Сдвинутые хотя бы на 2 клетки падают ничком, ошеломлены и теряют слух. Усиление: +1 к отталкиванию."
+      }
+    },
+    "razor_wind": {
+      "info": {
+        "damage": "2d4",
+        "damage_bonus": "spell_scaling * 3",
+        "vicious": false
+      },
+      "description": {
+        "en": "Deal 2d4 slashing damage, plus 3 every five levels. Choose advantage on the roll or also damage one adjacent target.",
+        "ru": "Нанесите 2d4 рубящего урона и ещё 3 за каждые пять уровней. Выберите преимущество на бросок или нанесите урон также одной соседней цели."
+      }
+    },
+    "breath_of_life": {
+      "info": {
+        "damage": "1d4",
+        "range": "6 + 2 * spell_scaling",
+        "damage_bonus": "2 * spell_scaling",
+        "roll_type": "effect"
+      },
+      "description": {
+        "en": "Restore 1d4 HP to a Dying creature. If it regains at least 4 HP, it also regains an action. Every five levels, add 2 to the range and healing.",
+        "ru": "Восстановите умирающему существу 1d4 хитов. Если оно восстановит хотя бы 4 хита, оно также восстановит действие. Каждые пять уровней добавляйте 2 к дальности и лечению."
+      }
+    },
+    "blustery_gale": {
+      "info": {},
+      "description": {
+        "en": "Deal 3d4 bludgeoning damage, with advantage against flying, Small or Tiny targets. Push the target 2 spaces whether the attack hits or misses. Each die that the resulting forced movement would deal instead deals 5 damage. Upcast: +1 push.",
+        "ru": "Нанесите 3d4 дробящего урона, с преимуществом против летающих, маленьких или крошечных целей. Оттолкните цель на 2 клетки даже при промахе. Каждый куб урона от вынужденного перемещения замените на 5 урона. Усиление: +1 клетка отталкивания."
+      }
+    },
+    "barrier_of_wind": {
+      "info": {
+        "time": "0,a"
+      },
+      "description": {
+        "en": "While Defending against a ranged attack, reduce its Primary Die by 3. If this causes a miss, redirect it to a different space within Reach 1. Upcast: +1 reduction and +1 Reach.",
+        "ru": "При защите от дальней атаки уменьшите её основной куб на 3. Если это превращает бросок в промах, перенаправьте атаку в другую клетку в пределах 1 клетки. Усиление: +1 к снижению и +1 досягаемость."
+      }
+    },
+    "fly": {
+      "info": {
+        "secret": true
+      }
+    },
+    "echoburst": {
+      "info": {
+        "level": 3,
+        "time": "2,a",
+        "range": "1",
+        "damage": "d44",
+        "roll_type": "effect",
+        "target": "single"
+      },
+      "description": {
+        "en": "Deal d44 bludgeoning damage to a space within Reach 1, bypassing armor. At the start of your next turn, any creature in that space takes the same damage. Upcast: advantage or +1 Reach.",
+        "ru": "Нанесите d44 дробящего урона в клетке в пределах 1 клетки, игнорируя броню. В начале вашего следующего хода существо в этой клетке получает тот же урон. Усиление: преимущество или +1 досягаемость."
+      },
+      "new": true,
+      "kind": "static",
+      "origin": "spell",
+      "origin_value": "wind",
+      "title": {
+        "en": "Echoburst",
+        "ru": "Эхо-взрыв"
+      }
+    },
+    "updraft": {
+      "info": {
+        "time": "2,a",
+        "damage": null
+      },
+      "description": {
+        "en": "Enemies in the area take 20 damage minus their DEX save result. Those taking at least 10 damage land Prone and Dazed. Upcast: +2 damage.",
+        "ru": "Враги в области получают 20 урона минус результат спасброска DEX. Получившие хотя бы 10 урона падают ничком и ошеломлены. Усиление: +2 урона."
+      }
+    },
+    "boisterous_winds": {
+      "info": {
+        "range": "12"
+      },
+      "description": {
+        "en": "Gently move each creature within Reach 12 up to 6 spaces in a straight line. On the next two turns, move them up to 4, then 2 spaces. Upcast: +2 spaces.",
+        "ru": "Мягко переместите каждое существо в пределах 12 клеток на 6 клеток по прямой. На двух следующих ходах переместите их максимум на 4, затем на 2 клетки. Усиление: +2 клетки."
+      }
+    },
+    "rebuke": {
+      "info": {
+        "damage": "1d8",
+        "damage_bonus": "spell_scaling * 3",
+        "can_miss": true
+      },
+      "description": {
+        "en": "Deal 1d8 radiant damage, bypassing armor. Double damage against undead or creatures that are Frightened or behind cover. Add 3 damage per five levels.",
+        "ru": "Нанесите 1d8 лучистого урона, игнорируя броню. Удваивается против нежити и целей, которые напуганы или находятся за укрытием. Добавьте 3 урона за каждые пять уровней."
+      }
+    },
+    "true_strike": {
+      "info": {
+        "range": "4 + spell_scaling"
+      },
+      "description": {
+        "en": "A creature within Reach 4 has advantage, ignores all disadvantage, and gains +1 Reach on its next attack this encounter. The spell itself gains +1 Reach every five levels.",
+        "ru": "Существо в пределах 4 клеток получает преимущество, игнорирует все помехи и получает +1 досягаемость на свою следующую атаку в этом столкновении. Досягаемость самого заклинания растёт на 1 каждые пять уровней."
+      }
+    },
+    "heal": {
+      "info": {
+        "damage": "1d8",
+        "damage_bonus": "key",
+        "roll_type": "effect",
+        "range": "1"
+      },
+      "description": {
+        "en": "Heal a creature 1d8+{{key|KEY}} HP.\n\n**Upcast:** Choose one: +1 target, +4 Reach, +1d8 healing. If 5+ mana is spent, you may also heal 1 negative condition (e.g., Blind, Poisoned, 1 Wound).",
+        "ru": "Исцелите существо на 1d8{{key|KEY}} ОЗ.\n\n**Усиление**: Выберите одно: +1 к цели, +4 к дальности, +1d8 к исцелению. Если потрачено 5 + маны, вы также можете исцелить 1 негативное состояние (например, ослепление, отравление, 1 рана)."
+      }
+    },
+    "warding_bond": {
+      "info": {
+        "time": "0,a",
+        "range": "4"
+      },
+      "description": {
+        "en": "Concentration. A ward within Reach 4 takes 2 less damage from all sources. Once per round you may take any portion of an attack against them. The spell lasts up to a minute. Upcast: +2 Reach and +2 damage reduction.",
+        "ru": "Концентрация. Подопечный в пределах 4 клеток получает на 2 меньше урона из всех источников. Раз за раунд можно взять на себя любую часть урона атаки по нему. Концентрация до минуты. Усиление: +2 досягаемости и +2 к снижению урона."
+      }
+    },
+    "shield_of_justice": {
+      "info": {
+        "level": 4,
+        "time": "0,a"
+      },
+      "description": {
+        "en": "Cast while Defending. Attackers this round are Blind until their next turn ends and take damage equal to the damage you take, bypassing armor. Upcast: +5 damage or +5 Defense.",
+        "ru": "Применяется при защите. Атакующие в этом раунде ослеплены до конца своего следующего хода и получают столько же урона, сколько получили вы, игнорируя броню. Усиление: +5 урона или +5 Защиты."
+      }
+    },
+    "condemn": {
+      "info": {
+        "level": 3,
+        "time": "1,a"
+      },
+      "description": {
+        "en": "**Damage:** 30. Can only target an enemy that landed a critical hit since you last damaged it. Cannot be reduced by any means. The next attack against that enemy is made with advantage.\n\n**Upcast:** +2 Reach, +1 advantage.",
+        "ru": "**Урон:** 30. Может быть нацелен только на врага, который нанёс критический удар с тех пор, как вы последний раз причинили ему урон. Не может быть уменьшен никакими способами. Следующая атака по этому врагу совершается с преимуществом.\n\n**Усиление**: +2 дальность, +1 преимущество."
+      }
+    },
+    "celestial_legion": {
+      "info": {
+        "level": 7,
+        "time": "1,a"
+      },
+      "description": {
+        "en": "Give friendly creatures a shared pool of 3 charges for this encounter, each usable once per turn. Spend a charge to gain advantage regardless of disadvantage and +1d20 damage, or to Frighten your attacker and reduce the damage by 1d20 if you are Bloodied. Upcast: +1 charge.",
+        "ru": "Создайте общий запас из 3 зарядов на столкновение. Союзник может потратить заряд раз за ход и либо получить преимущество без учёта помех и +1d20 урона, либо напугать атакующего и снизить урон на 1d20, если сам ранен. Усиление: +1 заряд."
+      },
+      "new": true,
+      "kind": "static",
+      "origin": "spell",
+      "origin_value": "radiant",
+      "title": {
+        "en": "Celestial Legion",
+        "ru": "Небесный легион"
+      }
+    },
+    "entice": {
+      "info": {
+        "range": "12",
+        "damage": "1d12"
+      },
+      "description": {
+        "en": "Once per round, deal 1d12 damage bypassing armor. Move the target toward you a number of spaces equal to the Primary Die. It gains a d12 to add to its next attack. You may add another d12 for every five levels.",
+        "ru": "Раз за раунд нанесите 1d12 урона, игнорируя броню. Подтяните цель на число клеток, равное основному кубу. Она получает d12 к следующей атаке. За каждые пять уровней можете добавить ещё d12."
+      }
+    },
+    "shadow_trap": {
+      "info": {
+        "range": "8",
+        "damage": "2d12",
+        "time": "1,a",
+        "roll_type": "effect"
+      },
+      "description": {
+        "en": "React to an enemy moving next to an ally within Reach 8. Deal 2d12 damage. A Small or Tiny target is Restrained until it escapes.",
+        "ru": "Когда враг подходит к союзнику в пределах 8 клеток, потратьте реакцию и нанесите 2d12 урона. Маленькая или крошечная цель обездвижена, пока не освободится."
+      }
+    },
+    "vampiric_greed": {
+      "info": {},
+      "description": {
+        "en": "Take 1 Wound. Deal 4d12 damage to adjacent creatures and regain HP equal to damage dealt. Take an additional Wound for each survivor. Upcast: +1 Reach or +10 damage.",
+        "ru": "Получите 1 рану. Нанесите соседним существам 4d12 урона и восстановите столько же хитов. За каждого выжившего получите ещё по ране. Усиление: +1 досягаемость или +10 урона."
+      }
+    },
+    "greater_shadow": {
+      "info": {
+        "retired": true
+      }
+    },
+    "vigor_mortis": {
+      "info": {
+        "level": 4,
+        "time": "1,a",
+        "range": "8"
+      },
+      "description": {
+        "en": "Concentration, up to 1 minute. Cast when an ally within Reach 8 drops to 0 HP. While Dying, they keep their maximum actions and can act without a STR save. Damage inflicts one fewer Wound, to a minimum of one. Upcast: +10 temporary HP.",
+        "ru": "Концентрация до минуты. Примените, когда у союзника в пределах 8 клеток остаётся 0 хитов. Умирая, он сохраняет максимум действий и действует без спасброска STR. Урон наносит на одну рану меньше, минимум одну. Усиление: +10 временных хитов."
+      },
+      "new": true,
+      "kind": "static",
+      "origin": "spell",
+      "origin_value": "necrotic",
+      "title": {
+        "en": "Vigor Mortis",
+        "ru": "Мёртвая хватка"
+      }
+    },
+    "unspeakable_word": {
+      "info": {
+        "roll_type": "effect",
+        "advantage": true
+      },
+      "description": {
+        "en": "Deal d66 damage with advantage, bypassing armor. If the target fails its INT save (with disadvantage while Bloodied or Frightened), its next attack is Weakened 10 and yours is Empowered 10. On a success, reverse those effects. Upcast: +1 DC and +10 damage.",
+        "ru": "Нанесите d66 урона с преимуществом, игнорируя броню. При провале спасброска INT (с помехой у раненых или напуганных) следующая атака цели ослаблена на 10, а ваша усилена на 10. При успехе эффекты меняются местами. Усиление: +1 УС и +10 урона."
+      }
+    },
+    "creeping_death": {
+      "description": {
+        "en": "**Damage:** 4d20. If this kills the creature, it violently erupts and you MUST deal the same amount of damage to another creature within 8 spaces of it that has not yet been damaged by this effect. Repeat until a creature survives this damage or no other creatures are within Reach.\n\n**Upcast:** +10 damage.",
+        "ru": "**Урон:** 4d20. Если это убивает существо, оно яростно взрывается, и вы ОБЯЗАНЫ нанести такое же количество урона другому существу в радиусе 8 квадратов от него, которое еще не получило урона от этого эффекта. Повторяйте, пока существо не переживет этот урон или пока в пределах дальности не останется других существ.\n\n**Усиление**: +10 урона."
+      }
+    },
+    "ice_disk": {
+      "info": {},
+      "description": {
+        "en": "Conjure a floating ice disk that follows you and carries a moderately heavy load until recast or for up to an hour.",
+        "ru": "Создайте парящий ледяной диск, который следует за вами и несёт умеренно тяжёлый груз до повторного применения или до часа."
+      }
+    },
+    "wintry_scrying": {
+      "info": {
+        "time": "1,m"
+      }
+    },
+    "wind_whisper": {
+      "info": {},
+      "description": {
+        "en": "Send a whispered message on the wind to a target anywhere the wind could reach.",
+        "ru": "Отправьте шёпот с ветром туда, куда ветер способен добраться."
+      }
+    },
+    "Spark Buddy": {
+      "info": {},
+      "description": {
+        "en": "Conjure a Tiny electric helper for up to an hour. It can fetch objects, open unlocked doors, illuminate a small area, or give a harmless shock. It vanishes if damaged or separated from you by more than 6 spaces.",
+        "ru": "Создайте крошечного помощника из электричества на срок до часа. Он носит предметы, открывает незапертые двери, освещает небольшую область и может безвредно ударить током. Исчезает при уроне или дальше 6 клеток от вас."
+      }
+    },
+    "shadow_blast": {
+      "info": {
+        "damage_bonus": "dex",
+        "dice_count": "1 + spell_scaling",
+        "dice_size": 12
+      },
+      "description": {
+        "en": "Once per round, attack for {{dices|1}}d12 + DEX damage.",
+        "ru": "Раз за раунд атакуйте и нанесите {{dices|1}}d12 + DEX урона."
+      },
+      "description_eval_variables": {
+        "dices": "1 + spell_scaling"
+      }
+    },
+    "summon_shadow": {
+      "info": {
+        "range": "1",
+        "damage": null,
+        "damage_bonus": null
+      },
+      "description": {
+        "en": "Summon one adjacent Shadow (a d12 minion), plus one per five levels. You can have up to INT Shadows.",
+        "ru": "Призовите рядом одну Тень (миньон d12) и ещё по одной за каждые пять уровней. У вас может быть до INT Теней."
+      }
+    },
+    "command_shadows": {
+      "info": {
+        "level": 0,
+        "time": "1,a"
+      },
+      "description": {
+        "en": "Once per round, command all your Shadows to move up to 6 spaces and attack.",
+        "ru": "Раз за раунд прикажите всем своим Теням пройти до 6 клеток и атаковать."
+      },
+      "new": true,
+      "kind": "static",
+      "origin": "spell",
+      "origin_value": "necrotic",
+      "title": {
+        "en": "Command Shadows",
+        "ru": "Приказать теням"
+      },
+      "origin_values": [
+        "shadowmancer"
+      ]
+    },
+    "vicious_mockery": {
+      "info": {
+        "damage": "1d6",
+        "damage_bonus": "spell_scaling * 3 + int"
+      },
+      "description": {
+        "en": "Attack for 1d6 + INT psychic damage, bypassing armor. Add 3 damage per five levels. On a hit, the target is Taunted until its next turn ends.",
+        "ru": "Нанесите 1d6 + INT психического урона, игнорируя броню. Добавьте 3 урона за каждые пять уровней. При попадании цель спровоцирована до конца своего следующего хода."
+      }
+    },
+    "lifebinding_spirit": {
+      "info": {
+        "level": 0,
+        "range": "4"
+      },
+      "description": {
+        "en": "Summon one spirit as a cantrip. It acts within Reach 4 before returning. Harm (1 action): 1d8 + STR damage bypassing armor, plus STR per five levels. Mend (1 action, WIL times per Safe Rest): heal a Dying creature for WIL d20 HP.",
+        "ru": "Призовите одного духа заговором. Он действует в пределах 4 клеток и возвращается. Вред (1 действие): 1d8 + STR урона, игнорируя броню, и ещё STR за каждые пять уровней. Лечение (1 действие, WIL раз за безопасный отдых): восстановите умирающему WIL d20 хитов."
+      }
+    },
+    "scurry": {
+      "modifiers": {
+        "speed": {
+          "type": "add",
+          "value": 1
+        }
+      },
+      "description": {
+        "en": "Gain +1 Speed, and +2 Defense if you moved on your previous turn.",
+        "ru": "Получите +1 к Скорости и +2 к Защите, если двигались в свой предыдущий ход."
+      }
+    },
+    "beastfolk_charge": {
+      "description": {
+        "en": "While moving, you can push a creature in your path 1 space. Apply the usual forced movement rules.",
+        "ru": "Во время движения можете оттолкнуть существо на вашем пути на 1 клетку. Применяйте обычные правила вынужденного перемещения."
+      }
+    },
+    "minotaur_charge": {
+      "description": {
+        "en": "While moving, you can push a creature in your path 1 space. Apply the usual forced movement rules.",
+        "ru": "Во время движения можете оттолкнуть существо на вашем пути на 1 клетку. Применяйте обычные правила вынужденного перемещения."
+      }
+    },
+    "wily": {
+      "description": {
+        "en": "Force an enemy to reroll a non-critical attack against you. Advantage on Influence checks with friendly creatures. Advantage on skill checks related to dragons. You know Draconic if your INT is not negative.",
+        "ru": "Заставьте врага перебросить атаку по вам кроме крита. Преимущество на проверки Влияния против дружелюбных существ. Преимущество на проверки, связанные с драконами. При ИНТ ≥ 0 вы знаете Драконий."
+      }
+    },
+    "pack_hunter": {
+      "description": {
+        "en": "When attacking your Quarry, use both Hunter’s Mark options.",
+        "ru": "Атакуя свою добычу, используйте оба эффекта Метки охотника."
+      },
+      "title": {
+        "en": "Dread Hunter",
+        "ru": "Грозный охотник"
+      }
+    },
+    "pinning_shot": {
+      "description": {
+        "en": "Spend 3 actions to shoot your Quarry with triple the normal dice. It is Restrained until it escapes (DC {{dc|10+WIL}}).",
+        "ru": "За 3 действия выстрелите в добычу с тройным числом кубов. Она обездвижена, пока не освободится (УС {{dc|10+WIL}})."
+      }
+    },
+    "resourceful_herbalist": {
+      "modifiers": {
+        "skills-examination": {
+          "type": "add",
+          "value": "wil"
+        }
+      },
+      "description": {
+        "en": "Whenever you Safe Rest in a location near where plants or fungi can grow, you may spend a day collecting healing herbs to craft a number of Healing Salves equal to your WIL. Add WIL to Examination. A salve restores WIL d8 HP.",
+        "ru": "Каждый раз, когда вы отдыхаете в безопасном месте, где могут расти растения или грибы, вы можете провести день, собирая целебные травы, чтобы изготовить количество целебных мазей, равное вашему WIL. Добавьте WIL к Исследованию. Мазь восстанавливает WIL d8 хитов."
+      }
+    },
+    "zealot": {
+      "description": {
+        "en": "After you hit with a melee weapon, spend any amount of mana for +5 damage per mana.",
+        "ru": "После попадания оружием ближнего боя можете потратить ману и добавить по 5 урона за каждую единицу."
+      }
+    },
+    "unstoppable_protector": {
+      "modifiers": {
+        "speed": {
+          "type": "add",
+          "value": 2
+        }
+      }
+    },
+    "searing_light": {
+      "info": {
+        "retired": true
+      }
+    },
+    "expert_shifter": {
+      "info": {
+        "retired": true
+      }
+    },
+    "ethereal_projection": {
+      "info": {
+        "retired": true
+      }
+    },
+    "reverberating_strikes": {
+      "info": {
+        "retired": true
+      }
+    },
+    "blur": {
+      "info": {
+        "retired": true
+      }
+    },
+    "vital_rejuvenation": {
+      "info": {
+        "retired": true
+      }
+    },
+    "assist_me_my_friend": {
+      "conditions": {
+        "level": 5
+      },
+      "replace": [
+        "conditions"
+      ],
+      "description": {
+        "en": "Instead of your spirit attacking this round, apply its Harm damage to one of your melee weapon attacks.",
+        "ru": "Вместо атаки духа в этом раунде добавьте урон его Вреда к одной своей рукопашной атаке."
+      }
+    },
+    "sacred_grace": {
+      "conditions": {
+        "level": 4
+      },
+      "replace": [
+        "options",
+        "description_eval_variables"
+      ],
+      "options": {
+        "light_bearer": {
+          "en": "Light Bearer",
+          "ru": "Носитель света"
+        },
+        "guiding_spirit": {
+          "en": "Guiding Spirit",
+          "ru": "Направляющий дух"
+        },
+        "hasty_companion": {
+          "en": "Hasty Companion",
+          "ru": "Торопливый компаньон"
+        },
+        "illuminate_soul": {
+          "en": "Illuminate Soul",
+          "ru": "Осветить душу"
+        },
+        "vengeful_spirit": {
+          "en": "Vengeful Spirit",
+          "ru": "Мстительный дух"
+        },
+        "empowered_companion": {
+          "en": "Empowered Companion",
+          "ru": "Уполномоченный компаньон"
+        },
+        "not_beyond_my_reach": {
+          "en": "Not Beyond MY Reach",
+          "ru": "Не вне моей досягаемости"
+        }
+      },
+      "description_eval_variables": {
+        "amount": "if (level >= 13, 3, if (level >= 9, 2, 1))"
+      },
+      "description": {
+        "en": "Choose a Sacred Grace at level 4, another at 9 and another at 13.",
+        "ru": "Выберите Священную благодать на 4-м уровне и ещё по одной на 9-м и 13-м."
+      }
+    },
+    "songweaver_spellcasting": {
+      "conditions": {
+        "level": 2
+      }
+    },
+    "song_of_rest": {
+      "info": {
+        "limit": null
+      },
+      "limit_refresh": null,
+      "description": {
+        "en": "Friendly creatures regain 1 extra HP per Hit Die they spend.",
+        "ru": "Дружелюбные существа восстанавливают по 1 дополнительному хиту за каждую потраченную кость хитов."
+      }
+    },
+    "beastshift": {
+      "limit_refresh": "combat_rest",
+      "description": {
+        "en": "Shifting into harmless beasts is unlimited. For up to 1 minute, you may take a Direbeast form DEX times per encounter.",
+        "ru": "Перевоплощения в безобидных зверей не ограничены. Форму лютозверя можно принять на срок до минуты DEX раз за столкновение."
+      }
+    },
+    "direbeast_form": {
+      "conditions": {
+        "level": 1
+      }
+    },
+    "fearsome_beast": {
+      "description": {
+        "en": "In this Large form, gain WIL Defense, WIL + LVL temporary HP and advantage on STR saves. Gore (1 action) deals 1d8 + LVL damage.",
+        "ru": "В этой большой форме получите WIL к Защите, WIL + LVL временных хитов и преимущество на спасброски STR. Пронзание (1 действие) наносит 1d8 + LVL урона."
+      }
+    },
+    "beast_of_pack": {
+      "description": {
+        "en": "In this form gain +DEX Speed, DEX spaces of free movement each turn, and advantage on DEX saves. Lightning Step costs 1 mana and teleports you DEX spaces. Frenzy (1 action) deals 1d6 + LVL damage. It builds advantage on subsequent attacks until you crit or use a different attack.",
+        "ru": "В этой форме получите +DEX к Скорости, DEX клеток бесплатного перемещения за ход и преимущество на спасброски DEX. Шаг молнии за 1 ману переносит вас на DEX клеток. Безумие (1 действие) наносит 1d6 + LVL урона и накапливает преимущество на следующие атаки до крита или другой атаки."
+      }
+    },
+    "earthwalker": {
+      "modifiers": {
+        "armor": {
+          "type": "add",
+          "value": "str"
+        }
+      },
+      "description": {
+        "en": "Gain STR Defense. You can burrow without leaving a tunnel and stand up for free on your turn.",
+        "ru": "Получите STR к Защите. Вы можете рыть ход без туннеля и вставать на своём ходу бесплатно."
+      }
+    },
+    "fleet_footed": {
+      "modifiers": {},
+      "replace": [
+        "modifiers"
+      ],
+      "description": {
+        "en": "You can move 2 spaces for free on each of your turns.",
+        "ru": "Каждый свой ход можете бесплатно переместиться на 2 клетки."
+      }
+    },
+    "swift_fists": {
+      "conditions": {
+        "level": 6
+      },
+      "description": {
+        "en": "If you have no actions left and have not attacked this turn, you may use Galeforce Strike for 0 actions.",
+        "ru": "Если действий больше нет и вы ещё не атаковали на этом ходу, можете применить Шквальный удар за 0 действий."
+      }
+    },
+    "iron_defense": {
+      "modifiers": {
+        "armor": {
+          "type": "add",
+          "value": "if (no_armor, if (level >= 4, 3 * str, str), 0)"
+        }
+      },
+      "description": {
+        "en": "While unarmored your Defense equals DEX + STR. From level 4, use DEX + 3 × STR.",
+        "ru": "Без доспеха Защита равна DEX + STR, с 4-го уровня — DEX + 3 × STR."
+      }
+    },
+    "swift_feet": {
+      "conditions": {
+        "level": 9
+      },
+      "modifiers": {
+        "speed": {
+          "type": "add",
+          "value": "if (level >= 16, 4, 2)"
+        },
+        "initiative": {
+          "type": "add",
+          "value": "if (level >= 16, 4, 2)"
+        }
+      },
+      "description": {
+        "en": "Gain +2 Speed and Initiative at level 9 and another +2 at level 16.",
+        "ru": "Получите +2 к Скорости и Инициативе на 9-м уровне и ещё +2 на 16-м."
+      }
+    },
+    "unyielding_resolve": {
+      "conditions": {
+        "level": 10
+      },
+      "description_eval_variables": {
+        "amount": "if (level >= 17, 3, if (level >= 13, 2, 1))"
+      }
+    },
+    "martial_master": {
+      "description_eval_variables": {
+        "amount": "if (level >= 18, 5, if (level >= 12, 4, if (level >= 8, 3, if (level >= 6, 2, 1))))"
+      }
+    },
+    "momentum": {
+      "new": true,
+      "kind": "static",
+      "origin": "class",
+      "origin_value": "zephyr",
+      "conditions": {
+        "level": 1
+      },
+      "tokens": {
+        "limit": "none",
+        "reset": "zero",
+        "reset_at": "combat_rest"
+      },
+      "description": {
+        "en": "Gain 1 Momentum for each new space you enter on your turn. Spend Momentum to add 1 melee damage apiece. Clear Momentum when you take damage or when combat ends.",
+        "ru": "На своём ходу получайте по 1 Импульсу за каждую новую клетку. Тратьте Импульс, чтобы добавить по 1 урону к рукопашной атаке. При получении урона и после боя Импульс обнуляется."
+      },
+      "title": {
+        "en": "Momentum",
+        "ru": "Импульс"
+      }
+    },
+    "ice_lance": {
+      "info": {
+        "damage_bonus": "spell_scaling * 3"
+      },
+      "description_eval_variables": {
+        "bonus": "spell_scaling * 3"
+      }
+    },
+    "overload": {
+      "info": {
+        "damage_bonus": "spell_scaling * 4"
+      },
+      "description_eval_variables": {
+        "bonus": "spell_scaling * 4"
+      }
+    },
+    "snowblind": {
+      "info": {
+        "damage_bonus": "spell_scaling * 3"
+      },
+      "description_eval_variables": {
+        "bonus": "spell_scaling * 3"
+      }
+    },
+    "withering_touch": {
+      "info": {
+        "damage_bonus": "spell_scaling * 6"
+      },
+      "description_eval_variables": {
+        "bonus": "spell_scaling * 6"
+      }
+    },
+    "thousand_cuts": {
+      "info": {
+        "advantage": true
+      }
+    },
+    "shatter": {
+      "info": {
+        "roll_type": "text"
+      }
+    },
+    "dread_visage": {
+      "info": {
+        "time": "0,a",
+        "roll_type": "effect"
+      },
+      "description": {
+        "en": "Cast while Defending. Creatures that attack you in melee this round take 1d12 damage and become Frightened. Costs 2 less mana while Dying. Upcast: +2 damage and +2 Defense.",
+        "ru": "Применяется при защите. Существа, атакующие вас в ближнем бою в этом раунде, получают 1d12 урона и становятся напуганными. В умирании стоит на 2 маны меньше. Усиление: +2 урона и +2 Защиты."
+      }
+    },
+    "hollow_bones": {
+      "description": {
+        "en": "You have a fly Speed as long as you are wearing armor no heavier than Leather. Crits against you are Vicious (the attacker rolls 1 additional die). While flying, forced movement moves you twice as far.",
+        "ru": "Вы получаете скорость полёта, пока не носите броню тяжелее кожаной. Криты по вам *Свирепые* (атакующий бросает +1 кость). Во время полёта вынужденное перемещение переносит вас вдвое дальше."
+      }
+    },
+    "danger_pollen": {
+      "description": {
+        "en": "Whenever you gain one or more Wounds, adjacent enemies are Dazed by your spores. You know Elvish if INT is at least 0.",
+        "ru": "Когда вы получаете одну или несколько ран, ваши споры ошеломляют соседних врагов. При ИНТ 0 или выше вы знаете эльфийский."
+      }
+    },
+    "spores": {
+      "description": {
+        "en": "Whenever you gain one or more Wounds, adjacent enemies are Dazed by your spores. You know Elvish if INT is at least 0.",
+        "ru": "Когда вы получаете одну или несколько ран, ваши споры ошеломляют соседних врагов. При ИНТ 0 или выше вы знаете эльфийский."
+      }
+    },
+    "draconic_heritage": {
+      "description": {
+        "en": "Gain +1 Defense. Once per Safe Rest, split LVL + KEY extra damage among your attack’s targets. Taking a Wound restores the use. You know Draconic if INT is at least 0.",
+        "ru": "Получите +1 к Защите. Раз за безопасный отдых распределите LVL + KEY дополнительного урона между целями своей атаки. Получение раны восстанавливает применение. При ИНТ 0 или выше вы знаете драконий."
+      }
+    },
+    "death_blow": {
+      "description": {
+        "en": "When you crit, you may double the damage from your Fury Dice instead of rolling extra dice.",
+        "ru": "При крите можете удвоить урон Костей ярости вместо броска дополнительных кубов."
+      }
+    },
+    "deathless_rage": {
+      "description": {
+        "en": "You may take a Wound to gain 1 action and 1 Fury Die.",
+        "ru": "Можете получить рану, чтобы получить 1 действие и 1 Кость ярости."
+      }
+    },
+    "boundless_rage": {
+      "description": {
+        "en": "Treat Fury Die rolls below 5 as 5.",
+        "ru": "Считайте результаты Костей ярости ниже 5 равными 5."
+      }
+    },
+    "commanding_presence": {
+      "info": {
+        "limit": 1
+      },
+      "limit_refresh": "combat_rest",
+      "description": {
+        "en": "Once per encounter, make an Influence check. A result of 1–9 gives Move, 10–19 gives Kneel, and 20 or more gives Strike.",
+        "ru": "Раз за столкновение совершите проверку Влияния. При результате 1–9 отдайте приказ «Двигайся», при 10–19 — «На колени», при 20 и выше — «Бей»."
+      }
+    },
+    "fit_for_any_battlefield": {
+      "conditions": {
+        "level": 2
+      }
+    },
+    "commander_orders": {
+      "conditions": {
+        "level": 4
+      }
+    },
+    "slashing": {
+      "description": {
+        "en": "Once per turn, a slashing weapon attack can also strike one creature adjacent to both you and the target.",
+        "ru": "Раз за ход атака рубящим оружием может задеть ещё одно существо, соседнее и с вами, и с целью."
+      }
+    },
+    "bludgeoning": {
+      "description": {
+        "en": "Once per turn, a bludgeoning weapon attack gains +10 damage against an armored foe.",
+        "ru": "Раз за ход атака дробящим оружием наносит на 10 больше урона бронированному противнику."
+      }
+    },
+    "piercing": {
+      "description": {
+        "en": "Once per turn, a piercing weapon attack can strike one more creature behind the target within Reach.",
+        "ru": "Раз за ход атака колющим оружием может задеть ещё одно существо за целью в пределах досягаемости."
+      }
+    },
+    "songweaver_inspiration": {
+      "description": {
+        "en": "Let an ally reroll one die or raise its result by 1.",
+        "ru": "Позвольте союзнику перебросить один куб или увеличить его результат на 1."
+      }
+    },
+    "piercing_blows": {
+      "new": true,
+      "kind": "static",
+      "origin": "class",
+      "origin_value": "zephyr",
+      "conditions": {
+        "level": 2
+      },
+      "description": {
+        "en": "Before an unarmed strike, spend Momentum to gain one die of advantage for each point spent.",
+        "ru": "Перед безоружным ударом потратьте Импульс и получите по одному кубу преимущества за каждое очко."
+      },
+      "title": {
+        "en": "Piercing Blows",
+        "ru": "Пронзающие удары"
+      }
+    },
+    "supernatural_speed": {
+      "new": true,
+      "kind": "static",
+      "origin": "class",
+      "origin_value": "zephyr",
+      "conditions": {
+        "level": 5
+      },
+      "description": {
+        "en": "While unarmored, spend Momentum to lower the Primary Die rolled against you by 1 per point.",
+        "ru": "Без доспеха можно уменьшить основной куб атаки по вам на 1 за каждое потраченное очко Импульса."
+      },
+      "title": {
+        "en": "Supernatural Speed",
+        "ru": "Сверхъестественная скорость"
+      }
+    },
+    "kinetic_marvel": {
+      "new": true,
+      "kind": "static",
+      "origin": "class",
+      "origin_value": "zephyr",
+      "conditions": {
+        "level": 10
+      },
+      "description": {
+        "en": "Damage gained from Momentum is doubled.",
+        "ru": "Удваивайте дополнительный урон от Импульса."
+      },
+      "title": {
+        "en": "Kinetic Marvel",
+        "ru": "Кинетическое чудо"
+      }
+    },
+    "zephyr_initiative_blur": {
+      "new": true,
+      "kind": "static",
+      "origin": "class",
+      "origin_value": "zephyr",
+      "conditions": {
+        "level": 14
+      },
+      "description": {
+        "en": "Start with 10 Momentum when you roll Initiative.",
+        "ru": "При броске Инициативы получите 10 Импульса."
+      },
+      "title": {
+        "en": "Blur",
+        "ru": "Размытие"
+      }
+    },
+    "burst_of_speed": {
+      "description": {
+        "en": "Spend a Burst of Speed use for one maneuver. Slipstream: apply Defense to every attack against you this round or move up to 1 space beforehand. Galeforce Strike: use 1d20 instead of your normal 1d4 and ignore rushed and opportunity attack disadvantage. Windstep: ignore the restrictions on your movement until your turn ends.",
+        "ru": "Потратьте применение Порыва на один приём. Скольжение: примените Защиту ко всем атакам по вам в этом раунде или сначала переместитесь на 1 клетку. Шквальный удар: бросьте 1d20 вместо 1d4 и игнорируйте помеху быстрых и провоцированных атак. Шаг ветра: игнорируйте ограничения движения до конца хода."
+      }
+    },
+    "infuse_strength": {
+      "description": {
+        "en": "When making an unarmed strike, you can spend Hit Dice and add their rolls to its total. Heal the target for that total in place of damage.",
+        "ru": "Проводя безоружный удар, можете потратить кости хитов и добавить их значения к результату. Вместо урона восстановите цели столько же хитов."
+      }
+    },
+    "kinetic_barrage": {
+      "description": {
+        "en": "Once per turn, gain DEX Momentum when you make a melee attack without spending Momentum.",
+        "ru": "Раз за ход получите DEX Импульса, когда совершаете рукопашную атаку без траты Импульса."
+      }
+    },
+    "bring_the_pain": {
+      "description": {
+        "en": "Taking damage no longer clears your Momentum. Once per round, you may take a Wound for 10 Momentum as a free action.",
+        "ru": "Получение урона больше не сбрасывает Импульс. Раз за раунд можете бесплатно получить рану и набрать 10 Импульса."
+      }
+    },
+    "share_my_pain": {
+      "description": {
+        "en": "Once per round when damaged, take half and deal that same amount to a different creature within Reach.",
+        "ru": "Раз за раунд при получении урона можете получить половину и нанести столько же другому существу в пределах досягаемости."
+      }
+    },
+    "pain_sharpens_the_mind": {
+      "description": {
+        "en": "While Bloodied, you have advantage.",
+        "ru": "Когда у вас не больше половины хитов, вы получаете преимущество."
+      }
+    },
+    "echoed_agony": {
+      "description": {
+        "en": "Share My Pain can affect a second creature within Reach 4.",
+        "ru": "«Раздели мою боль» может подействовать и на второе существо в пределах 4 клеток."
+      }
+    },
+    "exploding_soul": {
+      "description": {
+        "en": "When you take a Wound, make an unarmed strike and apply its damage to all other creatures within Reach 1.",
+        "ru": "Получив рану, проведите безоружный удар и нанесите его урон всем остальным существам в пределах 1 клетки."
+      }
+    },
+    "blazing_speed": {
+      "description": {
+        "en": "Your unarmed critical hits inflict Smoldering. You can double the effects of Momentum against a Smoldering creature, ending the condition.",
+        "ru": "Криты безоружными ударами вызывают Тление. Можете удвоить эффекты Импульса против тлеющего существа и снять с него Тление."
+      },
+      "title": {
+        "en": "Burning Palm",
+        "ru": "Горящая ладонь"
+      }
+    },
+    "chain_reaction": {
+      "description": {
+        "en": "When you land an unarmed critical hit, deal STR plus Momentum spent to adjacent creatures.",
+        "ru": "При крите безоружным ударом нанесите соседним существам урон, равный STR плюс потраченный Импульс."
+      }
+    },
+    "burning_soul": {
+      "description": {
+        "en": "You may double the Reach of Chain Reaction and Exploding Soul.",
+        "ru": "Можете удвоить досягаемость «Цепной реакции» и «Взрывной души»."
+      },
+      "title": {
+        "en": "Encompassing Flames",
+        "ru": "Объемлющее пламя"
+      }
+    },
+    "kinetic_momentum": {
+      "title": {
+        "en": "Reactive Force",
+        "ru": "Ответная сила"
+      }
+    },
+    "fire_in_my_bones": {
+      "conditions": {
+        "level": 7
+      }
+    },
+    "unfailing_courage": {
+      "conditions": {
+        "level": 11
+      },
+      "description": {
+        "en": "The target of your Songweaver’s Inspiration can reroll with advantage or increase the die’s result by 2.",
+        "ru": "Цель Вдохновения песнопевца может перебросить куб с преимуществом или увеличить результат на 2."
+      },
+      "title": {
+        "en": "Unfailing Resolve",
+        "ru": "Несгибаемая решимость"
+      }
+    }
+  }
+}

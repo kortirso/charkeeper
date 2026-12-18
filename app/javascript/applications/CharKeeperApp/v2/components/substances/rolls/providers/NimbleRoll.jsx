@@ -55,10 +55,10 @@ const TRANSLATION = {
 };
 
 export const NimbleRoll = (props) => {
-  const [mode, setMode] = createSignal('normal');
+  const [mode, setMode] = createSignal(props.scenario.initialAdvantage ? 'advantage' : 'normal'); // eslint-disable-line solid/reactivity
   const [situationalBonus, setSituationalBonus] = createSignal(0);
   const [canCrit, setCanCrit] = createSignal(Boolean(props.scenario.critable)); // eslint-disable-line solid/reactivity
-  const [canMiss, setCanMiss] = createSignal(true);
+  const [canMiss, setCanMiss] = createSignal(props.scenario.canMiss !== false); // eslint-disable-line solid/reactivity
   const [criticalBonus, setCriticalBonus] = createSignal(0);
   const [primaryBonus, setPrimaryBonus] = createSignal(0);
   const [result, setResult] = createSignal(undefined);
@@ -74,7 +74,7 @@ export const NimbleRoll = (props) => {
   ]);
   const resultDice = createMemo(() => {
     if (!result()) return [];
-    return ['primary_rolls', 'crit_rolls', 'vicious_rolls', 'secondary_rolls'].flatMap((key) => result()[key] || []);
+    return result().primary_rolls ? ['primary_rolls', 'crit_rolls', 'vicious_rolls', 'secondary_rolls'].flatMap((key) => result()[key] || []) : result().rolls || [];
   });
 
   const performRoll = async () => {

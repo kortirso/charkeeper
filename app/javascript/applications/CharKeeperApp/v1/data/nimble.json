@@ -124,7 +124,7 @@
     "goblin": { "name": { "en": "Goblin", "ru": "Гоблинский", "es": "Goblin" } },
     "infernal": { "name": { "en": "Infernal", "ru": "Инфернальный", "es": "Infernal" } },
     "draconic": { "name": { "en": "Draconic", "ru": "Драконий", "es": "Draconico" } },
-    "thieves_cunt": { "name": { "en": "Thieves' Cunt", "ru": "Воровской жаргон" } },
+    "thieves_cunt": { "name": { "en": "Thieves Cant", "ru": "Воровской жаргон" } },
     "celestial": { "name": { "en": "Celestial", "ru": "Небесный" } },
     "primordial": { "name": { "en": "Primordial", "ru": "Изначальный" } },
     "deep_speak": { "name": { "en": "Deep Speak", "ru": "Глубинный" } }

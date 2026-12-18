@@ -49,6 +49,7 @@ module CharactersContext
       def feats_relation(character)
         ::Nimble::Feat.where(origin: 0, origin_value: character.data.ancestry)
           .or(::Nimble::Feat.where(origin: 1, origin_value: character.data.main_class).where("conditions ->> 'level' = '1'"))
+          .current_printing
       end
     end
   end

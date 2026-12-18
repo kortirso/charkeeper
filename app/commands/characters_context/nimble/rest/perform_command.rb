@@ -73,20 +73,15 @@ module CharactersContext
         end
 
         def refresh_feats(input)
-          input[:character].feats.where(limit_refresh: limit_refresh(input)).update_all(used_count: 0)
-        end
-
-        def limit_refresh(input)
-          case input[:value]
-          when 'combat_rest' then 0
-          else []
-          end
+          input[:character].feats.joins(:feat)
+            .where(feats: { limit_refresh: tokens_refresh(input).map { |rest| ::Nimble::Feat.limit_refreshes.fetch(rest) } })
+            .update_all(used_count: 0)
         end
 
         def refresh_feats_tokens(input)
           input[:character].feats.where.not(tokens: nil).includes(:feat).find_each do |feature|
             settings = feature.feat.tokens
-            next unless settings['reset_at']
+            next unless settings&.fetch('reset_at', nil)
             next if tokens_refresh(input).exclude?(settings['reset_at'])
 
             feature.update(tokens: [find_future_tokens(feature, input, settings), 0].max)

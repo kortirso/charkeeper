@@ -1,12 +1,13 @@
 {
   "blinded": {
-    "name": { "en": "Blinded", "ru": "Ослеплён" },
+    "name": {"en": "Blind", "ru": "Ослеплён"},
     "description": {
       "en": "Can't see. Attacks against you have advantage, and your attacks have disadvantage.",
       "ru": "Не можете видеть. Атаки против вас имеют преимущество, а ваши атаки — помеху."
     }
   },
   "charmed": {
+    "selectable": false,
     "name": { "en": "Charmed", "ru": "Очарован" },
     "description": {
       "en": "Sees the charmer as an ally. Charmer has advantage on social interaction with you.",
@@ -63,10 +64,10 @@
     }
   },
   "poisoned": {
-    "name": { "en": "Poisoned", "ru": "Отравлен" },
+    "name": {"en": "Poisoned", "ru": "Отравлен"},
     "description": {
-      "en": "Disadvantage on rolls.",
-      "ru": "Вы получаете помеху на броски."
+      "en": "Disadvantage on rolls. Healing typically ends this condition.",
+      "ru": "Помеха на броски. Обычно исцеление снимает это состояние."
     }
   },
   "prone": {
@@ -95,6 +96,34 @@
     "description": {
       "en": "Disadvantage on attacks except againts the most recent taunter.",
       "ru": "Вы получаете помеху на атаки против всех противников, кроме текущего провокатора."
+    }
+  },
+  "silenced": {
+    "name": {"en": "Silenced", "ru": "Немота"},
+    "description": {
+      "en": "You cannot cast spells or use abilities that require speech.",
+      "ru": "Вы не можете накладывать заклинания и применять способности, требующие речи."
+    }
+  },
+  "empowered": {
+    "name": {"en": "Empowered", "ru": "Усилен"},
+    "description": {
+      "en": "Your attacks deal X extra damage for the duration specified by the effect.",
+      "ru": "Ваши атаки наносят на X больше урона. Длительность и величину задаёт эффект."
+    }
+  },
+  "weakened": {
+    "name": {"en": "Weakened", "ru": "Ослаблен"},
+    "description": {
+      "en": "Your attacks deal X less damage for the duration specified by the effect.",
+      "ru": "Ваши атаки наносят на X меньше урона. Длительность и величину задаёт эффект."
+    }
+  },
+  "deafened": {
+    "name": {"en": "Deafened", "ru": "Оглушён"},
+    "description": {
+      "en": "You cannot hear.",
+      "ru": "Вы ничего не слышите."
     }
   }
 }

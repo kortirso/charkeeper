@@ -58,6 +58,10 @@ module Nimble
       config['abilities']
     end
 
+    def self.subclass_origin(subclass)
+      { 'sky_storm' => 'sky_and_storm', 'fang_claw' => 'fang_and_claw' }.fetch(subclass, subclass)
+    end
+
     attribute :data, Nimble::CharacterData.to_type
 
     def decorator(simple: false, version: nil, skip: [])

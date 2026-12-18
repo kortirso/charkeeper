@@ -58,7 +58,7 @@ export const ConditionsV2 = (props) => {
 
     const currentConditionKeys = Object.keys(currentConditions());
     return Object.fromEntries(
-      Object.entries(conditions()).filter(([slug]) => !currentConditionKeys.includes(slug)).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([slug, values]) => [slug, values.name])
+      Object.entries(conditions()).filter(([slug, values]) => values.selectable !== false && !currentConditionKeys.includes(slug)).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([slug, values]) => [slug, values.name])
     )
   });
 

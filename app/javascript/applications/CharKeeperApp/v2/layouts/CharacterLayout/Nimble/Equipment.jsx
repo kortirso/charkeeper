@@ -52,8 +52,8 @@ export const NimbleEquipment = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const filters = createMemo(() => [
-    { id: 'melee-str', icon: 'melee', label: 'STR', title: i18n().meleeStrength, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'str' && item.info?.type === 'melee' },
-    { id: 'melee-dex', icon: 'melee', label: 'DEX', title: i18n().meleeDexterity, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'dex' && item.info?.type === 'melee' },
+    { id: 'melee-str', icon: 'melee', label: 'STR', title: i18n().meleeStrength, callback: (item) => item.kind === 'weapon' && [item.info?.weapon_skill, item.info?.alternative_weapon_skill].includes('str') && item.info?.type === 'melee' },
+    { id: 'melee-dex', icon: 'melee', label: 'DEX', title: i18n().meleeDexterity, callback: (item) => item.kind === 'weapon' && [item.info?.weapon_skill, item.info?.alternative_weapon_skill].includes('dex') && item.info?.type === 'melee' },
     { id: 'ranged-str', icon: 'ranged', label: 'STR', title: i18n().rangedStrength, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'str' && item.info?.type === 'range' },
     { id: 'ranged-dex', icon: 'ranged', label: 'DEX', title: i18n().rangedDexterity, callback: (item) => item.kind === 'weapon' && item.info?.weapon_skill === 'dex' && item.info?.type === 'range' },
     { id: 'cloth', icon: 'armor', label: 'T1', title: i18n().clothArmor, callback: (item) => item.kind === 'armor' && item.info?.armor_skill === 'cloth' },

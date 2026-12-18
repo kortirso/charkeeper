@@ -32,6 +32,8 @@ module Nimble
       CHARACTER_ORIGIN => 5
     }
     enum :kind, { STATIC => 0, UPDATE_RESULT => 1, HIDDEN => 2, ONE_FROM_LIST => 3, MANY_FROM_LIST => 4, TEXT => 5 }
+    scope :current_printing, -> { where("COALESCE(feats.info->>'retired', 'false') = 'false'") }
+
     enum :limit_refresh, { COMBAT_REST => 0, FIELD_REST => 1, LONG_FIELD_REST => 2, SAFE_REST => 3 }
   end
 end

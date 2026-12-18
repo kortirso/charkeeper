@@ -36,4 +36,44 @@ describe Frontend::Nimble::CharactersController do
       end
     end
   end
+
+  describe 'PATCH#update' do
+    let!(:character) do
+      create :nimble_character, user: user_session.user, data: {
+        level: 2, ancestry: 'human', main_class: 'stormshifter', size: 'medium'
+      }
+    end
+
+    def update_character(**attributes)
+      patch :update, params: { id: character.id, character: attributes, charkeeper_access_token: access_token }
+    end
+
+    it 'awards eligible subclass features when the subclass is selected after level 3', :aggregate_failures do
+      character.update!(data: character.reload.data.attributes.merge('level' => 7))
+      subclass_feature = Nimble::Feat.create!(
+        slug: 'nimble_spec_subclass_feature', kind: :static, origin: :subclass,
+        origin_value: 'sky_and_storm', conditions: { level: 3 }
+      )
+
+      update_character(subclass: 'sky_storm')
+
+      expect(response).to have_http_status :ok
+      expect(character.reload.data.subclass).to eq 'sky_storm'
+      expect(character.feats.exists?(feat: subclass_feature)).to be(true)
+    end
+
+    it 'persists mana, languages and a learned spell in the updated sheet', :aggregate_failures do
+      spell = Nimble::Feat.create!(
+        title: { en: 'Practice spell' }, description: { en: 'Practice.' }, slug: 'nimble_spec_spell',
+        origin: :utility_spell, origin_value: 'ice', kind: :static, info: { level: 0 }
+      )
+
+      update_character(mana_spent: 1, languages: %w[common Custom], learned_spells: { ice: [spell.slug] })
+      expect(response).to have_http_status :ok
+
+      sheet = response.parsed_body.fetch('character')
+      expect(sheet.values_at('mana_spent', 'languages')).to eq [1, %w[common Custom]]
+      expect(sheet.fetch('spells')).to include(a_hash_including('slug' => spell.slug, 'origin' => 'utility_spell'))
+    end
+  end
 end

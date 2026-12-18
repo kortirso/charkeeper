@@ -72,7 +72,7 @@ export const Conditions = (props) => {
 
     const selectedSlugs = new Set(Object.keys(selectedConditions()));
     return Object.fromEntries(Object.entries(config)
-      .filter(([slug]) => !selectedSlugs.has(slug))
+      .filter(([slug, values]) => values.selectable !== false && !selectedSlugs.has(slug))
       .sort(([, first], [, second]) => first.name.localeCompare(second.name))
       .map(([slug, values]) => [slug, { label: values.name, description: values.description }]));
   });

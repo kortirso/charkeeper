@@ -53,8 +53,10 @@ module CharactersContext
 
       def feats(character)
         data = character.data
-        ::Nimble::Feat
-          .where(origin_value: [data.main_class, data.subclass, character.id].flatten.compact.uniq)
+        subclass = ::Nimble::Character.subclass_origin(data.subclass)
+
+        ::Nimble::Feat.current_printing
+          .where(origin_value: [data.main_class, subclass, character.id].compact.uniq)
           .where.not(origin: exclude_origins_from_remove)
       end
     end

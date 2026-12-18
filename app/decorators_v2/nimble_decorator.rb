@@ -2,6 +2,17 @@
 
 class NimbleDecorator < ApplicationDecoratorV2
   BASE_MODIFIERS = %w[str dex int wil].freeze
+  LEGACY_SPELL_OPTIONS = {
+    'creeping_death' => { 'roll_type' => 'effect' },
+    'dread_visage' => { 'roll_type' => 'effect' },
+    'rebuke' => { 'can_miss' => false },
+    'shadow_trap' => { 'roll_type' => 'effect' },
+    'summon_shadow' => { 'roll_type' => 'text' },
+    'thousand_cuts' => { 'advantage' => true },
+    'unspeakable_word' => { 'advantage' => true },
+    'updraft' => { 'roll_type' => 'effect' },
+    'vengeance' => { 'roll_type' => 'effect' }
+  }.freeze
   SKIP_MODIFIERS = %w[skills skills-stealth skills-might].freeze
 
   def call(character:, simple: false, version: nil, skip: [])
@@ -114,8 +125,9 @@ class NimbleDecorator < ApplicationDecoratorV2
     @result['save_dc'] = 10 + key
     @result['inventory'] = 10 + modified_abilities['str']
     @result['attacks'] =
-      skip.include?(:attacks) ? [] : ([unarmed_attack] + character_weapons.map { |item| calculate_attack(item) })
+      skip.include?(:attacks) ? [] : ([unarmed_attack] + character_weapons.flat_map { |item| weapon_attacks(item) })
     @result['features'] = skip.include?(:features) ? [] : apply_features
+    @result['schools'] = %w[wind] if main_class == 'songweaver' && level == 1
     @result['spells'] = skip.include?(:spells) ? [] : apply_spells
   end
 
@@ -124,9 +136,8 @@ class NimbleDecorator < ApplicationDecoratorV2
 
     {
       name: translate({ en: 'Unarmed', ru: 'Безоружная' }),
-      attack: '1d4',
-      damage: 1 + modified_abilities['str'] + @bonuses['str-melee'].to_i,
-      damage_bonus: 0,
+      damage: '1d4',
+      damage_bonus: modified_abilities['str'] + @bonuses['str-melee'].to_i,
       ready_to_use: true,
       critable: false,
       tags: { 'bludge' => I18n.t('tags.nimble.weapon.title.bludge') }
@@ -144,21 +155,27 @@ class NimbleDecorator < ApplicationDecoratorV2
     }
   end
 
-  def calculate_attack(item) # rubocop: disable Metrics/AbcSize
+  def weapon_attacks(item)
+    primary, alternative = item.fetch(:items_info).values_at('weapon_skill', 'alternative_weapon_skill')
+    return [calculate_attack(item, primary)] if alternative.blank?
+
+    [primary, alternative].map { |ability| calculate_attack(item, ability, suffix: ability.upcase) }
+  end
+
+  def calculate_attack(item, ability, suffix: nil) # rubocop: disable Metrics/AbcSize
     tags =
       item.dig(:items_info, 'damage_type').split('/').index_with { |type| I18n.t("tags.nimble.weapon.title.#{type}") }
         .merge(item.dig(:items_info, 'tooltips').index_with { |type| I18n.t("tags.nimble.weapon.title.#{type}") })
     tags['2handed'] = I18n.t('tags.nimble.weapon.title.2handed') if item.dig(:items_info, 'burden') == 2
     tags['load'] = I18n.t('tags.nimble.weapon.title.load', value: item.dig(:items_info, 'load')) if item.dig(:items_info, 'load')
     {
-      name: item[:name] || translate(item[:items_name]),
-      range: item.dig(:items_info, 'range'),
+      name: [item[:name] || translate(item[:items_name]), suffix].compact.join(' · '),
+      range: item.fetch(:items_info).values_at('range', 'reach').compact.first,
       damage: item.dig(:items_info, 'damage'),
-      damage_bonus: modified_abilities[item.dig(:items_info, 'weapon_skill')] +
-        @bonuses["#{item.dig(:items_info, 'weapon_skill')}-#{item.dig(:items_info, 'type')}"].to_i,
+      damage_bonus: modified_abilities[ability] + @bonuses["#{ability}-#{item.dig(:items_info, 'type')}"].to_i,
       notes: item[:notes] || [],
       ready_to_use: item.dig(:states, 'hands').to_i.positive?,
-      critable: weapons.include?("#{item.dig(:items_info, 'type')}-#{item.dig(:items_info, 'weapon_skill')}"),
+      critable: weapons.include?("#{item.dig(:items_info, 'type')}-#{ability}"),
       tags: tags,
       features: item[:items_info]['features']&.map { |item| markdown.call(value: translate(item), version: 0.5) } || [],
       modifiers: transform_modifiers(item[:items_modifiers]).merge(transform_modifiers(item[:modifiers]))
@@ -180,7 +197,7 @@ class NimbleDecorator < ApplicationDecoratorV2
       slug: slug,
       name: translate(values['name']),
       ability: values['ability'],
-      modifier: modifier,
+      modifier: [modifier, 10].min,
       level: skill_level
     }
   end
@@ -245,7 +262,10 @@ class NimbleDecorator < ApplicationDecoratorV2
 
   def available_features
     @available_features ||=
-      @character.feats.includes(:feat).order('feats.origin ASC, feats.created_at ASC').where(ready_to_use: [true, nil])
+      @character.feats.joins(:feat).includes(:feat).order('feats.origin ASC, feats.created_at ASC')
+        .where(ready_to_use: [true, nil])
+        .where("COALESCE(feats.info->>'retired', 'false') = 'false'")
+        .where("COALESCE((feats.conditions->>'level')::integer, 0) <= ?", level)
   end
 
   def base_formula_variables
@@ -264,6 +284,7 @@ class NimbleDecorator < ApplicationDecoratorV2
     @final_formula_variables ||=
       formula_variables.merge({
         key: key,
+        spell_scaling: level / 5,
         wounds_spent: wounds_spent,
         combat_tactic: combat_tactic.to_i,
         combat_dice: combat_dice.to_i
@@ -320,20 +341,26 @@ class NimbleDecorator < ApplicationDecoratorV2
   end
 
   def apply_spells
-    return [] unless schools
-    return [] if schools.empty?
-
     spells_relation.filter_map do |spell|
-      next if spell.info['level'] > spell_level
+      next if spell.info['retired']
+
+      tier_limit = spell.origin_values.present? ? [spell_level.to_i, 0].max : spell_level.to_i
+      next if spell.info['level'].to_i > tier_limit
 
       feature_spell_payload(spell)
-    end.sort_by { |spell| spell.dig(:info, 'level') }
+    end.sort_by { |spell| spell.dig(:info, 'level').to_i }
   end
 
   def spells_relation
-    ::Nimble::Feat.where(origin: 3, origin_value: schools, origin_values: nil)
-      .or(::Nimble::Feat.where(origin: [3, 4], slug: learned_spells.values.flatten))
-      .or(::Nimble::Feat.where(origin: 3, origin_values: [main_class]))
+    learned_slugs = (learned_spells || {}).values.flatten
+    general = ::Nimble::Feat.where(origin: :spell, origin_value: Array(schools))
+      .where('COALESCE(cardinality(origin_values), 0) = 0')
+      .where("COALESCE(info->>'secret', 'false') = 'false'")
+    learned = ::Nimble::Feat.where(origin: %i[spell utility_spell], slug: learned_slugs)
+      .where('COALESCE(cardinality(origin_values), 0) = 0')
+    class_spells = ::Nimble::Feat.where(origin: :spell).where('? = ANY(origin_values)', main_class)
+
+    general.or(learned).or(class_spells)
   end
 
   def feature_spell_payload(spell) # rubocop: disable Metrics/AbcSize
@@ -342,32 +369,42 @@ class NimbleDecorator < ApplicationDecoratorV2
       slug: spell.slug,
       title: translate(spell.title),
       description: update_feature_description(spell),
+      origin: spell.origin,
       origin_value: spell.origin_value,
-      info: spell.info.except('range', 'damage', 'damage_bonus'),
+      info: spell_info(spell),
       range: formula.call(formula: spell.info['range'], variables: final_formula_variables) || spell.info['range'].to_i,
-      damage: formula.call(formula: spell.info['damage'], variables: final_formula_variables) || spell.info['damage'],
+      damage: spell_damage(spell),
       damage_bonus: formula.call(
         formula: spell.info['damage_bonus'], variables: final_formula_variables
       ) || spell.info['damage_bonus'].to_i
     }.compact
   end
 
+  def spell_damage(spell)
+    info = spell.info
+    if info['dice_count'] && info['dice_size']
+      count = formula.call(formula: info['dice_count'], variables: final_formula_variables)
+      return "#{count.to_i}d#{info['dice_size']}" if count
+    end
+
+    formula.call(formula: info['damage'], variables: final_formula_variables) || info['damage']
+  end
+
+  def spell_info(spell)
+    LEGACY_SPELL_OPTIONS.fetch(spell.slug, {}).merge(spell.info.except('range', 'damage', 'damage_bonus'))
+  end
+
   def update_feature_description(feat)
     description = translate(feat.description)
     return if description.blank?
 
-    result = markdown.call(value: description, version: @version)
-    result.scan(/\{\{([^}]+)\}\}/).flatten.each do |value|
-      variable, default = value.split('|')
-
+    markdown.call(value: description, version: @version).gsub(/\{\{([^}]+)\}\}/) do
+      variable, default = Regexp.last_match(1).split('|')
       formula_value = feat.description_eval_variables[variable]
-      next result.gsub!("{{#{value}}}", default) unless formula_value
+      next default.to_s unless formula_value
 
-      formula_result = formula.call(formula: formula_value, variables: final_formula_variables)
-      next result.gsub!("{{#{value}}}", default) unless formula_result
-
-      result.gsub!("{{#{value}}}", formula_result.to_s)
+      computed = formula.call(formula: formula_value, variables: final_formula_variables)
+      (computed || default).to_s
     end
-    result
   end
 end

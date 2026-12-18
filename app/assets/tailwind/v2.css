@@ -3046,3 +3046,11 @@
     animation: none;
   }
 }
+
+.nimble-spell-summary {
+  @apply sm:grid-cols-2;
+}
+
+.nimble-attribute-hint {
+  @apply block text-warning;
+}

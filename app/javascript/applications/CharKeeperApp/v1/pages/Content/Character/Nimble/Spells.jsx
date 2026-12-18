@@ -77,7 +77,7 @@ export const NimbleSpells = (props) => {
     Promise.all([fetchSpells()]).then(
       ([spellsData]) => {
         batch(() => {
-          setSpells(spellsData.spells.sort((a, b) => a.info.level > b.info.level));
+          setSpells((spellsData.spells || []).sort((a, b) => a.info.level - b.info.level));
         });
       }
     );
@@ -99,16 +99,16 @@ export const NimbleSpells = (props) => {
 
   const renderingSpells = createMemo(() => {
     if (!spells()) return [];
-    if (selectingMode() === 'utility') return spells().filter((item) => item.origin === 'utility_spell');
-    if (selectingMode() === 'default') return spells().filter((item) => item.info.level <= character().spell_level && item.origin === 'spell');
+    const catalog = spells().filter((item) => !item.origin_values?.length && !item.info.secret && !item.info.retired);
+    if (selectingMode() === 'utility') return catalog.filter((item) => item.origin === 'utility_spell');
+    if (selectingMode() === 'default') return catalog.filter((item) => item.info.level <= character().spell_level && item.origin === 'spell');
 
     return character().spells;
   });
 
   const learnSpell = (school, slug) => {
     const current = character().learned_spells[school] || [];
-    current.push(slug);
-    updateCharacter({ learned_spells: { ...character().learned_spells, [school]: current } });
+    updateCharacter({ learned_spells: { ...character().learned_spells, [school]: [...current, slug] } });
   }
 
   const forgetSpell = (school, slug) => {
@@ -119,9 +119,9 @@ export const NimbleSpells = (props) => {
   const changeMana = (coef) => updateCharacter({ mana_spent: character().mana_spent + coef });
 
   const updateCharacter = async (payload) => {
-    const result = await updateCharacterRequest(appState.accessToken, character().provider, character().id, { character: payload, only_head: true });
+    const result = await updateCharacterRequest(appState.accessToken, character().provider, character().id, { character: payload });
 
-    if (result.errors_list === undefined) props.onReplaceCharacter(payload);
+    if (result.character) props.onReplaceCharacter(result.character);
   }
 
   return (
@@ -189,7 +189,7 @@ export const NimbleSpells = (props) => {
                       <Show
                         when={selectingMode()}
                         fallback={
-                          <Show when={spell.damage}>
+                          <Show when={spell.damage && spell.info.roll_type !== 'text'}>
                             <div class="flex justify-end">
                               <Dice
                                 width="36"

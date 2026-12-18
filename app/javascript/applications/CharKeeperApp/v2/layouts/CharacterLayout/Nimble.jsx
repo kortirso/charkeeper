@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, NimbleEquipment, NimbleGeneral, NimbleResources } from '../../layouts';
+import { Character, NimbleEquipment, NimbleGeneral, NimbleLanguages, NimbleLeveling, NimbleResources, NimbleSpells } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -9,6 +9,7 @@ const TRANSLATION = {
   en: {
     general: 'General',
     combat: 'Combat',
+    spells: 'Spells',
     feats: 'Feats',
     bonuses: 'Bonuses',
     equipment: 'Equipment',
@@ -17,6 +18,7 @@ const TRANSLATION = {
   ru: {
     general: 'Основное',
     combat: 'Сражение',
+    spells: 'Заклинания',
     feats: 'Черты',
     bonuses: 'Бонусы',
     equipment: 'Экипировка',
@@ -25,6 +27,7 @@ const TRANSLATION = {
   es: {
     general: 'General',
     combat: 'Combate',
+    spells: 'Conjuros',
     feats: 'Dotes',
     bonuses: 'Bonificaciones',
     equipment: 'Equipo',
@@ -34,7 +37,7 @@ const TRANSLATION = {
 
 const MAPPING = {
   en: {
-    armor: 'Armor',
+    armor: 'Defense',
     dex: 'Dexterity',
     'dex-melee': 'Dex melee attacks',
     'dex-range': 'Dex ranged attacks',
@@ -51,7 +54,7 @@ const MAPPING = {
     wounds_max: 'Wounds'
   },
   ru: {
-    armor: 'Броня',
+    armor: 'Защита',
     dex: 'Ловкость',
     'dex-melee': 'Атаки Ловкостью в ближнем бою',
     'dex-range': 'Дальние атаки Ловкостью',
@@ -68,7 +71,7 @@ const MAPPING = {
     wounds_max: 'Раны'
   },
   es: {
-    armor: 'Armadura',
+    armor: 'Defensa',
     dex: 'Destreza',
     'dex-melee': 'Ataques cuerpo a cuerpo con Destreza',
     'dex-range': 'Ataques a distancia con Destreza',
@@ -94,6 +97,12 @@ export const Nimble = (props) => {
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: NimbleGeneral },
     { id: 'combat', label: i18n().combat, component: Combat, props: { summary: NimbleResources, config: { maxAdvantage: 10, rangeUnit: 'squares' } } },
+    {
+      id: 'spells',
+      label: i18n().spells,
+      component: NimbleSpells,
+      when: (character) => Boolean(character?.schools?.length)
+    },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: NimbleEquipment, props: { mapping: MAPPING } },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
@@ -103,5 +112,13 @@ export const Nimble = (props) => {
     { id: 'notes', label: i18n().notes, component: Notes }
   ]);
 
-  return <Character character={props.character} tabs={tabs()} onCharacterUpdated={props.onCharacterUpdated} />;
+  return (
+    <Character
+      character={props.character}
+      tabs={tabs()}
+      levelingComponent={NimbleLeveling}
+      settingsComponent={NimbleLanguages}
+      onCharacterUpdated={props.onCharacterUpdated}
+    />
+  );
 };

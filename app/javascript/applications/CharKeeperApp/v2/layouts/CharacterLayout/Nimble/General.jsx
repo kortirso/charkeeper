@@ -1,4 +1,4 @@
-import { createMemo } from 'solid-js';
+import { createMemo, For } from 'solid-js';
 
 import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills, Conditions } from '../../../components';
 import { useAppLocale } from '../../../context';
@@ -8,22 +8,31 @@ import config from '../../../data/nimble.json';
 const TRANSLATION = {
   en: {
     abilities: 'Attributes',
-    armor: 'Armor',
-    armorAndShield: 'Armor / shield',
+    keyPoints: 'Key attribute points',
+    secondaryPoints: 'Secondary attribute points',
+    armor: 'Defense',
+    size: 'Size',
+    armorAndShield: 'Defense / shield',
     initiative: 'Initiative',
     speed: 'Speed'
   },
   ru: {
     abilities: 'Характеристики',
-    armor: 'Броня',
-    armorAndShield: 'Броня / щит',
+    keyPoints: 'Очки основных характеристик',
+    secondaryPoints: 'Очки второстепенных характеристик',
+    armor: 'Защита',
+    size: 'Размер',
+    armorAndShield: 'Защита / щит',
     initiative: 'Инициатива',
     speed: 'Скорость'
   },
   es: {
     abilities: 'Características',
-    armor: 'Armadura',
-    armorAndShield: 'Armadura / escudo',
+    keyPoints: 'Puntos de características clave',
+    secondaryPoints: 'Puntos de características secundarias',
+    armor: 'Defensa',
+    size: 'Tamaño',
+    armorAndShield: 'Defensa / escudo',
     initiative: 'Iniciativa',
     speed: 'Velocidad'
   }
@@ -37,14 +46,26 @@ export const NimbleGeneral = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const additional = createMemo(() => {
-    const name = config.classes[props.character.main_class]?.name;
-    return name ? localize(name, locale()) : undefined;
+    const mainClass = config.classes[props.character.main_class];
+    const subclass = props.character.subclass;
+    return [
+      localize(mainClass?.name || {}, locale()),
+      subclass && (localize(mainClass?.subclasses?.[subclass]?.name || {}, locale()) || subclass)
+    ].filter(Boolean).join(' · ');
   });
 
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.name, locale())
   })));
+
+  const attributeAdvancements = createMemo(() => {
+    const keys = props.character.keys || [];
+    return [
+      { points: props.character.key_points, label: i18n().keyPoints, items: items().filter((item) => keys.includes(item.slug)) },
+      { points: props.character.secondary_points, label: i18n().secondaryPoints, items: items().filter((item) => !keys.includes(item.slug)) }
+    ].filter((entry) => entry.points > 0 && entry.items.length > 0);
+  });
 
   const keyStats = createMemo(() => [
     {
@@ -64,7 +85,8 @@ export const NimbleGeneral = (props) => {
         maxAdvantage: 10
       }
     },
-    { name: i18n().speed, value: props.character.speed }
+    { name: i18n().speed, value: props.character.speed },
+    { name: i18n().size, value: localize(config.sizes[props.character.size]?.name || {}, locale()) || props.character.size }
   ]);
 
   return (
@@ -73,6 +95,15 @@ export const NimbleGeneral = (props) => {
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}
+        hint={attributeAdvancements().length > 0 && (
+          <For each={attributeAdvancements()}>
+            {(entry) =>
+              <span class="nimble-attribute-hint">
+                {entry.label} +{entry.points} · {entry.items.map((item) => item.name).join(' / ')}
+              </span>
+            }
+          </For>
+        )}
         items={items()}
         values={props.character.abilities || {}}
         displayValues={props.character.modified_abilities || {}}

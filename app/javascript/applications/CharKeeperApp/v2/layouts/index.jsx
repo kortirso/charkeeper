@@ -63,6 +63,9 @@ export * from './CharacterLayout/Nimble';
 export * from './CharacterLayout/Nimble/General';
 export * from './CharacterLayout/Nimble/Equipment';
 export * from './CharacterLayout/Nimble/Resources';
+export * from './CharacterLayout/Nimble/Leveling';
+export * from './CharacterLayout/Nimble/Languages';
+export * from './CharacterLayout/Nimble/Spells';
 
 export * from './CharacterLayout/Cosmere';
 export * from './CharacterLayout/Cosmere/General';
