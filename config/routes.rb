@@ -230,6 +230,7 @@ Rails.application.routes.draw do
     namespace :dc20 do
       namespace :config do
         resources :conditions, only: %i[index]
+        resources :summons, only: %i[index]
       end
       resources :characters, only: %i[create update] do
         scope module: :characters do

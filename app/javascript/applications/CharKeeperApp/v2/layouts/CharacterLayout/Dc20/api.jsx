@@ -16,6 +16,12 @@ export const createWildForm = (token, id, form) => request(token, 'POST', `chara
 export const updateWildForm = (token, id, formId, form) => request(token, 'PATCH', `characters/${id}/wild_forms/${formId}`, { wild_form: form });
 export const deleteWildForm = (token, id, formId) => request(token, 'DELETE', `characters/${id}/wild_forms/${formId}`);
 
+export const fetchSummonConfig = (token) => request(token, 'GET', 'config/summons');
+export const fetchSummons = (token, id) => request(token, 'GET', `characters/${id}/summons`);
+export const createSummon = (token, id, summon) => request(token, 'POST', `characters/${id}/summons`, { summon });
+export const updateSummon = (token, id, summonId, summon) => request(token, 'PATCH', `characters/${id}/summons/${summonId}`, { summon });
+export const deleteSummon = (token, id, summonId) => request(token, 'DELETE', `characters/${id}/summons/${summonId}`);
+
 export const fetchAncestries = (token) => request(token, 'GET', 'ancestries');
 export const fetchCharacterAncestries = (token, id) => request(token, 'GET', `characters/${id}/ancestries`);
 export const fetchManeuvers = (token) => request(token, 'GET', 'maneuvers');

@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, Dc20CombatSummary, Dc20Equipment, Dc20General, Dc20Leveling, Dc20Spells, Dc20WildForms } from '../../layouts';
+import { Character, Dc20CombatSummary, Dc20Equipment, Dc20General, Dc20Leveling, Dc20Spells, Dc20Summons, Dc20WildForms } from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -14,6 +14,7 @@ const TRANSLATION = {
     equipment: 'Equipment',
     spells: 'Spells',
     wildForms: 'Wild Forms',
+    summons: 'Summons',
     weaponTraining: 'Weapon training is required to use weapon enhancements.',
     notes: 'Notes'
   },
@@ -25,6 +26,7 @@ const TRANSLATION = {
     equipment: 'Экипировка',
     spells: 'Заклинания',
     wildForms: 'Дикая форма',
+    summons: 'Прислужники',
     weaponTraining: 'Для улучшений этого оружия требуется владение оружием.',
     notes: 'Заметки'
   },
@@ -36,6 +38,7 @@ const TRANSLATION = {
     equipment: 'Equipo',
     spells: 'Conjuros',
     wildForms: 'Forma salvaje',
+    summons: 'Invocaciones',
     weaponTraining: 'Las mejoras de esta arma requieren entrenamiento.',
     notes: 'Notas'
   }
@@ -135,6 +138,7 @@ export const Dc20 = (props) => {
     { id: 'spells', label: i18n().spells, component: Dc20Spells, when: (character) => character?.mana_points?.max > 0 },
     { id: 'equipment', label: i18n().equipment, component: Dc20Equipment, props: { mapping: MAPPING } },
     { id: 'wildForms', label: i18n().wildForms, component: Dc20WildForms, when: (character) => character?.wild_form_available },
+    { id: 'summons', label: i18n().summons, component: Dc20Summons },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['mig', 'agi', 'int', 'cha', 'prime', 'level', 'combat_mastery', 'no_armor']

@@ -13,7 +13,7 @@ module Dc20
     BASE_ANCESTRY_ORIGIN = 'base_ancestry'
     CLASS_ADDITIONAL_ORIGIN = 'class_additional'
     WILD_FORM_ORIGIN = 'wild_form'
-    SUMMON_ORIGIN = 'summon'
+    SUMMON_ORIGIN = 'summon' # DEPRECATED
     CHARACTER_ORIGIN = 'character'
 
     STATIC = 'static' # рендерится текст

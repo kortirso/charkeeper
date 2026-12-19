@@ -1,0 +1,1037 @@
+{
+  "kinds": {
+    "aberration": { "en": "Aberration", "ru": "Аберрация", "es": "Aberración" },
+    "beast": { "en": "Beast", "ru": "Зверь", "es": "Bestia" },
+    "celestial": { "en": "Celestial", "ru": "Небожитель", "es": "Celestial" },
+    "construct": { "en": "Construct", "ru": "Конструкт", "es": "Constructo" },
+    "dragon": { "en": "Dragon", "ru": "Дракон", "es": "Dragón" },
+    "air_elemental": { "en": "Air elemental", "ru": "Элементаль воздуха", "es": "Elemental de aire" },
+    "earth_elemental": { "en": "Earth elemental", "ru": "Элементаль земли", "es": "Elemental de tierra" },
+    "fire_elemental": { "en": "Fire elemental", "ru": "Элементаль огня", "es": "Elemental de fuego" },
+    "water_elemental": { "en": "Water elemental", "ru": "Элементаль воды", "es": "Elemental de agua" },
+    "fey": { "en": "Fey", "ru": "Фея", "es": "Feérico" },
+    "fiend": { "en": "Fiend", "ru": "Исчадие", "es": "Infernal" },
+    "ooze": { "en": "Ooze", "ru": "Слизь", "es": "Cieno" },
+    "plant": { "en": "Plant", "ru": "Растение", "es": "Planta" },
+    "undead": { "en": "Undead", "ru": "Нежить", "es": "No muerto" }
+  },
+  "defaults": {
+    "action_points": 2,
+    "max_health": 3,
+    "speed": 5,
+    "precision_defense": "8 + prime + combat_mastery",
+    "area_defense": "8 + prime + combat_mastery",
+    "telepathy_range": 20,
+    "natural_weapon_damage": 1
+  },
+  "attributes": {
+    "aberration": { "mig": -1, "agi": 0, "int": "prime", "cha": -1 },
+    "beast": { "mig": "prime", "agi": 2, "int": -2, "cha": -2, "speed": 7 },
+    "celestial": { "mig": -1, "agi": -1, "int": 0, "cha": "prime" },
+    "construct": { "mig": "prime", "agi": 2, "int": -2, "cha": -2 },
+    "dragon": { "mig": "prime", "agi": -2, "int": -1, "cha": 1 },
+    "air_elemental": { "mig": 1, "agi": "prime", "int": 0, "cha": 0 },
+    "earth_elemental": { "mig": "prime", "agi": 1, "int": 0, "cha": 0 },
+    "fire_elemental": { "mig": 1, "agi": "prime", "int": 0, "cha": 0 },
+    "water_elemental": { "mig": "prime", "agi": 1, "int": 0, "cha": 0 },
+    "fey": { "mig": -2, "agi": "prime", "int": 0, "cha": 0 },
+    "fiend": { "mig": -1, "agi": -1, "int": 0, "cha": "prime" },
+    "ooze": { "mig": 1, "agi": "prime", "int": -2, "cha": -1 },
+    "plant": { "mig": "prime", "agi": 2, "int": -2, "cha": -2 },
+    "undead": { "mig": "prime", "agi": 1, "int": -2, "cha": -1 }
+  },
+  "movement": {
+    "earth_elemental": { "burrow_speed": "speed" },
+    "water_elemental": { "swim_speed": "speed" }
+  },
+  "base_traits": {
+    "general": [
+      {
+        "title": { "en": "Shared telepathy", "ru": "Общая телепатия" },
+        "description": {
+          "en": "The summoner and the creature can communicate telepathically within %{telepathy_range} spaces.",
+          "ru": "Призыватель и существо могут общаться телепатически на расстоянии до %{telepathy_range} клеток."
+        }
+      }
+    ],
+    "aberration": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Deep Speech.",
+          "ru": "Свободно владеет общим и глубинной речью."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose psychic or cold.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите психический урон или холод."
+        }
+      },
+      {
+        "title": { "en": "Aberration", "ru": "Аберрация" },
+        "description": {
+          "en": "Half resistance to psychic damage, telepathy to 10 spaces, and advantage on Intelligence saves.",
+          "ru": "Половинное сопротивление психическому урону, телепатия на 10 клеток и преимущество на спасброски Интеллекта."
+        }
+      }
+    ],
+    "beast": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Understands Common and cannot speak aloud.",
+          "ru": "Понимает общий язык и не говорит вслух."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose bludgeoning, piercing or slashing.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите дробящий, колющий или рубящий урон."
+        }
+      },
+      {
+        "title": { "en": "Beast", "ru": "Зверь" },
+        "description": {
+          "en": "Advantage on Awareness, Stealth, and Survival checks, and +2 to attacks while flanking.",
+          "ru": "Преимущество на проверки Бдительности, Скрытности и Выживания, а также +2 к атакам при атаке с фланга."
+        }
+      }
+    ],
+    "celestial": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Celestial.",
+          "ru": "Свободно владеет общим и небесным."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose fire or radiant.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите огненный или сияющий урон."
+        }
+      },
+      {
+        "title": { "en": "Celestial", "ru": "Небожитель" },
+        "description": {
+          "en": "Half resistance to radiant damage, blindsight to 10 spaces, and advantage on Charisma saves.",
+          "ru": "Половинное сопротивление сияющему урону, слепое зрение на 10 клеток и преимущество на спасброски Харизмы."
+        }
+      }
+    ],
+    "construct": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and one other language known by the summoner.",
+          "ru": "Свободно владеет общим и ещё одним языком, который знает призыватель."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose bludgeoning, piercing or slashing. For an animated object, the GM chooses a fitting damage type.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите дробящий, колющий или рубящий урон. Для оживлённого предмета ведущий выбирает подходящий тип урона."
+        }
+      },
+      {
+        "title": { "en": "Construct", "ru": "Конструкт" },
+        "description": {
+          "en": "Immune to poison, disease, and bleeding. Needs no food, water, air, or sleep.",
+          "ru": "Иммунитет к яду, болезням и кровотечению. Не нуждается в еде, воде, воздухе и сне."
+        }
+      }
+    ],
+    "dragon": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Draconic.",
+          "ru": "Свободно владеет общим и драконьим."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose piercing or slashing.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите колющий или рубящий урон."
+        }
+      },
+      {
+        "title": { "en": "Dragon", "ru": "Дракон" },
+        "description": {
+          "en": "Choose one damage type other than true damage. The dragon gains half resistance and a Dragonborn Breath Weapon for that damage type. It can spend the summoner’s MP to enhance the breath weapon.",
+          "ru": "Выберите тип урона, кроме истинного. Дракон получает половинное сопротивление этому урону и оружие дыхания драконорождённого с тем же типом урона. На усиление дыхания можно тратить ману призывателя."
+        }
+      }
+    ],
+    "air_elemental": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Elemental.",
+          "ru": "Свободно владеет общим и языком элементалей."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose lightning or slashing.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите электрический или рубящий урон."
+        }
+      },
+      {
+        "title": { "en": "Air", "ru": "Воздух" },
+        "description": {
+          "en": "Half resistance to lightning damage, +5 jump distance, and can hold its breath indefinitely.",
+          "ru": "Половинное сопротивление электрическому урону, +5 к дальности прыжка и возможность не дышать неограниченно долго."
+        }
+      }
+    ],
+    "earth_elemental": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Elemental.",
+          "ru": "Свободно владеет общим и языком элементалей."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose bludgeoning or piercing.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите дробящий или колющий урон."
+        }
+      },
+      {
+        "title": { "en": "Earth", "ru": "Земля" },
+        "description": {
+          "en": "Physical damage reduction, burrow speed equal to its speed, and tremorsense to 3 spaces.",
+          "ru": "Снижение физического урона, скорость рытья, равная обычной скорости, и чувство вибрации на 3 клетки."
+        }
+      }
+    ],
+    "fire_elemental": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Elemental.",
+          "ru": "Свободно владеет общим и языком элементалей."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Fire damage.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Огненный урон."
+        }
+      },
+      {
+        "title": { "en": "Fire", "ru": "Огонь" },
+        "description": {
+          "en": "Half resistance to fire damage. Deals 1 fire damage to a creature within 1 space when hit by its melee attack. Can emit bright light to 5 spaces at will.",
+          "ru": "Половинное сопротивление огненному урону. Наносит 1 огненный урон существу в пределах 1 клетки, если оно попадает атакой ближнего боя. Может по желанию излучать яркий свет на 5 клеток."
+        }
+      }
+    ],
+    "water_elemental": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Elemental.",
+          "ru": "Свободно владеет общим и языком элементалей."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose cold or corrosion.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите холод или кислотный урон."
+        }
+      },
+      {
+        "title": { "en": "Water", "ru": "Вода" },
+        "description": {
+          "en": "Half resistance to cold and corrosion damage. Can breathe underwater and has a swim speed equal to its speed.",
+          "ru": "Половинное сопротивление холоду и кислотному урону. Дышит под водой и плавает с обычной скоростью."
+        }
+      }
+    ],
+    "fey": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Fey.",
+          "ru": "Свободно владеет общим и языком фей."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose psychic or slashing.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите психический или рубящий урон."
+        }
+      },
+      {
+        "title": { "en": "Fey", "ru": "Фея" },
+        "description": {
+          "en": "Advantage on Trickery and Intimidation checks and on saves against MP effects.",
+          "ru": "Преимущество на проверки Уловок и Запугивания, а также на спасброски против эффектов маны."
+        }
+      }
+    ],
+    "fiend": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common and Fiendish.",
+          "ru": "Свободно владеет общим и языком исчадий."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose fire, poison or corrosion.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите огненный, ядовитый или кислотный урон."
+        }
+      },
+      {
+        "title": { "en": "Fiend", "ru": "Исчадие" },
+        "description": {
+          "en": "Half resistance to fire and corrosion damage, and darkvision to 10 spaces.",
+          "ru": "Половинное сопротивление огненному и кислотному урону и тёмное зрение на 10 клеток."
+        }
+      }
+    ],
+    "ooze": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Understands Common and cannot speak aloud.",
+          "ru": "Понимает общий язык и не говорит вслух."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Corrosion damage.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Кислотный урон."
+        }
+      },
+      {
+        "title": { "en": "Ooze", "ru": "Слизь" },
+        "description": {
+          "en": "Immune to corrosion damage. Fits through one-inch gaps and can walk on walls and ceilings. Falls if knocked prone.",
+          "ru": "Иммунитет к кислотному урону. Протискивается в щель шириной в один дюйм и ходит по стенам и потолку. Падает при сбивании с ног."
+        }
+      }
+    ],
+    "plant": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Understands Common and Fey and cannot speak aloud.",
+          "ru": "Понимает общий и язык фей и не говорит вслух."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose bludgeoning, piercing or poison.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите дробящий, колющий или ядовитый урон."
+        }
+      },
+      {
+        "title": { "en": "Plant", "ru": "Растение" },
+        "description": {
+          "en": "Half resistance to poison damage, immunity to bleeding, and ignores difficult terrain.",
+          "ru": "Половинное сопротивление ядовитому урону, иммунитет к кровотечению. Игнорирует труднопроходимую местность."
+        }
+      }
+    ],
+    "undead": [
+      {
+        "title": { "en": "Languages", "ru": "Языки" },
+        "description": {
+          "en": "Fluent in Common. An animated corpse also knows the languages it knew in life.",
+          "ru": "Свободно владеет общим. Оживлённый труп также знает языки, которые знал при жизни."
+        }
+      },
+      {
+        "title": { "en": "Natural weapon", "ru": "Естественное оружие" },
+        "description": {
+          "en": "Unarmed Strike deals %{natural_weapon_damage} damage. Choose bludgeoning or umbral.",
+          "ru": "Безоружный удар наносит %{natural_weapon_damage} ед. урона. Выберите дробящий урон или урон тьмой."
+        }
+      },
+      {
+        "title": { "en": "Undead", "ru": "Нежить" },
+        "description": {
+          "en": "Half resistance to umbral damage, immunity to poison and disease, and needs no air or sleep.",
+          "ru": "Половинное сопротивление урону тьмой, иммунитет к яду и болезням. Не нуждается в воздухе и сне."
+        }
+      }
+    ]
+  },
+  "traits": {
+    "general": {
+      "summon_awareness_mastery": {
+        "title": { "en": "Awareness Mastery", "ru": "Отличная бдительность" },
+        "description": {
+          "en": "The creature adds your Combat Mastery to its Awareness Checks.",
+          "ru": "Существо получает бонус к проверкам Бдительности, равный вашему Боевому мастерству."
+        },
+        "price": 1,
+        "modifiers": {
+          "awareness_bonus": { "type": "set", "value": "combat_mastery" }
+        }
+      },
+      "summon_health": {
+        "title": { "en": "Health", "ru": "Здоровье" },
+        "description": {
+          "en": "The creature gains 1 maximum HP per rank.",
+          "ru": "Каждый ранг увеличивает максимум HP существа на 1."
+        },
+        "price": 1,
+        "multiple": true,
+        "modifiers": {
+          "max_health": { "type": "add", "value": 1 }
+        }
+      },
+      "summon_might_increase": {
+        "title": { "en": "Might Increase", "ru": "Увеличение мощи", "es": "Aumento de poderío" },
+        "description": {
+          "en": "The creature’s Might becomes equal to your Prime Modifier.",
+          "ru": "Значение мощи существа становится равным вашему основному модификатору."
+        },
+        "price": 1,
+        "modifiers": {
+          "mig": { "type": "set", "value": "prime" }
+        }
+      },
+      "summon_agility_increase": {
+        "title": { "en": "Agility Increase", "ru": "Увеличение ловкости", "es": "Aumento de agilidad" },
+        "description": {
+          "en": "The creature’s Agility becomes equal to your Prime Modifier.",
+          "ru": "Значение ловкости существа становится равным вашему основному модификатору."
+        },
+        "price": 1,
+        "modifiers": {
+          "agi": { "type": "set", "value": "prime" }
+        }
+      },
+      "summon_intelligence_increase": {
+        "title": { "en": "Intelligence Increase", "ru": "Увеличение интеллекта", "es": "Aumento de inteligencia" },
+        "description": {
+          "en": "The creature’s Intelligence becomes equal to your Prime Modifier.",
+          "ru": "Значение интеллекта существа становится равным вашему основному модификатору."
+        },
+        "price": 1,
+        "modifiers": {
+          "int": { "type": "set", "value": "prime" }
+        }
+      },
+      "summon_charisma_increase": {
+        "title": { "en": "Charisma Increase", "ru": "Увеличение харизмы", "es": "Aumento de carisma" },
+        "description": {
+          "en": "The creature’s Charisma becomes equal to your Prime Modifier.",
+          "ru": "Значение харизмы существа становится равным вашему основному модификатору."
+        },
+        "price": 1,
+        "modifiers": {
+          "cha": { "type": "set", "value": "prime" }
+        }
+      },
+      "summon_damage": {
+        "title": { "en": "Damage", "ru": "Урон" },
+        "description": {
+          "en": "The creature's Attacks deal +1 damage.",
+          "ru": "Атаки существа наносят +1 урон."
+        },
+        "price": 2,
+        "multiple": true,
+        "modifiers": {
+          "natural_weapon_damage": { "type": "add", "value": 1 }
+        }
+      },
+      "summon_pd_defensive": {
+        "title": { "en": "PD Increase", "ru": "Улучшение ТЗ", "es": "Mejora de la defensa de precisión" },
+        "description": {
+          "en": "The creature's PD becomes equal to your Save DC.",
+          "ru": "Показатель ТЗ существа становится равным вашей сложности спасброска."
+        },
+        "price": 1,
+        "multiple": true,
+        "modifiers": {
+          "precision_defense": { "type": "set", "value": "save_dc" }
+        }
+      },
+      "summon_ad_defensive": {
+        "title": { "en": "AD Increase", "ru": "Улучшение ПЗ", "es": "Mejora de la defensa de área" },
+        "description": {
+          "en": "The creature's AD becomes equal to your Save DC.",
+          "ru": "Показатель ПЗ существа становится равным вашей сложности спасброска."
+        },
+        "price": 1,
+        "multiple": true,
+        "modifiers": {
+          "area_defense": { "type": "set", "value": "save_dc" }
+        }
+      },
+      "summon_might_mastery": {
+        "title": { "en": "Might Check Mastery", "ru": "Мастерство проверок мощи", "es": "Maestría en pruebas de poderío" },
+        "description": {
+          "en": "The creature adds your Combat Mastery to its Might checks.",
+          "ru": "Существо добавляет ваше боевое мастерство к своим проверкам мощи."
+        },
+        "price": 2,
+        "modifiers": {
+          "mig_check_bonus": { "type": "set", "value": "combat_mastery" }
+        }
+      },
+      "summon_agility_mastery": {
+        "title": { "en": "Agility Check Mastery", "ru": "Мастерство проверок ловкости", "es": "Maestría en pruebas de agilidad" },
+        "description": {
+          "en": "The creature adds your Combat Mastery to its Agility checks.",
+          "ru": "Существо добавляет ваше боевое мастерство к своим проверкам ловкости."
+        },
+        "price": 2,
+        "modifiers": {
+          "agi_check_bonus": { "type": "set", "value": "combat_mastery" }
+        }
+      },
+      "summon_intelligence_mastery": {
+        "title": { "en": "Intelligence Check Mastery", "ru": "Мастерство проверок интеллекта", "es": "Maestría en pruebas de inteligencia" },
+        "description": {
+          "en": "The creature adds your Combat Mastery to its Intelligence checks.",
+          "ru": "Существо добавляет ваше боевое мастерство к своим проверкам интеллекта."
+        },
+        "price": 2,
+        "modifiers": {
+          "int_check_bonus": { "type": "set", "value": "combat_mastery" }
+        }
+      },
+      "summon_charisma_mastery": {
+        "title": { "en": "Charisma Check Mastery", "ru": "Мастерство проверок харизмы", "es": "Maestría en pruebas de carisma" },
+        "description": {
+          "en": "The creature adds your Combat Mastery to its Charisma checks.",
+          "ru": "Существо добавляет ваше боевое мастерство к своим проверкам харизмы."
+        },
+        "price": 2,
+        "modifiers": {
+          "cha_check_bonus": { "type": "set", "value": "combat_mastery" }
+        }
+      },
+      "summon_speed_increase": {
+        "title": { "en": "Speed Increase", "ru": "Увеличение скорости" },
+        "description": {
+          "en": "The creature's Speed is increased by 2 Spaces.",
+          "ru": "Скорость существа увеличивается на 2 клетки."
+        },
+        "price": 1,
+        "multiple": true,
+        "modifiers": {
+          "speed": { "type": "add", "value": 2 }
+        }
+      },
+      "summon_size_increase": {
+        "title": { "en": "Size Increase", "ru": "Увеличение размера" },
+        "description": {
+          "en": "The creature's size increases by 1 (maximum of Huge).",
+          "ru": "Размер существа увеличивается на 1 (максимум — Огромный)."
+        },
+        "price": 2,
+        "multiple": true
+      },
+      "summon_size_decrease": {
+        "title": { "en": "Size Decrease", "ru": "Уменьшение размера" },
+        "description": {
+          "en": "The creature's size decreases by 1 (minimum of Micro).",
+          "ru": "Размер существа уменьшается на 1 (минимум до микроразмера)."
+        },
+        "price": 1,
+        "multiple": true
+      },
+      "summon_distant_link": {
+        "title": { "en": "Distant Link", "ru": "Дальняя связь" },
+        "description": {
+          "en": "The range of your Shared Telepathy increases to 100 Spaces, and you always know the exact location of the creature provided you're both on the same plane of existence.",
+          "ru": "Дальность вашей совместной телепатии увеличивается до 100 клеток, и вы всегда знаете точное местоположение существа, при условии, что вы оба находитесь в одной плоскости существования."
+        },
+        "price": 1,
+        "modifiers": {
+          "telepathy_range": { "type": "set", "value": 100 }
+        }
+      },
+      "summon_friendly_fire": {
+        "title": { "en": "Friendly Fire", "ru": "Дружественный огонь" },
+        "description": {
+          "en": "The creature is Immune to effects and damage you produce, unless you choose otherwise.",
+          "ru": "Существо невосприимчиво к эффектам и урону, которые вы наносите, если вы не выберете иное."
+        },
+        "price": 1
+      },
+      "summon_natural_weapon_style": {
+        "title": { "en": "Natural Weapon Style", "ru": "Естественный стиль владения оружием" },
+        "description": {
+          "en": "You can choose 1 Weapon Style that fits the desired Natural Weapon of the creature. The creature can use the Weapon Enhancement of the chosen Weapon Style with its Natural Weapon.",
+          "ru": "Вы можете выбрать 1 стиль оружия, соответствующий желаемому естественному оружию существа. Существо может использовать улучшение оружия выбранного стиля вместе со своим естественным оружием."
+        },
+        "price": 1
+      },
+      "summon_martial": {
+        "title": { "en": "Martial", "ru": "Военный" },
+        "description": {
+          "en": "The creature is able to perform the Opportunity Attack Reaction and is wielding a Weapon of your choice that it's considered to have Training with.",
+          "ru": "Существо способно совершать атаку по возможности и владеет выбранным вами оружием, которым, как считается, оно обучено."
+        },
+        "price": 2
+      },
+      "summon_spellcaster": {
+        "title": { "en": "Spellcaster", "ru": "Заклинатель" },
+        "description": {
+          "en": "The creature is able to perform the Spell Duel Reaction, is wielding a Spell Focus of your choice that it's considered to have Training with, and knows how to cast 1 Spell of your choice that you know. The creature can spend your MP on its Actions (Spell and Spell Duels).",
+          "ru": "Существо способно выполнить реакцию Дуэль Заклинаний, использует выбранный вами магический фокус, которым оно, как считается, обучено, и умеет применять 1 заклинание по вашему выбору, которое вы знаете. Существо может тратить вашу ману на свои действия (заклинания и заклинательные дуэли)."
+        },
+        "price": 2
+      }
+    },
+    "aberration": {
+      "summon_aberration_blindsight": {
+        "title": { "en": "Blindsight", "ru": "Слепое зрение" },
+        "description": {
+          "en": "The creature gains Blindsight 5 Spaces.",
+          "ru": "Существо получает Слепое зрениее на 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_aberration_wallwalk": {
+        "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
+        "description": {
+          "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+        },
+        "price": 2
+      },
+      "summon_aberration_psychic_immunity": {
+        "title": { "en": "Psychic Immunity", "ru": "Иммунитет к психическому урону" },
+        "description": {
+          "en": "The creature gains Immunity to Psychic Damage.",
+          "ru": "Существо получает иммунитет к психическому урону."
+        },
+        "price": 2
+      }
+    },
+    "beast": {
+      "summon_beast_darkvision": {
+        "title": { "en": "Darkvision", "ru": "Тёмное зрение" },
+        "description": {
+          "en": "The creature gains Darkvision 10 Spaces.",
+          "ru": "Существо получает Тёмное зрение на 10 клеток."
+        },
+        "price": 1
+      },
+      "summon_beast_swim_speed": {
+        "title": { "en": "Swim Speed", "ru": "Скорость плавания" },
+        "description": {
+          "en": "The creature gains a Swim Speed equal to its Speed and can breathe underwater.",
+          "ru": "Существо приобретает Скорость плавания, равную его скорости передвижения, и может дышать под водой."
+        },
+        "price": 1,
+        "modifiers": {
+          "swim_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_beast_climb_speed": {
+        "title": { "en": "Climb Speed", "ru": "Скорость лазания" },
+        "description": {
+          "en": "The creature gains a Climb Speed equal to its Speed.",
+          "ru": "Существо получает Скорость лазания, равную его обычной скорости передвижения."
+        },
+        "price": 1,
+        "modifiers": {
+          "climb_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_beast_wallwalk": {
+        "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
+        "description": {
+          "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+        },
+        "price": 2
+      },
+      "summon_beast_burrow_speed": {
+        "title": { "en": "Burrow Speed", "ru": "Cкорость рытья" },
+        "description": {
+          "en": "The creature gains a Burrow Speed equal to its Speed.",
+          "ru": "Существо получает Скорость закапывания, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "burrow_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_beast_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      }
+    },
+    "celestial": {
+      "summon_celestial_telepathy": {
+        "title": { "en": "Telepathy", "ru": "Телепатия" },
+        "description": {
+          "en": "The creature can communicate telepathically with any creature it can see within 5 Spaces.",
+          "ru": "Это существо способно телепатически общаться с любым существом, которое оно видит в радиусе 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_celestial_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_celestial_radiant_immunity": {
+        "title": { "en": "Radiant Immunity", "ru": "Сияющий иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to Radiant Damage.",
+          "ru": "Существо получает иммунитет к Сияющему урону."
+        },
+        "price": 2
+      }
+    },
+    "construct": {
+      "summon_construct_darkvision": {
+        "title": { "en": "Darkvision", "ru": "Тёмное зрение" },
+        "description": {
+          "en": "The creature gains Darkvision 10 Spaces.",
+          "ru": "Существо получает Тёмное зрение на 10 клеток."
+        },
+        "price": 1
+      },
+      "summon_construct_climb_speed": {
+        "title": { "en": "Climb Speed", "ru": "Скорость лазания" },
+        "description": {
+          "en": "The creature gains a Climb Speed equal to its Speed.",
+          "ru": "Существо получает Скорость лазания, равную его обычной скорости передвижения."
+        },
+        "price": 1,
+        "modifiers": {
+          "climb_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_construct_wallwalk": {
+        "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
+        "description": {
+          "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+        },
+        "price": 2
+      }
+    },
+    "dragon": {
+      "summon_dragon_darkvision": {
+        "title": { "en": "Darkvision", "ru": "Тёмное зрение" },
+        "description": {
+          "en": "The creature gains Darkvision 10 Spaces.",
+          "ru": "Существо получает Тёмное зрение на 10 клеток."
+        },
+        "price": 1
+      },
+      "summon_dragon_climb_speed": {
+        "title": { "en": "Climb Speed", "ru": "Скорость лазания" },
+        "description": {
+          "en": "The creature gains a Climb Speed equal to its Speed.",
+          "ru": "Существо получает Скорость лазания, равную его обычной скорости передвижения."
+        },
+        "price": 1,
+        "modifiers": {
+          "climb_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_dragon_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_dragon_immunity": {
+        "title": { "en": "Immunity", "ru": "Иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to the Damage type chosen in the Dragon Trait.",
+          "ru": "Существо получает иммунитет к типу урона, выбранному в характеристике Дракон."
+        },
+        "price": 2
+      }
+    },
+    "air_elemental": {
+      "summon_air_elemental_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_air_elemental_immunity": {
+        "title": { "en": "Immunity", "ru": "Иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to the Damage type it has Resistance to in its Elemental Trait.",
+          "ru": "Существо получает иммунитет к тому типу урона, к которому у него есть сопротивление в его элементарной характеристике."
+        },
+        "price": 2
+      }
+    },
+    "earth_elemental": {
+      "summon_earth_elemental_wallwalk": {
+        "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
+        "description": {
+          "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+        },
+        "price": 2
+      },
+      "summon_earth_elemental_immunity": {
+        "title": { "en": "Immunity", "ru": "Иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to the Damage type it has Resistance to in its Elemental Trait.",
+          "ru": "Существо получает иммунитет к тому типу урона, к которому у него есть сопротивление в его элементарной характеристике."
+        },
+        "price": 2
+      }
+    },
+    "fire_elemental": {
+      "summon_fire_elemental_fire_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_fire_elemental_immunity": {
+        "title": { "en": "Immunity", "ru": "Иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to the Damage type it has Resistance to in its Elemental Trait.",
+          "ru": "Существо получает иммунитет к тому типу урона, к которому у него есть сопротивление в его элементарной характеристике."
+        },
+        "price": 2
+      }
+    },
+    "water_elemental": {
+      "summon_water_elemental_blindsight": {
+        "title": { "en": "Blindsight", "ru": "Слепое зрение" },
+        "description": {
+          "en": "The creature gains Blindsight 5 Spaces.",
+          "ru": "Существо получает Слепое зрениее на 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_water_elemental_immunity": {
+        "title": { "en": "Immunity", "ru": "Иммунитет" },
+        "description": {
+          "en": "The creature gains Immunity to the Damage type it has Resistance to in its Elemental Trait.",
+          "ru": "Существо получает иммунитет к тому типу урона, к которому у него есть сопротивление в его элементарной характеристике."
+        },
+        "price": 2
+      }
+    },
+    "fey": {
+      "summon_fey_telepathy": {
+        "title": { "en": "Telepathy", "ru": "Телепатия" },
+        "description": {
+          "en": "The creature can communicate telepathically with any creature it can see within 5 Spaces.",
+          "ru": "Это существо способно телепатически общаться с любым существом, которое оно видит в радиусе 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_fey_darkvision": {
+        "title": { "en": "Darkvision", "ru": "Тёмное зрение" },
+        "description": {
+          "en": "The creature gains Darkvision 10 Spaces.",
+          "ru": "Существо получает Тёмное зрение на 10 клеток."
+        },
+        "price": 1
+      },
+      "summon_fey_swim_speed": {
+        "title": { "en": "Swim Speed", "ru": "Скорость плавания" },
+        "description": {
+          "en": "The creature gains a Swim Speed equal to its Speed and can breathe underwater.",
+          "ru": "Существо приобретает Скорость плавания, равную его скорости передвижения, и может дышать под водой."
+        },
+        "price": 1,
+        "modifiers": {
+          "swim_speed": { "type": "set", "value": "speed / 2" }
+        }
+      },
+      "summon_fey_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to half its Speed.",
+          "ru": "Существо получает Скорость полета, равную половине его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed / 2" }
+        }
+      }
+    },
+    "fiend": {
+      "summon_fiend_telepathy": {
+        "title": { "en": "Telepathy", "ru": "Телепатия" },
+        "description": {
+          "en": "The creature can communicate telepathically with any creature it can see within 5 Spaces.",
+          "ru": "Это существо способно телепатически общаться с любым существом, которое оно видит в радиусе 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_fiend_blindsight": {
+        "title": { "en": "Blindsight", "ru": "Слепое зрение" },
+        "description": {
+          "en": "The creature gains Blindsight 5 Spaces.",
+          "ru": "Существо получает Слепое зрениее на 5 клеток."
+        },
+        "price": 1
+      },
+      "summon_fiend_fly_speed": {
+        "title": { "en": "Fly Speed", "ru": "Скорость полёта" },
+        "description": {
+          "en": "The creature gains a Fly Speed equal to its Speed.",
+          "ru": "Существо получает Скорость полета, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "fly_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_fiend_corrosion_immunity": {
+        "title": { "en": "Corrosion Immunity", "ru": "Устойчивость к кислотному урону" },
+        "description": {
+          "en": "The creature gains Immunity to Corrosion Damage.",
+          "ru": "Существо получает иммунитет к кислотному урону."
+        },
+        "price": 2
+      },
+      "summon_fiend_fire_immunity": {
+        "title": { "en": "Fire Immunity", "ru": "Устойчивость к урону от огня" },
+        "description": {
+          "en": "The creature gains Immunity to Fire Damage.",
+          "ru": "Существо получает иммунитет к урону от огня."
+        },
+        "price": 2
+      }
+    },
+    "ooze": {
+      "summon_ooze_fluid": {
+        "title": { "en": "Fluid", "ru": "Жидкость" },
+        "description": {
+          "en": "The creature is Immune to fall damage.",
+          "ru": "Существо невосприимчиво к урону от падения."
+        },
+        "price": 1
+      },
+      "summon_ooze_amorphous": {
+        "title": { "en": "Amorphous", "ru": "Аморфный" },
+        "description": {
+          "en": "The creature gains Resistance (Half) to Bludgeoning and Piercing damage.",
+          "ru": "Существо получает сопротивление (половину) к дробящему и колющему урону."
+        },
+        "price": 2
+      }
+    },
+    "plant": {
+      "summon_plant_climb_speed": {
+        "title": { "en": "Climb Speed", "ru": "Скорость лазания" },
+        "description": {
+          "en": "The creature gains a Climb Speed equal to its Speed.",
+          "ru": "Существо получает Скорость лазания, равную его обычной скорости передвижения."
+        },
+        "price": 1,
+        "modifiers": {
+          "climb_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_plant_burrow_speed": {
+        "title": { "en": "Burrow Speed", "ru": "Cкорость рытья" },
+        "description": {
+          "en": "The creature gains a Burrow Speed equal to its Speed.",
+          "ru": "Существо получает Скорость закапывания, равную его обычной скорости."
+        },
+        "price": 2,
+        "modifiers": {
+          "burrow_speed": { "type": "set", "value": "speed" }
+        }
+      },
+      "summon_plant_poison_immunity": {
+        "title": { "en": "Poison Immunity", "ru": "Иммунитет к ядам" },
+        "description": {
+          "en": "The creature gains Immunity to Poison Damage.",
+          "ru": "Существо получает иммунитет к урону от яда."
+        },
+        "price": 2
+      }
+    },
+    "undead": {
+      "summon_undead_darkvision": {
+        "title": { "en": "Darkvision", "ru": "Тёмное зрение" },
+        "description": {
+          "en": "The creature gains Darkvision 10 Spaces.",
+          "ru": "Существо получает Тёмное зрение на 10 клеток."
+        },
+        "price": 1
+      },
+      "summon_undead_ghostlike": {
+        "title": { "en": "Ghostlike", "ru": "Призрачный" },
+        "description": {
+          "en": "The creature gains Resistance (Half) to Physical Damage and Vulnerability to Radiant Damage.",
+          "ru": "Существо получает сопротивление (половину) к физическому урону и уязвимость к сияющему урону."
+        },
+        "price": 2
+      },
+      "summon_undead_incorporeal": {
+        "title": { "en": "Incorporeal", "ru": "Бестелесный" },
+        "description": {
+          "en": "The creature can move through solid objects and creatures. If the creature ends its turn inside an object or creature, it takes True damage equal to 25% of its maximum HP.",
+          "ru": "Существо может перемещаться сквозь твердые объекты и других существ. Если существо заканчивает свой ход внутри объекта или существа, оно получает чистый урон, равный 25% от его максимального запаса здоровья."
+        },
+        "price": 2
+      },
+      "summon_undead_umbral_immunity": {
+        "title": { "en": "Umbral Immunity", "ru": "Теневой иммунитет" },
+        "description": {
+          "en": "The creature can move through solid objects and creatures. If the creature ends its turn inside an object or creature, it takes True damage equal to 25% of its maximum HP.",
+          "ru": "Существо может перемещаться сквозь твердые объекты и других существ. Если существо заканчивает свой ход внутри объекта или существа, оно получает чистый урон, равный 25% от его максимального запаса здоровья."
+        },
+        "price": 2
+      }
+    }
+  }
+}

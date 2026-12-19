@@ -1500,6 +1500,87 @@
   @apply stack-2 min-h-0 flex-1;
 }
 
+.dc20-summons {
+  @apply stack-4 min-h-0 flex-1;
+}
+
+.dc20-summon-panel {
+  @apply stack-3;
+}
+
+.dc20-summon-panel h3, .dc20-summon-group h4 {
+  @apply flex items-center gap-2 font-medium text-foreground;
+}
+
+.dc20-summon-controls {
+  @apply flex flex-wrap items-end gap-2;
+}
+
+.dc20-summon-select {
+  @apply min-w-48 flex-1;
+}
+
+.dc20-summon-group {
+  @apply stack-2 rounded-lg border border-border bg-surface p-3;
+}
+
+.dc20-summon-instance {
+  @apply stack-2 border-t border-border pt-2;
+}
+
+.dc20-summon-instance-header {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted;
+}
+
+.dc20-summon-health {
+  @apply flex items-center gap-2;
+}
+
+.dc20-summon-dismiss {
+  @apply ms-auto;
+}
+
+.dc20-summon-hp {
+  @apply min-w-14 whitespace-nowrap text-center font-medium tabular-nums text-foreground;
+}
+
+.dc20-summon-stats {
+  @apply grid grid-cols-2 gap-2 border-t border-border p-3 md:grid-cols-4;
+}
+
+.dc20-summon-stats > div {
+  @apply flex flex-col items-center justify-between gap-2 rounded-md bg-canvas px-2 py-1.5;
+}
+
+.dc20-summon-stats dt {
+  @apply text-sm text-muted text-center;
+}
+
+.dc20-summon-stats dd {
+  @apply font-medium tabular-nums text-foreground;
+}
+
+.dc20-summon-roll {
+  @apply min-h-8 min-w-8 cursor-pointer rounded-md bg-accent-soft px-1 text-accent;
+  @apply hover:bg-accent hover:text-accent-foreground focus-visible:focus-outline;
+}
+
+.dc20-summon-base-traits, .dc20-summon-base-traits dl {
+  @apply stack-2;
+}
+
+.dc20-summon-base-traits {
+  @apply border-t border-border p-3 text-sm;
+}
+
+.dc20-summon-base-traits h5, .dc20-summon-base-traits dt {
+  @apply font-medium text-foreground;
+}
+
+.dc20-summon-base-traits dd {
+  @apply text-muted;
+}
+
 .combat {
   @apply stack-4 min-h-0 flex-1;
 }

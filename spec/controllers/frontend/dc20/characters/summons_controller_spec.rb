@@ -78,4 +78,91 @@ describe Frontend::Dc20::Characters::SummonsController do
       end
     end
   end
+
+  describe 'managing summons' do
+    let(:summon) { create :dc20_summon, parent: user_character, user: user_session.user }
+
+    def update_summon(payload)
+      patch :update, params: {
+        character_id: user_character.id, id: summon.id, charkeeper_access_token: access_token, summon: payload
+      }, as: :json
+    end
+
+    it 'saves common and type-specific traits and calculates the starting health', :aggregate_failures do
+      traits = { 'summon_health' => 2, 'summon_undead_darkvision' => 1 }
+      post :create, params: {
+        character_id: user_character.id, charkeeper_access_token: access_token,
+        summon: { name: 'Ghoul', kind: 'undead', ancestry_features: traits }
+      }, as: :json
+
+      expect(response).to have_http_status :created
+      expect(response.parsed_body.fetch('summon')).to include('instances' => [], 'max_health' => 5)
+      expect(response.parsed_body.dig('summon', 'data', 'ancestry_features')).to eq(traits)
+    end
+
+    it 'rejects traits belonging to another type or repeated unique traits', :aggregate_failures do
+      update_summon(operation: 'edit', name: 'Ghoul', ancestry_features: { summon_beast_darkvision: 1 })
+      expect(response).to have_http_status :unprocessable_content
+
+      update_summon(operation: 'edit', name: 'Ghoul', ancestry_features: { summon_undead_darkvision: 2 })
+      expect(response).to have_http_status :unprocessable_content
+    end
+
+    it 'tracks health separately and removes a creature when it reaches zero', :aggregate_failures do
+      update_summon(operation: 'summon')
+      update_summon(operation: 'summon')
+      expect(response).to have_http_status :ok
+
+      first, second = response.parsed_body.dig('summon', 'instances')
+      expect(first).to include('current' => 3, 'max' => 3)
+      expect(first['id']).not_to eq(second['id'])
+
+      update_summon(operation: 'damage', instance_id: first['id'])
+      expect(response.parsed_body.dig('summon', 'instances').pluck('current')).to eq([2, 3])
+      update_summon(operation: 'heal', instance_id: first['id'])
+      expect(response.parsed_body.dig('summon', 'instances').pluck('current')).to eq([3, 3])
+      3.times { update_summon(operation: 'damage', instance_id: first['id']) }
+      expect(Dc20::Summon.find(summon.id).instances).to eq([second.except('stats', 'base_traits')])
+
+      update_summon(operation: 'dismiss', instance_id: second['id'])
+      expect(Dc20::Summon.find(summon.id).instances).to be_empty
+    end
+
+    it 'uses the updated template for new creatures and preserves active health', :aggregate_failures do
+      update_summon(operation: 'summon')
+      traits = { 'summon_health' => 1, 'summon_undead_darkvision' => 1 }
+      update_summon(operation: 'edit', name: 'Ghoul', ancestry_features: traits)
+      expect(response).to have_http_status :ok
+      expect(response.parsed_body.fetch('summon')).to include('name' => 'Ghoul', 'max_health' => 4)
+
+      update_summon(operation: 'summon')
+      active = Dc20::Summon.find(summon.id).instances
+      expect(active.pluck('current')).to eq([3, 4])
+      expect(active.pluck('ancestry_features')).to eq([{ 'keen_senses' => 2 }, traits])
+    end
+
+    it 'returns decorated stats, roll modifiers and base traits for active creatures', :aggregate_failures do
+      traits = {
+        summon_agility_increase: 1, summon_agility_mastery: 1, summon_pd_defensive: 1,
+        summon_speed_increase: 2, summon_distant_link: 1, summon_damage: 1
+      }
+      update_summon(operation: 'edit', name: 'Ghoul', ancestry_features: traits)
+      update_summon(operation: 'summon')
+      get :index, params: { character_id: user_character.id, charkeeper_access_token: access_token }
+
+      expect(response).to have_http_status :ok
+      active = response.parsed_body.dig('summons', 0, 'instances', 0)
+      owner = Dc20::Character.find(user_character.id).decorator
+      prime = owner.modified_abilities.fetch('prime')
+      expect(active.fetch('stats')).to include(
+        'agi' => prime, 'prime' => prime, 'precision_defense' => owner.save_dc,
+        'area_defense' => 8 + prime + owner.combat_mastery, 'speed' => 9
+      )
+      expect(active.dig('stats', 'check_bonuses')).to include('agi' => prime + owner.combat_mastery, 'prime' => prime)
+      descriptions = active.fetch('base_traits').map { |trait| trait.dig('description', 'en') }
+      expect(descriptions).to include(
+        a_string_including('100 spaces'), a_string_including('2 damage'), a_string_including('umbral')
+      )
+    end
+  end
 end

@@ -61,6 +61,7 @@ export * from './CharacterLayout/Dc20/Resources';
 export * from './CharacterLayout/Dc20/CombatSummary';
 export * from './CharacterLayout/Dc20/Leveling';
 export * from './CharacterLayout/Dc20/Spells';
+export * from './CharacterLayout/Dc20/Summons';
 export * from './CharacterLayout/Dc20/WildForms';
 
 export * from './CharacterLayout/Nimble';
