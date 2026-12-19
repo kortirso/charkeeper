@@ -11,6 +11,6 @@ class CampaignChannel < ApplicationCable::Channel
   private
 
   def send_welcome_message
-    broadcast_to(@campaign, { message: 'Приветствуем в канале' }) if @campaign
+    broadcast_to(@campaign, { message: 'Приветствуем в канале', welcome: true }) if @campaign
   end
 end

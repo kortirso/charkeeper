@@ -13,7 +13,6 @@ const TRANSLATION = {
     delete: 'Delete',
     edit: 'Edit',
     empty: 'There are no notes yet.',
-    loadError: 'Could not load notes.',
     markdown: 'Markdown is supported.',
     note: 'Note text',
     save: 'Save',
@@ -25,7 +24,6 @@ const TRANSLATION = {
     delete: 'Удалить',
     edit: 'Изменить',
     empty: 'Заметок пока нет.',
-    loadError: 'Не удалось загрузить заметки.',
     markdown: 'Поддерживается Markdown.',
     note: 'Текст заметки',
     save: 'Сохранить',
@@ -37,7 +35,6 @@ const TRANSLATION = {
     delete: 'Eliminar',
     edit: 'Editar',
     empty: 'Todavía no hay notas.',
-    loadError: 'No se pudieron cargar las notas.',
     markdown: 'Se admite Markdown.',
     note: 'Texto de la nota',
     save: 'Guardar',
@@ -49,6 +46,7 @@ export const Notes = (props) => {
   const [notes, setNotes] = createSignal(undefined);
   const [expandedIds, setExpandedIds] = createSignal([]);
   const [editing, setEditing] = createSignal(false);
+  const [saving, setSaving] = createSignal(false);
   const [form, setForm] = createStore({ id: undefined, title: '', value: '' });
 
   const [appState] = useAppState();
@@ -64,7 +62,7 @@ export const Notes = (props) => {
     if (notes()) return;
 
     fetchNotesRequest(appState.accessToken, type(), noteableId()).then((result) => {
-      if (result.notes) setNotes(result.notes)
+      if (result.notes) setNotes(result.notes);
     });
   });
 
@@ -86,22 +84,27 @@ export const Notes = (props) => {
   const save = async (event) => {
     event.preventDefault()
 
-    if (!form.title.trim()) return;
+    if (!form.title.trim() || saving()) return;
 
+    const id = form.id;
     const payload = { title: form.title, value: form.value };
-    const result = form.id
-      ? await updateNoteRequest(appState.accessToken, type(), noteableId(), form.id, payload)
-      : await createNoteRequest(appState.accessToken, type(), noteableId(), payload);
+    setSaving(true);
+    try {
+      const result = id
+        ? await updateNoteRequest(appState.accessToken, type(), noteableId(), id, payload)
+        : await createNoteRequest(appState.accessToken, type(), noteableId(), payload);
 
-    performResponse(
-      result,
-      function() { // eslint-disable-line solid/reactivity
-        if (form.id) setNotes((current) => current.map((note) => note.id === form.id ? result.note : note))
-        else setNotes((current) => [result.note, ...current]);
-      }
-    );
-
-    closeForm();
+      performResponse(
+        result,
+        () => {
+          if (id) setNotes((current) => current.map((note) => note.id === id ? result.note : note));
+          else setNotes((current) => [result.note, ...(current || [])]);
+          closeForm();
+        }
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const remove = async (noteId) => {
@@ -128,13 +131,13 @@ export const Notes = (props) => {
             <Input label={i18n().title} value={form.title} onInput={(value) => setForm('title', value)} required />
             <TextArea rows="9" label={i18n().note} hint={i18n().markdown} value={form.value} onInput={(value) => setForm('value', value)} />
             <div class="form-actions">
-              <Button variant="ghost" onClick={closeForm}>{i18n().cancel}</Button>
-              <Button disabled={!form.title.trim()} onClick={save}>{i18n().save}</Button>
+              <Button variant="ghost" disabled={saving()} onClick={closeForm}>{i18n().cancel}</Button>
+              <Button type="submit" disabled={!form.title.trim() || saving()}>{i18n().save}</Button>
             </div>
           </form>
         }
       >
-        <Button class="responsive-action" onClick={openNew}>{i18n().add}</Button>
+        <Button class="responsive-action" onClick={openNew} disabled={loading()}>{i18n().add}</Button>
         <Show when={!loading()} fallback={<div class="loading">…</div>}>
           <Show when={notes().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
             <div class="notes-list">

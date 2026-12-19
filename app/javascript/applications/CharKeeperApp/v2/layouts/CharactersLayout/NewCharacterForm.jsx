@@ -8,6 +8,8 @@ import { Button, Select } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { isSuccessResponse, localize, apiRequest, options, performResponse } from '../../helpers';
 
+import { SYSTEM_NAMES } from '../../data/systems';
+
 import { fetchHomebrewsRequest } from './api';
 
 const TRANSLATION = {
@@ -106,11 +108,7 @@ export const NewCharacterForm = (props) => {
       <div class="new-character-form-content">
         <Select
           label={i18n().system}
-          options={{
-            dnd2024: 'D&D 2024', dnd5: 'D&D 5', pathfinder2: 'Pathfinder 2', daggerheart: 'Daggerheart',
-            cosmere: 'Cosmere', nimble: 'Nimble', fate: 'Fate', cthulhu7: 'Call of Cthulhu 7', dc20: 'DC20 0.10.5',
-            fallout: 'Fallout'
-          }}
+          options={SYSTEM_NAMES}
           onSelect={changePlatform}
           value={platform()}
         />

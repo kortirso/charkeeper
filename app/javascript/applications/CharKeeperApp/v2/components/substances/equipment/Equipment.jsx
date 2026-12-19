@@ -129,16 +129,18 @@ export const Equipment = (props) => {
   createEffect(() => {
     if (equipment()) return;
 
-    const sortCallback = (a, b) => a.name > b.name;
+    const sortCallback = (a, b) => a.name.localeCompare(b.name);
 
     Promise.all([
       fetchEquipmentRequest(appState.accessToken, character().provider, kind(), character().id),
-      fetchAvailableItemsRequest(appState.accessToken, character().provider)
+      props.catalogDisabled
+        ? Promise.resolve({ items: [] })
+        : fetchAvailableItemsRequest(appState.accessToken, character().provider)
     ]).then(
       ([characterItemsData, itemsData]) => { // eslint-disable-line solid/reactivity
         batch(() => {
-          setEquipment(characterItemsData.items);
-          setAvailableItems(itemsData.items.sort(props.sortCallback || sortCallback));
+          if (characterItemsData.items) setEquipment(characterItemsData.items);
+          if (itemsData.items) setAvailableItems(itemsData.items.sort(props.sortCallback || sortCallback));
         });
       }
     );
@@ -274,13 +276,19 @@ export const Equipment = (props) => {
   const removeItem = async () => {
     if (!editingItem() || loading()) return;
 
-    const result = await removeEquipmentItemRequest(appState.accessToken, character().provider, kind(), character().id, editingItem().id);
+    const item = editingItem();
+    const result = props.forCampaign && !character().own && Number(item.states?.hidden) > 0
+      ? await updateEquipmentItemRequest(
+        appState.accessToken, character().provider, kind(), character().id, item.id,
+        { states: { ...item.states, shared: 0 }, notes: item.notes || '' }
+      )
+      : await removeEquipmentItemRequest(appState.accessToken, character().provider, kind(), character().id, item.id);
     performResponse(
       result,
       function() { // eslint-disable-line solid/reactivity
         closeSheet();
         setEditingItem();
-        props.onReloadCharacter?.(editingItem().kind);
+        props.onReloadCharacter?.(item.kind);
         reloadCharacterItems();
       }
     );
@@ -351,7 +359,9 @@ export const Equipment = (props) => {
             </div>
           }
         >
-          <Button class="responsive-action" onClick={() => setCatalogOpen(true)}>{i18n().add}</Button>
+          <Show when={!props.catalogDisabled && availableItems()}>
+            <Button class="responsive-action" onClick={() => setCatalogOpen(true)}>{i18n().add}</Button>
+          </Show>
           <div class="equipment-storages">
             <For each={states()}>
               {(state) =>

@@ -3,12 +3,17 @@ export const PathfinderSystem = (props) => (
     width={props.width || props.size || 24}
     height={props.height || props.size || 24}
     viewBox="0 0 24 24"
-    fill="none"
+    fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
-    <path d="M15.7 8.3L14 14L8.3 15.7L10 10L15.7 8.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M12 3V5M12 19V21M3 12H5M19 12H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    <path
+      fill-rule="evenodd"
+      d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 2.7a7.4 7.4 0 0 1 6.3 6.3h-1.4a1 1 0 0 0 0 2h1.4a7.4 7.4 0 0 1-6.3 6.3v-1.4a1 1 0 0 0-2 0v1.4A7.4 7.4 0 0 1 4.7 13h1.4a1 1 0 0 0 0-2H4.7A7.4 7.4 0 0 1 11 4.7v1.4a1 1 0 0 0 2 0V4.7Z"
+    />
+    <path
+      fill-rule="evenodd"
+      d="m16.7 7.3-2.6 6.8-6.8 2.6 2.6-6.8 6.8-2.6ZM12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"
+    />
   </svg>
 );

@@ -4,9 +4,20 @@ import { Dynamic } from 'solid-js/web';
 import { DragHandle, Avatar } from '../../../assets';
 
 export const LayoutNavButton = (props) => {
+  const onKeyDown = (event) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+
+    event.preventDefault();
+    props.onClick?.(event);
+  };
+
   return (
     <div
       ref={props.sortableRef}
+      role={props.draggable ? undefined : 'button'}
+      tabIndex={props.draggable ? undefined : 0}
+      aria-current={props.active ? 'true' : undefined}
+      onKeyDown={onKeyDown}
       class="collection-item"
       classList={{
         'active': props.active,

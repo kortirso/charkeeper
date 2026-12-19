@@ -168,9 +168,10 @@ export const CharactersLayout = (props) => {
     <ContentLayout
       currentTab="characters"
       onChangeTab={props.onChangeTab}
-      onChangeCharacter={setCurrentCharacter}
-      characters={characters()}
-      characterId={currentCharacter()?.id}
+      onSelectItem={setCurrentCharacter}
+      onCreateItem={openSheet}
+      collection={characters()}
+      selectedId={currentCharacter()?.id}
       headerActions={
         <button
           type="button"
@@ -189,16 +190,16 @@ export const CharactersLayout = (props) => {
           <Match when={characters() && characters().length === 0}>
             <Show when={size.width >= 1280}>
               <div id="content-body-left">
-                <div class="empty-character-state">
-                  <p class="empty-character-state-text">{i18n().noCharacters}</p>
+                <div class="collection-empty-state">
+                  <p class="collection-empty-state-text">{i18n().noCharacters}</p>
                   <Button onClick={openSheet}>{i18n().createCharacter}</Button>
                 </div>
               </div>
             </Show>
             <div id="content-body-right">
               <Show when={size.width < 1280}>
-                <div class="empty-character-state">
-                  <p class="empty-character-state-text">{i18n().noCharacters}</p>
+                <div class="collection-empty-state">
+                  <p class="collection-empty-state-text">{i18n().noCharacters}</p>
                   <Button onClick={openSheet}>{i18n().createCharacter}</Button>
                 </div>
               </Show>
@@ -206,6 +207,9 @@ export const CharactersLayout = (props) => {
           </Match>
           <Match when={characters() && !currentCharacter() && characters().length > 0}>
             <div id="content-body-left">
+              <Show when={size.width < 1280}>
+                <Button class="collection-create-action" onClick={openSheet}>{i18n().createCharacter}</Button>
+              </Show>
               <DragDropProvider onDragEnd={reorderCharacters}>
                 <For each={characters()}>
                   {(character, index) =>
@@ -226,8 +230,8 @@ export const CharactersLayout = (props) => {
             </div>
             <Show when={size.width >= 1280}>
               <div id="content-body-right">
-                <div class="empty-character-state">
-                  <p class="empty-character-state-text">{i18n().moreCharacters}</p>
+                <div class="collection-empty-state">
+                  <p class="collection-empty-state-text">{i18n().moreCharacters}</p>
                   <Button onClick={openSheet}>{i18n().createCharacter}</Button>
                 </div>
               </div>

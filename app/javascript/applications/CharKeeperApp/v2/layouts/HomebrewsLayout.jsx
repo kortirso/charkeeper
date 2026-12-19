@@ -104,7 +104,7 @@ export const HomebrewsLayout = (props) => {
               <BackToListButton onClick={() => setActiveTab(undefined)} />
             </Show>
             <Show when={books()}>
-              <div class="gapped-column">
+              <div class="homebrews-content">
                 <p>{i18n().link} <a href={`https://${location.host}/homebrews`} class="underline" target="_blank" rel="noopener noreferrer">{i18n().here}</a></p>
                 <For each={books().filter((book) => book.provider === activeTab()).sort((a, b) => a.name.localeCompare(b.name))}>
                   {(book) =>

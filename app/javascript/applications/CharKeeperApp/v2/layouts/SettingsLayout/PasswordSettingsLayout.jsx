@@ -5,6 +5,7 @@ import { useAppLocale, useAppState } from '../../context';
 import { localize, performResponse, writeToCache, readFromCache } from '../../helpers';
 
 import { updateUserRequest } from './api';
+import { Identities } from './Identities';
 
 const TRANSLATION = {
   en: {
@@ -62,6 +63,7 @@ export const PasswordSettingsLayout = () => {
       <div>
         <Button onClick={changePassword}>{i18n().save}</Button>
       </div>
+      <Identities />
     </div>
   );
 }

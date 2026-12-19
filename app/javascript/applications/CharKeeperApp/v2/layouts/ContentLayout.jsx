@@ -11,21 +11,36 @@ const TRANSLATION = {
     homebrews: 'Homebrews',
     campaigns: 'Campaigns',
     settings: 'Settings',
-    noSelection: 'Select character'
+    characterSelection: 'Select character',
+    allCharacters: 'Show all characters',
+    newCharacter: 'Create character',
+    campaignSelection: 'Select campaign',
+    allCampaigns: 'Show all campaigns',
+    newCampaign: 'Create campaign'
   },
   ru: {
     characters: 'Персонажи',
     homebrews: 'Homebrews',
     campaigns: 'Кампании',
     settings: 'Настройки',
-    noSelection: 'Выберите персонажа'
+    characterSelection: 'Выберите персонажа',
+    allCharacters: 'Показать всех персонажей',
+    newCharacter: 'Создать персонажа',
+    campaignSelection: 'Выберите кампанию',
+    allCampaigns: 'Показать все кампании',
+    newCampaign: 'Создать кампанию'
   },
   es: {
     characters: 'Personajes',
     homebrews: 'Homebrews',
     campaigns: 'Campañas',
     settings: 'Configuración',
-    noSelection: 'Seleccionar personaje'
+    characterSelection: 'Seleccionar personaje',
+    allCharacters: 'Mostrar todos los personajes',
+    newCharacter: 'Crear personaje',
+    campaignSelection: 'Seleccionar campaña',
+    allCampaigns: 'Mostrar todas las campañas',
+    newCampaign: 'Crear campaña'
   }
 }
 
@@ -36,13 +51,25 @@ export const ContentLayout = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const charactersList = createMemo(() => {
-    if (!props.characters) return {};
+  const isCampaign = () => props.currentTab === 'campaigns';
+  const selectionLabel = () => isCampaign() ? i18n().campaignSelection : i18n().characterSelection;
 
-    return props.characters.reduce((acc, item) => { acc[item.id] = item.name; return acc }, {});
+  const selectOptions = createMemo(() => {
+    if (!props.collection) return {};
+
+    return {
+      ...Object.fromEntries(props.collection.map((item) => [item.id, item.name])),
+      'show-all': isCampaign() ? i18n().allCampaigns : i18n().allCharacters,
+      'create-new': isCampaign() ? i18n().newCampaign : i18n().newCharacter
+    };
   });
 
-  const selectCharacter = (id) => props.onChangeCharacter(props.characters.find((item) => item.id === id));
+  const selectItem = (id) => {
+    if (id === 'create-new') return props.onCreateItem();
+    if (id === 'show-all') return props.onSelectItem(null);
+
+    props.onSelectItem(props.collection.find((item) => String(item.id) === id));
+  };
 
   return (
     <div id="content-layout">
@@ -50,13 +77,14 @@ export const ContentLayout = (props) => {
         <div id="content-header-logo">
           <Logo />
         </div>
-        <Show when={props.characters && props.characterId}>
-          <div class="content-header-character-select">
+        <Show when={props.collection && props.selectedId}>
+          <div class="content-header-collection-select">
             <Select
-              placeholder={i18n().noSelection}
-              options={charactersList()}
-              onSelect={selectCharacter}
-              value={props.characterId}
+              aria-label={selectionLabel()}
+              placeholder={selectionLabel()}
+              options={selectOptions()}
+              onSelect={selectItem}
+              value={String(props.selectedId)}
             />
           </div>
         </Show>

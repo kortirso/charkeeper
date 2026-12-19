@@ -65,6 +65,20 @@ describe Frontend::Campaigns::ItemsController do
           end
         end
 
+        context 'for a Call of Cthulhu campaign' do
+          let(:campaign) { create :campaign, user: user_session.user, provider: 'cthulhu7' }
+          let(:item) { create :item, type: 'Cthulhu7::Item', data: {} }
+
+          it 'adds a catalog item to shared storage', :aggregate_failures do
+            post :create, params: {
+              campaign_id: campaign.id, item_id: item.id, provider: 'cthulhu7', charkeeper_access_token: access_token
+            }
+
+            expect(response).to have_http_status :ok
+            expect(campaign.items.find_by(item: item).states).to eq({ 'hidden' => 0, 'shared' => 1 })
+          end
+        end
+
         context 'for existing item' do
           let!(:item) { create :item }
           let(:request) {

@@ -118,8 +118,12 @@
   @apply p-2 md:border-r md:border-border;
 }
 
-.content-header-character-select {
-  @apply flex flex-1 md:flex-none pr-2 items-center min-w-60;
+.content-header-collection-select {
+  @apply flex min-w-0 flex-1 items-center pr-2 md:min-w-60 md:flex-none;
+}
+
+.content-header-collection-select .select-trigger > span {
+  @apply truncate;
 }
 
 .content-header-actions {
@@ -2758,11 +2762,11 @@
   @apply px-3 py-4 text-center text-sm text-muted;
 }
 
-.empty-character-state {
+.collection-empty-state {
   @apply stack-4 flex-1 items-center justify-center p-6 text-center;
 }
 
-.empty-character-state-text {
+.collection-empty-state-text {
   @apply max-w-sm text-sm text-muted;
 }
 
@@ -3196,4 +3200,92 @@
 
 .dc20-spell-filters .domain-filter {
   @apply min-h-7 px-2 py-1 text-xs;
+}
+
+.collection-create-action {
+  @apply mb-4 shrink-0 self-start;
+}
+
+.campaign-detail {
+  @apply stack-4;
+}
+
+.campaign-title {
+  @apply text-lg font-medium;
+}
+
+.campaign-member {
+  @apply flex flex-wrap items-center gap-2 rounded-lg border border-border p-2;
+}
+
+.campaign-member > span {
+  @apply flex-1;
+}
+
+.campaign-actions {
+  @apply flex flex-wrap gap-2;
+}
+
+.campaign-search {
+  @apply mt-4 flex flex-wrap items-end gap-2;
+}
+
+.campaign-search > .field {
+  @apply min-w-40 flex-1;
+}
+
+.campaign-id {
+  @apply break-all text-muted;
+}
+
+.campaign-pdf-link {
+  @apply px-2 text-sm text-accent underline focus-visible:focus-outline;
+}
+
+.campaign-roll {
+  @apply whitespace-pre-wrap rounded-lg border border-border bg-surface p-3;
+}
+
+.settings-footer {
+  @apply mt-4 stack-2 border-t border-border pt-4 text-sm text-muted;
+}
+
+.settings-links {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.settings-links a {
+  @apply text-accent underline focus-visible:focus-outline;
+}
+
+.settings-identity {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.notification-date {
+  @apply text-sm text-muted;
+}
+
+.notification-text {
+  @apply whitespace-pre-wrap;
+}
+
+.campaign-roll-hope {
+  @apply font-medium text-warning;
+}
+
+.campaign-roll-fear {
+  @apply font-medium text-accent;
+}
+
+.campaign-roll-critical {
+  @apply font-medium text-success;
+}
+
+.homebrews-content {
+  @apply raised-panel p-3 stack-2;
+}
+
+.campaign-sheet {
+  @apply p-4 stack-2;
 }
