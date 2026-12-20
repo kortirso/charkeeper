@@ -6,11 +6,12 @@ export const Arrow = (props) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
+    class="arrow-icon"
     classList={{
-      'rotate-0': props.back,
-      'rotate-90': props.top,
-      'rotate-180': props.forward,
-      '-rotate-90': props.bottom
+      back: props.back,
+      top: props.top,
+      forward: props.forward,
+      bottom: props.bottom
     }}
   >
     <path

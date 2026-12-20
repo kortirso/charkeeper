@@ -1,10 +1,12 @@
-@reference 'tailwindcss';
+@import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 @source '../../javascript/applications/CharKeeperApp/v2';
-@source './v2.css';
 
 @theme inline {
+  /* Resolve spacing calculations during minification. */
+  --spacing: 0.25rem;
+
   --color-canvas: var(--ck-v2-canvas);
   --color-surface: var(--ck-v2-surface);
   --color-surface-raised: var(--ck-v2-surface-raised);
@@ -29,6 +31,10 @@
 
 @utility raised-panel {
   @apply rounded-xl border border-border bg-surface-raised;
+}
+
+@utility canvas-panel {
+  @apply rounded-xl bg-canvas;
 }
 
 @utility focus-outline {
@@ -104,6 +110,26 @@
 
 .ck-v2 {
   @apply h-full min-h-0 flex-1 bg-surface text-foreground flex flex-col;
+}
+
+.arrow-icon.bottom {
+  @apply -rotate-90;
+}
+
+.arrow-icon.back {
+  @apply rotate-0;
+}
+
+.arrow-icon.top {
+  @apply rotate-90;
+}
+
+.arrow-icon.forward {
+  @apply rotate-180;
+}
+
+.star-icon.filled {
+  @apply text-blue-400;
 }
 
 #content-layout {
@@ -229,7 +255,7 @@
 }
 
 .leveling-summary > div {
-  @apply flex flex-col rounded-xl bg-canvas p-3;
+  @apply flex flex-col canvas-panel p-3;
 }
 
 .leveling-summary span,
@@ -269,8 +295,8 @@
   @apply hidden;
 }
 
-.leveling-dependent-fields {
-  @apply stack-3 rounded-xl bg-canvas p-3;
+.leveling-dependent-fields, .daggerheart-scar-form, .rest-craft-fields, .rest-project {
+  @apply stack-3 canvas-panel p-3;
 }
 
 .leveling-hint {
@@ -388,8 +414,8 @@
   @apply shrink-0;
 }
 
-.cosmere-custom-expertises {
-  @apply stack-2 rounded-xl bg-canvas p-3;
+.cosmere-custom-expertises, .cosmere-talent-filters, .daggerheart-companion-training-item {
+  @apply stack-2 canvas-panel p-3;
 }
 
 .cosmere-custom-expertises h4, .cosmere-talent-group > h4 {
@@ -434,10 +460,6 @@
 
 .cosmere-talents-heading p {
   @apply mt-1 text-xs leading-5 text-muted;
-}
-
-.cosmere-talent-filters {
-  @apply stack-2 rounded-xl bg-canvas p-3;
 }
 
 .cosmere-talent-groups, .cosmere-talent-group, .cosmere-talent-path-content {
@@ -494,7 +516,7 @@
 }
 
 .character-settings-avatar-preview {
-  @apply flex justify-center rounded-xl bg-canvas p-4;
+  @apply flex justify-center canvas-panel p-4;
 }
 
 .character-settings-avatar-preview .character-avatar,
@@ -515,16 +537,12 @@
   @apply stack-3;
 }
 
-.daggerheart-scar-form {
-  @apply stack-3 rounded-xl bg-canvas p-3;
-}
-
 .daggerheart-scars {
   @apply stack-2;
 }
 
 .daggerheart-scar {
-  @apply flex items-center justify-between gap-3 rounded-xl bg-canvas p-3;
+  @apply flex items-center justify-between gap-3 canvas-panel p-3;
 }
 
 .daggerheart-scar p {
@@ -578,7 +596,7 @@
 }
 
 .daggerheart-active-forms article {
-  @apply stack-1 rounded-xl bg-canvas p-3;
+  @apply stack-1 canvas-panel p-3;
 }
 
 .daggerheart-active-forms article > strong {
@@ -590,7 +608,7 @@
 }
 
 .character-key-stats .character-stat {
-  @apply stack-1 min-h-20 items-center justify-center rounded-xl bg-canvas px-2 py-2 text-center;
+  @apply stack-1 min-h-20 items-center justify-center canvas-panel px-2 py-2 text-center;
   @apply sm:grid sm:min-h-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-2 sm:px-3 sm:text-left;
 }
 
@@ -611,7 +629,7 @@
 }
 
 .character-health, .character-vital-card {
-  @apply rounded-xl bg-canvas p-3;
+  @apply canvas-panel p-3;
 }
 
 .character-health > div:first-child {
@@ -651,7 +669,7 @@
 }
 
 .character-stat {
-  @apply stack-2 min-h-20 items-center justify-center rounded-xl bg-canvas p-2 text-center;
+  @apply stack-2 min-h-20 items-center justify-center canvas-panel p-2 text-center;
 }
 
 .character-stat-section {
@@ -792,7 +810,7 @@
 }
 
 .daggerheart-experience-item {
-  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl bg-canvas p-3;
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 canvas-panel p-3;
 }
 
 .daggerheart-experience-item > strong {
@@ -837,7 +855,8 @@
 }
 
 .daggerheart-companion-identity, .daggerheart-companion-combat,
-.daggerheart-companion-training, .daggerheart-companion-bonuses {
+.daggerheart-companion-training, .daggerheart-companion-bonuses,
+.fate-stress-track, .character-health-panel {
   @apply raised-panel p-4;
 }
 
@@ -925,10 +944,6 @@
   @apply grid grid-cols-1 gap-3 lg:grid-cols-2;
 }
 
-.daggerheart-companion-training-item {
-  @apply stack-2 rounded-xl bg-canvas p-3;
-}
-
 .daggerheart-companion-training-item .character-resource {
   @apply min-h-0 border-0 bg-transparent p-0;
 }
@@ -946,7 +961,7 @@
 }
 
 .condition-item {
-  @apply stack-2 min-h-14 rounded-xl bg-canvas p-3;
+  @apply stack-2 min-h-14 canvas-panel p-3;
 }
 
 .condition-heading {
@@ -1261,10 +1276,6 @@
   @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
 }
 
-.fate-stress-track {
-  @apply raised-panel p-4;
-}
-
 .fate-stress-heading {
   @apply mb-3 flex items-center justify-between gap-3;
 }
@@ -1298,7 +1309,7 @@
 }
 
 .fate-consequence {
-  @apply stack-1 rounded-xl bg-canvas p-3;
+  @apply stack-1 canvas-panel p-3;
 }
 
 @media (max-width: 1279px) {
@@ -1328,7 +1339,7 @@
 }
 
 .roll-tray {
-  @apply flex flex-wrap items-center justify-start gap-3 rounded-xl bg-canvas p-4;
+  @apply flex flex-wrap items-center justify-start gap-3 canvas-panel p-4;
 }
 
 .roll-die {
@@ -1394,7 +1405,7 @@
 }
 
 .roll-mode-control {
-  @apply grid grid-cols-3 gap-1 rounded-xl bg-canvas p-1;
+  @apply grid grid-cols-3 gap-1 canvas-panel p-1;
 }
 
 .roll-mode-control.two-options {
@@ -1440,7 +1451,7 @@
 }
 
 .custom-roll-picker > div {
-  @apply flex flex-wrap gap-2 rounded-xl bg-canvas p-3;
+  @apply flex flex-wrap gap-2 canvas-panel p-3;
 }
 
 @media (max-width: 1279px) {
@@ -1462,12 +1473,12 @@
   @apply placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/20 md:text-sm;
 }
 
-.form-panel {
+.form-panel, .rest-option-card, .rest-section, .rest-projects {
   @apply stack-4 raised-panel p-4;
 }
 
 .inset-panel {
-  @apply stack-3 rounded-xl border border-border bg-canvas p-3;
+  @apply stack-3 canvas-panel border border-border p-3;
 }
 
 .form-error {
@@ -1597,10 +1608,6 @@
   @apply stack-3;
 }
 
-.character-health-panel {
-  @apply raised-panel p-4;
-}
-
 .character-health-layout {
   @apply grid grid-cols-[minmax(0,1fr)_8rem] gap-4;
 }
@@ -1663,7 +1670,7 @@
 }
 
 .character-resource-settings {
-  @apply flex flex-wrap items-center gap-4 rounded-xl bg-canvas px-3 py-2;
+  @apply flex flex-wrap items-center gap-4 canvas-panel px-3 py-2;
 }
 
 .character-resource {
@@ -1788,7 +1795,7 @@
 }
 
 .character-resource-stat {
-  @apply flex min-w-24 flex-1 items-center justify-between gap-3 rounded-xl bg-canvas px-3 py-2;
+  @apply flex min-w-24 flex-1 items-center justify-between gap-3 canvas-panel px-3 py-2;
 }
 
 .character-resource-stat span {
@@ -1809,7 +1816,7 @@
 }
 
 .character-health-actions {
-  @apply stack-2 justify-center rounded-xl bg-canvas p-2;
+  @apply stack-2 justify-center canvas-panel p-2;
 }
 
 .character-health-actions .field {
@@ -1883,7 +1890,7 @@
   @apply grid grid-cols-1 gap-2;
 }
 
-.combat-attack {
+.combat-attack, .currency, .loot-table {
   @apply stack-3 raised-panel p-4;
 }
 
@@ -2327,10 +2334,6 @@
   @apply stack-2;
 }
 
-.currency {
-  @apply stack-3 raised-panel p-4;
-}
-
 .currency > h2 {
   @apply font-medium text-foreground;
 }
@@ -2381,10 +2384,6 @@
 
 .currency-change .button {
   @apply mb-1 min-w-8 px-2;
-}
-
-.loot-table {
-  @apply stack-3 raised-panel p-4;
 }
 
 .loot-table > h2 {
@@ -2897,10 +2896,6 @@
   @apply text-sm leading-6 text-muted;
 }
 
-.rest-option-card, .rest-section, .rest-projects {
-  @apply stack-4 raised-panel p-4;
-}
-
 .rest-option-card h3, .rest-projects-heading h3 {
   @apply text-sm font-medium text-foreground;
 }
@@ -2929,20 +2924,12 @@
   @apply stack-4;
 }
 
-.rest-craft-fields {
-  @apply stack-3 rounded-xl bg-canvas p-3;
-}
-
 .rest-craft-description {
   @apply whitespace-pre-wrap text-sm leading-6 text-muted;
 }
 
 .rest-project-list {
   @apply stack-3;
-}
-
-.rest-project {
-  @apply stack-3 rounded-xl bg-canvas p-3;
 }
 
 .rest-project-heading > div {
@@ -3363,8 +3350,16 @@
   @apply font-medium text-success;
 }
 
+.homebrews-description {
+  @apply mb-2;
+}
+
 .homebrews-content {
-  @apply raised-panel p-3 stack-2;
+  @apply stack-2 raised-panel p-3;
+}
+
+.homebrews-link {
+  @apply underline;
 }
 
 .campaign-sheet {

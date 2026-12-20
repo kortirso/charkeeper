@@ -88,7 +88,7 @@ export const HomebrewsLayout = (props) => {
       <div id="content-body">
         <Show when={size.width >= 1280 || !activeTab()}>
           <div id="content-body-left">
-            <p class="mb-2">{i18n().page}</p>
+            <p class="homebrews-description">{i18n().page}</p>
             <Show when={books()}>
               <For each={Object.entries(PROVIDERS)}>
                 {([key, provider]) =>
@@ -105,7 +105,7 @@ export const HomebrewsLayout = (props) => {
             </Show>
             <Show when={books()}>
               <div class="homebrews-content">
-                <p>{i18n().link} <a href={`https://${location.host}/homebrews`} class="underline" target="_blank" rel="noopener noreferrer">{i18n().here}</a></p>
+                <p>{i18n().link} <a href={`https://${location.host}/homebrews`} class="homebrews-link" target="_blank" rel="noopener noreferrer">{i18n().here}</a></p>
                 <For each={books().filter((book) => book.provider === activeTab()).sort((a, b) => a.name.localeCompare(b.name))}>
                   {(book) =>
                     <Checkbox
