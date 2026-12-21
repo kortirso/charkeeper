@@ -1,7 +1,6 @@
 {
   "unconscious": {
     "name": { "en": "Unconscious", "ru": "Без сознания" },
-    "value": true,
     "description": {
       "en": "You can't act. You take a -4 status penalty to AC, Perception, and Reflex saves, and you have the *blinded* and *off-guard* conditions.",
       "ru": "Вы не можете действовать. Вы получаете штраф состояния -4 к КБ, Вниманию и испытаниям Реакции и считаетесь *слепым* и *застигнутым врасплох*."

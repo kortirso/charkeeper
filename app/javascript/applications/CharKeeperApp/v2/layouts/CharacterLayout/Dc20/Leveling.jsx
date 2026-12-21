@@ -226,6 +226,15 @@ export const Dc20Leveling = (props) => {
     return update({ level: nextLevel() }, () => setConfirmLevel(false));
   };
 
+  const changeSubclass = (value) => {
+    setSubclass(value);
+    setConfirmLevel(false);
+  };
+
+  const handleAncestryToggle = (event) => {
+    if (event.currentTarget.open) setAncestryOpen(true);
+  };
+
   const choosePath = (path) => update({
     paths: { ...character().paths, [path]: character().paths[path] + 1 },
     path_points: character().path_points - 1
@@ -242,6 +251,11 @@ export const Dc20Leveling = (props) => {
       setFeatureId(undefined);
     });
   }
+
+  const changeCategory = (value) => {
+    setCategory(value);
+    selectTalent(undefined);
+  };
 
   const saveTalent = async () => {
     setPending(true);
@@ -278,10 +292,7 @@ export const Dc20Leveling = (props) => {
             options={subclasses()}
             value={subclass()}
             disabled={pending()}
-            onChange={(value) => {
-              setSubclass(value);
-              setConfirmLevel(false);
-            }}
+            onChange={changeSubclass}
           />
           <Button
             variant="secondary"
@@ -298,9 +309,7 @@ export const Dc20Leveling = (props) => {
         </Button>
       </div>
       <div class="dc20-options">
-        <details class="dc20-option-group" onToggle={(event) => {
-          if (event.currentTarget.open) setAncestryOpen(true);
-        }}>
+        <details class="dc20-option-group" onToggle={handleAncestryToggle}>
           <summary><span>{i18n().ancestry}</span><span class="dc20-option-group-count">{character().ancestry_points}</span></summary>
           <div class="dc20-option-group-content">
             <Show when={ancestryOpen()}>
@@ -380,7 +389,7 @@ export const Dc20Leveling = (props) => {
                 options={categories()}
                 value={activeCategory()}
                 disabled={pending()}
-                onSelect={(value) => { setCategory(value); selectTalent(undefined); }}
+                onSelect={changeCategory}
               />
               <Select
                 searchable

@@ -116,6 +116,16 @@ export const DamageRoll = (props) => {
     setCriticalResult(undefined);
   };
 
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    resetResults();
+  };
+
+  const changeCriticalMethod = (value) => {
+    setCriticalMethod(value);
+    resetResults();
+  };
+
   const applyDamageResults = (rollResult) => {
     const diceRolls = (rollResult.rolls || []).filter((roll) => String(roll[0]).toLowerCase().includes('d'));
     const normalRolls = diceRolls.slice(0, dice().length);
@@ -182,6 +192,10 @@ export const DamageRoll = (props) => {
     resetResults();
   };
 
+  const canReroll = () => !showResolvedCritical() && result()?.rolls;
+
+  const handleDieClick = (index) => canReroll() ? rerollDie(index) : removeExtraDie(index - baseDice().length);
+
   onMount(() => props.onReady?.(performRoll));
 
   return (
@@ -195,11 +209,7 @@ export const DamageRoll = (props) => {
                 type={type}
                 value={displayedRolls()?.[index()]?.[1]}
                 disabled={pending() || showResolvedCritical() || (!result()?.rolls && index() < baseDice().length)}
-                onReroll={!showResolvedCritical() && result()?.rolls
-                  ? () => rerollDie(index())
-                  : index() >= baseDice().length
-                    ? () => removeExtraDie(index() - baseDice().length)
-                    : undefined}
+                onReroll={canReroll() || index() >= baseDice().length ? () => handleDieClick(index()) : undefined}
                 ariaLabel={i18n().reroll}
                 title={i18n().reroll}
               />
@@ -226,14 +236,14 @@ export const DamageRoll = (props) => {
           type="number"
           inputmode="numeric"
           value={situationalBonus()}
-          onInput={(value) => { setSituationalBonus(Number(value)); resetResults(); }}
+          onInput={changeSituationalBonus}
         />
         <Show when={isPathfinder()}>
           <RollModeControl
             label={i18n().criticalMethod}
             options={criticalMethods()}
             value={criticalMethod()}
-            onChange={(value) => { setCriticalMethod(value); resetResults(); }}
+            onChange={changeCriticalMethod}
           />
         </Show>
         <Show when={!props.scenario.command}>

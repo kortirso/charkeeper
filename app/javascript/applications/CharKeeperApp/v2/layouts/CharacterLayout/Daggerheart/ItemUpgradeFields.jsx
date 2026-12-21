@@ -7,27 +7,15 @@ import { localize } from '../../../helpers';
 
 const TRANSLATION = {
   en: {
-    armor_stone: 'Armor stone',
-    charm: 'Charm',
-    gem: 'Gem',
     noUpgrade: 'Without this upgrade',
-    stone: 'Weapon stone',
     trait: 'Attack trait'
   },
   ru: {
-    armor_stone: 'Камень для брони',
-    charm: 'Чары',
-    gem: 'Самоцвет',
     noUpgrade: 'Без этого улучшения',
-    stone: 'Камень для оружия',
     trait: 'Характеристика атаки'
   },
   es: {
-    armor_stone: 'Piedra de armadura',
-    charm: 'Encanto',
-    gem: 'Gema',
     noUpgrade: 'Sin esta mejora',
-    stone: 'Piedra de arma',
     trait: 'Rasgo de ataque'
   }
 };
@@ -71,7 +59,7 @@ export const DaggerheartItemUpgradeFields = (props) => {
           {(type) =>
             <div class="daggerheart-item-upgrade-field">
               <Select
-                label={i18n()[type]}
+                label={localize(config.upgradeTypes[type].name, locale())}
                 options={optionsFor(type)}
                 value={upgrades()[type] || 'none'}
                 onChange={(value) => changeUpgrade(type, value)}

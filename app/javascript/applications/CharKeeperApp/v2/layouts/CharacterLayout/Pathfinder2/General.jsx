@@ -1,6 +1,6 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills, Conditions } from '../../../components';
+import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills, Conditions, SectionHeading } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 import config from '../../../data/pathfinder2.json';
@@ -92,6 +92,13 @@ export const Pathfinder2General = (props) => {
     { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
   ]);
 
+  const openSaveRoll = (slug, name) => props.onOpenRoll({
+    provider: 'pathfinder2',
+    command: `/check save ${slug}`,
+    title: name,
+    bonus: saves()[slug]
+  });
+
   return (
     <CharacterIdentity
       {...props}
@@ -121,19 +128,14 @@ export const Pathfinder2General = (props) => {
         onSaved={props.onReplaceCharacter}
       />
       <div class="character-stat-section">
-        <h2>{i18n().savingThrows}</h2>
+        <SectionHeading title={i18n().savingThrows} variant="stat" />
         <div class="character-stat-grid character-stat-grid-three">
           <For each={Object.entries(config.savingThrows).map(([key, values]) => [key, localize(values.name, locale())])}>
             {([slug, name]) =>
               <button
                 type="button"
                 class="character-stat character-stat-rollable"
-                onClick={() => props.onOpenRoll({
-                  provider: 'pathfinder2',
-                  command: `/check save ${slug}`,
-                  title: name,
-                  bonus: saves()[slug]
-                })}
+                onClick={() => openSaveRoll(slug, name)}
               >
                 <div class="character-stat-title"><span>{name}</span></div>
                 <strong>{signed(saves()[slug])}</strong>

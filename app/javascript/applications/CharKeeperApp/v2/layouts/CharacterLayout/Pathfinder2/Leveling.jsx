@@ -238,6 +238,13 @@ export const Pathfinder2Leveling = (props) => {
     pickerTrigger?.focus();
   };
 
+  const handlePickerKeyDown = (event) => {
+    if (event.key !== 'Escape') return;
+
+    event.stopPropagation();
+    if (!event.defaultPrevented && !pending()) closePicker();
+  };
+
   const openPicker = (type, featLevel, trigger) => {
     const defaultTag = { ancestry: character().race, class: character().main_class }[type];
 
@@ -248,6 +255,11 @@ export const Pathfinder2Leveling = (props) => {
       setFeatId(undefined);
     });
   };
+
+  const changeTags = (values) => batch(() => {
+    setTags(values);
+    setFeatId(undefined);
+  });
 
   const updateSelection = async (request, adding = false) => {
     if (pending()) return;
@@ -311,12 +323,7 @@ export const Pathfinder2Leveling = (props) => {
       class="pf2-feat-picker"
       tabIndex={-1}
       ref={(element) => queueMicrotask(() => element.focus())}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
-
-        event.stopPropagation();
-        if (!event.defaultPrevented && !pending()) closePicker();
-      }}
+      onKeyDown={handlePickerKeyDown}
     >
       <Select
         multiple
@@ -325,7 +332,7 @@ export const Pathfinder2Leveling = (props) => {
         options={tagOptions()}
         value={tags()}
         disabled={pending()}
-        onChange={(values) => batch(() => { setTags(values); setFeatId(undefined); })}
+        onChange={changeTags}
       />
       <Show when={availableFeats().length} fallback={<p class="leveling-hint" role="status">{i18n().empty}</p>}>
         <Select searchable label={i18n().feat} options={featOptions()} value={featId()} disabled={pending()} onChange={setFeatId} />

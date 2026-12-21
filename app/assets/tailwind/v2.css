@@ -608,8 +608,13 @@
 }
 
 .character-key-stats .character-stat {
-  @apply stack-1 min-h-20 items-center justify-center canvas-panel px-2 py-2 text-center;
+  @apply stack-1 min-h-20 items-center justify-center rounded-xl px-2 py-2 text-center;
   @apply sm:grid sm:min-h-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-2 sm:px-3 sm:text-left;
+  background-color: var(--ck-v2-key-stat-background, var(--ck-v2-canvas));
+}
+
+.character-key-stats.raised {
+  --ck-v2-key-stat-background: var(--ck-v2-surface-raised);
 }
 
 .character-key-stats .character-stat-title {
@@ -674,10 +679,6 @@
 
 .character-stat-section {
   @apply stack-4;
-}
-
-.character-stat-section h2 {
-  @apply text-xs uppercase tracking-widest;
 }
 
 .character-stat-heading, .character-section-heading {
@@ -1481,6 +1482,10 @@
   @apply stack-3 canvas-panel border border-border p-3;
 }
 
+.pathfinder-damage-form, .pathfinder-damage-list {
+  @apply raised-panel p-3;
+}
+
 .form-error {
   @apply text-sm text-danger;
 }
@@ -1616,7 +1621,7 @@
   @apply stack-3 min-w-0;
 }
 
-.character-section-heading h2 {
+.character-section-heading h2, .character-stat-heading h2 {
   @apply text-sm font-medium text-foreground;
 }
 
@@ -1641,7 +1646,7 @@
 }
 
 .character-health-value strong {
-  @apply text-3xl font-semibold text-foreground;
+  @apply text-3xl font-medium text-foreground;
 }
 
 .character-health-panel .character-health-track {
@@ -1882,16 +1887,12 @@
   @apply stack-2;
 }
 
-.combat-group > h2 {
-  @apply text-sm font-medium text-foreground;
-}
-
 .combat-list {
   @apply grid grid-cols-1 gap-2;
 }
 
 .combat-attack, .currency, .loot-table {
-  @apply stack-3 raised-panel p-4;
+  @apply relative stack-3 raised-panel p-4;
 }
 
 .combat-attack-heading {
@@ -1903,7 +1904,7 @@
 }
 
 .combat-attack-actions {
-  @apply flex shrink-0 flex-wrap justify-end gap-2;
+  @apply absolute top-4 right-4 flex shrink-0 justify-end gap-2;
 }
 
 .combat-attack-heading strong {
@@ -2017,11 +2018,11 @@
 }
 
 .feats-toolbar {
-  @apply flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-surface px-3 py-2;
+  @apply flex flex-wrap items-center gap-x-5 gap-y-2;
 }
 
 .feats-toolbar .field {
-  @apply w-full min-w-0 sm:w-48;
+  @apply w-full sm:w-48;
 }
 
 .feats-add {
@@ -2287,7 +2288,7 @@
 }
 
 .equipment-storage, .equipment-group {
-  @apply rounded-xl sm:border border-border bg-surface-raised p-2 sm:p-4;
+  @apply raised-panel p-2 sm:p-4;
 }
 
 .equipment-item, .equipment-catalog-item, .equipment-toolbar {
@@ -2419,11 +2420,7 @@
 }
 
 .equipment-item, .equipment-catalog-item {
-  @apply min-h-12 rounded-lg bg-canvas p-2;
-}
-
-.equipment-item strong, .equipment-catalog-item strong {
-  @apply text-sm sm:text-base;
+  @apply rounded-lg bg-canvas p-2;
 }
 
 .equipment-item > div:first-child, .equipment-catalog-item > div:first-child {
@@ -2884,6 +2881,10 @@
   @apply min-h-0 flex-1 flex flex-col overflow-y-auto;
 }
 
+.sheet-content.padded {
+  @apply p-4;
+}
+
 .rest-sheet {
   @apply md:w-[min(42rem,100vw)];
 }
@@ -3178,19 +3179,19 @@
   @apply block text-warning;
 }
 
-.dc20-panel {
+.dc20-panel, .damage-effects-panel {
   @apply stack-3;
 }
 
-.dc20-panel-actions {
+.dc20-panel-actions, .damage-effects-actions {
   @apply flex flex-wrap items-center justify-end gap-2;
 }
 
-.dc20-inline-form {
+.dc20-inline-form, .damage-effects-form {
   @apply flex flex-wrap items-end gap-3;
 }
 
-.dc20-inline-form > .field {
+.dc20-inline-form > .field, .damage-effects-form > .field {
   @apply min-w-32 flex-1;
 }
 
@@ -3198,7 +3199,7 @@
   @apply stack-2;
 }
 
-.dc20-option-row {
+.dc20-option-row, .damage-effect-row {
   @apply flex items-center justify-between gap-3 text-sm text-foreground;
 }
 
@@ -3364,4 +3365,94 @@
 
 .campaign-sheet {
   @apply p-4 stack-2;
+}
+
+.equipment-load {
+  @apply text-sm text-muted;
+}
+
+.equipment-detail-list {
+  @apply grid grid-cols-2 gap-3 break-words text-sm;
+}
+
+.equipment-detail-wide {
+  @apply col-span-full;
+}
+
+.equipment-detail-list dt {
+  @apply text-muted;
+}
+
+.pathfinder-panel, .equipment-item-details {
+  @apply stack-3;
+}
+
+.pathfinder-actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.pathfinder-fields {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+
+.pathfinder-companion-heading {
+  @apply grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3;
+}
+
+.pathfinder-companion-heading h2 {
+  @apply text-base font-medium;
+}
+
+.companion-feature {
+  @apply stack-3 rounded-xl border border-border p-4;
+}
+
+:where(.character-key-stats.raised) > .character-stat {
+  @apply border border-border;
+}
+
+:where(.character-key-stats.raised) > .character-stat-rollable:hover {
+  @apply bg-accent-soft;
+}
+
+.companion-feature, .spellbook-totals > div {
+  @apply bg-surface-raised;
+}
+
+.spellbook-totals {
+  @apply grid-cols-2 sm:grid-cols-2;
+}
+
+.spell-prepare-toggle .checkbox-label {
+  @apply whitespace-nowrap;
+}
+
+.spell-card-title {
+  @apply flex flex-wrap items-baseline gap-x-2;
+}
+
+.spell-card-title small {
+  @apply text-xs text-muted;
+}
+
+.spell-card-actions {
+  @apply flex max-w-[65%] flex-wrap items-center justify-end gap-1 border-l border-border p-1.5;
+}
+
+.spell-card-actions .character-resource-slots-card.compact {
+  @apply border-0 bg-transparent p-0;
+}
+
+.equipment-notice {
+  @apply rounded-lg bg-surface-raised p-3 text-sm text-foreground;
+}
+
+@media (max-width: 639px) {
+  .equipment-item, .equipment-catalog-item {
+    @apply flex-col items-start gap-2;
+  }
+
+  .equipment-quick-actions, .equipment-item-meta {
+    @apply flex-wrap justify-start;
+  }
 }

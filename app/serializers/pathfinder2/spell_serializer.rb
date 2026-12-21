@@ -8,6 +8,8 @@ module Pathfinder2
 
     attributes(*ATTRIBUTES)
 
+    delegate :focus_for, to: :object
+
     def title
       translate(object.title)
     end
@@ -17,23 +19,20 @@ module Pathfinder2
     end
 
     def description
-      Charkeeper::Container.resolve('markdown').call(
+      result = Charkeeper::Container.resolve('markdown').call(
         value: translate(object.description),
         version: (context ? (context[:version] || nil) : nil),
         initial_version: '0.4.0'
       )
+      ActionController::Base.helpers.sanitize(result)
     end
 
     def origin_value
-      object.origin_value.split(',')
+      object.origin_value.to_s.split(',')
     end
 
     def origin_values
-      object.origin_values.map { |item| catch_missing_i18n(item) { I18n.t("tags.pathfinder.general.#{item}") } }
-    end
-
-    def focus_for
-      object.origin_values.include?('uncommon') ? (object.origin_values & Pathfinder2::Character.classes_info.keys).first : nil
+      Array(object.origin_values).map { |item| catch_missing_i18n(item) { I18n.t("tags.pathfinder.general.#{item}") } }
     end
 
     def level

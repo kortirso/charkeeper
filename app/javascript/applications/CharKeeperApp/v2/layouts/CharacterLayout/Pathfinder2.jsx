@@ -1,7 +1,10 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Combat, Feats, Notes } from '../../components';
-import { Character, Pathfinder2General, Pathfinder2Equipment, Pathfinder2Resources, Pathfinder2Leveling } from '../../layouts';
+import {
+  Character, Pathfinder2Companion, Pathfinder2Damages, Pathfinder2Equipment, Pathfinder2Formulas,
+  Pathfinder2General, Pathfinder2Languages, Pathfinder2Leveling, Pathfinder2Resources, Pathfinder2Spells
+} from '../../layouts';
 import { useAppLocale } from '../../context';
 import { localize } from '../../helpers';
 
@@ -12,7 +15,11 @@ const TRANSLATION = {
     feats: 'Feats',
     bonuses: 'Bonuses',
     equipment: 'Equipment',
-    notes: 'Notes'
+    notes: 'Notes',
+    spells: 'Spells',
+    companion: 'Pet / Familiar',
+    animal: 'Animal Companion',
+    formulas: 'Formulas'
   },
   ru: {
     general: 'Основное',
@@ -20,7 +27,11 @@ const TRANSLATION = {
     feats: 'Черты',
     bonuses: 'Бонусы',
     equipment: 'Экипировка',
-    notes: 'Заметки'
+    notes: 'Заметки',
+    spells: 'Заклинания',
+    companion: 'Любимец / Фамильяр',
+    animal: 'Верный зверь',
+    formulas: 'Формулы'
   },
   es: {
     general: 'General',
@@ -28,7 +39,11 @@ const TRANSLATION = {
     feats: 'Dotes',
     bonuses: 'Bonificaciones',
     equipment: 'Equipo',
-    notes: 'Notas'
+    notes: 'Notas',
+    spells: 'Conjuros',
+    companion: 'Mascota / Familiar',
+    animal: 'Compañero animal',
+    formulas: 'Fórmulas'
   }
 }
 
@@ -122,6 +137,15 @@ const MAPPING = {
   }
 };
 
+const AnimalCompanion = (props) => <Pathfinder2Companion {...props} animal />;
+
+const CombatSummary = (props) => (
+  <>
+    <Pathfinder2Resources {...props} />
+    <Pathfinder2Damages {...props} />
+  </>
+);
+
 export const Pathfinder2 = (props) => {
   const [locale] = useAppLocale();
 
@@ -129,9 +153,13 @@ export const Pathfinder2 = (props) => {
 
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Pathfinder2General },
-    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: Pathfinder2Resources, config: { rangeUnit: 'feet' } } },
+    { id: 'combat', label: i18n().combat, component: Combat, props: { summary: CombatSummary, config: { rangeUnit: 'feet' } } },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: MAPPING } },
     { id: 'equipment', label: i18n().equipment, component: Pathfinder2Equipment, props: { mapping: MAPPING } },
+    { id: 'spells', label: i18n().spells, component: Pathfinder2Spells },
+    { id: 'companion', label: i18n().companion, component: Pathfinder2Companion, when: (character) => character?.can_have_pet || character?.can_have_familiar },
+    { id: 'animal', label: i18n().animal, component: AnimalCompanion, when: (character) => character?.can_have_animal },
+    { id: 'formulas', label: i18n().formulas, component: Pathfinder2Formulas, when: (character) => character?.can_craft },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {
       mapping: MAPPING,
       variables: ['str', 'dex', 'con', 'int', 'wis', 'cha', 'level', 'no_body_armor', 'no_armor']
@@ -144,6 +172,7 @@ export const Pathfinder2 = (props) => {
       character={props.character}
       tabs={tabs()}
       levelingComponent={Pathfinder2Leveling}
+      settingsComponent={Pathfinder2Languages}
       onCharacterUpdated={props.onCharacterUpdated}
     />
   );

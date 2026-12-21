@@ -25,15 +25,8 @@ module CharactersContext
         end
 
         def do_persist(input)
-          main_class = input[:character].data.main_class
-          default = ::Pathfinder2::Character.classes_info[main_class]
-          spontaneous_caster =
-            if default
-              ::Pathfinder2::Character::SPONTANEOUS_CASTERS.include?(main_class)
-            else
-              record = ::Pathfinder2::Homebrews::Speciality.find_by(id: main_class)
-              record.info.spells_amount == 'bard'
-            end
+          casting_class = input[:prepared_by].presence || input[:character].data.main_class
+          spontaneous_caster = spontaneous?(casting_class)
 
           result = ::Pathfinder2::Character::Feat.create!(
             character: input[:character],
@@ -45,6 +38,14 @@ module CharactersContext
           )
 
           { result: result }
+        end
+
+        def spontaneous?(casting_class)
+          if ::Pathfinder2::Character.classes_info.key?(casting_class)
+            return ::Pathfinder2::Character::SPONTANEOUS_CASTERS.include?(casting_class)
+          end
+
+          ::Pathfinder2::Homebrews::Speciality.find_by(id: casting_class)&.info&.spells_amount == 'bard'
         end
       end
     end

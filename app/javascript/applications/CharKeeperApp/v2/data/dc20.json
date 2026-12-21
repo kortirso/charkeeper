@@ -136,10 +136,10 @@
   },
   "combatExpertise": {
     "weapon": { "name": { "en": "Weapon", "ru": "Оружие" } },
-    "light_armor": { "name": { "en": "Light Armor", "ru": "Лёгкая броня" } },
-    "heavy_armor": { "name": { "en": "Heavy Armor", "ru": "Тяжёлая броня" } },
-    "light_shield": { "name": { "en": "Light Shield", "ru": "Лёгкие щиты" } },
-    "heavy_shield": { "name": { "en": "Heavy Shield", "ru": "Тяжёлые щиты" } },
+    "light_armor": { "name": { "en": "Light Armor", "ru": "Лёгкая броня", "es": "Armadura ligera" } },
+    "heavy_armor": { "name": { "en": "Heavy Armor", "ru": "Тяжёлая броня", "es": "Armadura pesada" } },
+    "light_shield": { "name": { "en": "Light Shield", "ru": "Лёгкие щиты", "es": "Escudo ligero" } },
+    "heavy_shield": { "name": { "en": "Heavy Shield", "ru": "Тяжёлые щиты", "es": "Escudo pesado" } },
     "focuses": { "name": { "en": "Spell Focuses", "ru": "Фокусировка" } }
   },
   "damages": {
@@ -162,5 +162,48 @@
     "mystical": { "name": { "en": "Mystical", "ru": "Мистический" } }
   },
   "summons": {
+  },
+  "weaponStyles": {
+    "Axe": { "name": { "en": "Axe", "ru": "Топор", "es": "Hacha" } },
+    "Bow": { "name": { "en": "Bow", "ru": "Лук", "es": "Arco" } },
+    "Crossbow": { "name": { "en": "Crossbow", "ru": "Арбалет", "es": "Ballesta" } },
+    "Fist": { "name": { "en": "Fist", "ru": "Кулак", "es": "Puño" } },
+    "Hammer": { "name": { "en": "Hammer", "ru": "Молот", "es": "Martillo" } },
+    "Pick": { "name": { "en": "Pick", "ru": "Кирка", "es": "Pico" } },
+    "Sling": { "name": { "en": "Sling", "ru": "Праща", "es": "Honda" } },
+    "Spear": { "name": { "en": "Spear", "ru": "Копьё", "es": "Lanza" } },
+    "Staff": { "name": { "en": "Staff", "ru": "Посох", "es": "Bastón" } },
+    "Sword": { "name": { "en": "Sword", "ru": "Меч", "es": "Espada" } },
+    "Whip": { "name": { "en": "Whip", "ru": "Хлыст", "es": "Látigo" } }
+  },
+  "itemTraits": {
+    "Ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
+    "Concealable": { "name": { "en": "Concealable", "ru": "Скрытное", "es": "Ocultable" } },
+    "Cumbersome": { "name": { "en": "Cumbersome", "ru": "Неудобное", "es": "Incómoda" } },
+    "Deft": { "name": { "en": "Deft", "ru": "Ловкое", "es": "Ágil" } },
+    "Guard": { "name": { "en": "Guard", "ru": "Защитное", "es": "Defensiva" } },
+    "Heavy": { "name": { "en": "Heavy", "ru": "Тяжёлое", "es": "Pesada" } },
+    "Impact": { "name": { "en": "Impact", "ru": "Пробивное", "es": "Impacto" } },
+    "Multi-Faceted": { "name": { "en": "Multi-faceted", "ru": "Многостороннее", "es": "Polifacética" } },
+    "Reach": { "name": { "en": "Reach", "ru": "Увеличенная досягаемость", "es": "Alcance ampliado" } },
+    "Reload": { "name": { "en": "Reload", "ru": "Перезарядка", "es": "Recarga" } },
+    "Silent": { "name": { "en": "Silent", "ru": "Тихое", "es": "Silenciosa" } },
+    "Toss": { "name": { "en": "Toss", "ru": "Бросковое", "es": "Lanzable" } },
+    "Thrown": { "name": { "en": "Thrown", "ru": "Метательное", "es": "Arrojadiza" } },
+    "Two-Handed": { "name": { "en": "Two-handed", "ru": "Двуручное", "es": "A dos manos" } },
+    "Unwieldy": { "name": { "en": "Unwieldy", "ru": "Громоздкое", "es": "Aparatosa" } },
+    "Versatile": { "name": { "en": "Versatile", "ru": "Универсальное", "es": "Versátil" } },
+    "Returning": { "name": { "en": "Returning", "ru": "Возвращающееся", "es": "Retornante" } },
+    "Grasp": { "name": { "en": "Grasp", "ru": "Хват", "es": "Agarre" } },
+    "Mounted": { "name": { "en": "Mounted", "ru": "Верховое", "es": "Montada" } },
+    "Channeling": { "name": { "en": "Channeling", "ru": "Усиление проверки заклинания", "es": "Canalización" } },
+    "Close Quarters": { "name": { "en": "Close quarters", "ru": "Бой вплотную", "es": "Combate cercano" } },
+    "Long-Ranged": { "name": { "en": "Long range", "ru": "Увеличенная дальность", "es": "Largo alcance" } },
+    "Muffled": { "name": { "en": "Muffled", "ru": "Приглушённое произнесение", "es": "Conjuro amortiguado" } },
+    "Powerful": { "name": { "en": "Powerful", "ru": "Усиление урона заклинаний", "es": "Potente" } },
+    "Protective": { "name": { "en": "Protective", "ru": "Площадная защита", "es": "Protección de área" } },
+    "Reactive": { "name": { "en": "Reactive", "ru": "Реактивное", "es": "Reactivo" } },
+    "Vicious": { "name": { "en": "Vicious", "ru": "Усиление атаки заклинанием", "es": "Ataque de conjuro mejorado" } },
+    "Warded": { "name": { "en": "Warded", "ru": "Магическая защита", "es": "Protección mágica" } }
   }
 }

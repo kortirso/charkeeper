@@ -3,16 +3,18 @@ import { Dynamic } from 'solid-js/web';
 import { createStore } from 'solid-js/store';
 
 import {
-  Hands, Body, Backpack, Storage, Upgrade, Drink, Spell, Melee, MeleeSmall, Range, Staff, Shield, Torch, Edit
+  Hands, Body, Backpack, Storage, Upgrade, Drink, Spell, Melee, MeleeSmall, Range, Staff, Shield, Torch, Edit, Campaigns
 } from '../../../assets';
-import { Button, createSheet, Input, TextArea } from '../../../components';
+import { Button, createSheet, Input, Select, TextArea } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { performResponse, localize } from '../../../helpers';
 import {
   createEquipmentItemRequest, fetchAvailableItemsRequest, fetchEquipmentRequest,
-  removeEquipmentItemRequest, updateEquipmentItemRequest
+  consumeEquipmentItemRequest, removeEquipmentItemRequest, sendEquipmentItemRequest, updateEquipmentItemRequest
 } from './api';
 import { Currency } from './Currency';
+import { ItemDetails, itemWeight, isLightBulk } from './ItemDetails';
+import { itemPrice } from './itemProperties';
 import { ItemUpgrade } from './ItemUpgrade';
 
 const TRANSLATION = {
@@ -39,7 +41,15 @@ const TRANSLATION = {
     save: 'Save',
     search: 'Search by name',
     upgrade: 'Upgrade',
-    weight: 'Weight'
+    weight: 'Weight',
+    load: 'Carried weight',
+    light: 'Light items',
+    details: 'Item details',
+    consume: 'Use item',
+    bonusEffect: 'Apply item bonus',
+    send: 'Send to campaign',
+    campaign: 'Campaign',
+    amount: 'Quantity'
   },
   ru: {
     add: 'Добавить предметы',
@@ -64,7 +74,15 @@ const TRANSLATION = {
     save: 'Сохранить',
     search: 'Поиск по названию',
     upgrade: 'Улучшить',
-    weight: 'Вес'
+    weight: 'Вес',
+    load: 'Носимый вес',
+    light: 'Лёгких предметов',
+    details: 'О предмете',
+    consume: 'Использовать предмет',
+    bonusEffect: 'Применить бонус предмета',
+    send: 'Передать в кампанию',
+    campaign: 'Кампания',
+    amount: 'Количество'
   },
   es: {
     add: 'Añadir objetos',
@@ -89,11 +107,20 @@ const TRANSLATION = {
     save: 'Guardar',
     search: 'Buscar por nombre',
     upgrade: 'Mejorar',
-    weight: 'Peso'
+    weight: 'Peso',
+    load: 'Peso transportado',
+    light: 'Objetos ligeros',
+    details: 'Detalles del objeto',
+    consume: 'Usar objeto',
+    bonusEffect: 'Aplicar bonificación del objeto',
+    send: 'Enviar a la campaña',
+    campaign: 'Campaña',
+    amount: 'Cantidad'
   }
 };
 
-const DEFAULT_STATES = ['hands', 'equipment', 'backpack', 'storage'];
+const CARRIED_STATES = ['hands', 'equipment', 'backpack'];
+const DEFAULT_STATES = [...CARRIED_STATES, 'storage'];
 const ICONS = { hidden: Storage, shared: Storage, hands: Hands, equipment: Body, backpack: Backpack, storage: Storage };
 const GROUP_ICONS = {
   melee: Melee, secondary: MeleeSmall, ranged: Range, magic: Staff, armor: Body, shield: Shield, consumable: Drink, recipe: Spell, upgrade: Upgrade, item: Torch
@@ -101,6 +128,13 @@ const GROUP_ICONS = {
 
 export const Equipment = (props) => {
   const [equipment, setEquipment] = createSignal(undefined);
+  const [campaigns, setCampaigns] = createSignal([]);
+  const [detailItem, setDetailItem] = createSignal();
+  const [transfer, setTransfer] = createSignal();
+  const [receiver, setReceiver] = createSignal();
+  const [amount, setAmount] = createSignal(1);
+  const [actionPending, setActionPending] = createSignal(false);
+  const [notice, setNotice] = createSignal();
   const [availableItems, setAvailableItems] = createSignal(undefined);
 
   const [catalogOpen, setCatalogOpen] = createSignal(false);
@@ -114,6 +148,8 @@ export const Equipment = (props) => {
   
   const { Sheet, openSheet, closeSheet } = createSheet();
   const { Sheet: UpgradeSheet, openSheet: openUpgradeSheet, closeSheet: closeUpgradeSheet } = createSheet();
+  const { Sheet: DetailSheet, openSheet: openDetails } = createSheet();
+  const { Sheet: TransferSheet, openSheet: openTransfer, closeSheet: closeTransfer } = createSheet();
   const [appState] = useAppState();
   const [locale] = useAppLocale();
 
@@ -140,6 +176,7 @@ export const Equipment = (props) => {
       ([characterItemsData, itemsData]) => { // eslint-disable-line solid/reactivity
         batch(() => {
           if (characterItemsData.items) setEquipment(characterItemsData.items);
+          setCampaigns(characterItemsData.character_campaigns || []);
           if (itemsData.items) setAvailableItems(itemsData.items.sort(props.sortCallback || sortCallback));
         });
       }
@@ -151,7 +188,10 @@ export const Equipment = (props) => {
     performResponse(
       result,
       function() {
-        setEquipment(result.items);
+        batch(() => {
+          setEquipment(result.items);
+          setCampaigns(result.character_campaigns || []);
+        });
       }
     );
   }
@@ -186,7 +226,75 @@ export const Equipment = (props) => {
     return filter ? filteredItems().filter(filter) : filteredItems();
   });
 
-  const itemsInState = (state) => equipment().filter((item) => Number(item.states?.[state] || 0) > 0);
+  const sortedEquipment = createMemo(() => {
+    const language = locale().split('-')[0];
+    return (equipment() || []).slice().sort((a, b) => a.name.localeCompare(b.name, language) || a.id.localeCompare(b.id));
+  });
+  const itemsInState = (state) => sortedEquipment().filter((item) => Number(item.states?.[state] || 0) > 0);
+
+  const pathfinder = () => character().provider === 'pathfinder2';
+  const carried = createMemo(() => {
+    const bulk = pathfinder();
+    return (equipment() || []).reduce((total, item) => {
+      const quantity = CARRIED_STATES.reduce((sum, state) => sum + Number(item.states?.[state] || 0), 0);
+      if (bulk && isLightBulk(item.data)) total.light += quantity;
+      else total.weight += quantity * (Number(item.data?.weight) || 0);
+      return total;
+    }, { weight: 0, light: 0 });
+  });
+  const campaignOptions = createMemo(() => Object.fromEntries(campaigns().map(({ id, name }) => [id, name])));
+
+  const showDetails = (item) => {
+    setDetailItem(item);
+    openDetails();
+  };
+
+  const startTransfer = (item, state) => {
+    batch(() => {
+      setTransfer({ item, state });
+      setReceiver(campaigns().length === 1 ? campaigns()[0].id : undefined);
+      setAmount(1);
+    });
+    openTransfer();
+  };
+
+  const sendItem = async () => {
+    if (actionPending() || !receiver() || !transfer()) return;
+    const { item, state } = transfer();
+    if (amount() < 1 || amount() > Number(item.states[state])) return;
+
+    setActionPending(true);
+    try {
+      const result = await sendEquipmentItemRequest(appState.accessToken, character().provider, receiver(), item.id, {
+        state, amount: amount(), character_id: character().id, for_campaign: false
+      });
+      if (result.result === 'ok') {
+        closeTransfer();
+        await reloadCharacterItems();
+        props.onReloadCharacter?.(item.kind, true);
+      }
+    } finally {
+      setActionPending(false);
+    }
+  };
+
+  const canConsume = (item) => ['consumables', 'potion'].includes(item.kind) && item.info?.consume?.length;
+
+  const consumeItem = async (item, state, useBonus = false) => {
+    if (actionPending()) return;
+
+    setActionPending(true);
+    try {
+      const result = await consumeEquipmentItemRequest(appState.accessToken, character().provider, character().id, item, state, useBonus);
+      if (result.result) {
+        setNotice(result.result === 'ok' ? undefined : result.result);
+        await reloadCharacterItems();
+        props.onReloadCharacter?.(item.kind, true);
+      }
+    } finally {
+      setActionPending(false);
+    }
+  };
 
   const startEditing = (item) => batch(() => {
     setEditingItem(item);
@@ -300,6 +408,7 @@ export const Equipment = (props) => {
       <Show when={props.currency}>
         <Currency character={character()} format={props.currency} onReplaceCharacter={props.onReplaceCharacter} />
       </Show>
+      <Show when={notice()}><p class="equipment-notice" role="status">{notice()}</p></Show>
       {props.middle}
       <Show when={catalogOpen()}>
         {props.catalogMiddle}
@@ -347,8 +456,12 @@ export const Equipment = (props) => {
                           <Show when={item.original_name && locale() !== 'en'}><small>{item.original_name}</small></Show>
                         </div>
                         <div class="equipment-item-meta">
-                          <Show when={props.withWeight && item.data?.weight !== undefined}><span>{i18n().weight}: {item.data.weight}</span></Show>
-                          <Show when={props.withPrice && item.data?.price !== undefined}><span>{i18n().price}: {item.data.price / 100}</span></Show>
+                          <Show when={props.withWeight && item.data?.weight !== undefined}><span>{i18n().weight}: {itemWeight(item.data, pathfinder(), i18n())}</span></Show>
+                          <Show when={props.withPrice && itemPrice(item, character().provider, locale())} keyed>
+                            {(price) => <span>{i18n().price}: {price}</span>}
+                          </Show>
+                          <Button size="small" variant="secondary" title={i18n().details} aria-label={i18n().details} onClick={() => showDetails(item)}>ⓘ</Button>
+                          {props.catalogActions?.(item, reloadCharacterItems)}
                           <Button size="small" disabled={loading()} onClick={() => addItem(item)}>+</Button>
                         </div>
                       </article>
@@ -361,6 +474,12 @@ export const Equipment = (props) => {
         >
           <Show when={!props.catalogDisabled && availableItems()}>
             <Button class="responsive-action" onClick={() => setCatalogOpen(true)}>{i18n().add}</Button>
+          </Show>
+          <Show when={!props.forCampaign && props.withWeight && character().load != null}>
+            <p class="equipment-load">
+              {i18n().load}: {Number((carried().weight + Math.floor(carried().light / 10)).toFixed(2))} / {character().load}
+              <Show when={pathfinder()}> · {i18n().light}: {carried().light}</Show>
+            </p>
           </Show>
           <div class="equipment-storages">
             <For each={states()}>
@@ -400,6 +519,29 @@ export const Equipment = (props) => {
                                   </button>
                                 }
                               </For>
+                              <button type="button" class="equipment-quick-action" title={i18n().details} aria-label={i18n().details} onClick={() => showDetails(item)}>ⓘ</button>
+                              <Show when={!props.forCampaign && canConsume(item)}>
+                                <button type="button" class="equipment-quick-action" title={i18n().consume} aria-label={i18n().consume} disabled={actionPending()} onClick={() => consumeItem(item, state)}>
+                                  <Drink size={20} />
+                                </button>
+                              </Show>
+                              <Show when={!props.forCampaign && item.kind === 'consumables' && item.bonuses?.length > 0}>
+                                <button
+                                  type="button"
+                                  class="equipment-quick-action"
+                                  title={i18n().bonusEffect}
+                                  aria-label={i18n().bonusEffect}
+                                  disabled={actionPending()}
+                                  onClick={() => consumeItem(item, state, true)}
+                                >
+                                  <Drink size={20} />
+                                </button>
+                              </Show>
+                              <Show when={!props.forCampaign && campaigns().length > 0}>
+                                <button type="button" class="equipment-quick-action" title={i18n().send} aria-label={i18n().send} onClick={() => startTransfer(item, state)}>
+                                  <Campaigns width={20} height={20} />
+                                </button>
+                              </Show>
                               <Show when={props.upgradable && !props.forCampaign}>
                                 <button
                                   type="button"
@@ -486,6 +628,21 @@ export const Equipment = (props) => {
           </UpgradeSheet>
         </Show>
       </Show>
+      <DetailSheet title={detailItem()?.name} closeLabel={i18n().back}>
+        <Show when={detailItem()} keyed>
+          {(item) => <ItemDetails item={item} provider={character().provider} skills={character().skills} />}
+        </Show>
+      </DetailSheet>
+      <TransferSheet title={i18n().send} closeLabel={i18n().back}>
+        <Show when={transfer()}>
+          <div class="equipment-sheet-content">
+            <strong>{transfer().item.name}</strong>
+            <Select label={i18n().campaign} options={campaignOptions()} value={receiver()} onChange={setReceiver} />
+            <Input type="number" min="1" max={transfer().item.states[transfer().state]} label={i18n().amount} value={amount()} onInput={(value) => setAmount(Number.parseInt(value, 10) || 0)} />
+            <Button disabled={actionPending() || !receiver() || amount() < 1 || amount() > transfer().item.states[transfer().state]} onClick={sendItem}>{i18n().send}</Button>
+          </div>
+        </Show>
+      </TransferSheet>
       {props.bottom}
     </section>
   );

@@ -10,6 +10,7 @@ module Frontend
           relation,
           ::Pathfinder2::FeatSerializer,
           :feats,
+          context: { sanitize_description: true },
           cache_options: cache_options,
           serialized_fields: { only: %i[slug title description origin] },
           order_options: { key: 'title' }
@@ -19,7 +20,7 @@ module Frontend
       private
 
       def cache_options
-        { key: "pet_feats/pathfinder2/#{I18n.locale}/v0.4.24", expires_in: 24.hours }
+        { key: "pet_feats/pathfinder2/#{I18n.locale}/v0.5.19", expires_in: 24.hours }
       end
 
       def relation

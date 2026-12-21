@@ -50,6 +50,25 @@ describe Frontend::Pathfinder2::CharactersController do
         expect(character.reload.data.level).to eq 5
       end
 
+      it 'persists damage effects and clears removed entries', :aggregate_failures do
+        reductions = { 'immune' => {}, 'weakness' => {}, 'resistance' => { 'fire' => 3 } }
+        patch :update, params: {
+          id: character.id, character: { damage_reduction: reductions }, charkeeper_access_token: access_token
+        }, as: :json
+
+        expect(response).to have_http_status :ok
+        expect(character.reload.data.damage_reduction).to eq(reductions)
+        expect(response.parsed_body.dig('character', 'total_damage_reduction', 'fire', 'resistance')).to eq(3)
+
+        patch :update, params: {
+          id: character.id, character: { damage_reduction: reductions.merge('resistance' => {}) },
+          charkeeper_access_token: access_token
+        }, as: :json
+
+        expect(response).to have_http_status :ok
+        expect(character.reload.data.damage_reduction['resistance']).to eq({})
+      end
+
       context 'for rogue' do
         before do
           character.data['level'] = 5

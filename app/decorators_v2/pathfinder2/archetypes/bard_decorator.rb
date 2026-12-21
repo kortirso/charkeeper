@@ -12,6 +12,7 @@ module Pathfinder2
           'learn' => true,
           'cantrips_amount' => 2,
           'spells_amount' => spells_slots.values.sum,
+          'spells_slots' => spells_slots,
           'max_spell_level' => spells_slots.keys.max.to_i,
           'spell_attack' => modified_abilities['cha'] + proficiency_bonus(base_spell_attack.to_i),
           'spell_dc' => 10 + modified_abilities['cha'] + proficiency_bonus(base_spell_dc.to_i),

@@ -15,3 +15,8 @@ export const translate = (obj, locale, withSorting = false) => {
 }
 
 export const localize = (dict, locale) => dict[locale] || dict[FALLBACKS[locale]] || dict.en;
+
+export const sortByName = (items, locale, nameFor = (item) => item.name) => {
+  const language = FALLBACKS[locale] || locale;
+  return items.slice().sort((a, b) => nameFor(a).localeCompare(nameFor(b), language));
+};

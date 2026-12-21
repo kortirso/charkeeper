@@ -13,6 +13,7 @@ module Frontend
 
         before_action :find_character
         before_action :find_spell, only: %i[create]
+        before_action :check_focus_spell, only: %i[create]
         before_action :find_character_spell, only: %i[update destroy]
 
         def index
@@ -50,6 +51,23 @@ module Frontend
 
         def find_spell
           @spell = ::Pathfinder2::Feat.where(origin: ::Pathfinder2::Feat::SPELL_ORIGIN).find(params.expect(:spell_id))
+        end
+
+        def check_focus_spell
+          focus_class = @spell.focus_for
+          return if focus_class.nil? && params.dig(:spell, :kind) != 'focus'
+
+          archetype = params.dig(:spell, :prepared_by).presence
+          return if params.dig(:spell, :kind) == 'focus' &&
+                    focus_class == (archetype || @character.data.main_class) &&
+                    focus_spell_access?(archetype)
+
+          raise ActiveRecord::RecordNotFound
+        end
+
+        def focus_spell_access?(archetype)
+          decorated = @character.decorator(version: params[:version])
+          archetype ? decorated.archetype_spells[archetype].present? : decorated.spells_info.present?
         end
 
         def find_character_spell

@@ -72,6 +72,16 @@ export const NimbleLeveling = (props) => {
     };
   });
 
+  const changeSubclass = (value) => {
+    setSubclass(value);
+    setArmed(false);
+  };
+
+  const changeHp = (value) => {
+    setHp(value);
+    setArmed(false);
+  };
+
   const save = async (payload) => {
     if (pending()) return;
 
@@ -116,10 +126,7 @@ export const NimbleLeveling = (props) => {
       </div>
       <Show when={props.character.level >= 3 && !props.character.subclass && Object.keys(subclasses()).length > 0}>
         <div class="leveling-dependent-fields">
-          <Select label={i18n().subclass} options={subclasses()} value={subclass()} disabled={pending()} onChange={(value) => {
-            setSubclass(value);
-            setArmed(false);
-          }} />
+          <Select label={i18n().subclass} options={subclasses()} value={subclass()} disabled={pending()} onChange={changeSubclass} />
           <Button variant="secondary" disabled={!subclass() || pending()} onClick={() => save({ subclass: subclass() })}>
             {i18n().save}
           </Button>
@@ -131,10 +138,7 @@ export const NimbleLeveling = (props) => {
           options={hpOptions()}
           value={hpChoice()}
           disabled={pending() || !hitDie()}
-          onChange={(value) => {
-            setHp(value);
-            setArmed(false);
-          }}
+          onChange={changeHp}
         />
       </Show>
       <div class="leveling-actions">

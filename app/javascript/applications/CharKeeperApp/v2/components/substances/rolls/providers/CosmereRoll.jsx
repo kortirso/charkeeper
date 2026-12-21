@@ -118,6 +118,21 @@ export const CosmereRoll = (props) => {
     setPlotResult(undefined);
   };
 
+  const changeMode = (value) => {
+    setMode(value);
+    resetResult();
+  };
+
+  const changeStakes = (value) => {
+    setStakes(value);
+    resetResult();
+  };
+
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    resetResult();
+  };
+
   const calculateResult = (rolls, plot = plotResult()) => {
     const values = rolls.map((roll) => roll[1]);
     const finalRoll = mode() === 'advantage' ? Math.max(...values) : mode() === 'disadvantage' ? Math.min(...values) : values[0];
@@ -207,14 +222,14 @@ export const CosmereRoll = (props) => {
         </Show>
         <RollTotal result={result()} modifier={totalBonus() + currentPlotBonus()} label={i18n().result} statusLabel={statusLabel()} />
       </section>
-      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={(value) => { setMode(value); resetResult(); }} />
-      <RollModeControl label={i18n().stakes} options={stakesModes()} value={stakes()} onChange={(value) => { setStakes(value); resetResult(); }} />
+      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={changeMode} />
+      <RollModeControl label={i18n().stakes} options={stakesModes()} value={stakes()} onChange={changeStakes} />
       <Input
         label={i18n().situationalBonus}
         type="number"
         inputmode="numeric"
         value={situationalBonus()}
-        onInput={(value) => { setSituationalBonus(Number(value)); resetResult(); }}
+        onInput={changeSituationalBonus}
       />
       <Show when={!props.embedded}>
         <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>

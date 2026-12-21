@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { LevelChevron } from '../../../assets';
 import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, translate } from '../../../helpers';
+import { localize, performResponse, sortByName, translate } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -107,6 +107,12 @@ export const CharacterSkills = (props) => {
     return configured ? localize(configured, locale()) : skill.name || skill.slug;
   };
 
+  const sortedSkills = createMemo(() => sortByName(draft(), locale(), nameFor));
+  const startEditing = () => batch(() => {
+    setDraft(sortedSkills());
+    setEditing(true);
+  });
+
   const abilityName = (skill) => {
     const configured = props.config?.abilities?.[skill.ability];
     return configured ? localize(configured.shortName || configured.name, locale()) : skill.ability;
@@ -208,13 +214,13 @@ export const CharacterSkills = (props) => {
           editing={editing()}
           pending={pending()}
           saveDisabled={hasInvalidCustomSkills()}
-          onEdit={() => setEditing(true)}
+          onEdit={startEditing}
           onCancel={cancelEditing}
           onSave={saveChanges}
         />
       </SectionHeading>
       <div class="character-skills-grid">
-        <For each={draft()}>
+        <For each={editing() ? draft() : sortedSkills()}>
           {(skill) =>
             <article class="character-skill" classList={{ 'character-skill-trained': rankOf(skill, provider()) > 0 }}>
               <Show

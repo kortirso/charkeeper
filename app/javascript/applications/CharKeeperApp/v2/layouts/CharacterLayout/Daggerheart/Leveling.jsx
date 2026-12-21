@@ -214,6 +214,19 @@ export const DaggerheartLeveling = (props) => {
     || (needsMulticlass() && multiclassComplete())
     || (needsSubclass() && subclassComplete());
 
+  const changeTraits = (values) => setLeveling((current) => ({
+    ...current,
+    selected_traits: { ...current.selected_traits, [tierKey()]: values }
+  }));
+
+  const changeClass = (value) => batch(() => {
+    setNewClass(value);
+    setNewSubclass(null);
+    setDomains((current) => ({ ...current, [value]: null }));
+  });
+
+  const changeDomain = (value) => setDomains((current) => ({ ...current, [newClass()]: value }));
+
   const save = async () => {
     if (saving() || !canSave()) return;
 
@@ -323,22 +336,15 @@ export const DaggerheartLeveling = (props) => {
           label={i18n().selectTraits}
           options={Object.fromEntries(Object.entries(config.traits).map(([slug, values]) => [slug, localize(values.name, currentLocale())]))}
           value={leveling().selected_traits[tierKey()] || []}
-          onChange={(values) => setLeveling((current) => ({
-            ...current,
-            selected_traits: { ...current.selected_traits, [tierKey()]: values }
-          }))}
+          onChange={changeTraits}
         />
       </Show>
       <Show when={needsMulticlass()}>
         <div class="leveling-dependent-fields">
-          <Select searchable label={i18n().classSelect} options={classOptions()} value={newClass()} onChange={(value) => {
-            batch(() => { setNewClass(value); setNewSubclass(null); setDomains((current) => ({ ...current, [value]: null })); });
-          }} />
+          <Select searchable label={i18n().classSelect} options={classOptions()} value={newClass()} onChange={changeClass} />
           <Show when={newClass()}>
             <Select label={i18n().subclassSelect} options={subclassOptions()} value={newSubclass()} onChange={setNewSubclass} />
-            <Select label={i18n().domainSelect} options={domainOptions()} value={domains()[newClass()]} onChange={(value) => {
-              setDomains((current) => ({ ...current, [newClass()]: value }));
-            }} />
+            <Select label={i18n().domainSelect} options={domainOptions()} value={domains()[newClass()]} onChange={changeDomain} />
           </Show>
           <p class="leveling-hint">{i18n().multiclassHint}</p>
         </div>

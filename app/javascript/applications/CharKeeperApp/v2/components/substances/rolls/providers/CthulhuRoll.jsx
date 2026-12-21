@@ -106,6 +106,21 @@ export const CthulhuRoll = (props) => {
 
   const resetResult = () => setResult(undefined);
 
+  const changeMode = (value) => {
+    setMode(value);
+    resetResult();
+  };
+
+  const changeAdditionalDice = (value) => {
+    setAdditionalDice(Math.min(Math.max(Number(value) || 1, 1), 2));
+    resetResult();
+  };
+
+  const changeTargetValue = (value) => {
+    setTargetValue(value);
+    resetResult();
+  };
+
   const status = (total) => {
     const dc = Number(target());
     if (!dc) return null;
@@ -203,7 +218,7 @@ export const CthulhuRoll = (props) => {
         </Show>
         <RollTotal result={result()} modifier={0} label={i18n().result} statusLabel={statusLabel()} />
       </section>
-      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={(value) => { setMode(value); resetResult(); }} />
+      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={changeMode} />
       <Show when={mode() !== 'normal'}>
         <Input
           label={mode() === 'advantage' ? i18n().bonusDice : i18n().penaltyDice}
@@ -212,7 +227,7 @@ export const CthulhuRoll = (props) => {
           min="1"
           max="2"
           value={additionalDice()}
-          onInput={(value) => { setAdditionalDice(Math.min(Math.max(Number(value) || 1, 1), 2)); resetResult(); }}
+          onInput={changeAdditionalDice}
         />
       </Show>
       <Show when={props.scenario.allowTargetInput}>
@@ -223,7 +238,7 @@ export const CthulhuRoll = (props) => {
           min="1"
           max="100"
           value={targetValue()}
-          onInput={(value) => { setTargetValue(value); resetResult(); }}
+          onInput={changeTargetValue}
         />
       </Show>
       <Show when={!props.embedded}>

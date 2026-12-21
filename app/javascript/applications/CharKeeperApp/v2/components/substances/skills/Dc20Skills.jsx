@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { LevelChevron } from '../../../assets';
 import { Button, Checkbox, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, translate } from '../../../helpers';
+import { localize, performResponse, sortByName, translate } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -180,6 +180,11 @@ export const Dc20Skills = (props) => {
     language_points: values.language
   }));
 
+  const cancelEditing = () => {
+    reset();
+    setEditing(false);
+  };
+
   const saveChanges = async () => {
     setPending(true);
     const levels = (items) => items.reduce((result, item) => ({ ...result, [item.slug]: item.level }), {});
@@ -212,7 +217,7 @@ export const Dc20Skills = (props) => {
     <div class="character-skill-group">
       <h3>{title}</h3>
       <div class="character-skills-grid">
-        <For each={items()}>
+        <For each={sortByName(items(), locale())}>
           {(item) =>
             <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
               <Show
@@ -249,6 +254,18 @@ export const Dc20Skills = (props) => {
 
   const languageBonus = () => Math.max(props.character.modified_abilities?.int || 0, props.character.modified_abilities?.cha || 0);
 
+  const openLanguageRoll = (name, level) => {
+    if (level !== 1) return;
+
+    props.onOpenRoll({
+      provider: 'dc20',
+      command: `/check language "${name}"`,
+      title: name,
+      bonus: languageBonus(),
+      maxAdvantage: 10
+    });
+  };
+
   return (
     <section class="character-stat-section character-skills-section">
       <SectionHeading title={i18n().skills} variant="stat">
@@ -256,7 +273,7 @@ export const Dc20Skills = (props) => {
           editing={editing()}
           pending={pending()}
           onEdit={() => setEditing(true)}
-          onCancel={() => { reset(); setEditing(false); }}
+          onCancel={cancelEditing}
           onSave={saveChanges}
         />
       </SectionHeading>
@@ -300,7 +317,7 @@ export const Dc20Skills = (props) => {
                 <Show
                   when={editing()}
                   fallback={
-                    <button type="button" class="character-skill-roll" disabled={level !== 1} onClick={() => level === 1 && props.onOpenRoll({ provider: 'dc20', command: `/check language "${name}"`, title: name, bonus: languageBonus(), maxAdvantage: 10 })}>
+                    <button type="button" class="character-skill-roll" disabled={level !== 1} onClick={() => openLanguageRoll(name, level)}>
                       <span class="character-skill-rank">{level}</span><span class="character-skill-name">{name}</span><strong>{level === 2 ? i18n().fluent : level === 1 ? signed(languageBonus()) : '—'}</strong>
                     </button>
                   }

@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 
 import { Button, Checkbox, Input, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, sortByName } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -97,6 +97,11 @@ export const CthulhuSkills = (props) => {
     });
   };
 
+  const cancelEditing = () => {
+    reset();
+    setEditing(false);
+  };
+
   const saveChanges = async () => {
     setPending(true);
     const result = await updateCharacterSkillsRequest(appState.accessToken, 'cthulhu7', props.character.id, {
@@ -121,12 +126,12 @@ export const CthulhuSkills = (props) => {
           editing={editing()}
           pending={pending()}
           onEdit={() => setEditing(true)}
-          onCancel={() => { reset(); setEditing(false); }}
+          onCancel={cancelEditing}
           onSave={saveChanges}
         />
       </SectionHeading>
       <div class="character-skills-grid">
-        <For each={skills().filter((skill) => editing() || !hidden().includes(skill.slug)).sort((a, b) => a.name.localeCompare(b.name))}>
+        <For each={sortByName(skills().filter((skill) => editing() || !hidden().includes(skill.slug)), locale())}>
           {(skill) =>
             <article class="character-skill" classList={{ 'character-skill-trained': improved().includes(skill.slug), 'character-skill-hidden': hidden().includes(skill.slug) }}>
               <Show

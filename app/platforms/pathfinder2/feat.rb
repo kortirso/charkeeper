@@ -47,5 +47,11 @@ module Pathfinder2
     }
     enum :kind, { STATIC => 0, UPDATE_RESULT => 1, HIDDEN => 2, ONE_FROM_LIST => 3, MANY_FROM_LIST => 4, TEXT => 5 }
     enum :limit_refresh, { SHORT_REST => 0, LONG_REST => 1 }
+
+    def focus_for
+      return unless Array(origin_values).include?('uncommon')
+
+      (origin_values & Pathfinder2::Character.classes_info.keys).first
+    end
   end
 end

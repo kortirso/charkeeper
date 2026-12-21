@@ -28,8 +28,8 @@ module Dc20
       end
     end
 
-    def decorator(summoner:)
-      Dc20::SummonDecorator.new.call(summon: self, summoner: summoner)
+    def decorator(summoner: nil)
+      Dc20::SummonDecorator.new.call(summon: self, summoner: summoner || parent)
     end
 
     def instances

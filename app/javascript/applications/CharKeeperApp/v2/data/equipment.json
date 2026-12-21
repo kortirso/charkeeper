@@ -1,0 +1,53 @@
+{
+  "kinds": {
+    "weapon": { "name": { "en": "Weapon", "ru": "Оружие", "es": "Arma" } },
+    "primary weapon": { "name": { "en": "Primary weapon", "ru": "Основное оружие", "es": "Arma principal" } },
+    "secondary weapon": { "name": { "en": "Secondary weapon", "ru": "Дополнительное оружие", "es": "Arma secundaria" } },
+    "item": { "name": { "en": "Item", "ru": "Предмет", "es": "Objeto" } },
+    "armor": { "name": { "en": "Armor", "ru": "Броня", "es": "Armadura" } },
+    "shield": { "name": { "en": "Shield", "ru": "Щит", "es": "Escudo" } },
+    "focus": { "name": { "en": "Focus", "ru": "Фокусировка", "es": "Canalizador" } },
+    "recipe": { "name": { "en": "Recipe", "ru": "Рецепт", "es": "Receta" } },
+    "upgrade": { "name": { "en": "Upgrade", "ru": "Улучшение", "es": "Mejora" } },
+    "consumables": { "name": { "en": "Consumable", "ru": "Расходник", "es": "Consumible" } },
+    "potion": { "name": { "en": "Potion", "ru": "Зелье", "es": "Poción" } },
+    "tools": { "name": { "en": "Tools", "ru": "Инструменты", "es": "Herramientas" } },
+    "music": { "name": { "en": "Musical instrument", "ru": "Музыкальный инструмент", "es": "Instrumento musical" } },
+    "ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
+    "fabrial": { "name": { "en": "Fabrial", "ru": "Фабриаль", "es": "Fabrial" } }
+  },
+  "attackTypes": {
+    "melee": { "name": { "en": "Melee", "ru": "Ближний бой", "es": "Cuerpo a cuerpo" } },
+    "range": { "name": { "en": "Ranged", "ru": "Дальний бой", "es": "A distancia" } },
+    "thrown": { "name": { "en": "Melee or thrown", "ru": "Ближний бой или метание", "es": "Cuerpo a cuerpo o arrojadiza" } },
+    "unarmed": { "name": { "en": "Unarmed", "ru": "Без оружия", "es": "Sin armas" } }
+  },
+  "damageTypes": {
+    "bludge": { "name": { "en": "Bludgeoning", "ru": "Дробящий", "es": "Contundente" } },
+    "pierce": { "name": { "en": "Piercing", "ru": "Колющий", "es": "Perforante" } },
+    "slash": { "name": { "en": "Slashing", "ru": "Режущий", "es": "Cortante" } },
+    "acid": { "name": { "en": "Acid", "ru": "Кислотный", "es": "Ácido" } },
+    "psychic": { "name": { "en": "Psychic", "ru": "Психический", "es": "Psíquico" } },
+    "poison": { "name": { "en": "Poison", "ru": "Ядовитый", "es": "Veneno" } },
+    "fire": { "name": { "en": "Fire", "ru": "Огненный", "es": "Fuego" } },
+    "cold": { "name": { "en": "Cold", "ru": "Холодом", "es": "Frío" } },
+    "lightning": { "name": { "en": "Lightning", "ru": "Электрический", "es": "Relámpago" } },
+    "radiant": { "name": { "en": "Radiant", "ru": "Излучением", "es": "Radiante" } },
+    "necrotic": { "name": { "en": "Necrotic", "ru": "Некротический", "es": "Necrótico" } },
+    "force": { "name": { "en": "Force", "ru": "Силовым полем", "es": "Fuerza" } },
+    "thunder": { "name": { "en": "Thunder", "ru": "Звуковой", "es": "Trueno" } }
+  },
+  "traits": {
+    "light": { "name": { "en": "Light", "ru": "Лёгкое", "es": "Ligera" } },
+    "heavy": { "name": { "en": "Heavy", "ru": "Тяжёлое", "es": "Pesada" } },
+    "2handed": { "name": { "en": "Two-handed", "ru": "Двуручное", "es": "A dos manos" } },
+    "versatile": { "name": { "en": "Versatile", "ru": "Универсальное", "es": "Versátil" } },
+    "reload": { "name": { "en": "Loading", "ru": "Перезарядка", "es": "Recarga" } },
+    "reach": { "name": { "en": "Reach", "ru": "Досягаемость", "es": "Alcance" } },
+    "finesse": { "name": { "en": "Finesse", "ru": "Фехтовальное", "es": "Sutil" } },
+    "thrown": { "name": { "en": "Thrown", "ru": "Метательное", "es": "Arrojadiza" } },
+    "monk": { "name": { "en": "Monk", "ru": "Монашеское", "es": "De monje" } },
+    "ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
+    "unwieldy": { "name": { "en": "Unwieldy", "ru": "Громоздкое", "es": "Aparatosa" } }
+  }
+}

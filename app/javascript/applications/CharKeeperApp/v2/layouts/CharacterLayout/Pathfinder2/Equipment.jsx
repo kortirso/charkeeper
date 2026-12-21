@@ -1,8 +1,11 @@
-import { createMemo } from 'solid-js';
+import { createMemo, createResource, createSignal, Show } from 'solid-js';
 
-import { Equipment } from '../../../components';
-import { useAppLocale } from '../../../context';
+import { Craft, Spell } from '../../../assets';
+import { createSheet, Equipment } from '../../../components';
+import { useAppLocale, useAppState } from '../../../context';
 import { localize } from '../../../helpers';
+import { addFormula, fetchFormulas } from './api';
+import { CRAFT_TRANSLATION, Pathfinder2Crafting } from './Crafting';
 
 const TRANSLATION = {
   en: {
@@ -51,9 +54,24 @@ const TRANSLATION = {
 const KINDS_FOR_RELOAD_CHARACTER = ['weapon', 'armor', 'shield'];
 
 export const Pathfinder2Equipment = (props) => {
+  const [craftItem, setCraftItem] = createSignal();
+  const [pending, setPending] = createSignal(false);
+
+  const { Sheet, openSheet, closeSheet } = createSheet();
+  const [appState] = useAppState();
   const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
+  const craftLabels = createMemo(() => localize(CRAFT_TRANSLATION, locale()));
+  const canCraft = () => !props.forCampaign && props.character.can_craft;
+
+  const [formulaResponse, { mutate: setFormulas }] = createResource(
+    () => canCraft() && props.character.id,
+    (id) => fetchFormulas(appState.accessToken, id)
+  );
+
+  const known = createMemo(() => new Set(formulaResponse()?.formulas?.map((item) => item.id) || []));
 
   const filters = createMemo(() => [
     { id: 'simple-melee', icon: 'melee', label: 'T1', title: i18n().simpleMelee, callback: (item) => item.kind === 'weapon' && item.info?.type === 'melee' && item.info?.weapon_skill === 'simple' },
@@ -74,5 +92,71 @@ export const Pathfinder2Equipment = (props) => {
     if (force || KINDS_FOR_RELOAD_CHARACTER.includes(kind)) props.onReloadCharacter();
   }
 
-  return <Equipment {...props} currency="dnd" withPrice withWeight upgradable itemFilters={filters()} onReloadCharacter={reloadCharacter} />;
+  const learnFormula = async (item) => {
+    if (pending() || known().has(item.id)) return;
+
+    setPending(true);
+    try {
+      const result = await addFormula(appState.accessToken, props.character.id, item.id);
+      if (result.formula) setFormulas({ formulas: [...(formulaResponse()?.formulas || []), result.formula] });
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const startCraft = (item, reloadItems) => {
+    setCraftItem({ item, reloadItems });
+    openSheet();
+  };
+
+  const completeCrafting = async (kind) => {
+    const { reloadItems } = craftItem();
+    closeSheet();
+    setCraftItem(undefined);
+    await reloadItems();
+    reloadCharacter(kind);
+  };
+
+  return (
+    <>
+      <Equipment
+        {...props}
+        currency="dnd"
+        withPrice
+        withWeight
+        upgradable
+        itemFilters={filters()}
+        onReloadCharacter={reloadCharacter}
+        catalogActions={(item, reloadItems) => (
+          <Show when={canCraft()}>
+            <button type="button" class="equipment-quick-action" title={craftLabels().title} aria-label={craftLabels().title} disabled={formulaResponse.loading} onClick={() => startCraft(item, reloadItems)}>
+              <Craft width={18} height={18} />
+            </button>
+            <button
+              type="button"
+              class="equipment-quick-action"
+              title={known().has(item.id) ? craftLabels().learned : craftLabels().learn}
+              aria-label={known().has(item.id) ? craftLabels().learned : craftLabels().learn}
+              disabled={formulaResponse.loading || pending() || known().has(item.id)}
+              onClick={() => learnFormula(item)}
+            >
+              <Spell size={18} />
+            </button>
+          </Show>
+        )}
+      />
+      <Sheet padded title={craftLabels().title} closeLabel={craftLabels().close}>
+        <Show when={craftItem()} keyed>
+          {(selection) => (
+            <Pathfinder2Crafting
+              item={selection.item}
+              character={props.character}
+              hasFormula={known().has(selection.item.id)}
+              onComplete={completeCrafting}
+            />
+          )}
+        </Show>
+      </Sheet>
+    </>
+  );
 };

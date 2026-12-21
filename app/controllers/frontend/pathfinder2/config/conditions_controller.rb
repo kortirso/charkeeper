@@ -14,7 +14,7 @@ module Frontend
         private
 
         def conditions
-          ::Config.data('pathfinder2', 'conditions').transform_values do |value|
+          ::Config.data('pathfinder2', 'conditions', version: '0.5.19').transform_values do |value|
             value['name'] = translate(value['name'])
             value['description'] = markdown.call(value: translate(value['description']), version: '0.4.9')
             value

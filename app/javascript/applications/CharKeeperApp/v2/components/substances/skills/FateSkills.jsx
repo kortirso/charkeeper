@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 
 import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, sortByName } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -80,14 +80,12 @@ export const FateSkills = (props) => {
     return Array.from({ length: maximum + 1 }, (_, index) => maximum - index)
       .map((level) => ({
         level,
-        items: activeItems()
-          .filter((item) => Number(item.level) === level)
-          .sort((a, b) => a.name.localeCompare(b.name, locale()))
+        items: sortByName(activeItems().filter((item) => Number(item.level) === level), locale())
       }))
       .filter((group) => group.items.length > 0);
   });
   const sortedApproaches = createMemo(() => approaches().slice().sort((a, b) => (
-    Number(b.level) - Number(a.level) || a.name.localeCompare(b.name, locale())
+    Number(b.level) - Number(a.level) || a.name.localeCompare(b.name, locale().split('-')[0])
   )));
 
   const reset = () => batch(() => {
@@ -130,6 +128,11 @@ export const FateSkills = (props) => {
     return result;
   }, {});
 
+  const cancelEditing = () => {
+    reset();
+    setEditing(false);
+  };
+
   const saveChanges = async () => {
     setPending(true);
     const result = await updateCharacterSkillsRequest(appState.accessToken, 'fate', props.character.id, {
@@ -162,7 +165,7 @@ export const FateSkills = (props) => {
           editing={editing()}
           pending={pending()}
           onEdit={() => setEditing(true)}
-          onCancel={() => { reset(); setEditing(false); }}
+          onCancel={cancelEditing}
           onSave={saveChanges}
         />
       </SectionHeading>
@@ -208,7 +211,7 @@ export const FateSkills = (props) => {
         }
       >
         <div class="character-skills-grid">
-          <For each={activeItems().slice().sort((a, b) => a.name.localeCompare(b.name, locale()))}>
+          <For each={sortByName(activeItems(), locale())}>
             {(item) =>
               <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
                 <div class="character-skill-editor">

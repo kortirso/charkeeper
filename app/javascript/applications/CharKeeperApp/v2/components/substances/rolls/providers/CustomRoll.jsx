@@ -51,6 +51,11 @@ export const CustomRoll = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
+  const changeModifier = (value) => {
+    setModifier(Number(value));
+    setResult(undefined);
+  };
+
   const addDie = (type) => {
     setDice((currentDice) => [...currentDice, type]);
     setResult(undefined);
@@ -88,6 +93,8 @@ export const CustomRoll = (props) => {
     setPending(false);
   };
 
+  const handleDieClick = (index) => result() ? rerollDie(index) : removeDie(index);
+
   return (
     <div class="roll-composer">
       <section class="roll-tray">
@@ -100,7 +107,7 @@ export const CustomRoll = (props) => {
                 disabled={pending()}
                 ariaLabel={result() ? i18n().reroll : i18n().removeDie}
                 title={result() ? i18n().reroll : i18n().removeDie}
-                onReroll={() => result() ? rerollDie(index()) : removeDie(index())}
+                onReroll={() => handleDieClick(index())}
               />
             }
           </For>
@@ -113,7 +120,7 @@ export const CustomRoll = (props) => {
         type="number"
         inputmode="numeric"
         value={modifier()}
-        onInput={(value) => { setModifier(Number(value)); setResult(undefined); }}
+        onInput={changeModifier}
       />
       <Button class="roll-submit" disabled={pending() || dice().length === 0} onClick={performRoll}>{i18n().roll}</Button>
     </div>

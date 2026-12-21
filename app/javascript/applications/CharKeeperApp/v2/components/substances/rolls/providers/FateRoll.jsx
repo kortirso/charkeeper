@@ -41,6 +41,11 @@ export const FateRoll = (props) => {
 
   const totalBonus = () => Number(props.scenario.bonus || 0) + Number(situationalBonus() || 0);
 
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    setResult(undefined);
+  };
+
   const performRoll = async () => {
     setPending(true);
     const command = buildD20Command({ baseCommand: props.scenario.command, bonus: totalBonus(), mode: 'normal', count: 0 });
@@ -59,7 +64,7 @@ export const FateRoll = (props) => {
         </For>
         <RollTotal result={result()} modifier={totalBonus()} label={i18n().result} />
       </section>
-      <Input label={i18n().situationalBonus} type="number" inputmode="numeric" value={situationalBonus()} onInput={(value) => { setSituationalBonus(Number(value)); setResult(undefined); }} />
+      <Input label={i18n().situationalBonus} type="number" inputmode="numeric" value={situationalBonus()} onInput={changeSituationalBonus} />
       <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
     </div>
   );

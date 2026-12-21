@@ -97,7 +97,7 @@ export const createSheet = () => {
                   <span aria-hidden="true">×</span>
                 </button>
               </div>
-              <div class="sheet-content">{safeChildren()}</div>
+              <div class="sheet-content" classList={{ padded: props.padded }}>{safeChildren()}</div>
             </section>
           </div>
         </Show>

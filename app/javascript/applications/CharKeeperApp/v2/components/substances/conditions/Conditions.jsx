@@ -1,20 +1,17 @@
 import { batch, createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Close } from '../../../assets';
 import { Button, Select, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import { fetchConditionsRequest, updateConditionsRequest } from './api';
+import { ConditionCard } from './ConditionCard';
 
 const TRANSLATION = {
   en: {
     add: 'Add condition',
     cancel: 'Cancel',
     choose: 'Choose a condition',
-    decrease: 'Decrease value',
-    delete: 'Delete',
     empty: 'No conditions.',
-    increase: 'Increase value',
     noAvailable: 'All conditions are already selected.',
     save: 'Add',
     search: 'Search conditions',
@@ -24,10 +21,7 @@ const TRANSLATION = {
     add: 'Добавить состояние',
     cancel: 'Отмена',
     choose: 'Выберите состояние',
-    decrease: 'Уменьшить значение',
-    delete: 'Удалить',
     empty: 'Состояний нет.',
-    increase: 'Увеличить значение',
     noAvailable: 'Все состояния уже выбраны.',
     save: 'Добавить',
     search: 'Поиск состояния',
@@ -37,10 +31,7 @@ const TRANSLATION = {
     add: 'Añadir condición',
     cancel: 'Cancelar',
     choose: 'Elige una condición',
-    decrease: 'Reducir valor',
-    delete: 'Eliminar',
     empty: 'No hay condiciones.',
-    increase: 'Aumentar valor',
     noAvailable: 'Todas las condiciones ya están seleccionadas.',
     save: 'Añadir',
     search: 'Buscar condiciones',
@@ -125,8 +116,8 @@ export const Conditions = (props) => {
   };
 
   const changeCondition = (slug, amount) => {
-    const value = selectedConditions()[slug] + amount;
-    if (value < 1) return;
+    const value = Number(selectedConditions()[slug]) + amount;
+    if (!hasValue(slug) || value < 1) return;
 
     updateConditions({ ...selectedConditions(), [slug]: value });
   };
@@ -175,46 +166,20 @@ export const Conditions = (props) => {
           <div class="conditions-list">
             <For each={Object.entries(selectedConditions())}>
               {([slug, value]) =>
-                <article class="condition-item">
-                  <div class="condition-heading">
-                    <strong>{conditionName(slug)}</strong>
-                    <div class="condition-controls">
-                      <Show when={hasValue(slug)}>
-                        <div class="condition-value">
-                          <button
-                            type="button"
-                            class="stepper-button"
-                            aria-label={`${i18n().decrease}: ${conditionName(slug)}`}
-                            disabled={value <= 1 || saving()}
-                            onClick={() => changeCondition(slug, -1)}
-                          >−</button>
-                          <span>{value}</span>
-                          <button
-                            type="button"
-                            class="stepper-button"
-                            aria-label={`${i18n().increase}: ${conditionName(slug)}`}
-                            disabled={saving()}
-                            onClick={() => changeCondition(slug, 1)}
-                          >+</button>
-                        </div>
-                      </Show>
-                      <button
-                        type="button"
-                        class="condition-delete"
-                        aria-label={`${i18n().delete}: ${conditionName(slug)}`}
-                        title={i18n().delete}
-                        disabled={saving()}
-                        onClick={() => removeCondition(slug)}
-                      ><Close size={20} /></button>
-                    </div>
-                  </div>
+                <ConditionCard
+                  title={conditionName(slug)}
+                  value={hasValue(slug) ? value : undefined}
+                  disabled={saving()}
+                  onChange={(amount) => changeCondition(slug, amount)}
+                  onRemove={() => removeCondition(slug)}
+                >
                   <Show when={conditions()?.[slug]?.description}>
                     <div
                       class="condition-description markdown-content"
                       innerHTML={conditions()[slug].description} // eslint-disable-line solid/no-innerhtml
                     />
                   </Show>
-                </article>
+                </ConditionCard>
               }
             </For>
           </div>

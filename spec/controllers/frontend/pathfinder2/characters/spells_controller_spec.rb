@@ -91,6 +91,67 @@ describe Frontend::Pathfinder2::Characters::SpellsController do
             )
           end
         end
+
+        context 'with a focus spell from another class' do
+          let(:foreign_spell) { create :feat, :pathfinder2, origin: 4, origin_values: %w[uncommon ranger] }
+
+          it 'rejects learning it in either spellbook', :aggregate_failures do
+            %w[focus additional].each do |kind|
+              expect do
+                post :create, params: {
+                  character_id: user_character.id, spell_id: foreign_spell.id, charkeeper_access_token: access_token,
+                  spell: { level: 1, kind: kind }
+                }
+              end.not_to change(user_character.feats, :count)
+              expect(response).to have_http_status :not_found
+            end
+          end
+        end
+
+        context 'with a spontaneous casting archetype' do
+          let!(:user_character) do
+            create :pathfinder2_character, user: user_session.user, data: { main_class: 'wizard', archetypes: { bard: 2 } }
+          end
+
+          it 'learns a repertoire spell at the selected rank', :aggregate_failures do
+            post :create, params: {
+              character_id: user_character.id, spell_id: spell.id, charkeeper_access_token: access_token,
+              spell: { level: 2, kind: 'default', prepared_by: 'bard' }
+            }
+
+            expect(response).to have_http_status :created
+            expect(response.parsed_body['spell']).to include(
+              'prepared_by' => 'bard', 'ready_to_use' => true, 'value' => { '2' => { 'selected_count' => 1 } }
+            )
+          end
+        end
+
+        context 'with a ranger focus spell' do
+          let!(:user_character) { create :pathfinder2_character, user: user_session.user }
+          let(:focus_spell) { create :feat, :pathfinder2, origin: 4, origin_values: %w[uncommon ranger] }
+
+          def learn_focus_spell
+            post :create, params: {
+              character_id: user_character.id, spell_id: focus_spell.id, charkeeper_access_token: access_token,
+              spell: { level: 1, kind: 'focus' }
+            }
+          end
+
+          before do
+            user_character.update!(data: user_character.data.merge(main_class: 'ranger'))
+          end
+
+          it 'requires the feature that grants ranger focus casting', :aggregate_failures do
+            expect { learn_focus_spell }.not_to change(user_character.feats, :count)
+            expect(response).to have_http_status :not_found
+
+            feature = create :feat, :pathfinder2, slug: 'initiate_warden', origin: 3
+            create :character_feat, character: user_character, feat: feature, ready_to_use: true
+
+            expect { learn_focus_spell }.to change(user_character.feats, :count).by(1)
+            expect(response).to have_http_status :created
+          end
+        end
       end
     end
   end

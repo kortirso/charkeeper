@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Button, Input, Select } from '../../../components';
+import { Button, DisclosureCard, Input, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -109,6 +109,11 @@ export const Dc20DamageCalculator = (props) => {
     ].filter(Boolean).join(' / ');
   };
 
+  const changeEffect = (value) => {
+    setEffect(value);
+    setEffectValue('1');
+  };
+
   const addEffect = () => {
     const entry = [effectType(), effect()];
     if (effect() !== 'immune') entry.push(effectValue());
@@ -131,14 +136,13 @@ export const Dc20DamageCalculator = (props) => {
   };
 
   return (
-    <details class="dc20-option-group">
-      <summary>{i18n().calculator}</summary>
-      <div class="dc20-option-group-content dc20-panel">
+    <DisclosureCard title={i18n().calculator}>
+      <div class="damage-effects-panel">
         <Show
           when={draft()}
           fallback={
             <>
-              <div class="dc20-inline-form">
+              <div class="damage-effects-form">
                 <Input label={i18n().incoming} type="number" min="0" value={incoming()} onInput={setIncoming} />
                 <Select label={i18n().type} options={types()} value={type()} onSelect={setType} />
                 <output class="dc20-damage-result" aria-live="polite">
@@ -149,11 +153,11 @@ export const Dc20DamageCalculator = (props) => {
               <For each={Object.entries(props.character.damages || {})}>
                 {([slug, values]) =>
                   <Show when={effectText(values)}>
-                    {(text) => <div class="dc20-option-row"><span>{types()[slug] || slug}</span><span>{text()}</span></div>}
+                    {(text) => <div class="damage-effect-row"><span>{types()[slug] || slug}</span><span>{text()}</span></div>}
                   </Show>
                 }
               </For>
-              <div class="dc20-panel-actions">
+              <div class="damage-effects-actions">
                 <Button size="small" variant="secondary" onClick={() => setDraft(props.character.resistances || [])}>{i18n().edit}</Button>
               </div>
             </>
@@ -161,7 +165,7 @@ export const Dc20DamageCalculator = (props) => {
         >
           <For each={draft()}>
             {([slug, kind, value], index) =>
-              <div class="dc20-option-row">
+              <div class="damage-effect-row">
                 <span>{effectTypes()[slug] || slug} · {effectOptions()[kind]} {value && `(${i18n()[value] || value})`}</span>
                 <Button
                   size="small"
@@ -172,23 +176,20 @@ export const Dc20DamageCalculator = (props) => {
               </div>
             }
           </For>
-          <div class="dc20-inline-form">
+          <div class="damage-effects-form">
             <Select label={i18n().type} options={effectTypes()} value={effectType()} onSelect={setEffectType} />
-            <Select label={i18n().effect} options={effectOptions()} value={effect()} onSelect={(value) => {
-              setEffect(value);
-              setEffectValue('1');
-            }} />
+            <Select label={i18n().effect} options={effectOptions()} value={effect()} onSelect={changeEffect} />
             <Show when={effect() !== 'immune'}>
               <Select label={i18n().amount} options={amounts()} value={effectValue()} onSelect={setEffectValue} />
             </Show>
             <Button size="small" variant="secondary" disabled={!effectType() || pending()} onClick={addEffect}>{i18n().add}</Button>
           </div>
-          <div class="dc20-panel-actions">
+          <div class="damage-effects-actions">
             <Button size="small" variant="secondary" disabled={pending()} onClick={() => setDraft(undefined)}>{i18n().cancel}</Button>
             <Button size="small" disabled={pending()} onClick={save}>{i18n().save}</Button>
           </div>
         </Show>
       </div>
-    </details>
+    </DisclosureCard>
   );
 };

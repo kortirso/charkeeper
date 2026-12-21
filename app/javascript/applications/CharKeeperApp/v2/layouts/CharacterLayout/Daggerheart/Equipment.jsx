@@ -80,6 +80,7 @@ export const DaggerheartEquipment = (props) => {
     <Equipment
       {...props}
       currency="daggerheart"
+      withPrice
       middle={<DaggerheartLootTable character={props.character} onItemAdded={() => setReloadToken((value) => value + 1)} />}
       itemFilters={filters()}
       reloadToken={reloadToken()}

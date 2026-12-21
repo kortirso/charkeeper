@@ -10,13 +10,28 @@ module TailwindBundles
 
   module_function
 
-  def run(name, watch: false)
+  def run(name, watch: false, exception: !watch)
     input, output = BUNDLES.fetch(name)
     command = [Tailwindcss::Ruby.executable, '-i', Rails.root.join(input).to_s, '-o', Rails.root.join(output).to_s]
     command.push('-w', 'always') if watch
     command << '--minify' unless watch || Rails.env.local?
 
-    system(*command, exception: !watch)
+    system(*command, exception: exception)
+  end
+
+  def watch_v2
+    input, = BUNDLES.fetch(:v2)
+    files = [Rails.root.join(input).to_s]
+    sources = Rails.root.join('app/javascript/applications/CharKeeperApp/v2').to_s
+    # Poll the source files so rebuilds also catch edits missed by Tailwind's filesystem watcher.
+    checker = ActiveSupport::FileUpdateChecker.new(files, sources => %w[js jsx json ts tsx]) do
+      run(:v2, exception: false)
+    end
+    checker.execute
+    loop do
+      sleep 1
+      checker.execute_if_updated
+    end
   end
 end
 
@@ -35,7 +50,7 @@ namespace :tailwindcss do
 
   desc 'Watch the V2 Tailwind bundle'
   task watch_v2: :environment do
-    TailwindBundles.run(:v2, watch: true)
+    TailwindBundles.watch_v2
   rescue Interrupt
     puts 'Received interrupt, exiting tailwindcss:watch_v2'
   end

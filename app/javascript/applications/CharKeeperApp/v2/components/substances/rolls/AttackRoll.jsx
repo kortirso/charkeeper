@@ -55,6 +55,14 @@ export const AttackRoll = (props) => {
   let performAttack;
   let performDamage;
 
+  const registerAttack = (action) => {
+    performAttack = action;
+  };
+
+  const registerDamage = (action) => {
+    performDamage = action;
+  };
+
   const performRoll = async () => {
     if (!performAttack) return;
 
@@ -75,7 +83,7 @@ export const AttackRoll = (props) => {
           character={props.character}
           scenario={props.scenario}
           embedded
-          onReady={(action) => { performAttack = action; }}
+          onReady={registerAttack}
         />
       </section>
       <Show when={props.scenario.damage}>
@@ -93,7 +101,7 @@ export const AttackRoll = (props) => {
           scenario={props.scenario.damage}
           critical={critical()}
           embedded
-          onReady={(action) => { performDamage = action; }}
+          onReady={registerDamage}
         />
       </Show>
       <div class="attack-roll-action">

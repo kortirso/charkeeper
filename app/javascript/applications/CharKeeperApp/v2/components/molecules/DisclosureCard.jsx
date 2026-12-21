@@ -1,23 +1,29 @@
-import { createUniqueId, Show } from 'solid-js';
+import { createSignal, createUniqueId, Show } from 'solid-js';
 
 import { ChevronDown, Close, Edit } from '../../assets';
 
 export const DisclosureCard = (props) => {
+  const [open, setOpen] = createSignal(false);
+
+  const expanded = () => props.expanded ?? open();
+  const toggle = () => props.onToggle ? props.onToggle() : setOpen(!open());
+
   const contentId = createUniqueId();
 
   return (
-    <article class="feat-card" classList={{ expanded: props.expanded, passive: props.passive }}>
+    <article class="feat-card" classList={{ expanded: expanded(), passive: props.passive }}>
       <div class="disclosure-card-heading">
         <button
           type="button"
           class="disclosure-card-toggle"
-          aria-expanded={props.expanded}
+          aria-expanded={expanded()}
           aria-controls={contentId}
-          onClick={() => props.onToggle()}
+          onClick={toggle}
         >
           <span>{props.title}</span>
           <ChevronDown class="disclosure-chevron" />
         </button>
+        {props.actions}
         <Show when={props.onEdit}>
           <button
             type="button"
@@ -39,8 +45,8 @@ export const DisclosureCard = (props) => {
           ><Close size={20} /></button>
         </Show>
       </div>
-      <div id={contentId} hidden={!props.expanded}>
-        <Show when={props.expanded}>
+      <div id={contentId} hidden={!expanded()}>
+        <Show when={expanded()}>
           <div class="feat-content">{props.children}</div>
         </Show>
       </div>

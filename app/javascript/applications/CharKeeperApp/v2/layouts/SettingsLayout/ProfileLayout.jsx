@@ -35,6 +35,11 @@ export const ProfileLayout = () => {
 
   const canSave = () => !saving() && username()?.trim() && username().trim() !== appState.username;
 
+  const changeUsername = (value) => {
+    setUsername(value);
+    setStatus(undefined);
+  };
+
   const save = async (event) => {
     event.preventDefault();
     if (!canSave()) return;
@@ -73,7 +78,7 @@ export const ProfileLayout = () => {
       <Input
         label={i18n().username}
         value={username() ?? appState.username ?? ''}
-        onInput={(value) => { setUsername(value); setStatus(undefined); }}
+        onInput={changeUsername}
         disabled={saving()}
         maxlength={50}
         required

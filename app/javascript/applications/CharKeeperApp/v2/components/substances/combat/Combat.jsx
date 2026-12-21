@@ -2,7 +2,7 @@ import { createMemo, createSignal, For, onMount, Show, batch } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 
 import { DiceIcon, Edit } from '../../../assets';
-import { Select } from '../../../components';
+import { SectionHeading, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, readFromCache, writeToCache } from '../../../helpers';
 
@@ -115,7 +115,7 @@ export const Combat = (props) => {
   const attacks = createMemo(() => props.character.attacks || []);
   const primaryAttacks = createMemo(() => attacks().filter((attack) => attack.ready_to_use !== false));
   const reserveAttacks = createMemo(() => attacks().filter((attack) => attack.ready_to_use === false));
-  const provider = () => props.character.provider;
+  const provider = () => props.provider || props.character.provider;
   const distanceMode = () => distanceSettings()[provider()] || (provider() === 'daggerheart' ? 'narrative' : 'showSquares');
 
   const distanceOptions = createMemo(() => ({
@@ -205,10 +205,10 @@ export const Combat = (props) => {
   };
 
   const scenario = (attack, attackBonus = attack.attack_bonus) => {
-    const provider = props.character.provider;
+    const system = provider();
     const base = {
       kind: 'attack',
-      provider,
+      provider: system,
       title: attack.name,
       command: `/check attack "${attack.name}"`,
       bonus: Number(attackBonus || 0),
@@ -216,7 +216,7 @@ export const Combat = (props) => {
       damage: damageScenario(attack)
     };
 
-    if (provider === 'cthulhu7') {
+    if (system === 'cthulhu7') {
       return {
         ...base,
         command: `/check skill "${attack.slug}"`,
@@ -225,7 +225,7 @@ export const Combat = (props) => {
       };
     }
 
-    if (provider === 'fallout') {
+    if (system === 'fallout') {
       const skill = props.character.skills?.find((item) => item.slug === attack.kind);
       return {
         ...base,
@@ -239,7 +239,7 @@ export const Combat = (props) => {
       };
     }
 
-    if (provider === 'nimble') {
+    if (system === 'nimble') {
       return {
         ...base,
         dice: attack.attack || attack.damage,
@@ -257,8 +257,8 @@ export const Combat = (props) => {
   const openAttack = (attack, attackBonus) => props.onOpenRoll(scenario(attack, attackBonus));
 
   const showTagInfo = async (attack, tag, title) => {
-    const provider = ['dnd5', 'dnd2024'].includes(props.character.provider) ? 'dnd' : props.character.provider;
-    const result = await fetchTagInfoRequest(appState.accessToken, provider, tag);
+    const system = ['dnd5', 'dnd2024'].includes(provider()) ? 'dnd' : provider();
+    const result = await fetchTagInfoRequest(appState.accessToken, system, tag);
 
     setTagInfo({ attack, tag, title, description: result.value });
   };
@@ -266,7 +266,7 @@ export const Combat = (props) => {
   const AttackGroup = (groupProps) => (
     <Show when={groupProps.attacks.length > 0}>
       <section class="combat-group">
-        <h2>{groupProps.title}</h2>
+        <SectionHeading title={groupProps.title} />
         <div class="combat-list">
           <For each={groupProps.attacks}>
             {(attack) =>
@@ -400,8 +400,15 @@ export const Combat = (props) => {
             </Show>
           </div>
         </Show>
-        <AttackGroup title={i18n().primary} attacks={primaryAttacks()} />
-        <AttackGroup title={i18n().additional} attacks={reserveAttacks()} />
+        <Show
+          when={props.attackGroupTitle}
+          fallback={<>
+            <AttackGroup title={i18n().primary} attacks={primaryAttacks()} />
+            <AttackGroup title={i18n().additional} attacks={reserveAttacks()} />
+          </>}
+        >
+          <AttackGroup title={props.attackGroupTitle} attacks={attacks()} />
+        </Show>
       </Show>
     </section>
   );

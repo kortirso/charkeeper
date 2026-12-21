@@ -174,6 +174,11 @@ export const DaggerheartRoll = (props) => {
     setResult(undefined);
   };
 
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    setResult(undefined);
+  };
+
   const addDie = (type) => {
     setAdditionalDice((currentDice) => [...currentDice, type]);
     setResult(undefined);
@@ -303,7 +308,7 @@ export const DaggerheartRoll = (props) => {
         type="number"
         inputmode="numeric"
         value={situationalBonus()}
-        onInput={(value) => { setSituationalBonus(Number(value)); setResult(undefined); }}
+        onInput={changeSituationalBonus}
       />
       <Show when={isSpecial()}>
         <button

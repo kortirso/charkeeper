@@ -77,6 +77,36 @@ export const NimbleRoll = (props) => {
     return result().primary_rolls ? ['primary_rolls', 'crit_rolls', 'vicious_rolls', 'secondary_rolls'].flatMap((key) => result()[key] || []) : result().rolls || [];
   });
 
+  const changeMode = (value) => {
+    setMode(value);
+    setResult(undefined);
+  };
+
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    setResult(undefined);
+  };
+
+  const changeCriticalBonus = (value) => {
+    setCriticalBonus(Math.max(Number(value), 0));
+    setResult(undefined);
+  };
+
+  const changePrimaryBonus = (value) => {
+    setPrimaryBonus(Number(value));
+    setResult(undefined);
+  };
+
+  const changeCanCrit = (value) => {
+    setCanCrit(value);
+    setResult(undefined);
+  };
+
+  const changeCanMiss = (value) => {
+    setCanMiss(value);
+    setResult(undefined);
+  };
+
   const performRoll = async () => {
     setPending(true);
     const bonus = Number(props.scenario.bonus || 0) + situationalBonus();
@@ -116,25 +146,25 @@ export const NimbleRoll = (props) => {
           statusLabel={result()?.status === 'miss' ? i18n().miss : null}
         />
       </section>
-      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={(value) => { setMode(value); setResult(undefined); }} />
-      <Input label={i18n().bonus} type="number" value={situationalBonus()} onInput={(value) => { setSituationalBonus(Number(value)); setResult(undefined); }} />
+      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={changeMode} />
+      <Input label={i18n().bonus} type="number" value={situationalBonus()} onInput={changeSituationalBonus} />
       <Input
         label={i18n().criticalBonus}
         type="number"
         inputmode="numeric"
         min="0"
         value={criticalBonus()}
-        onInput={(value) => { setCriticalBonus(Math.max(Number(value), 0)); setResult(undefined); }}
+        onInput={changeCriticalBonus}
       />
       <Input
         label={i18n().primaryBonus}
         type="number"
         inputmode="numeric"
         value={primaryBonus()}
-        onInput={(value) => { setPrimaryBonus(Number(value)); setResult(undefined); }}
+        onInput={changePrimaryBonus}
       />
-      <Checkbox checked={canCrit()} label={i18n().canCrit} onChange={(value) => { setCanCrit(value); setResult(undefined); }} />
-      <Checkbox checked={canMiss()} label={i18n().canMiss} onChange={(value) => { setCanMiss(value); setResult(undefined); }} />
+      <Checkbox checked={canCrit()} label={i18n().canCrit} onChange={changeCanCrit} />
+      <Checkbox checked={canMiss()} label={i18n().canMiss} onChange={changeCanMiss} />
       <Show when={!props.embedded}>
         <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
       </Show>

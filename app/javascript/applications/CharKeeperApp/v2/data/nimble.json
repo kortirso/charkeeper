@@ -112,8 +112,8 @@
     }
   },
   "abilities": {
-    "str": { "name": { "en": "Strength", "ru": "Сила" }, "shortName": { "en": "STR", "ru": "СИЛ" } },
-    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость" }, "shortName": { "en": "DEX", "ru": "ЛОВ" } },
+    "str": { "name": { "en": "Strength", "ru": "Сила", "es": "Fuerza" }, "shortName": { "en": "STR", "ru": "СИЛ" } },
+    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость", "es": "Destreza" }, "shortName": { "en": "DEX", "ru": "ЛОВ" } },
     "int": { "name": { "en": "Intelligence", "ru": "Интеллект" }, "shortName": { "en": "INT", "ru": "ИНТ" } },
     "wil": { "name": { "en": "Will", "ru": "Воля" }, "shortName": { "en": "WIL", "ru": "ВОЛ" } }
   },
@@ -136,5 +136,15 @@
     "radiant": { "name": { "en": "Radiant", "ru": "Свет" } },
     "necrotic": { "name": { "en": "Necrotic", "ru": "Некромантия" } },
     "wind": { "name": { "en": "Wind", "ru": "Ветер" } }
+  },
+  "armorSkills": {
+    "cloth": { "name": { "en": "Cloth armor", "ru": "Тканевый доспех", "es": "Armadura de tela" } },
+    "leather": { "name": { "en": "Leather armor", "ru": "Кожаный доспех", "es": "Armadura de cuero" } },
+    "mail": { "name": { "en": "Mail armor", "ru": "Кольчуга", "es": "Armadura de malla" } },
+    "plate": { "name": { "en": "Plate armor", "ru": "Латы", "es": "Armadura de placas" } },
+    "shield": { "name": { "en": "Shield", "ru": "Щит", "es": "Escudo" } }
+  },
+  "itemTraits": {
+    "vicious": { "name": { "en": "Vicious", "ru": "Жестокое", "es": "Cruel" } }
   }
 }

@@ -175,16 +175,16 @@
     "cha": { "name": { "en": "Charisma", "ru": "Обаяние" }, "shortName": { "en": "Cha", "ru": "Обн" } }
   },
   "weaponSkills": {
-    "unarmed": { "name": { "en": "Unarmed", "ru": "Без оружия" } },
-    "simple": { "name": { "en": "Simple", "ru": "Простое" } },
-    "martial": { "name": { "en": "Martial", "ru": "Особое" } },
-    "advanced": { "name": { "en": "Advanced", "ru": "Экзотическое" } }
+    "unarmed": { "name": { "en": "Unarmed", "ru": "Без оружия", "es": "Sin armas" } },
+    "simple": { "name": { "en": "Simple weapon", "ru": "Простое оружие", "es": "Arma sencilla" } },
+    "martial": { "name": { "en": "Martial weapon", "ru": "Особое оружие", "es": "Arma marcial" } },
+    "advanced": { "name": { "en": "Advanced weapon", "ru": "Экзотическое оружие", "es": "Arma avanzada" } }
   },
   "armorSkills": {
-    "unarmored": { "name": { "en": "Unarmored", "ru": "Без доспехов" } },
-    "light": { "name": { "en": "Light", "ru": "Лёгкие" } },
-    "medium": { "name": { "en": "Medium", "ru": "Средние" } },
-    "heavy": { "name": { "en": "Heavy", "ru": "Тяжёлые" } }
+    "unarmored": { "name": { "en": "Unarmored", "ru": "Без доспехов", "es": "Sin armadura" } },
+    "light": { "name": { "en": "Light armor", "ru": "Лёгкая броня", "es": "Armadura ligera" } },
+    "medium": { "name": { "en": "Medium armor", "ru": "Средняя броня", "es": "Armadura intermedia" } },
+    "heavy": { "name": { "en": "Heavy armor", "ru": "Тяжёлая броня", "es": "Armadura pesada" } }
   },
   "savingThrows": {
     "fortitude": { "name": { "en": "Fortitude", "ru": "Стойкость" } },
@@ -210,19 +210,63 @@
     "occult": { "name": { "en": "Occult", "ru": "Оккультная" } }
   },
   "weaponGroups": {
-    "axe": { "name": { "en": "Axe", "ru": "Топоры" } },
-    "bow": { "name": { "en": "Bow", "ru": "Луки" } },
-    "brawling": { "name": { "en": "Brawling", "ru": "Кулачное" } },
-    "club": { "name": { "en": "Club", "ru": "Дубины" } },
-    "crossbow": { "name": { "en": "Crossbow", "ru": "Арбалеты" } },
-    "dart": { "name": { "en": "Dart", "ru": "Дротики" } },
-    "flail": { "name": { "en": "Flail", "ru": "Цепы" } },
-    "hammer": { "name": { "en": "Hammer", "ru": "Молоты" } },
-    "knife": { "name": { "en": "Knife", "ru": "Ножи" } },
-    "pick": { "name": { "en": "Pick", "ru": "Клевцы" } },
-    "polearm": { "name": { "en": "Polearm", "ru": "Древковое" } },
-    "sling": { "name": { "en": "Sling", "ru": "Пращи" } },
-    "spear": { "name": { "en": "Spear", "ru": "Копья" } },
-    "sword": { "name": { "en": "Sword", "ru": "Мечи" } }
+    "axe": { "name": { "en": "Axe", "ru": "Топоры", "es": "Hacha" } },
+    "bow": { "name": { "en": "Bow", "ru": "Луки", "es": "Arco" } },
+    "brawling": { "name": { "en": "Brawling", "ru": "Кулачное", "es": "Pelea" } },
+    "club": { "name": { "en": "Club", "ru": "Дубины", "es": "Garrote" } },
+    "crossbow": { "name": { "en": "Crossbow", "ru": "Арбалеты", "es": "Ballesta" } },
+    "dart": { "name": { "en": "Dart", "ru": "Дротики", "es": "Dardo" } },
+    "flail": { "name": { "en": "Flail", "ru": "Цепы", "es": "Mayal" } },
+    "hammer": { "name": { "en": "Hammer", "ru": "Молоты", "es": "Martillo" } },
+    "knife": { "name": { "en": "Knife", "ru": "Ножи", "es": "Cuchillo" } },
+    "pick": { "name": { "en": "Pick", "ru": "Клевцы", "es": "Pico" } },
+    "polearm": { "name": { "en": "Polearm", "ru": "Древковое", "es": "Arma de asta" } },
+    "sling": { "name": { "en": "Sling", "ru": "Пращи", "es": "Honda" } },
+    "spear": { "name": { "en": "Spear", "ru": "Копья", "es": "Lanza" } },
+    "sword": { "name": { "en": "Sword", "ru": "Мечи", "es": "Espada" } }
+  },
+  "armorGroups": {
+    "cloth": { "name": { "en": "Cloth", "ru": "Ткань", "es": "Tela" } },
+    "leather": { "name": { "en": "Leather", "ru": "Кожа", "es": "Cuero" } },
+    "chain": { "name": { "en": "Chain", "ru": "Кольчуга", "es": "Malla" } },
+    "composite": { "name": { "en": "Composite", "ru": "Составная броня", "es": "Compuesta" } },
+    "plate": { "name": { "en": "Plate", "ru": "Латы", "es": "Placas" } }
+  },
+  "itemTraits": {
+    "agile": { "name": { "en": "Agile", "ru": "Быстрое", "es": "Ágil" } },
+    "backstabber": { "name": { "en": "Backstabber", "ru": "Подлое", "es": "Traicionera" } },
+    "backswing": { "name": { "en": "Backswing", "ru": "Инерционное", "es": "Golpe de revés" } },
+    "bulwark": { "name": { "en": "Bulwark", "ru": "Бастион", "es": "Baluarte" } },
+    "comfort": { "name": { "en": "Comfort", "ru": "Удобная", "es": "Cómoda" } },
+    "concealable": { "name": { "en": "Concealable", "ru": "Скрываемое", "es": "Ocultable" } },
+    "deadly": { "name": { "en": "Deadly", "ru": "Смертоносное", "es": "Mortífera" } },
+    "deflecting": { "name": { "en": "Deflecting", "ru": "Отклоняющий", "es": "Desviador" } },
+    "disarm": { "name": { "en": "Disarm", "ru": "Разоружающее", "es": "Desarmar" } },
+    "dwarf": { "name": { "en": "Dwarf", "ru": "Дварф", "es": "Enano" } },
+    "elf": { "name": { "en": "Elf", "ru": "Эльф", "es": "Elfo" } },
+    "fatal": { "name": { "en": "Fatal", "ru": "Добивающее", "es": "Letal" } },
+    "flexible": { "name": { "en": "Flexible", "ru": "Гибкая", "es": "Flexible" } },
+    "forceful": { "name": { "en": "Forceful", "ru": "Напористое", "es": "Enérgica" } },
+    "free_hand": { "name": { "en": "Free-hand", "ru": "Наручное", "es": "Mano libre" } },
+    "gnome": { "name": { "en": "Gnome", "ru": "Гном", "es": "Gnomo" } },
+    "goblin": { "name": { "en": "Goblin", "ru": "Гоблин", "es": "Trasgo" } },
+    "grapple": { "name": { "en": "Grapple", "ru": "Хваткое", "es": "Presa" } },
+    "halfling": { "name": { "en": "Halfling", "ru": "Полурослик", "es": "Mediano" } },
+    "jousting": { "name": { "en": "Jousting", "ru": "Кавалерийское", "es": "Justa" } },
+    "laminar": { "name": { "en": "Laminar", "ru": "Пластинчатая", "es": "Laminar" } },
+    "noisy": { "name": { "en": "Noisy", "ru": "Шумная", "es": "Ruidosa" } },
+    "nonlethal": { "name": { "en": "Nonlethal", "ru": "Несмертельное", "es": "No letal" } },
+    "orc": { "name": { "en": "Orc", "ru": "Орк", "es": "Orco" } },
+    "parry": { "name": { "en": "Parry", "ru": "Парирующее", "es": "Parada" } },
+    "propulsive": { "name": { "en": "Propulsive", "ru": "Убойное", "es": "Propulsiva" } },
+    "ranged_trip": { "name": { "en": "Ranged trip", "ru": "Сбивающее на расстоянии", "es": "Derribo a distancia" } },
+    "shove": { "name": { "en": "Shove", "ru": "Толкающее", "es": "Empujar" } },
+    "sweep": { "name": { "en": "Sweep", "ru": "Размашистое", "es": "Barrido" } },
+    "trip": { "name": { "en": "Trip", "ru": "Сбивающее", "es": "Derribar" } },
+    "twin": { "name": { "en": "Twin", "ru": "Парное", "es": "Gemela" } },
+    "two_hand": { "name": { "en": "Two-hand", "ru": "Полуторное", "es": "A dos manos" } },
+    "unarmed": { "name": { "en": "Unarmed", "ru": "Безоружное", "es": "Sin armas" } },
+    "uncommon": { "name": { "en": "Uncommon", "ru": "Необычное", "es": "Poco común" } },
+    "volley": { "name": { "en": "Volley", "ru": "Залповое", "es": "Descarga" } }
   }
 }

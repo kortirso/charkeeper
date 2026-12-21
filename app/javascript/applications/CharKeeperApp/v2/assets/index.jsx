@@ -9,6 +9,7 @@ export * from './ChevronDown';
 export * from './ChevronRight';
 export * from './Close';
 export * from './CombatRest';
+export * from './Craft';
 export * from './DragHandle';
 export * from './Drink';
 export * from './DiceIcon';

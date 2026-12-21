@@ -17,5 +17,34 @@
     "leader": { "name": { "en": "Leader", "ru": "Лидер" } },
     "scholar": { "name": { "en": "Scholar", "ru": "Учёный" } },
     "warrior": { "name": { "en": "Warrior", "ru": "Воин" } }
+  },
+  "weaponSkills": {
+    "light_weaponry": { "name": { "en": "Light weaponry", "ru": "Лёгкое оружие", "es": "Armas ligeras" } },
+    "heavy_weaponry": { "name": { "en": "Heavy weaponry", "ru": "Тяжёлое оружие", "es": "Armas pesadas" } }
+  },
+  "damageTypes": {
+    "keen": { "name": { "en": "Keen", "ru": "Острый", "es": "Cortante" } },
+    "impact": { "name": { "en": "Impact", "ru": "Дробящий", "es": "Impacto" } },
+    "spirit": { "name": { "en": "Spirit", "ru": "Духовный", "es": "Espiritual" } }
+  },
+  "itemTraits": {
+    "blast": { "name": { "en": "Blast", "ru": "Взрыв", "es": "Explosión" } },
+    "cumbersome": { "name": { "en": "Cumbersome", "ru": "Громоздкое", "es": "Aparatosa" } },
+    "dangerous": { "name": { "en": "Dangerous", "ru": "Опасное", "es": "Peligrosa" } },
+    "deadly": { "name": { "en": "Deadly", "ru": "Смертоносное", "es": "Mortífera" } },
+    "defensive": { "name": { "en": "Defensive", "ru": "Защитное", "es": "Defensiva" } },
+    "discreet": { "name": { "en": "Discreet", "ru": "Неприметное", "es": "Discreta" } },
+    "fragile": { "name": { "en": "Fragile", "ru": "Хрупкое", "es": "Frágil" } },
+    "indirect": { "name": { "en": "Indirect", "ru": "Баллистическое", "es": "Indirecta" } },
+    "loaded": { "name": { "en": "Loaded", "ru": "Заряжаемое", "es": "Cargada" } },
+    "momentum": { "name": { "en": "Momentum", "ru": "Инерционное", "es": "Impulso" } },
+    "offhand": { "name": { "en": "Offhand", "ru": "Удобное", "es": "Mano secundaria" } },
+    "pierce": { "name": { "en": "Pierce", "ru": "Пронзающее", "es": "Penetrante" } },
+    "presentable": { "name": { "en": "Presentable", "ru": "Представительное", "es": "Presentable" } },
+    "quickdraw": { "name": { "en": "Quickdraw", "ru": "Быстроизвлекаемое", "es": "Desenfundado rápido" } },
+    "single_use": { "name": { "en": "Single use", "ru": "Одноразовое", "es": "De un solo uso" } },
+    "two_handed": { "name": { "en": "Two-handed", "ru": "Двуручное", "es": "A dos manos" } },
+    "damage": { "name": { "en": "Damage", "ru": "Урон", "es": "Daño" } },
+    "dist": { "name": { "en": "Range", "ru": "Дальность", "es": "Alcance" } }
   }
 }

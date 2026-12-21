@@ -25,6 +25,11 @@ export * from './CharacterLayout/Pathfinder2/Leveling';
 export * from './CharacterLayout/Pathfinder2/Combat';
 export * from './CharacterLayout/Pathfinder2/Equipment';
 export * from './CharacterLayout/Pathfinder2/Resources';
+export * from './CharacterLayout/Pathfinder2/Companion';
+export * from './CharacterLayout/Pathfinder2/Damages';
+export * from './CharacterLayout/Pathfinder2/Formulas';
+export * from './CharacterLayout/Pathfinder2/Languages';
+export * from './CharacterLayout/Pathfinder2/Spells';
 
 export * from './CharacterLayout/Daggerheart';
 export * from './CharacterLayout/Daggerheart/General';

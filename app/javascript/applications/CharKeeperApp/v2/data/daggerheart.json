@@ -232,26 +232,38 @@
     "dread": { "name": { "en": "Dread", "ru": "Ужас" } }
   },
   "traits": {
-    "agi": { "name": { "en": "Agility", "ru": "Проворность" }, "shortName": { "en": "Agi", "ru": "Пров" } },
-    "str": { "name": { "en": "Strength", "ru": "Сила" }, "shortName": { "en": "Str", "ru": "Сил" } },
-    "fin": { "name": { "en": "Finesse", "ru": "Искусность" }, "shortName": { "en": "Fin", "ru": "Иск" } },
-    "ins": { "name": { "en": "Instinct", "ru": "Инстинкт", "ru-DHM": "Чутьё" }, "shortName": { "en": "Ins", "ru": "Инс", "ru-DHM": "Чут" } },
-    "pre": { "name": { "en": "Presence", "ru": "Влияние" }, "shortName": { "en": "Pre", "ru": "Влн" } },
-    "know": { "name": { "en": "Knowledge", "ru": "Знание" }, "shortName": { "en": "Know", "ru": "Знан" } }
+    "agi": { "name": { "en": "Agility", "ru": "Проворность", "es": "Agilidad" }, "shortName": { "en": "Agi", "ru": "Пров" } },
+    "str": { "name": { "en": "Strength", "ru": "Сила", "es": "Fuerza" }, "shortName": { "en": "Str", "ru": "Сил" } },
+    "fin": { "name": { "en": "Finesse", "ru": "Искусность", "es": "Destreza" }, "shortName": { "en": "Fin", "ru": "Иск" } },
+    "ins": { "name": { "en": "Instinct", "ru": "Инстинкт", "ru-DHM": "Чутьё", "es": "Instinto" }, "shortName": { "en": "Ins", "ru": "Инс", "ru-DHM": "Чут" } },
+    "pre": { "name": { "en": "Presence", "ru": "Влияние", "es": "Presencia" }, "shortName": { "en": "Pre", "ru": "Влн" } },
+    "know": { "name": { "en": "Knowledge", "ru": "Знание", "es": "Conocimiento" }, "shortName": { "en": "Know", "ru": "Знан" } }
   },
   "ranges": {
-    "melee": { "name": { "en": "Melee", "ru": "Вплотную" }, "shortName": { "en": "Melee", "ru": "" } },
-    "very close": { "name": { "en": "Very close", "ru": "Близко" }, "shortName": { "en": "V close", "ru": "" } },
-    "close": { "name": { "en": "Close", "ru": "Средне" }, "shortName": { "en": "Close", "ru": "" } },
-    "far": { "name": { "en": "Far", "ru": "Далеко" }, "shortName": { "en": "Far", "ru": "" } },
-    "very far": { "name": { "en": "Very far", "ru": "Очень далеко" }, "shortName": { "en": "V far", "ru": "" } }
+    "melee": { "name": { "en": "Melee", "ru": "Вплотную", "es": "Cuerpo a cuerpo" }, "shortName": { "en": "Melee", "ru": "" } },
+    "very close": { "name": { "en": "Very close", "ru": "Близко", "es": "Muy cerca" }, "shortName": { "en": "V close", "ru": "" } },
+    "close": { "name": { "en": "Close", "ru": "Средне", "es": "Cerca" }, "shortName": { "en": "Close", "ru": "" } },
+    "far": { "name": { "en": "Far", "ru": "Далеко", "es": "Lejos" }, "shortName": { "en": "Far", "ru": "" } },
+    "very far": { "name": { "en": "Very far", "ru": "Очень далеко", "es": "Muy lejos" }, "shortName": { "en": "V far", "ru": "" } }
   },
   "damageTypes": {
-    "physical": { "name": { "en": "Physical", "ru": "Физический" } },
-    "magic": { "name": { "en": "Magic", "ru": "Магический" } }
+    "physical": { "name": { "en": "Physical", "ru": "Физический", "es": "Físico" } },
+    "magic": { "name": { "en": "Magic", "ru": "Магический", "es": "Mágico" } }
   },
   "mechanics": {
     "beastform": { "name": { "en": "Beastform", "ru": "Превращение в зверя" } },
     "companion": { "name": { "en": "Companion", "ru": "Питомец" } }
+  },
+  "equipmentPrices": {
+    "1": { "en": "1–5 handfuls", "ru": "1–5 горстей", "es": "1–5 puñados" },
+    "2": { "en": "1–2 bags", "ru": "1–2 мешочка", "es": "1–2 bolsas" },
+    "3": { "en": "5–10 bags", "ru": "5–10 мешочков", "es": "5–10 bolsas" },
+    "4": { "en": "1–2 chests", "ru": "1–2 сундучка", "es": "1–2 cofres" }
+  },
+  "upgradeTypes": {
+    "armor_stone": { "name": { "en": "Armor stone", "ru": "Камень для брони", "es": "Piedra de armadura" } },
+    "charm": { "name": { "en": "Charm", "ru": "Чары", "es": "Encanto" } },
+    "gem": { "name": { "en": "Gem", "ru": "Самоцвет", "es": "Gema" } },
+    "stone": { "name": { "en": "Weapon stone", "ru": "Камень для оружия", "es": "Piedra de arma" } }
   }
 }

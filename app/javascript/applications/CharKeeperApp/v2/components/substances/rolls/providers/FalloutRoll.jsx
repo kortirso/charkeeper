@@ -31,6 +31,16 @@ export const FalloutRoll = (props) => {
   ]);
   const diceCount = () => mode() === 'disadvantage' ? 1 : 2 + (mode() === 'advantage' ? bonusDice() : 0);
 
+  const changeMode = (value) => {
+    setMode(value);
+    setResult(undefined);
+  };
+
+  const changeTarget = (value) => {
+    setTarget(Number(value));
+    setResult(undefined);
+  };
+
   const performRoll = async () => {
     setPending(true);
     const option = mode() === 'advantage' ? `--bonus ${bonusDice()}` : mode() === 'disadvantage' ? '--penalty 1' : null;
@@ -57,11 +67,11 @@ export const FalloutRoll = (props) => {
           </div>
         </Show>
       </section>
-      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={(value) => { setMode(value); setResult(undefined); }} />
+      <RollModeControl label={i18n().mode} options={modes()} value={mode()} onChange={changeMode} />
       <Show when={mode() === 'advantage'}>
         <Input label={i18n().bonus} type="number" min="1" max="3" value={bonusDice()} onInput={(value) => setBonusDice(Math.min(Math.max(Number(value) || 1, 1), 3))} />
       </Show>
-      <Input label={i18n().target} type="number" min="1" max="20" value={target()} onInput={(value) => { setTarget(Number(value)); setResult(undefined); }} />
+      <Input label={i18n().target} type="number" min="1" max="20" value={target()} onInput={changeTarget} />
       <Show when={!props.embedded}>
         <Button class="roll-submit" disabled={pending()} onClick={performRoll}>{i18n().roll}</Button>
       </Show>

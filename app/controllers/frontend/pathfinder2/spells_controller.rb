@@ -45,7 +45,7 @@ module Frontend
       def cache_options
         return {} if params[:homebrew]
 
-        { key: ["spells/pathfinder2/#{I18n.locale}/v0.5.15", params[:max_level]].compact.join('/'), expires_in: 12.hours }
+        { key: ["spells/pathfinder2/#{I18n.locale}/v0.5.19", params[:max_level]].compact.join('/'), expires_in: 12.hours }
       end
 
       def base_relation

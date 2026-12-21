@@ -158,5 +158,15 @@
         "alchemist": { "name": { "en": "Alchemist", "ru": "Алхимик" } }
       }
     }
+  },
+  "weaponSkills": {
+    "light": { "name": { "en": "Simple weapon", "ru": "Простое оружие", "es": "Arma sencilla" } },
+    "simple": { "name": { "en": "Simple weapon", "ru": "Простое оружие", "es": "Arma sencilla" } },
+    "martial": { "name": { "en": "Martial weapon", "ru": "Воинское оружие", "es": "Arma marcial" } }
+  },
+  "armorSkills": {
+    "light": { "name": { "en": "Light armor", "ru": "Лёгкий доспех", "es": "Armadura ligera" } },
+    "medium": { "name": { "en": "Medium armor", "ru": "Средний доспех", "es": "Armadura intermedia" } },
+    "heavy": { "name": { "en": "Heavy armor", "ru": "Тяжёлый доспех", "es": "Armadura pesada" } }
   }
 }

@@ -254,14 +254,14 @@
     "draft_horse": { "name": { "en": "Draft horse", "ru": "Упряжная лошадь" } }
   },
   "weaponMasteries": {
-    "cleave": { "name": { "en": "Cleave", "ru": "Прорубание", "ru-AG": "Рассекающее" } },
-    "graze": { "name": { "en": "Graze", "ru": "Задевание", "ru-AG": "Задевающее" } },
-    "nick": { "name": { "en": "Nick", "ru": "Выпад", "ru-AG": "Быстрое" } },
-    "push": { "name": { "en": "Push", "ru": "Толкание", "ru-AG": "Отталкивающее" } },
-    "sap": { "name": { "en": "Sap", "ru": "Изнурение", "ru-AG": "Ослабляющее" } },
-    "slow": { "name": { "en": "Slow", "ru": "Замедление", "ru-AG": "Замедляющее" } },
-    "topple": { "name": { "en": "Topple", "ru": "Опрокидывание", "ru-AG": "Опрокидывающее" } },
-    "vex": { "name": { "en": "Vex", "ru": "Подавление", "ru-AG": "Отвлекающее" } }
+    "cleave": { "name": { "en": "Cleave", "ru": "Прорубание", "ru-AG": "Рассекающее", "es": "Hender" } },
+    "graze": { "name": { "en": "Graze", "ru": "Задевание", "ru-AG": "Задевающее", "es": "Rozar" } },
+    "nick": { "name": { "en": "Nick", "ru": "Выпад", "ru-AG": "Быстрое", "es": "Corte rápido" } },
+    "push": { "name": { "en": "Push", "ru": "Толкание", "ru-AG": "Отталкивающее", "es": "Empujar" } },
+    "sap": { "name": { "en": "Sap", "ru": "Изнурение", "ru-AG": "Ослабляющее", "es": "Debilitar" } },
+    "slow": { "name": { "en": "Slow", "ru": "Замедление", "ru-AG": "Замедляющее", "es": "Ralentizar" } },
+    "topple": { "name": { "en": "Topple", "ru": "Опрокидывание", "ru-AG": "Опрокидывающее", "es": "Derribar" } },
+    "vex": { "name": { "en": "Vex", "ru": "Подавление", "ru-AG": "Отвлекающее", "es": "Hostigar" } }
   },
   "languages": {
     "common": { "name": { "en": "Common", "ru": "Общий", "es": "Común" } },

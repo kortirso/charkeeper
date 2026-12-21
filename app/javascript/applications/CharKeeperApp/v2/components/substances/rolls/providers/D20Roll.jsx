@@ -107,6 +107,16 @@ export const D20Roll = (props) => {
     resetResult();
   };
 
+  const changeSituationalBonus = (value) => {
+    setSituationalBonus(Number(value));
+    resetResult();
+  };
+
+  const addHelpDie = (type) => {
+    setHelpDie(type);
+    resetResult();
+  };
+
   const calculateResult = (rolls) => {
     const checkRolls = allowsHelpDie() && helpDie() ? rolls.slice(0, -1) : rolls;
     const helpBonus = allowsHelpDie() && helpDie() ? Number(rolls.at(-1)?.[1] || 0) : 0;
@@ -198,6 +208,8 @@ export const D20Roll = (props) => {
     setPending(false);
   };
 
+  const handleBonusDieClick = (index) => result() ? rerollBonusDie(index) : removeBonusDie(index);
+
   onMount(() => props.onReady?.(performRoll));
 
   return (
@@ -237,7 +249,7 @@ export const D20Roll = (props) => {
               type={result() ? roll[0] : roll}
               value={result() ? roll[1] : undefined}
               disabled={pending()}
-              onReroll={result() ? () => rerollBonusDie(index()) : () => removeBonusDie(index())}
+              onReroll={() => handleBonusDieClick(index())}
               ariaLabel={result() ? i18n().reroll : i18n().removeDie}
               title={result() ? i18n().reroll : i18n().removeDie}
             />
@@ -270,7 +282,7 @@ export const D20Roll = (props) => {
         type="number"
         inputmode="numeric"
         value={situationalBonus()}
-        onInput={(value) => { setSituationalBonus(Number(value)); resetResult(); }}
+        onInput={changeSituationalBonus}
       />
       <Show when={allowsBonusDice()}>
         <RollDicePicker
@@ -283,7 +295,7 @@ export const D20Roll = (props) => {
         <RollDicePicker
           label={i18n().helpDie}
           types={['D4', 'D6', 'D8', 'D10', 'D12', 'D20']}
-          onAdd={(type) => { setHelpDie(type); resetResult(); }}
+          onAdd={addHelpDie}
         />
       </Show>
       <Show when={!props.embedded}>

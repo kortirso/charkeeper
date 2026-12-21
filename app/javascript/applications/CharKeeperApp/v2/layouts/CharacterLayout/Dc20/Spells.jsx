@@ -1,7 +1,7 @@
 import { createMemo, createResource, createSignal, For, Show } from 'solid-js';
 
 import { DiceIcon } from '../../../assets';
-import { Button, Dc20Enhancements, Dc20Range, Input, Select, dc20PriceText } from '../../../components';
+import { Button, ChoiceFilters, Dc20Enhancements, Dc20Range, Input, Select, dc20PriceText } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -91,30 +91,6 @@ const CLASS_TAGS = {
   spellblade: ['weapon', 'ward']
 };
 const SPELLCASTERS = ['bard', 'cleric', 'druid', 'sorcerer', 'spellblade', 'warlock', 'wizard'];
-
-const SpellFilters = (props) => (
-  <div class="domain-filter-list dc20-spell-filters" role="group" aria-label={props.label}>
-    <For each={['', ...Object.keys(props.options)]}>
-      {(slug) => {
-        const label = () => slug ? props.options[slug] : props.all;
-        const available = () => props.available.has(slug);
-        const availableLabel = () => available() ? `${label()} · ${props.availableLabel}` : undefined;
-
-        return (
-          <button
-            type="button"
-            class="domain-filter"
-            classList={{ active: props.value === slug, available: available() }}
-            aria-label={availableLabel()}
-            aria-pressed={props.value === slug}
-            title={availableLabel()}
-            onClick={() => props.onSelect(slug)}
-          >{label()}</button>
-        );
-      }}
-    </For>
-  </div>
-);
 
 export const Dc20Spells = (props) => {
   const character = () => props.character;
@@ -279,7 +255,7 @@ export const Dc20Spells = (props) => {
           <Input label={i18n().search} value={query()} onInput={setQuery} />
         </Show>
         <div class="dc20-spell-filter-panel">
-          <SpellFilters
+          <ChoiceFilters class="dc20-spell-filters"
             label={i18n().source}
             all={i18n().allSources}
             options={sources()}
@@ -288,7 +264,7 @@ export const Dc20Spells = (props) => {
             value={source()}
             onSelect={setSource}
           />
-          <SpellFilters
+          <ChoiceFilters class="dc20-spell-filters"
             label={i18n().school}
             all={i18n().allSchools}
             options={schools()}

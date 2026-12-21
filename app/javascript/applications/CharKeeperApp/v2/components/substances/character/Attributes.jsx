@@ -74,8 +74,7 @@ export const CharacterAttributes = (props) => {
     setPending(false);
   };
 
-  const openScenario = (factory, slug) => {
-    const scenario = factory?.(slug);
+  const openScenario = (scenario) => {
     if (scenario) props.onOpenRoll?.(scenario);
   };
 
@@ -174,7 +173,7 @@ export const CharacterAttributes = (props) => {
                   class="character-attribute-check"
                   classList={{ 'character-stat-rollable': Boolean(props.scenarioFor) }}
                   disabled={!props.scenarioFor}
-                  onClick={() => openScenario(props.scenarioFor, item.slug)}
+                  onClick={() => openScenario(props.scenarioFor?.(item.slug))}
                 >
                   <span class="character-stat-title">
                     <Show when={props.primarySlug === item.slug}><Star size="14" /></Show>
@@ -197,7 +196,7 @@ export const CharacterAttributes = (props) => {
                     class="character-attribute-save"
                     classList={{ 'character-stat-rollable': Boolean(props.saveScenarioFor) }}
                     disabled={!props.saveScenarioFor}
-                    onClick={() => openScenario(props.saveScenarioFor, item.slug)}
+                    onClick={() => openScenario(props.saveScenarioFor?.(item.slug))}
                   >
                     <span>{props.saveLabel}</span>
                     <strong>{signed(props.saveValues[item.slug])}</strong>
@@ -216,7 +215,7 @@ export const CharacterAttributes = (props) => {
                 type="button"
                 class="character-stat character-stat-rollable"
                 disabled={!item.scenario}
-                onClick={() => item.scenario && props.onOpenRoll?.(item.scenario)}
+                onClick={() => openScenario(item.scenario)}
               >
                 <span class="character-stat-title">{item.name}</span>
                 <strong>{formatValue(item.value)}</strong>

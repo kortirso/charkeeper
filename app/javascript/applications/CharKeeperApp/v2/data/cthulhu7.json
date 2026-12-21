@@ -8,5 +8,23 @@
     "pow": { "name": { "en": "Power", "ru": "Мощь", "es": "Poder" } },
     "int": { "name": { "en": "Intelligence", "ru": "Интеллект", "es": "Inteligencia" } },
     "edu": { "name": { "en": "Education", "ru": "Образование", "es": "Educación" } }
+  },
+  "itemCategories": {
+    "electronics": { "name": { "en": "Electronics", "ru": "Электроника", "es": "Electrónica" } },
+    "field": { "name": { "en": "Field gear", "ru": "Полевое снаряжение", "es": "Equipo de campo" } },
+    "handgun": { "name": { "en": "Handgun", "ru": "Короткоствольное оружие", "es": "Arma corta" } },
+    "investigation": { "name": { "en": "Investigation", "ru": "Расследование", "es": "Investigación" } },
+    "light": { "name": { "en": "Lighting", "ru": "Освещение", "es": "Iluminación" } },
+    "long_gun": { "name": { "en": "Long gun", "ru": "Длинноствольное оружие", "es": "Arma larga" } },
+    "medical": { "name": { "en": "Medical supplies", "ru": "Медицинские принадлежности", "es": "Equipo médico" } },
+    "melee": { "name": { "en": "Melee weapon", "ru": "Оружие ближнего боя", "es": "Arma cuerpo a cuerpo" } },
+    "personal": { "name": { "en": "Personal effects", "ru": "Личные вещи", "es": "Efectos personales" } },
+    "protective": { "name": { "en": "Protective gear", "ru": "Средства защиты", "es": "Equipo de protección" } },
+    "tools": { "name": { "en": "Tools", "ru": "Инструменты", "es": "Herramientas" } }
+  },
+  "weaponSkills": {
+    "fighting": { "name": { "en": "Fighting", "ru": "Ближний бой", "es": "Combatir" } },
+    "firearms_handguns": { "name": { "en": "Firearms (Handguns)", "ru": "Стрельба (пистолет)", "es": "Armas de fuego (arma corta)" } },
+    "firearms_rifle": { "name": { "en": "Firearms (Rifle)", "ru": "Стрельба (винтовка)", "es": "Armas de fuego (fusil)" } }
   }
 }
