@@ -110,6 +110,7 @@ export const Combat = (props) => {
   const [appState] = useAppState();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const mapping = createMemo(() => props.mapping ? localize(props.mapping, locale()) : {});
 
   const attacks = createMemo(() => props.character.attacks || []);

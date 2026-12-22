@@ -7,7 +7,6 @@ import config from '../../../data/pathfinder2.json';
 
 const TRANSLATION = {
   en: {
-    health: 'Health',
     armorClass: 'Armor class',
     abilities: 'Abilities',
     burrowSpeed: 'Burrow speed',
@@ -22,7 +21,6 @@ const TRANSLATION = {
     level: 'Level'
   },
   ru: {
-    health: 'Здоровье',
     armorClass: 'Класс брони',
     abilities: 'Характеристики',
     burrowSpeed: 'Скорость рытья',
@@ -37,7 +35,6 @@ const TRANSLATION = {
     level: 'Уровень'
   },
   es: {
-    health: 'Salud',
     armorClass: 'Clase de armadura',
     abilities: 'Características',
     burrowSpeed: 'Velocidad de excavar',
@@ -67,6 +64,7 @@ export const Pathfinder2General = (props) => {
 
   const abilities = () => props.character.modified_abilities || {};
   const saves = () => props.character.saving_throws_value || {};
+
   const additionalSpeeds = createMemo(() => Object.entries(props.character.speeds || {})
     .map(([slug, value]) => `${{
       swim: i18n().swimSpeed,

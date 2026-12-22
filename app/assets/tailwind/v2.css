@@ -674,7 +674,7 @@
 }
 
 .character-stat {
-  @apply stack-2 min-h-20 items-center justify-center canvas-panel p-2 text-center;
+  @apply flex flex-col min-h-20 items-center justify-center canvas-panel p-2 text-center;
 }
 
 .character-stat-section {
