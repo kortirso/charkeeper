@@ -9,7 +9,7 @@ import { Button, createRoll, createSheet, LayoutNavButtonSortable } from '../com
 import { useAppLocale, useAppState } from '../context';
 import { DiceIcon } from '../assets';
 import { localize, apiRequest, options } from '../helpers';
-import dnd5Config from '../data/dnd5.json';
+import { dndClassNames, dndDescription, useDndLocale } from './CharacterLayout/Dnd5/locale';
 import dc20Config from '../data/dc20.json';
 import falloutConfig from '../data/fallout.json';
 import nimbleConfig from '../data/nimble.json';
@@ -61,6 +61,7 @@ export const CharactersLayout = (props) => {
 
   const size = createWindowSize();
   const [locale] = useAppLocale();
+  const dndLocale = useDndLocale();
   const [appState] = useAppState();
   const { openRoll, Roll } = createRoll();
   const { Sheet, openSheet, closeSheet } = createSheet();
@@ -102,12 +103,7 @@ export const CharactersLayout = (props) => {
   }
 
   const description = (character) => {
-    if (character.provider === 'dnd5') {
-      const race = dnd5Config.races[character.race];
-      const name = race?.subraces?.[character.subrace]?.name || race?.name;
-      return name ? localize(name, locale()) : undefined;
-    }
-    if (character.provider === 'dnd2024') return character.legacy ? character.names?.legacy_name : character.names?.species_name;
+    if (['dnd5', 'dnd2024'].includes(character.provider)) return dndDescription(character, dndLocale());
     if (character.provider === 'pathfinder2') return character.names.race_name;
     if (character.provider === 'daggerheart') return character.names.ancestry_name;
     if (character.provider === 'fallout') {
@@ -124,11 +120,7 @@ export const CharactersLayout = (props) => {
   const additional = (character) => {
     let classNames = [];
 
-    if (character.provider === 'dnd5') {
-      classNames = Object.keys(character.classes || {}).map((item) => dnd5Config.classes[item]?.name)
-        .filter(Boolean).map((name) => localize(name, locale()));
-    }
-    if (character.provider === 'dnd2024') classNames = character.names?.class_names || [];
+    if (['dnd5', 'dnd2024'].includes(character.provider)) classNames = dndClassNames(character, dndLocale());
     if (character.provider === 'pathfinder2') {
       classNames = [character.names.class_name];
     }
@@ -149,7 +141,14 @@ export const CharactersLayout = (props) => {
 
   const updateCharacterHead = (updatedCharacter) => {
     const update = (character) => character && character.id === updatedCharacter.id
-      ? { ...character, name: updatedCharacter.name, avatar: updatedCharacter.avatar, level: updatedCharacter.level ?? character.level }
+      ? {
+        ...character,
+        name: updatedCharacter.name,
+        avatar: updatedCharacter.avatar,
+        level: updatedCharacter.level ?? character.level,
+        classes: updatedCharacter.classes ?? character.classes,
+        names: updatedCharacter.names ?? character.names
+      }
       : character;
 
     setCharacters((items) => items.map(update));

@@ -55,9 +55,7 @@ module CharactersContext
           optional(:selected_skills).value(:array).each(included_in?: SKILLS)
           optional(:selected_feats).hash
           optional(:weapon_core_skills).value(:array).each(included_in?: WEAPON_CORE_SKILLS)
-          optional(:weapon_skills).value(:array).each(
-            included_in?: ::Dnd5::Item.where(kind: %w[light martial]).pluck(:slug).sort
-          )
+          optional(:weapon_skills).value(:array).each(:string)
           optional(:armor_proficiency).value(:array).each(included_in?: ARMOR_PROFICIENCY)
           optional(:languages).value(:array).each(:string)
           optional(:spent_spell_slots).hash

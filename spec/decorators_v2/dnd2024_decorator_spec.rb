@@ -111,6 +111,13 @@ describe Dnd2024Decorator do
       expect(result.abilities['str']).to eq 8
       expect(result.modified_abilities['str']).to eq 9
       expect(result.modified_abilities['dex']).to eq 14
+      expect(result.speeds['climb']).to eq 20
+    end
+
+    it 'uses the higher skill modifier from the beast' do
+      character_record.data.beastform = 'panther'
+      stealth = decorator.skills.find { |skill| skill[:slug] == 'stealth' }
+      expect(stealth[:modifier]).to eq Dnd2024::Character.beastforms.dig('panther', 'skills', 'stealth')
     end
   end
 end

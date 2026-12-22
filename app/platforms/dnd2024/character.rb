@@ -98,7 +98,7 @@ module Dnd2024
     end
 
     def self.beastforms
-      config['beastforms']
+      Config.data('dnd2024', 'beastforms', version: '0.5.19')
     end
 
     def self.abilities

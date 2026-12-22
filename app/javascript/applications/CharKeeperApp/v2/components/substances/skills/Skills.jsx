@@ -104,7 +104,7 @@ export const CharacterSkills = (props) => {
     if (isCustom(skill.slug)) return custom;
 
     const configured = props.config?.skills?.[skill.slug]?.name;
-    return configured ? localize(configured, locale()) : skill.name || skill.slug;
+    return configured ? localize(configured, props.dataLocale || locale()) : skill.name || skill.slug;
   };
 
   const sortedSkills = createMemo(() => sortByName(draft(), locale(), nameFor));
@@ -115,7 +115,7 @@ export const CharacterSkills = (props) => {
 
   const abilityName = (skill) => {
     const configured = props.config?.abilities?.[skill.ability];
-    return configured ? localize(configured.shortName || configured.name, locale()) : skill.ability;
+    return configured ? localize(configured.shortName || configured.name, props.dataLocale || locale()) : skill.ability;
   };
 
   const rankLabel = (skill) => {
@@ -208,7 +208,7 @@ export const CharacterSkills = (props) => {
     <section class="character-stat-section character-skills-section">
       <SectionHeading
         title={i18n().skills} variant="stat"
-        hint={pointsField() && `${i18n().points}: ${editing() ? pointsLeft() : props.character[pointsField()]}`}
+        hint={props.hint || pointsField() && `${i18n().points}: ${editing() ? pointsLeft() : props.character[pointsField()]}`}
       >
         <SectionEditActions
           editing={editing()}

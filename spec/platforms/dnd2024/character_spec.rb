@@ -3,6 +3,39 @@
 describe Dnd2024::Character do
   let!(:character) { create :dnd2024_character }
 
+  it 'uses the same class hit dice for level-up hints in both editions', :aggregate_failures do
+    file = Rails.root.join('app/javascript/applications/CharKeeperApp/v2/data/dnd5.json')
+    dice = JSON.parse(file.read).fetch('hitDice')
+    expect(dice).to eq(Dnd5::Character::HIT_DICES)
+    expect(dice).to eq(described_class::HIT_DICES)
+  end
+
+  describe '.beastforms' do
+    let(:forms) { described_class.beastforms }
+
+    it 'keeps the selectable forms in sync with the server', :aggregate_failures do
+      %w[v1 v2].each do |version|
+        file = Rails.root.join('app/javascript/applications/CharKeeperApp', version, 'data/dnd2024.json')
+        fields = version == 'v1' ? %w[name] : %w[name tier]
+        expect(JSON.parse(file.read).fetch('beastforms')).to eq(forms.transform_values { |form| form.slice(*fields) })
+      end
+    end
+
+    it 'provides stats and actions for every selectable form', :aggregate_failures do
+      forms.each_value do |form|
+        expect(form.fetch('abilities').keys).to contain_exactly('str', 'dex', 'con')
+        expect(form.fetch('saves').keys).to contain_exactly('str', 'dex', 'con', 'int', 'wis', 'cha')
+        expect(form.fetch('ac')).to be_positive
+        expect(form.fetch('speed')).to be >= 0
+        expect(form.fetch('features')).not_to be_empty
+        form.fetch('features').each do |feature|
+          expect(feature.fetch('name')).to include('en', 'ru')
+          expect(feature.fetch('description')).to include('en', 'ru')
+        end
+      end
+    end
+  end
+
   describe '#decorator' do
     subject(:decorator) { described_class.find(character.id).decorator }
 

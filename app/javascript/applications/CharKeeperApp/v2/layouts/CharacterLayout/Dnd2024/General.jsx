@@ -1,115 +1,72 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterAttributes, CharacterIdentity, CharacterKeyStats, CharacterSkills, Conditions } from '../../../components';
-import { useAppLocale } from '../../../context';
-import { localize } from '../../../helpers';
+import { DndGeneral } from '../../../layouts';
+import { localize, translate } from '../../../helpers';
 import config from '../../../data/dnd2024.json';
+import { useDndLocale } from '../Dnd5/locale';
 
 const TRANSLATION = {
   en: {
-    abilities: 'Abilities',
-    armorClass: 'Armor class',
-    climbSpeed: 'Climb speed',
-    flightSpeed: 'Flight speed',
-    initiative: 'Initiative',
-    proficiency: 'Proficiency bonus',
-    speed: 'Speed',
-    swimSpeed: 'Swim speed',
-    save: 'Save'
+    background: 'Distribute 3 points among at least two of these abilities',
+    boosts: 'Ability points available',
+    remaining: 'Points left',
+    anyAbility: 'Any ability',
+    anySkill: 'Choose any skills',
+    skills: 'Choose skills from the list'
   },
   ru: {
-    abilities: 'Характеристики',
-    armorClass: 'Класс брони',
-    climbSpeed: 'Скорость лазания',
-    flightSpeed: 'Скорость полёта',
-    initiative: 'Инициатива',
-    proficiency: 'Бонус мастерства',
-    speed: 'Скорость',
-    swimSpeed: 'Скорость плавания',
-    save: 'Спас'
+    background: 'Распределите 3 очка между двумя или тремя характеристиками',
+    boosts: 'Доступно очков характеристик',
+    remaining: 'Осталось очков',
+    anyAbility: 'Любая характеристика',
+    anySkill: 'Выберите любые навыки',
+    skills: 'Выберите навыки из списка'
   },
   es: {
-    abilities: 'Características',
-    armorClass: 'Clase de armadura',
-    climbSpeed: 'Velocidad de trepar',
-    flightSpeed: 'Velocidad de vuelo',
-    initiative: 'Iniciativa',
-    proficiency: 'Bonificador de competencia',
-    speed: 'Velocidad',
-    swimSpeed: 'Velocidad de nado',
-    save: 'Salv'
+    background: 'Reparte 3 puntos entre al menos dos de estas características',
+    boosts: 'Puntos de característica disponibles',
+    remaining: 'Puntos restantes',
+    anyAbility: 'Cualquier característica',
+    anySkill: 'Elige habilidades cualesquiera',
+    skills: 'Elige habilidades de la lista'
   }
 };
 
-const signed = (value) => value === undefined || value === null ? '—' : Number(value) >= 0 ? `+${value}` : value;
-
 export const Dnd2024General = (props) => {
-  const [locale] = useAppLocale();
+  const currentLocale = useDndLocale();
+  const i18n = createMemo(() => localize(TRANSLATION, currentLocale()));
 
-  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+  const names = (values, slugs) => {
+    const labels = translate(values, currentLocale());
+    return slugs?.map((slug) => labels[slug] || slug).join(', ');
+  };
 
-  const description = () => props.character.legacy ? props.character.names?.legacy_name : props.character.names?.species_name;
-  const additional = () => props.character.names?.class_names?.join(' · ');
+  const abilityHint = (draft) => {
+    const character = props.character;
+    const choices = character.ability_boosts;
+    const spending = (slugs) => draft ? slugs.reduce((sum, slug) =>
+      sum + Math.max(0, draft[slug] - character.abilities[slug]), 0
+    ) : 0;
 
-  const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
-    slug,
-    name: localize(values.shortName, locale())
-  })));
+    if (character.leveling_ability_boosts > 0) {
+      const allowed = character.leveling_ability_boosts_list?.length ? character.leveling_ability_boosts_list : choices;
+      const list = allowed?.length ? names(config.abilities, allowed) : i18n().anyAbility;
+      const points = character.leveling_ability_boosts - spending(allowed?.length ? allowed : Object.keys(config.abilities));
+      return `${draft ? i18n().remaining : i18n().boosts}: ${points} · ${list}`;
+    }
+    if (choices?.length) {
+      const hint = `${i18n().background}: ${names(config.abilities, choices)}`;
+      return draft ? `${hint} · ${i18n().remaining}: ${3 - spending(choices)}` : hint;
+    }
+  };
 
-  const additionalSpeeds = createMemo(() => Object.entries(props.character.speeds || {})
-    .map(([slug, value]) => `${{
-      swim: i18n().swimSpeed,
-      flight: i18n().flightSpeed,
-      climb: i18n().climbSpeed
-    }[slug] || slug} ${value}`)
-    .join(' · '));
+  const skillHint = createMemo(() => {
+    const character = props.character;
+    return [
+      character.any_skill_boosts > 0 && `${i18n().anySkill}: ${character.any_skill_boosts}`,
+      character.skill_boosts > 0 && `${i18n().skills}: ${character.skill_boosts} · ${names(config.skills, character.skill_boosts_list)}`
+    ].filter(Boolean).join(' · ');
+  });
 
-  const keyStats = createMemo(() => [
-    { name: i18n().proficiency, value: signed(props.character.proficiency_bonus) },
-    { name: i18n().armorClass, value: props.character.armor_class },
-    {
-      name: i18n().initiative,
-      value: signed(props.character.initiative),
-      scenario: {
-        provider: 'dnd2024',
-        command: '/check initiative empty',
-        title: i18n().initiative,
-        bonus: props.character.initiative
-      }
-    },
-    { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
-  ]);
-
-  return (
-    <CharacterIdentity {...props} description={description()} additional={additional()}>
-      <CharacterKeyStats items={keyStats()} onOpenRoll={props.onOpenRoll} />
-      <CharacterAttributes
-        character={props.character}
-        title={i18n().abilities}
-        items={items()}
-        values={props.character.abilities || {}}
-        displayValues={props.character.modifiers || {}}
-        scoreValues={props.character.abilities || {}}
-        saveValues={props.character.save_dc || {}}
-        saveLabel={i18n().save}
-        field="abilities"
-        scenarioFor={(slug) => ({
-          provider: 'dnd2024',
-          command: `/check attr ${slug}`,
-          title: localize(config.abilities[slug].name, locale()),
-          bonus: props.character.modifiers?.[slug]
-        })}
-        saveScenarioFor={(slug) => ({
-          provider: 'dnd2024',
-          command: `/check save ${slug}`,
-          title: `${i18n().save}: ${localize(config.abilities[slug].name, locale())}`,
-          bonus: props.character.save_dc?.[slug]
-        })}
-        onOpenRoll={props.onOpenRoll}
-        onSaved={props.onReplaceCharacter}
-      />
-      <Conditions character={props.character} onReloadCharacter={props.onReloadCharacter} />
-      <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
-    </CharacterIdentity>
-  );
+  return <DndGeneral {...props} abilityHint={abilityHint()} editorNotice={abilityHint() ? abilityHint : undefined} skillHint={skillHint()} />;
 };

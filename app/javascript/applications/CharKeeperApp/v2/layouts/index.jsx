@@ -22,7 +22,6 @@ export * from './CharacterLayout/Character';
 export * from './CharacterLayout/Pathfinder2';
 export * from './CharacterLayout/Pathfinder2/General';
 export * from './CharacterLayout/Pathfinder2/Leveling';
-export * from './CharacterLayout/Pathfinder2/Combat';
 export * from './CharacterLayout/Pathfinder2/Equipment';
 export * from './CharacterLayout/Pathfinder2/Resources';
 export * from './CharacterLayout/Pathfinder2/Companion';
@@ -46,11 +45,18 @@ export * from './CharacterLayout/Daggerheart/Settings';
 export * from './CharacterLayout/Daggerheart/Leveling';
 
 export * from './CharacterLayout/Dnd5';
+export * from './CharacterLayout/Dnd5/Combat';
+export * from './CharacterLayout/Dnd5/Damages';
+export * from './CharacterLayout/Dnd5/Leveling';
+export * from './CharacterLayout/Dnd5/Proficiencies';
 export * from './CharacterLayout/Dnd5/General';
 export * from './CharacterLayout/Dnd5/Equipment';
 export * from './CharacterLayout/Dnd5/Resources';
 
 export * from './CharacterLayout/Dnd2024';
+export * from './CharacterLayout/Dnd2024/Craft';
+export * from './CharacterLayout/Dnd2024/Talents';
+export * from './CharacterLayout/Dnd2024/WildShapes';
 export * from './CharacterLayout/Dnd2024/General';
 export * from './CharacterLayout/Dnd2024/Equipment';
 

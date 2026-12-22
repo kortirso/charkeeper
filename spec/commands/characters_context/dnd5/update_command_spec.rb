@@ -16,6 +16,16 @@ describe CharactersContext::Dnd5::UpdateCommand do
     create :spell, available_for: ['wizard']
   end
 
+  context 'with weapon proficiencies' do
+    let(:params) { { character: valid_params[:character], weapon_skills: [item.slug] } }
+    let(:item) { create :item, slug: 'dagger', kind: 'weapon', info: { weapon_skill: 'light' } }
+
+    it 'persists individual weapons' do
+      command_call
+      expect(character.reload.data.weapon_skills).to eq(['dagger'])
+    end
+  end
+
   context 'for valid params' do
     let(:params) { valid_params }
 

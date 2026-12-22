@@ -1482,7 +1482,64 @@
   @apply stack-3 canvas-panel border border-border p-3;
 }
 
-.pathfinder-damage-form, .pathfinder-damage-list {
+.dnd-key-stats .character-stat:last-child {
+  @apply col-span-full;
+}
+
+.dnd-panel {
+  @apply stack-3;
+}
+
+.dnd-panel > .leveling-dependent-fields, .dnd-craft {
+  @apply raised-panel stack-3 p-3;
+}
+
+.dnd-level-summary {
+  @apply flex flex-col items-baseline gap-4 overflow-x-auto canvas-panel px-3 py-2;
+}
+
+.dnd-level-summary > div {
+  @apply grid shrink-0 grid-cols-[auto_auto] items-baseline gap-x-2 whitespace-nowrap text-sm;
+}
+
+.dnd-level-summary strong {
+  @apply text-lg text-foreground;
+}
+
+.dnd-level-summary small {
+  @apply col-span-full text-xs text-muted;
+}
+
+.dnd-level-advance {
+  @apply stack-3;
+}
+
+.dnd-inputs {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.dnd-option-group {
+  @apply rounded-lg border border-border bg-surface;
+}
+
+.dnd-option-group > summary {
+  @apply flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-foreground;
+  @apply hover:bg-accent-soft focus-visible:focus-outline;
+}
+
+.dnd-option-group > summary span {
+  @apply shrink-0 rounded-full bg-accent-soft px-2 py-1 text-xs text-accent;
+}
+
+.dnd-option-group > .markdown-content, .dnd-choices {
+  @apply border-t border-border p-3;
+}
+
+.dnd-choices {
+  @apply grid gap-3 sm:grid-cols-2;
+}
+
+.damage-form, .damage-list {
   @apply raised-panel p-3;
 }
 

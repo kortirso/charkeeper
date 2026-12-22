@@ -181,6 +181,7 @@ class Dnd2024Decorator < ApplicationDecoratorV2
 
     @result['speeds'] =
       DEFAULT_SPEEDS.index_with { speed / 2 }.merge(speeds).transform_values { |value| value.zero? ? speed : value }
+    @result['speeds'].merge!(beast_config.fetch('speeds', {}))
     # TODO: remove negative values
   end
 
@@ -532,7 +533,7 @@ class Dnd2024Decorator < ApplicationDecoratorV2
   def skill_payload(slug, ability)
     skill_level = selected_skills[slug].to_i
     skill_level = 1 if skill_level.zero? && beastform.present? && beast_config.dig('skills', slug)
-    modifier = [modifiers[ability] + (skill_level * proficiency_bonus), beastform_config&.dig('skills', slug)].compact.max
+    modifier = [modifiers[ability] + (skill_level * proficiency_bonus), beast_config.dig('skills', slug)].compact.max
     {
       slug: slug,
       ability: ability,
@@ -623,6 +624,6 @@ class Dnd2024Decorator < ApplicationDecoratorV2
   end
 
   def beast_config
-    @beast_config ||= beastform.blank? ? { 'abilities' => {} } : Config.data('dnd2024', 'beastforms')[beastform]
+    @beast_config ||= beastform.blank? ? { 'abilities' => {} } : Dnd2024::Character.beastforms.fetch(beastform)
   end
 end

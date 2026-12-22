@@ -1,4 +1,34 @@
 {
+  "hitDice": {
+    "artificer": 8,
+    "barbarian": 12,
+    "bard": 8,
+    "cleric": 8,
+    "druid": 8,
+    "fighter": 10,
+    "monk": 8,
+    "paladin": 10,
+    "ranger": 10,
+    "rogue": 8,
+    "sorcerer": 6,
+    "warlock": 8,
+    "wizard": 6
+  },
+  "damages": {
+    "bludge": { "name": {"en": "Bludgeoning", "ru": "Дробящий", "es": "Contundente"} },
+    "pierce": { "name": {"en": "Piercing", "ru": "Колющий", "es": "Perforante"} },
+    "slash": { "name": {"en": "Slashing", "ru": "Рубящий", "es": "Cortante"} },
+    "acid": { "name": {"en": "Acid", "ru": "Кислота", "es": "Ácido"} },
+    "cold": { "name": {"en": "Cold", "ru": "Холод", "es": "Hielo"} },
+    "fire": { "name": {"en": "Fire", "ru": "Огонь", "es": "Fuego"} },
+    "force": { "name": {"en": "Force", "ru": "Силовое поле", "es": "Fuerza"} },
+    "lighting": { "name": {"en": "Lightning", "ru": "Электричество", "es": "Rayo"} },
+    "necrotic": { "name": {"en": "Necrotic", "ru": "Некротическая энергия", "es": "Necrótico"} },
+    "poison": { "name": {"en": "Poison", "ru": "Яд", "es": "Veneno"} },
+    "psychic": { "name": {"en": "Psychic", "ru": "Психическая энергия", "es": "Psíquico"} },
+    "radiant": { "name": {"en": "Radiant", "ru": "Излучение", "es": "Radiante"} },
+    "thunder": { "name": {"en": "Thunder", "ru": "Звук", "es": "Trueno"} }
+  },
   "races": {
     "human": {
       "name": { "en": "Human", "ru": "Человек" },

@@ -50,6 +50,28 @@ describe Frontend::Dnd2024::CharactersController do
         expect(character.reload.data.classes).to eq({ 'bard' => 12 })
       end
 
+      it 'adds a druid level and switches in and out of a known wild shape', :aggregate_failures do
+        params = { id: character.id, charkeeper_access_token: access_token, version: '0.5.19' }
+        patch :update, params: params.merge(character: {
+          classes: { bard: 4, druid: 1 }, subclasses: { bard: nil, druid: nil }
+        }), as: :json
+        expect(response.parsed_body.dig('character', 'level')).to eq 5
+        expect(response.parsed_body.dig('character', 'classes')).to eq('bard' => 4, 'druid' => 1)
+
+        patch :update, params: params.merge(character: { selected_beastforms: ['owl'], beastform: 'owl' }), as: :json
+        transformed = response.parsed_body.fetch('character')
+        expect(transformed['selected_beastforms']).to eq(['owl'])
+        expect(transformed['beastform']).to eq('owl')
+        expect(transformed.dig('speeds', 'flight')).to eq(60)
+        expect(transformed['attacks']).to eq(Dnd2024::Character.beastforms.dig('owl', 'features'))
+
+        patch :update, params: params.merge(character: { beastform: nil }), as: :json
+        restored = response.parsed_body.fetch('character')
+        expect(restored['beastform']).to be_nil
+        expect(restored['selected_beastforms']).to eq(['owl'])
+        expect(restored['attacks'].first['type']).to eq('unarmed')
+      end
+
       context 'for not existing character' do
         it 'returns error', :aggregate_failures do
           patch :update, params: {

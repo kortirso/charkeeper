@@ -80,7 +80,7 @@ export const CharacterAttributes = (props) => {
 
   return (
     <section class="character-stat-section">
-      <SectionHeading title={props.title} variant="stat" hint={props.hint}>
+      <SectionHeading title={props.title} variant="stat" hint={editing() && props.editorNotice ? undefined : props.hint}>
         <SectionEditActions
           editing={editing()}
           pending={pending()}

@@ -158,7 +158,7 @@ module HomebrewsContext
           ::Dnd2024::Homebrews::Speciality.where(id: dnd2024_subclasses(user_id).keys)
         )
         .kept.each_with_object({}) do |item, acc|
-          acc[item.id] = { name: item.title }
+          acc[item.id] = { name: item.title, hit_dice: item.info.hit_dice }
         end
     end
 

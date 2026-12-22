@@ -180,7 +180,7 @@ export const Pathfinder2Damages = (props) => {
         </Show>
       </SectionHeading>
       <Show when={adding()}>
-        <div class="inset-panel pathfinder-damage-form">
+        <div class="inset-panel damage-form">
           <Select label={i18n().impact} options={i18n().impacts} value={impact()} disabled={pending()} onChange={(kind) => {
             setImpact(kind);
             if (Object.hasOwn(manual()[kind] || {}, damageType())) setDamageType(undefined);
@@ -195,7 +195,7 @@ export const Pathfinder2Damages = (props) => {
           </div>
         </div>
       </Show>
-      <div class="conditions-list pathfinder-damage-list">
+      <div class="conditions-list damage-list">
         <Show when={effects().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
           <For each={effects()}>
             {(effect) => (
