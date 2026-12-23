@@ -1,22 +1,48 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterHealth, CharacterResourceSection, CharacterResourceSlots, RestButton } from '../../../components';
+import {
+  CharacterHealth, CharacterResourceSection, CharacterResourceSlots, RestButton, CharacterKeyStats
+} from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 import { changeCharacterHealthRequest, updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 
 const TRANSLATION = {
   en: {
     dying: 'Dying',
-    heroPoints: 'Hero points'
+    heroPoints: 'Hero points',
+    armorClass: 'Armor class',
+    burrowSpeed: 'Burrow speed',
+    classDc: 'Class DC',
+    climbSpeed: 'Climb speed',
+    flySpeed: 'Fly speed',
+    perception: 'Perception',
+    speed: 'Speed',
+    swimSpeed: 'Swim speed'
   },
   ru: {
     dying: 'Состояние при смерти',
-    heroPoints: 'Очки героизма'
+    heroPoints: 'Очки героизма',
+    armorClass: 'Класс брони',
+    burrowSpeed: 'Скорость рытья',
+    classDc: 'Классовая сложность',
+    climbSpeed: 'Скорость лазания',
+    flySpeed: 'Скорость полёта',
+    perception: 'Внимание',
+    speed: 'Скорость',
+    swimSpeed: 'Скорость плавания'
   },
   es: {
     dying: 'Estado moribundo',
-    heroPoints: 'Puntos de héroe'
+    heroPoints: 'Puntos de héroe',
+    armorClass: 'Clase de armadura',
+    burrowSpeed: 'Velocidad de excavar',
+    classDc: 'CD de clase',
+    climbSpeed: 'Velocidad de trepar',
+    flySpeed: 'Velocidad de vuelo',
+    perception: 'Percepción',
+    speed: 'Velocidad',
+    swimSpeed: 'Velocidad de nado'
   }
 };
 
@@ -35,6 +61,31 @@ export const Pathfinder2Resources = (props) => {
     }
   );
 
+  const additionalSpeeds = createMemo(() => Object.entries(props.character.speeds || {})
+    .map(([slug, value]) => `${{
+      swim: i18n().swimSpeed,
+      fly: i18n().flySpeed,
+      climb: i18n().climbSpeed,
+      burrow: i18n().burrowSpeed
+    }[slug] || slug} ${value}`)
+    .join(' · '));
+
+  const keyStats = createMemo(() => [
+    { name: i18n().armorClass, value: props.character.armor_class },
+    { name: i18n().classDc, value: props.character.class_dc },
+    {
+      name: i18n().perception,
+      value: signed(props.character.perception),
+      scenario: {
+        provider: 'pathfinder2',
+        command: '/check initiative empty',
+        title: i18n().perception,
+        bonus: props.character.perception
+      }
+    },
+    { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
+  ]);
+
   const changeHealth = async (value) => {
     const result = await changeCharacterHealthRequest(appState.accessToken, 'pathfinder2', props.character.id, value);
     replaceCharacter(result);
@@ -51,6 +102,7 @@ export const Pathfinder2Resources = (props) => {
 
   return (
     <section class="character-health-resources">
+      <CharacterKeyStats raised items={keyStats()} onOpenRoll={props.onOpenRoll} />
       <CharacterHealth
         action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}

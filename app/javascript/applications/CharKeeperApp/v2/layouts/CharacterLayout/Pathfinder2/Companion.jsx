@@ -7,7 +7,7 @@ import {
   DisclosureCard, Input, SectionHeading, Select, TextArea
 } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, sortByName } from '../../../helpers';
+import { localize, sortByName, signed } from '../../../helpers';
 import config from '../../../data/pathfinder2.json';
 import {
   createCompanion, fetchCompanion, fetchCompanionFeats, removeCompanion, updateCompanion, updateCompanionProfile, upgradeAnimal
@@ -232,8 +232,6 @@ const TRANSLATION = {
   }
 };
 
-const signed = (value) => value > 0 ? `+${value}` : value ?? '—';
-
 export const Pathfinder2Companion = (props) => {
   const [form, setForm] = createStore({ name: '', kind: '', caption: '', file: undefined });
   const [pending, setPending] = createSignal(false);
@@ -409,6 +407,7 @@ export const Pathfinder2Companion = (props) => {
               </Show>
             </div>
           </Show>
+          <CharacterKeyStats raised items={stats()} onOpenRoll={props.onOpenRoll} />
           <CharacterHealth
             value={companion().health}
             maximum={companion().health_max}
@@ -418,7 +417,6 @@ export const Pathfinder2Companion = (props) => {
             onTemporaryDecrease={!pending() && companion().health_temp > 0 ? () => changeTemporary(-1) : undefined}
             onTemporaryIncrease={pending() ? undefined : () => changeTemporary(1)}
           />
-          <CharacterKeyStats raised items={stats()} onOpenRoll={props.onOpenRoll} />
           <Show when={animal()}>
             <Combat
               character={companion()}

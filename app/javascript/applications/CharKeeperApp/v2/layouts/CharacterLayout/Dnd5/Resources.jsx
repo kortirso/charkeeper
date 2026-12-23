@@ -2,10 +2,10 @@ import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
 import {
   CharacterDieResource, CharacterHealth, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots,
-  CharacterToggleResource, Checkbox, RestButton
+  CharacterToggleResource, Checkbox, RestButton, CharacterKeyStats
 } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, readFromCache, writeToCache } from '../../../helpers';
+import { localize, performResponse, readFromCache, writeToCache, signed } from '../../../helpers';
 import { changeCharacterHealthRequest, updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 
 const TRANSLATION = {
@@ -19,7 +19,15 @@ const TRANSLATION = {
     hitDice: 'Hit dice',
     inactive: 'Unavailable',
     increaseDie: 'Increase die',
-    showBardic: 'Show Bardic inspiration'
+    showBardic: 'Show Bardic inspiration',
+    armorClass: 'Armor class',
+    burrowSpeed: 'Burrow speed',
+    climbSpeed: 'Climb speed',
+    flightSpeed: 'Flight speed',
+    initiative: 'Initiative',
+    proficiency: 'Proficiency bonus',
+    speed: 'Speed',
+    swimSpeed: 'Swim speed'
   },
   ru: {
     active: 'Есть',
@@ -31,7 +39,15 @@ const TRANSLATION = {
     hitDice: 'Кости здоровья',
     inactive: 'Нет',
     increaseDie: 'Увеличить кость',
-    showBardic: 'Показывать бардовское вдохновение'
+    showBardic: 'Показывать бардовское вдохновение',
+    armorClass: 'Класс брони',
+    burrowSpeed: 'Скорость рытья',
+    climbSpeed: 'Скорость лазания',
+    flightSpeed: 'Скорость полёта',
+    initiative: 'Инициатива',
+    proficiency: 'Бонус мастерства',
+    speed: 'Скорость',
+    swimSpeed: 'Скорость плавания'
   },
   es: {
     active: 'Disponible',
@@ -43,7 +59,15 @@ const TRANSLATION = {
     hitDice: 'Dados de golpe',
     inactive: 'No disponible',
     increaseDie: 'Aumentar dado',
-    showBardic: 'Mostrar inspiración bárdica'
+    showBardic: 'Mostrar inspiración bárdica',
+    armorClass: 'Clase de armadura',
+    burrowSpeed: 'Velocidad de excavación',
+    climbSpeed: 'Velocidad de trepar',
+    flightSpeed: 'Velocidad de vuelo',
+    initiative: 'Iniciativa',
+    proficiency: 'Bonificador de competencia',
+    speed: 'Velocidad',
+    swimSpeed: 'Velocidad de nado',
   }
 };
 
@@ -72,6 +96,31 @@ export const DndResources = (props) => {
       setShowBardic(value === null || value === undefined || value.split(',').includes('showBardic'));
     });
   });
+
+  const additionalSpeeds = createMemo(() => Object.entries(props.character.speeds || {})
+    .map(([slug, value]) => `${{
+      burrow: i18n().burrowSpeed,
+      swim: i18n().swimSpeed,
+      flight: i18n().flightSpeed,
+      climb: i18n().climbSpeed
+    }[slug] || slug} ${value}`)
+    .join(' · '));
+
+  const keyStats = createMemo(() => [
+    { name: i18n().proficiency, value: signed(props.character.proficiency_bonus) },
+    { name: i18n().armorClass, value: props.character.armor_class },
+    {
+      name: i18n().initiative,
+      value: signed(props.character.initiative),
+      scenario: {
+        provider: props.character.provider,
+        command: '/check initiative empty',
+        title: i18n().initiative,
+        bonus: props.character.initiative
+      }
+    },
+    { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
+  ]);
 
   const replaceCharacter = (result) => performResponse(
     result,
@@ -121,6 +170,9 @@ export const DndResources = (props) => {
 
   return (
     <section class="character-health-resources">
+      <div class="dnd-key-stats">
+        <CharacterKeyStats raised items={keyStats()} onOpenRoll={props.onOpenRoll} />
+      </div>
       <CharacterHealth
         action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}

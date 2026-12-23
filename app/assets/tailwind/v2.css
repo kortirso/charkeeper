@@ -1539,8 +1539,12 @@
   @apply grid gap-3 sm:grid-cols-2;
 }
 
-.damage-form, .damage-list {
+.damage-form {
   @apply raised-panel p-3;
+}
+
+.damage-list .condition-item {
+  @apply raised-panel;
 }
 
 .form-error {

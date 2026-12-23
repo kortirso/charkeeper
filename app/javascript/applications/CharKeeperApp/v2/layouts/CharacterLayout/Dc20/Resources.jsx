@@ -1,8 +1,10 @@
 import { createMemo, For } from 'solid-js';
 
-import { CharacterHealth, CharacterResourceBar, CharacterResourceSection, RestButton } from '../../../components';
+import {
+  CharacterHealth, CharacterResourceBar, CharacterResourceSection, RestButton, CharacterKeyStats
+} from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 
 const TRANSLATION = {
@@ -16,7 +18,20 @@ const TRANSLATION = {
     increase: 'Increase',
     mana: 'Mana',
     rest: 'Rest points',
-    wellBloodied: 'Well-Bloodied'
+    wellBloodied: 'Well-Bloodied',
+    areaDefense: 'Area defense',
+    attack: 'Attack',
+    climbSpeed: 'Climb speed',
+    combatMastery: 'Combat mastery',
+    flightSpeed: 'Flight speed',
+    glideSpeed: 'Glide speed',
+    initiative: 'Initiative',
+    martialCheck: 'Martial',
+    precisionDefense: 'Precision defense',
+    speed: 'Speed',
+    spellCheck: 'Spell',
+    swimSpeed: 'Swim speed',
+    saveDc: 'Save DC'
   },
   ru: {
     bloodied: 'Ранен',
@@ -28,7 +43,20 @@ const TRANSLATION = {
     increase: 'Увеличить',
     mana: 'Мана',
     rest: 'Очки отдыха',
-    wellBloodied: 'Тяжело ранен'
+    wellBloodied: 'Тяжело ранен',
+    areaDefense: 'Площадная защита',
+    attack: 'Атака',
+    climbSpeed: 'Скорость лазания',
+    combatMastery: 'Боевое мастерство',
+    flightSpeed: 'Скорость полёта',
+    glideSpeed: 'Скорость планирования',
+    initiative: 'Инициатива',
+    martialCheck: 'Проверка ближнего боя',
+    precisionDefense: 'Точечная защита',
+    speed: 'Скорость',
+    spellCheck: 'Проверка заклинания',
+    swimSpeed: 'Скорость плавания',
+    saveDc: 'СЛ спаса'
   },
   es: {
     bloodied: 'Sangrando',
@@ -40,7 +68,20 @@ const TRANSLATION = {
     increase: 'Aumentar',
     mana: 'Maná',
     rest: 'Puntos de descanso',
-    wellBloodied: 'Desangrado'
+    wellBloodied: 'Desangrado',
+    areaDefense: 'Defensa de área',
+    attack: 'Ataque',
+    climbSpeed: 'Velocidad de trepar',
+    combatMastery: 'Maestría de combate',
+    flightSpeed: 'Velocidad de vuelo',
+    glideSpeed: 'Velocidad de planeo',
+    initiative: 'Iniciativa',
+    martialCheck: 'Marcial',
+    precisionDefense: 'Defensa de precisión',
+    speed: 'Velocidad',
+    spellCheck: 'Conjuro',
+    swimSpeed: 'Velocidad de nado',
+    saveDc: 'CD de salvación'
   }
 };
 
@@ -51,6 +92,36 @@ export const Dc20Resources = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const health = () => props.character.health || {};
+
+  const rollableStat = (name, value, command) => ({
+    name,
+    value: signed(value),
+    scenario: { provider: 'dc20', command, title: name, bonus: value, maxAdvantage: 10 }
+  });
+
+  const speeds = createMemo(() => props.character.speeds || {});
+  const additionalSpeeds = createMemo(() => Object.entries(speeds())
+    .filter(([slug]) => slug !== 'ground')
+    .map(([slug, value]) => `${{
+      swim: i18n().swimSpeed,
+      climb: i18n().climbSpeed,
+      flight: i18n().flightSpeed,
+      glide: i18n().glideSpeed
+    }[slug] || slug} ${value}`)
+    .join(' · '));
+
+  const keyStats = createMemo(() => [
+    { name: i18n().combatMastery, value: props.character.combat_mastery },
+    { name: i18n().precisionDefense, value: props.character.precision_defense?.default },
+    { name: i18n().areaDefense, value: props.character.area_defense?.default },
+    { name: i18n().saveDc, value: props.character.save_dc },
+    rollableStat(i18n().initiative, props.character.initiative, '/check initiative self'),
+    { name: i18n().speed, value: speeds().ground, detail: additionalSpeeds() },
+    rollableStat(i18n().attack, props.character.attack, '/check attack self'),
+    rollableStat(i18n().spellCheck, props.character.spell_check, '/check attack self'),
+    rollableStat(i18n().martialCheck, props.character.martial_check, '/check attack self')
+  ]);
+
   const healthStatus = createMemo(() => {
     const { current, temp, bloodied, well_bloodied, death_threshold } = health();
     if (current == null) return;
@@ -113,6 +184,7 @@ export const Dc20Resources = (props) => {
 
   return (
     <section class="character-health-resources">
+      <CharacterKeyStats raised items={keyStats()} onOpenRoll={props.onOpenRoll} />
       <CharacterHealth
         action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}

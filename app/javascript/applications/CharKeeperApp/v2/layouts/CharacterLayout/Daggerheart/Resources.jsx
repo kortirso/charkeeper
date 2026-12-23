@@ -1,6 +1,8 @@
 import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 
-import { CharacterDieResource, CharacterResourceSection, CharacterResourceSlots, Checkbox, RestButton } from '../../../components';
+import {
+  CharacterDieResource, CharacterResourceSection, CharacterResourceSlots, Checkbox, RestButton, CharacterKeyStats
+} from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, readFromCache, writeToCache } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
@@ -22,7 +24,10 @@ const TRANSLATION = {
     severe: 'Severe damage',
     severeDamage: 'Mark 3 wounds',
     showRallyDie: 'Show Rally die',
-    stress: 'Stress'
+    stress: 'Stress',
+    armorScore: 'Armor score',
+    evasion: 'Evasion',
+    proficiency: 'Proficiency'
   },
   ru: {
     active: 'Есть',
@@ -40,7 +45,10 @@ const TRANSLATION = {
     severe: 'Тяжёлый урон',
     severeDamage: '3 раны',
     showRallyDie: 'Показывать кость сплочения',
-    stress: 'Стресс'
+    stress: 'Стресс',
+    armorScore: 'Ячейки брони',
+    evasion: 'Уклонение',
+    proficiency: 'Мастерство'
   },
   es: {
     active: 'Disponible',
@@ -58,7 +66,10 @@ const TRANSLATION = {
     severe: 'Daño severo',
     severeDamage: 'Marca 3 heridas',
     showRallyDie: 'Mostrar dado de arenga',
-    stress: 'Estrés'
+    stress: 'Estrés',
+    armorScore: 'Puntuación de armadura',
+    evasion: 'Evasión',
+    proficiency: 'Competencia'
   }
 };
 
@@ -85,6 +96,12 @@ export const DaggerheartResources = (props) => {
       setShowRallyDie(value === null || value === undefined || value.split(',').includes('showRallyDice'));
     });
   });
+
+  const keyStats = createMemo(() => [
+    { name: i18n().proficiency, value: props.character.proficiency },
+    { name: i18n().evasion, value: props.character.evasion },
+    { name: i18n().armorScore, value: props.character.armor_score }
+  ]);
 
   const minorThreshold = () => {
     if (thresholds().major <= 1) return '—';
@@ -121,65 +138,68 @@ export const DaggerheartResources = (props) => {
   };
 
   return (
-    <CharacterResourceSection
-      action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
-      settings={
-        <div class="character-resource-settings">
-          <Checkbox
-            checked={showRallyDie()}
-            label={i18n().showRallyDie}
-            onChange={toggleShowRallyDie}
-          />
-        </div>
-      }
-      before={
-        <div class="character-damage-thresholds">
-          <div><span>{i18n().minor}</span><strong>{minorThreshold()}</strong><small>{i18n().minorDamage}</small></div>
-          <div><span>{i18n().major}</span><strong>{majorThreshold()}</strong><small>{i18n().majorDamage}</small></div>
-          <div><span>{i18n().severe}</span><strong>{thresholds().severe ? `${thresholds().severe}+` : '—'}</strong><small>{i18n().severeDamage}</small></div>
-        </div>
-      }
-    >
-      <CharacterResourceSlots
-        label={i18n().health}
-        value={props.character.health_marked}
-        maximum={props.character.health_max}
-        onChange={(value) => updateCharacter({ health_marked: value })}
-      />
-      <CharacterResourceSlots
-        label={i18n().stress}
-        value={props.character.stress_marked}
-        maximum={props.character.stress_max}
-        onChange={(value) => updateCharacter({ stress_marked: value })}
-      />
-      <CharacterResourceSlots
-        label={i18n().hope}
-        value={props.character.hope_marked}
-        maximum={props.character.hope_max}
-        disabled={props.character.scarred_hope}
-        onChange={(value) => updateCharacter({ hope_marked: value })}
-      />
-      <CharacterResourceSlots
-        label={i18n().armorSlots}
-        value={props.character.spent_armor_slots}
-        maximum={props.character.armor_slots}
-        onChange={(value) => updateCharacter({ spent_armor_slots: value })}
-      />
-      <Show when={showRallyDie()}>
-        <CharacterDieResource
-          label={i18n().rallyDie}
-          die={rallyDie()}
-          active={rallyActive()}
-          activeLabel={i18n().active}
-          inactiveLabel={i18n().inactive}
-          minimum={6}
-          maximum={8}
-          decreaseLabel={i18n().decreaseDie}
-          increaseLabel={i18n().increaseDie}
-          onChangeDie={changeRallyDie}
-          onToggle={(value) => updateCharacter({ rally_dice: value ? rallyDie() : null })}
+    <>
+      <CharacterKeyStats raised items={keyStats()} />
+      <CharacterResourceSection
+        action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
+        settings={
+          <div class="character-resource-settings">
+            <Checkbox
+              checked={showRallyDie()}
+              label={i18n().showRallyDie}
+              onChange={toggleShowRallyDie}
+            />
+          </div>
+        }
+        before={
+          <div class="character-damage-thresholds">
+            <div><span>{i18n().minor}</span><strong>{minorThreshold()}</strong><small>{i18n().minorDamage}</small></div>
+            <div><span>{i18n().major}</span><strong>{majorThreshold()}</strong><small>{i18n().majorDamage}</small></div>
+            <div><span>{i18n().severe}</span><strong>{thresholds().severe ? `${thresholds().severe}+` : '—'}</strong><small>{i18n().severeDamage}</small></div>
+          </div>
+        }
+      >
+        <CharacterResourceSlots
+          label={i18n().health}
+          value={props.character.health_marked}
+          maximum={props.character.health_max}
+          onChange={(value) => updateCharacter({ health_marked: value })}
         />
-      </Show>
-    </CharacterResourceSection>
+        <CharacterResourceSlots
+          label={i18n().stress}
+          value={props.character.stress_marked}
+          maximum={props.character.stress_max}
+          onChange={(value) => updateCharacter({ stress_marked: value })}
+        />
+        <CharacterResourceSlots
+          label={i18n().hope}
+          value={props.character.hope_marked}
+          maximum={props.character.hope_max}
+          disabled={props.character.scarred_hope}
+          onChange={(value) => updateCharacter({ hope_marked: value })}
+        />
+        <CharacterResourceSlots
+          label={i18n().armorSlots}
+          value={props.character.spent_armor_slots}
+          maximum={props.character.armor_slots}
+          onChange={(value) => updateCharacter({ spent_armor_slots: value })}
+        />
+        <Show when={showRallyDie()}>
+          <CharacterDieResource
+            label={i18n().rallyDie}
+            die={rallyDie()}
+            active={rallyActive()}
+            activeLabel={i18n().active}
+            inactiveLabel={i18n().inactive}
+            minimum={6}
+            maximum={8}
+            decreaseLabel={i18n().decreaseDie}
+            increaseLabel={i18n().increaseDie}
+            onChangeDie={changeRallyDie}
+            onToggle={(value) => updateCharacter({ rally_dice: value ? rallyDie() : null })}
+          />
+        </Show>
+      </CharacterResourceSection>
+    </>
   );
 };

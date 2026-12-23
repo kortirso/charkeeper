@@ -2,7 +2,7 @@ import { batch, createMemo, createResource, createSignal, For, Show } from 'soli
 
 import { Button, CharacterKeyStats, CharacterResourceSlots, Checkbox, ChoiceFilters, DisclosureCard, Input, SectionHeading, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, translate } from '../../../helpers';
+import { localize, translate, modifier } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 import config from '../../../data/pathfinder2.json';
 import { addCharacterSpell, fetchCharacterSpells, fetchPathfinderSpells, removeCharacterSpell, updateCharacterSpell } from './api';
@@ -139,7 +139,6 @@ const TRANSLATION = {
   }
 };
 
-const modifier = (value) => value > 0 ? `+${value}` : value;
 const spellRank = (spell) => Number(spell.info?.level ?? spell.level ?? 0);
 const selectedCount = (entry, rank) => Number(entry?.value?.[rank]?.selected_count || 0);
 const usedCount = (entry, rank) => Number(entry?.value?.[rank]?.used_count || 0);
@@ -180,26 +179,32 @@ const SpellCard = (props) => {
       <div class="pathfinder-panel">
         <Show when={props.spell.origin_values?.length}>
           <div class="combat-tags">
-            <For each={props.spell.origin_values}>{(value) => <span class="combat-modifier">{value}</span>}</For>
+            <For each={props.spell.origin_values}>
+              {(value) =>
+                <span class="combat-modifier">{value}</span>
+              }
+            </For>
           </div>
         </Show>
         <Show when={props.spell.price && Object.keys(props.spell.price).length}>
-          <p>{Object.entries(props.spell.price).map(([key, value]) => `${value} ${key.toUpperCase()}`).join(' · ')}</p>
+          <p class="markdown-content">
+            {Object.entries(props.spell.price).map(([key, value]) => `${value}${key.toUpperCase()}`).join(' · ')}
+          </p>
         </Show>
         <For each={meta()}>
           {([key, value]) =>
-            <p>{props.labels[key]} · {value}</p>
+            <p class="markdown-content">{props.labels[key]} · {value}</p>
           }
         </For>
-        <Show when={props.spell.info?.sustained}><p>{props.labels.sustained}</p></Show>
+        <Show when={props.spell.info?.sustained}><p class="markdown-content"><strong>{props.labels.sustained}</strong></p></Show>
         <div class="markdown-content" innerHTML={props.spell.description || ''} />{/* eslint-disable-line solid/no-innerhtml */}
         <For each={props.spell.info?.enhancements}>
-          {(enhancement) => (
-            <p>
+          {(enhancement) =>
+            <p class="markdown-content">
               <strong>{[localized(enhancement.name), enhancement.time, enhancement.concentrate ? 'C' : undefined].filter(Boolean).join(' · ')}</strong>
               {' '}{localized(enhancement.description)}
             </p>
-          )}
+          }
         </For>
         {props.children}
       </div>
@@ -252,10 +257,12 @@ export const Pathfinder2Spells = (props) => {
     ...classSpells().filter((entry) => entry.kind === 'innate'),
     ...(archetype() ? [] : character().formatted_static_spells || [])
   ]);
+
   const castingOptions = createMemo(() => Object.fromEntries([
     ['', character().names?.class_name || classKey()],
     ...Object.keys(archetypes()).map((key) => [key, config.classes[key] ? localize(config.classes[key].name, locale()) : key])
   ]));
+
   const traditionOptions = createMemo(() => translate(config.spellLists, locale()));
   const mainTradition = () => spellsInfo()?.spell_list || character().spell_list || '';
   const prepared = () => spellsInfo()?.prepare === true;
@@ -266,30 +273,38 @@ export const Pathfinder2Spells = (props) => {
     : character().spent_spell_slots || {};
   const numRank = () => Number(rank());
   const cantripRank = () => Math.ceil(character().level / 2);
+
   const maxRank = createMemo(() => Math.max(
     Number(spellsInfo()?.max_spell_level || 0),
     ...innateSpells().map((entry) => spellRank(entry.spell)),
     ...normalSpells().filter((entry) => entry.kind === 'additional').map((entry) => spellRank(entry.spell)),
     ...normalSpells().flatMap((entry) => Object.keys(entry.value || {}).filter((key) => key !== 'signature').map(Number))
   ));
+
   const rankOptions = (maximum) => {
     const cantrip = i18n().cantrips;
     return Object.fromEntries(Array.from({ length: maximum + 1 }, (_, rank) => [String(rank), rank === 0 ? cantrip : String(rank)]));
   };
+
   const currentRankOptions = createMemo(() => ({
-    ...rankOptions(maxRank()),
-    ...(focusCatalog().length || focusSpells().length ? { focus: i18n().focus } : {})
+    ...(focusCatalog().length || focusSpells().length ? { focus: i18n().focus } : {}),
+    ...rankOptions(maxRank())
   }));
+
   const rank = () => {
     if (Object.hasOwn(currentRankOptions(), requestedRank())) return requestedRank();
     return spellsInfo()?.only_focus && Object.hasOwn(currentRankOptions(), 'focus') ? 'focus' : '0';
   };
+
   const fullCasting = () => spellsInfo() && !spellsInfo().only_focus;
+
   const catalogMaxRank = () => book() === 'innate' || (book() === 'additional' && !fullCasting())
     ? 10
     : Number(spellsInfo()?.max_spell_level || 0);
+
   const currentBookEntries = createMemo(() => new Map(classSpells().filter((entry) => entry.kind === book())
     .map((entry) => [entry.spell.id, entry])));
+
   const filteredCatalog = createMemo(() => {
     const query = search().trim().toLocaleLowerCase();
     if (book() === 'focus') {
@@ -312,14 +327,16 @@ export const Pathfinder2Spells = (props) => {
   });
 
   const rankSlotCount = () => numRank() === 0 ? Number(spellsInfo()?.cantrip_slots || 0) : Number(slots()[rank()] || 0);
+
   const preparedTotal = createMemo(() => {
     const selectedRank = rank();
-    return normalSpells().filter((entry) => entry.kind === 'default')
-      .reduce((sum, entry) => sum + selectedCount(entry, selectedRank), 0);
+    return normalSpells().filter((entry) => entry.kind === 'default').reduce((sum, entry) => sum + selectedCount(entry, selectedRank), 0);
   });
+
   const spellIsHeightened = (entry) => spontaneous() && entry.value?.signature && numRank() > 0 && Boolean(slots()[rank()])
     && spellRank(entry.spell) <= numRank()
     && Object.keys(entry.value || {}).some((key) => key !== 'signature' && selectedCount(entry, key));
+
   const castList = createMemo(() => normalSpells().filter((entry) => {
     if (preparing()) {
       if (numRank() === 0) return spellRank(entry.spell) === 0;
@@ -336,10 +353,10 @@ export const Pathfinder2Spells = (props) => {
     setBook(undefined);
   });
 
-  const changeRank = (value) => {
+  const changeRank = (value) => batch(() => {
     setRank(value);
     if (value === 'focus') setPreparing(false);
-  };
+  });
 
   const openBook = (kind) => batch(() => {
     setBook(kind);
@@ -372,6 +389,7 @@ export const Pathfinder2Spells = (props) => {
     [appState.accessToken, character().id, id, payload],
     applySpell
   );
+
   const forgetSpell = (entry) => runMutation(
     removeCharacterSpell,
     [appState.accessToken, character().id, entry.id],
@@ -455,7 +473,7 @@ export const Pathfinder2Spells = (props) => {
           fallback={
             <>
               <SectionHeading title={i18n()[book()]}>
-                <Button variant="secondary" onClick={() => setBook(undefined)}>{i18n().back}</Button>
+                <Button onClick={() => setBook(undefined)}>{i18n().back}</Button>
               </SectionHeading>
               <Show when={book() === 'default' && spellsInfo()?.learn}>
                 <div class="domain-card-summary spellbook-totals">
@@ -497,14 +515,14 @@ export const Pathfinder2Spells = (props) => {
                             }
                           >
                             <For each={availableRanks()}>
-                              {(level) => (
+                              {(level) =>
                                 <Checkbox
                                   label={`${i18n().rank} ${level}`}
                                   checked={selectedCount(entry(), level) > 0}
                                   disabled={pending() || (!selectedCount(entry(), level) && capacityReached(level))}
                                   onChange={() => toggleRepertoire(spell, level, entry())}
                                 />
-                              )}
+                              }
                             </For>
                           </Show>
                         </div>}
@@ -613,7 +631,7 @@ export const Pathfinder2Spells = (props) => {
             </For>
             <Show when={!preparing()}>
               <For each={innateSpells().filter((entry) => spellRank(entry.spell) === numRank())}>
-                {(entry) => (
+                {(entry) =>
                   <SpellCard spell={entry.spell} labels={i18n()} note={i18n().innate}>
                     <div class="pathfinder-actions">
                       <Button size="small" variant="secondary" onClick={() => props.onOpenRoll(attackRoll(innateAttack(entry)))}>
@@ -623,7 +641,7 @@ export const Pathfinder2Spells = (props) => {
                       <Show when={entry.limit}><span>{i18n().uses} · {entry.limit}</span></Show>
                     </div>
                   </SpellCard>
-                )}
+                }
               </For>
             </Show>
             <Show when={!castList().length && (preparing() || !innateSpells().some((entry) => spellRank(entry.spell) === numRank()))}>

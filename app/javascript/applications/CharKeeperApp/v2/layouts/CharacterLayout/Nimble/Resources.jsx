@@ -1,28 +1,43 @@
 import { createMemo } from 'solid-js';
 
-import { CharacterHealth, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots, RestButton } from '../../../components';
+import {
+  CharacterHealth, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots, RestButton, CharacterKeyStats
+} from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
+import config from '../../../data/nimble.json';
 
 const TRANSLATION = {
   en: {
     decrease: 'Spend',
     hitDice: 'Hit dice',
     increase: 'Restore',
-    wounds: 'Wounds'
+    wounds: 'Wounds',
+    armor: 'Defense',
+    size: 'Size',
+    initiative: 'Initiative',
+    speed: 'Speed'
   },
   ru: {
     decrease: 'Потратить',
     hitDice: 'Кости хитов',
     increase: 'Восстановить',
-    wounds: 'Раны'
+    wounds: 'Раны',
+    armor: 'Защита',
+    size: 'Размер',
+    initiative: 'Инициатива',
+    speed: 'Скорость'
   },
   es: {
     decrease: 'Gastar',
     hitDice: 'Dados de golpe',
     increase: 'Restaurar',
-    wounds: 'Heridas'
+    wounds: 'Heridas',
+    armor: 'Defensa',
+    size: 'Tamaño',
+    initiative: 'Iniciativa',
+    speed: 'Velocidad'
   }
 };
 
@@ -36,6 +51,28 @@ export const NimbleResources = (props) => {
   const availableHitDice = () => Math.max(
     Number(props.character.hit_die_max || 0) - Number(props.character.hit_die_spent || 0), 0
   );
+
+  const keyStats = createMemo(() => [
+    {
+      name: props.character.separate_shield ? i18n().armorAndShield : i18n().armor,
+      value: props.character.separate_shield
+        ? `${props.character.armor ?? 0} / ${props.character.shield ?? 0}`
+        : Number(props.character.armor || 0) + Number(props.character.shield || 0)
+    },
+    {
+      name: i18n().initiative,
+      value: signed(props.character.initiative),
+      scenario: {
+        provider: 'nimble',
+        command: '/check initiative self',
+        title: i18n().initiative,
+        bonus: props.character.initiative,
+        maxAdvantage: 10
+      }
+    },
+    { name: i18n().speed, value: props.character.speed },
+    { name: i18n().size, value: localize(config.sizes[props.character.size]?.name || {}, locale()) || props.character.size }
+  ]);
 
   const updateCharacter = async (payload) => {
     const result = await updateCharacterAttributesRequest(appState.accessToken, 'nimble', props.character.id, payload);
@@ -73,6 +110,7 @@ export const NimbleResources = (props) => {
 
   return (
     <section class="character-health-resources">
+      <CharacterKeyStats raised items={keyStats()} onOpenRoll={props.onOpenRoll} />
       <CharacterHealth
         action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}
