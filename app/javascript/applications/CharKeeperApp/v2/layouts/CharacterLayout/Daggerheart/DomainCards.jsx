@@ -5,7 +5,7 @@ import { Button, createSheet, Select, TextArea } from '../../../components';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 import { useAppLocale, useAppState } from '../../../context';
 import config from '../../../data/daggerheart.json';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 import {
   addCharacterDomainCardRequest, fetchCharacterDomainCardsRequest, fetchDaggerheartDomainCardsRequest,
   removeCharacterDomainCardRequest, updateCharacterDomainCardRequest
@@ -94,8 +94,6 @@ const TRANSLATION = {
     vault: 'Baúl'
   }
 };
-
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 
 export const DaggerheartDomainCards = (props) => {
   const [cards, setCards] = createSignal(undefined);

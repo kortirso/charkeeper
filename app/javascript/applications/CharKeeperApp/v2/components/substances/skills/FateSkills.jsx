@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 
 import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, sortByName } from '../../../helpers';
+import { localize, performResponse, sortByName, signed } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -55,7 +55,6 @@ const TRANSLATION = {
 };
 
 const randomSlug = () => `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 const bonus = (value) => Number(value) >= 0 ? `+${value}` : value;
 
 export const FateSkills = (props) => {

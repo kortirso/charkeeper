@@ -4,7 +4,7 @@ import { createStore } from 'solid-js/store';
 import { ChevronDown } from '../../../assets';
 import { Button, Input, Select, TextArea, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -61,7 +61,6 @@ const TRANSLATION = {
 
 const emptyForm = () => ({ id: undefined, title: '', description: '', skill: null, approach: null });
 const randomId = () => Math.floor(Math.random() * 1000000000);
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 
 export const FateStunts = (props) => {
   const [expandedIds, setExpandedIds] = createSignal([]);

@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { LevelChevron } from '../../../assets';
 import { Button, Checkbox, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, sortByName, translate } from '../../../helpers';
+import { localize, performResponse, sortByName, translate, signed } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -60,8 +60,6 @@ const TRANSLATION = {
     trades: 'Oficios'
   }
 };
-
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 
 export const Dc20Skills = (props) => {
   const [editing, setEditing] = createSignal(false);

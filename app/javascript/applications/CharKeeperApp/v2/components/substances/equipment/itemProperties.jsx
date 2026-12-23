@@ -1,4 +1,4 @@
-import { localize } from '../../../helpers/translate';
+import { localize, signed } from '../../../helpers';
 import equipment from '../../../data/equipment.json';
 import cosmere from '../../../data/cosmere.json';
 import cthulhu7 from '../../../data/cthulhu7.json';
@@ -57,7 +57,6 @@ export const itemPrice = (item, provider, locale) => {
   return String(provider === 'fallout' ? price / 100 : price);
 };
 
-const signed = (value) => value > 0 ? `+${value}` : value;
 const join = (values, separator = ' · ') => values.filter((value) => value != null && value !== '').join(separator);
 const readable = (key) => String(key).replace(/[_-]/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
 

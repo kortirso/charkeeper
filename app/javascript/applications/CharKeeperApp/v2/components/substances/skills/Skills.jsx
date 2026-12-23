@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { LevelChevron } from '../../../assets';
 import { Button, Input, Select, SectionEditActions, SectionHeading } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, sortByName, translate } from '../../../helpers';
+import { localize, performResponse, sortByName, translate, signed } from '../../../helpers';
 
 import { updateCharacterSkillsRequest } from './api';
 
@@ -54,7 +54,6 @@ const TRANSLATION = {
 
 const randomSlug = () => `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
 const rankOf = (skill, provider) => provider === 'dnd5' ? (skill.selected ? 1 : 0) : Number(skill.level || 0);
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 
 export const CharacterSkills = (props) => {
   const [editing, setEditing] = createSignal(false);
@@ -237,7 +236,7 @@ export const CharacterSkills = (props) => {
                     </Show>
                     <span class="character-skill-ability">{abilityName(skill)}</span>
                     <span class="character-skill-name">{nameFor(skill)}</span>
-                    <strong>{signed(skill.modifier ?? skill.total_modifier)}</strong>
+                    <strong>{signed(skill.total_modifier ?? skill.modifier)}</strong>
                   </button>
                 }
               >

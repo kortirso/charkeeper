@@ -4,7 +4,7 @@ import { Dynamic } from 'solid-js/web';
 import { DiceIcon, Edit } from '../../../assets';
 import { SectionHeading, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, readFromCache, writeToCache } from '../../../helpers';
+import { localize, readFromCache, writeToCache, signed } from '../../../helpers';
 
 import { fetchTagInfoRequest } from './api';
 
@@ -98,7 +98,6 @@ const FALLOUT_RANGES = {
   long: { en: 'Long', ru: 'Дальняя', es: 'Larga' }
 };
 
-const signed = (value) => Number(value) > 0 ? `+${value}` : value ?? '—';
 const isDiceBonus = (value) => /^\d*d\d+$/i.test(value ?? '');
 
 export const Combat = (props) => {

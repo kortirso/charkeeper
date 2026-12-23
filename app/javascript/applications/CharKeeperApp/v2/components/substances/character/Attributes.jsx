@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For, Show, batch } from 'solid-
 import { Button, Input, SectionEditActions, SectionHeading } from '../../../components';
 import { Star, Upgrade } from '../../../assets';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse } from '../../../helpers';
+import { localize, performResponse, signed } from '../../../helpers';
 
 import { updateCharacterAttributesRequest } from './api';
 
@@ -21,8 +21,6 @@ const TRANSLATION = {
     increase: 'Aumentar',
   }
 };
-
-const signed = (value) => value > 0 ? `+${value}` : value ?? '—';
 
 export const CharacterAttributes = (props) => {
   const [editing, setEditing] = createSignal(false);
