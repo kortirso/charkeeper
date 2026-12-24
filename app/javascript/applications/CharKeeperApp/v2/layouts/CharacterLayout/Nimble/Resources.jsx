@@ -154,7 +154,11 @@ export const NimbleResources = (props) => {
         action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
         value={health().current}
         maximum={health().max}
+        minimum={1}
         temporary={health().temp}
+        onMaximumChange={(max, onSuccess) => updateCharacter({
+          health: { temp: 0, ...health(), max, current: Math.min(health().current, max) }
+        }, onSuccess)}
         onDamage={damageHealth}
         onHeal={Number(health().current || 0) < Number(health().max || 0) ? healHealth : undefined}
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}

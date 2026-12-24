@@ -23,7 +23,7 @@ module CharactersContext
           result = ::Dnd2024::Character::Feat.create!(
             character: input[:character],
             feat: input[:feat],
-            ready_to_use: input[:target_spell_class] != 'wizard',
+            ready_to_use: input[:target_spell_class] == 'innate' || input[:feat].info['level'].to_i.zero?,
             value: {
               prepared_by: input[:target_spell_class],
               spell_ability: input[:spell_ability]

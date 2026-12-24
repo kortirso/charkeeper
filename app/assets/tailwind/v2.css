@@ -3432,12 +3432,38 @@
   @apply flex flex-wrap items-baseline gap-x-2;
 }
 
-.spell-card-title small {
+.dnd-spell-stats:not(.studying) .character-key-stats {
+  @apply grid-cols-2 sm:grid-cols-4;
+}
+
+.dnd-spell-stats .character-stat {
+  @apply flex flex-col text-center;
+}
+
+.dnd-spell-filters {
+  @apply grid gap-3 sm:grid-cols-2;
+}
+
+.dnd-spell-title {
+  @apply flex min-w-0 flex-col gap-1 wrap-anywhere;
+}
+
+.spell-card-title small, .dnd-spell-title small {
   @apply text-xs text-muted;
 }
 
 .spell-card-actions {
   @apply flex max-w-[65%] flex-wrap items-center justify-end gap-1 border-l border-border p-1.5;
+}
+
+@media (max-width: 639px) {
+  .disclosure-card-heading:has(.dnd-spell-actions) {
+    @apply flex-col;
+  }
+
+  .spell-card-actions.dnd-spell-actions {
+    @apply max-w-full justify-start border-t border-l-0 px-3;
+  }
 }
 
 .spell-card-actions .character-resource-slots-card.compact {
@@ -3456,4 +3482,8 @@
   .equipment-quick-actions, .equipment-item-meta {
     @apply flex-wrap justify-start;
   }
+}
+
+.character-health-rest {
+  @apply flex gap-2;
 }

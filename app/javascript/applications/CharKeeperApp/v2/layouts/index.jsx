@@ -55,6 +55,7 @@ export * from './CharacterLayout/Dnd5/Resources';
 export * from './CharacterLayout/Dnd2024';
 export * from './CharacterLayout/Dnd2024/Craft';
 export * from './CharacterLayout/Dnd2024/Talents';
+export * from './CharacterLayout/Dnd2024/Spells';
 export * from './CharacterLayout/Dnd2024/WildShapes';
 export * from './CharacterLayout/Dnd2024/General';
 export * from './CharacterLayout/Dnd2024/Equipment';

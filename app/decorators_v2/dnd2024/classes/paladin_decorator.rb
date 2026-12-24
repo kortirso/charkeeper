@@ -46,7 +46,7 @@ module Dnd2024
           cantrips_amount: 0,
           max_spell_level: max_spell_level,
           prepared_spells_amount: prepared_spells_amount,
-          multiclass_spell_level: class_level / 2 # half round down
+          multiclass_spell_level: (class_level / 2.0).ceil
         }
       end
 

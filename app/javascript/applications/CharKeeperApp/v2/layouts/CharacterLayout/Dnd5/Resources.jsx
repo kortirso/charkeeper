@@ -122,18 +122,19 @@ export const DndResources = (props) => {
     { name: i18n().speed, value: props.character.speed, detail: additionalSpeeds() }
   ]);
 
-  const replaceCharacter = (result) => performResponse(
+  const replaceCharacter = (result, onSuccess) => performResponse(
     result,
     function() { // eslint-disable-line solid/reactivity
       props.onReplaceCharacter(result.character);
+      onSuccess?.();
     }
   );
 
-  const updateCharacter = async (payload) => {
+  const updateCharacter = async (payload, onSuccess) => {
     const result = await updateCharacterAttributesRequest(
       appState.accessToken, props.character.provider, props.character.id, payload
     );
-    replaceCharacter(result);
+    replaceCharacter(result, onSuccess);
   };
 
   const changeHealth = async (value) => {
@@ -178,6 +179,9 @@ export const DndResources = (props) => {
         value={health().current}
         maximum={health().max}
         temporary={health().temp}
+        onMaximumChange={(max, onSuccess) => updateCharacter({
+          health: { temp: 0, ...health(), max, current: Math.min(health().current, max) }
+        }, onSuccess)}
         onDamage={(value) => changeHealth(-value)}
         onHeal={Number(health().current || 0) < Number(health().max || 0) ? changeHealth : undefined}
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}

@@ -37,8 +37,9 @@ module Frontend
         end
 
         def destroy
-          character_spell = @character.feats.find_by!(feat_id: params.expect(:id))
-          character_spell.destroy
+          spells = @character.feats.joins(:feat).where(feats: { origin: 6 })
+          spells = spells.where(id: params.expect(:character_spell_id)) if params[:character_spell_id]
+          spells.find_by!(feat_id: params.expect(:id)).destroy
           only_head_response
         end
 

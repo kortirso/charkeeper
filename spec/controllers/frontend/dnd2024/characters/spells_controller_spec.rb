@@ -75,6 +75,48 @@ describe Frontend::Dnd2024::Characters::SpellsController do
           end
         end
 
+        context 'when learning a spell' do
+          let(:spell) { create :dnd2024_spell, info: { 'level' => level } }
+          let(:target) { 'wizard' }
+          let(:level) { 1 }
+
+          before do
+            post :create, params: {
+              character_id: user_character.id, spell_id: spell.id, target_spell_class: target,
+              charkeeper_access_token: access_token, version: '0.5.19'
+            }
+          end
+
+          context 'with a cantrip' do
+            let(:level) { 0 }
+
+            it 'can be used immediately' do
+              expect(response.parsed_body.dig('spell', 'ready_to_use')).to be(true)
+            end
+          end
+
+          it 'requires preparation for a wizard' do
+            expect(response.parsed_body.dig('spell', 'ready_to_use')).to be(false)
+          end
+
+          context 'when a bard learns a spell outside its list' do
+            let(:target) { 'bard' }
+            let(:spell) { create :dnd2024_spell, origin_values: ['wizard'], info: { 'level' => level } }
+
+            it 'adds it to the book without preparing it' do
+              expect(response.parsed_body['spell']).to include('prepared_by' => 'bard', 'ready_to_use' => false)
+            end
+          end
+
+          context 'when choosing an innate spell' do
+            let(:target) { 'innate' }
+
+            it 'is available independently of class preparation' do
+              expect(response.parsed_body['spell']).to include('prepared_by' => 'innate', 'ready_to_use' => true)
+            end
+          end
+        end
+
         context 'for existing spell' do
           let(:request) {
             post :create, params: {
@@ -201,6 +243,20 @@ describe Frontend::Dnd2024::Characters::SpellsController do
           it 'does not delete character spell', :aggregate_failures do
             expect { request }.not_to change(Dnd2024::Character::Feat, :count)
             expect(response).to have_http_status :not_found
+          end
+        end
+
+        context 'with the same spell for two classes' do
+          let!(:bard) { create :character_feat, feat: spell, character: user_character, value: { prepared_by: 'bard' } }
+          let!(:wizard) { create :character_feat, feat: spell, character: user_character, value: { prepared_by: 'wizard' } }
+
+          it 'only forgets the selected spell entry' do
+            delete :destroy, params: {
+              character_id: user_character.id, id: spell.id, character_spell_id: wizard.id,
+              charkeeper_access_token: access_token, version: '0.5.19'
+            }
+
+            expect(user_character.feats.where(feat: spell)).to contain_exactly(bard)
           end
         end
 

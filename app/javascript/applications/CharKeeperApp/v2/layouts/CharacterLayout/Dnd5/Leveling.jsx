@@ -18,6 +18,10 @@ const TRANSLATION = {
     characterClass: 'Class to advance',
     subclass: 'Subclass',
     saveSubclass: 'Save subclass',
+    hp: 'Maximum HP gained',
+    fixed: 'Fixed',
+    dieRoll: 'Roll',
+    hpHint: 'Choose the fixed increase or enter the result of your Hit Die roll. Constitution is included (minimum 1 HP).',
     increase: (fixed, roll) => `Manually increase your hit point maximum by ${fixed} or roll ${roll} (minimum 1).`,
     roll: 'Roll your class Hit Die, add your Constitution modifier and manually increase your hit point maximum by the result (minimum 1).',
     spells: 'Review your spells.'
@@ -29,6 +33,10 @@ const TRANSLATION = {
     characterClass: 'В каком классе повысить уровень',
     subclass: 'Подкласс',
     saveSubclass: 'Сохранить подкласс',
+    hp: 'Прирост максимума здоровья',
+    fixed: 'Фиксировано',
+    dieRoll: 'Бросок',
+    hpHint: 'Выберите фиксированный прирост или результат броска кости хитов. Модификатор Телосложения уже учтён (минимум 1 хит).',
     increase: (fixed, roll) => `Вручную увеличьте максимум здоровья на ${fixed} или на результат броска ${roll} (минимум 1).`,
     roll: 'Бросьте Кость Хитов класса, добавьте модификатор Телосложения и вручную увеличьте максимум здоровья на результат (минимум 1).',
     spells: 'Проверьте заклинания.'
@@ -40,6 +48,10 @@ const TRANSLATION = {
     characterClass: 'Clase que sube de nivel',
     subclass: 'Subclase',
     saveSubclass: 'Guardar subclase',
+    hp: 'Aumento de PG máximos',
+    fixed: 'Fijo',
+    dieRoll: 'Tirada',
+    hpHint: 'Elige el aumento fijo o el resultado del dado de golpe. Se incluye el modificador de Constitución (mínimo 1 PG).',
     increase: (fixed, roll) => `Aumenta manualmente tus puntos de golpe máximos en ${fixed} o tira ${roll} y suma el resultado (mínimo 1).`,
     roll: 'Tira el dado de golpe de tu clase, añade el modificador de Constitución y aumenta manualmente tus puntos de golpe máximos en el resultado (mínimo 1).',
     spells: 'Revisa tus conjuros.'
@@ -48,6 +60,7 @@ const TRANSLATION = {
 
 export const DndLeveling = (props) => {
   const [selected, setSelected] = createSignal();
+  const [hp, setHp] = createSignal('fixed');
   const [confirm, setConfirm] = createSignal(false);
   const [advancedClass, setAdvancedClass] = createSignal();
   const [learning, setLearning] = createSignal(false);
@@ -75,20 +88,37 @@ export const DndLeveling = (props) => {
   }, currentLocale(), true);
 
   const hintClass = () => selected() || advancedClass();
+  const hitDie = () => Number(config.hitDice[hintClass()] || classes()[hintClass()]?.hit_dice);
+  const fixedRoll = () => Math.floor(hitDie() / 2) + 1;
+  const gain = (roll) => Math.max(1, roll + character().modifiers.con);
+  const hpGain = () => gain(hp() === 'fixed' ? fixedRoll() : Number(hp()));
+  const hpOptions = createMemo(() => {
+    const options = { fixed: `${i18n().fixed} +${gain(fixedRoll())}` };
+    for (let roll = 1; roll <= hitDie(); roll++) {
+      options[`+${roll}`] = `${i18n().dieRoll} ${roll} → +${gain(roll)}`;
+    }
+    return options;
+  });
+
   const healthHint = createMemo(() => {
-    const slug = hintClass();
-    const die = config.hitDice[slug] || classes()[slug]?.hit_dice;
+    const die = hitDie();
     if (!die) return i18n().roll;
 
     const modifier = character().modifiers.con;
     const bonus = modifier < 0 ? ` − ${Math.abs(modifier)}` : ` + ${modifier}`;
-    const base = Math.floor(die / 2) + 1;
-    const fixed = Math.max(1, base + modifier);
+    const base = fixedRoll();
+    const fixed = gain(base);
     return i18n().increase(`${fixed} (${base}${bonus})`, `1d${die}${bonus}`);
   });
 
   const chooseClass = (slug) => batch(() => {
     setSelected(slug);
+    setHp('fixed');
+    setConfirm(false);
+  });
+
+  const changeHp = (value) => batch(() => {
+    setHp(value);
     setConfirm(false);
   });
 
@@ -96,10 +126,12 @@ export const DndLeveling = (props) => {
     if (!confirm()) return setConfirm(true);
 
     const slug = selected();
-    update({
-      classes: { ...character().classes, [slug]: (character().classes[slug] || 0) + 1 },
-      subclasses: { ...character().subclasses, [slug]: character().subclasses[slug] || null }
-    }, (updated) => { // eslint-disable-line solid/reactivity
+    const classes = { ...character().classes, [slug]: (character().classes[slug] || 0) + 1 };
+    const payload = modern()
+      ? { classes, health: { temp: 0, ...character().health, max: Number(character().health.max) + hpGain() } }
+      : { classes, subclasses: { ...character().subclasses, [slug]: character().subclasses[slug] || null } };
+
+    update(payload, (updated) => { // eslint-disable-line solid/reactivity
       setAdvancedClass(slug);
       chooseClass(undefined);
       props.onCharacterUpdated?.(updated);
@@ -130,14 +162,23 @@ export const DndLeveling = (props) => {
         <Show when={character().level < 20}>
           <Select searchable label={i18n().characterClass} options={classOptions()} value={selected()} disabled={busy()} onChange={chooseClass} />
         </Show>
+        <Show when={modern() && selected() && hitDie() > 0}>
+          <Select
+            label={`${i18n().hp} · 1d${hitDie()}`}
+            options={hpOptions()}
+            value={hp()}
+            disabled={busy()}
+            onChange={changeHp}
+          />
+        </Show>
         <Show when={hintClass()}>
           <p class="leveling-warning" aria-live="polite">
             <Show when={!selected()}><strong>{classNames()[advancedClass()]} · </strong></Show>
-            {healthHint()} {i18n().spells}
+            {modern() ? (selected() && i18n().hpHint) : healthHint()} {i18n().spells}
           </p>
         </Show>
         <Show when={character().level < 20}>
-          <Button disabled={!selected() || busy()} onClick={levelUp}>
+          <Button disabled={!selected() || (modern() && !hitDie()) || busy()} onClick={levelUp}>
             {confirm() ? i18n().confirm : i18n().advance} {character().level + 1}
           </Button>
         </Show>

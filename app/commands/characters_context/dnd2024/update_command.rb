@@ -108,6 +108,7 @@ module CharactersContext
 
         if input[:classes]
           input[:level] = input[:classes].values.sum(&:to_i)
+          input[:subclasses] ||= input[:classes].keys.index_with { |slug| input[:character].data.subclasses[slug] }
           input[:added_classes] = input[:classes].keys - input[:character].data.classes.keys
           input[:removed_classes] = input[:character].data.classes.keys - input[:classes].keys
           input[:hit_dice] = { 6 => 0, 8 => 0, 10 => 0, 12 => 0 }

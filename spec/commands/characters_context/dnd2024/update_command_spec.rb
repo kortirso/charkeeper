@@ -25,6 +25,21 @@ describe CharactersContext::Dnd2024::UpdateCommand do
     end
   end
 
+  context 'when leveling with a new class and health' do
+    let(:params) do
+      valid_params.merge(classes: { 'bard' => 4, 'wizard' => 1 }, health: { current: 1, max: 13, temp: 3 })
+    end
+
+    it 'persists the level, subclass keys and health together', :aggregate_failures do
+      command_call
+      data = character.reload.data
+
+      expect(data.level).to eq(5)
+      expect(data.subclasses).to eq('bard' => nil, 'wizard' => nil)
+      expect(data.health).to eq('current' => 1, 'max' => 13, 'temp' => 3)
+    end
+  end
+
   context 'for valid params' do
     let(:params) { valid_params }
 

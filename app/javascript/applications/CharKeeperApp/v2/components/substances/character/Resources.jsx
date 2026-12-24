@@ -1,6 +1,7 @@
 import { createSignal, For, Show } from 'solid-js';
 
-import { Button, Input, SectionHeading } from '../../../components';
+import { Edit } from '../../../assets';
+import { Button, createSheet, Input, SectionHeading } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
 
@@ -11,6 +12,8 @@ const TRANSLATION = {
     decrease: 'Decrease',
     heal: 'Heal',
     health: 'Health',
+    maximum: 'Maximum health',
+    save: 'Save',
     increase: 'Increase',
     resources: 'Resources',
     temporaryHealth: 'Temporary health'
@@ -21,6 +24,8 @@ const TRANSLATION = {
     decrease: 'Уменьшить',
     heal: 'Лечение',
     health: 'Здоровье',
+    maximum: 'Максимум здоровья',
+    save: 'Сохранить',
     increase: 'Увеличить',
     resources: 'Ресурсы',
     temporaryHealth: 'Временное здоровье'
@@ -31,6 +36,8 @@ const TRANSLATION = {
     decrease: 'Reducir',
     heal: 'Curación',
     health: 'Salud',
+    maximum: 'Salud máxima',
+    save: 'Guardar',
     increase: 'Aumentar',
     resources: 'Recursos',
     temporaryHealth: 'Salud temporal'
@@ -173,6 +180,48 @@ export const CharacterResourceStat = (props) => (
   </article>
 );
 
+const MaximumHealth = (props) => {
+  const [maximum, setMaximum] = createSignal('');
+  const [pending, setPending] = createSignal(false);
+  const { Sheet, openSheet, closeSheet } = createSheet();
+
+  const edit = () => {
+    setMaximum(String(props.maximum));
+    openSheet();
+  };
+
+  const save = async (event) => {
+    event.preventDefault();
+    if (pending()) return;
+
+    setPending(true);
+    try {
+      await props.onSave(Number(maximum()), closeSheet);
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        class="character-stat-settings"
+        aria-label={props.labels.maximum}
+        title={props.labels.maximum}
+        aria-haspopup="dialog"
+        onClick={edit}
+      ><Edit size={18} /></button>
+      <Sheet title={props.labels.maximum}>
+        <form class="leveling-form" onSubmit={save}>
+          <Input type="number" inputmode="numeric" label={props.labels.maximum} min={props.minimum} required value={maximum()} onInput={setMaximum} />
+          <Button type="submit" disabled={pending() || !maximum() || Number(maximum()) === props.maximum}>{props.labels.save}</Button>
+        </form>
+      </Sheet>
+    </>
+  );
+};
+
 export const CharacterHealth = (props) => {
   const [locale] = useAppLocale();
   const [amount, setAmount] = createSignal(1);
@@ -187,7 +236,12 @@ export const CharacterHealth = (props) => {
       <div class="character-health-layout">
         <div class="character-health-summary">
           <SectionHeading title={props.status ? `${label()} (${props.status})` : label()}>
-            {props.action}
+            <div class="character-health-rest">
+              {props.action}
+              <Show when={props.onMaximumChange}>
+                <MaximumHealth labels={i18n()} maximum={props.maximum} minimum={props.minimum ?? 0} onSave={props.onMaximumChange} />
+              </Show>
+            </div>
           </SectionHeading>
           <div class="character-health-value">
             <strong>{props.value ?? '—'}</strong>

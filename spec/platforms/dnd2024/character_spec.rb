@@ -67,6 +67,19 @@ describe Dnd2024::Character do
       expect(decorator.armor_class).not_to be_nil
     end
 
+    it 'rounds up paladin and ranger levels for shared spell slots', :aggregate_failures do
+      character.update!(data: character.data.merge(
+        'level' => 2,
+        'main_class' => 'paladin',
+        'classes' => { 'paladin' => 1, 'ranger' => 1 },
+        'subclasses' => { 'paladin' => nil, 'ranger' => nil }
+      ))
+
+      expect(decorator.spells_slots).to eq(1 => 3)
+      expect(decorator.spell_classes.dig('paladin', :max_spell_level)).to eq(1)
+      expect(decorator.spell_classes.dig('ranger', :max_spell_level)).to eq(1)
+    end
+
     context 'for multiclass' do
       before do
         character.data = character.data.merge(
