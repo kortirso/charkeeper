@@ -26,6 +26,21 @@ describe CharactersContext::Dnd5::UpdateCommand do
     end
   end
 
+  context 'when leveling with a new class and health' do
+    let(:params) { valid_params.merge(health: { current: 17, max: 42, temp: 3 }) }
+
+    before { character.update!(data: character.data.merge('subclasses' => { 'monk' => 'way_of_the_open_hand' })) }
+
+    it 'persists health and level while keeping existing subclasses', :aggregate_failures do
+      command_call
+      data = valid_params[:character].reload.data
+
+      expect(data.level).to eq(5)
+      expect(data.subclasses).to eq('monk' => 'way_of_the_open_hand', 'druid' => nil)
+      expect(data.health).to eq('current' => 17, 'max' => 42, 'temp' => 3)
+    end
+  end
+
   context 'when adding a wizard level' do
     let(:params) { valid_params.merge(classes: { 'monk' => 4, 'wizard' => 1 }) }
 

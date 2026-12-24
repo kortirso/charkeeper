@@ -102,12 +102,20 @@ module CharactersContext
       def lock_key(input) = "character_update_#{input[:character].id}"
       def lock_time = 0
 
+      def prepare_class_changes(input)
+        slugs = input[:classes].keys
+        data = input[:character].data
+        previous = data.classes.keys
+        input[:subclasses] ||= slugs.index_with { |slug| data.subclasses.to_h[slug] }
+        input[:added_classes] = slugs - previous
+        input[:removed_classes] = previous - slugs
+      end
+
       # rubocop: disable Metrics/AbcSize, Metrics/PerceivedComplexity
       def do_prepare(input)
         if input[:classes]
           input[:level] = input[:classes].values.sum(&:to_i)
-          input[:added_classes] = input[:classes].keys - input[:character].data.classes.keys
-          input[:removed_classes] = input[:character].data.classes.keys - input[:classes].keys
+          prepare_class_changes(input)
         end
 
         %i[classes abilities health coins energy spent_spell_slots spent_hit_dice].each do |key|
