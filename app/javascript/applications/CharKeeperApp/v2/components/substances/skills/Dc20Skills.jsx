@@ -9,7 +9,6 @@ import { updateCharacterSkillsRequest } from './api';
 
 const TRANSLATION = {
   en: {
-    ability: 'Attribute',
     add: 'Add',
     expertise: 'Mastery',
     fluent: 'Fluent',
@@ -26,7 +25,6 @@ const TRANSLATION = {
     trades: 'Trades'
   },
   ru: {
-    ability: 'Характеристика',
     add: 'Добавить',
     expertise: 'Мастерство',
     fluent: 'Свободно',
@@ -43,7 +41,6 @@ const TRANSLATION = {
     trades: 'Ремёсла'
   },
   es: {
-    ability: 'Característica',
     add: 'Añadir',
     expertise: 'Maestría',
     fluent: 'Fluido',

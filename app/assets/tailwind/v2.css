@@ -116,20 +116,8 @@
   @apply -rotate-90;
 }
 
-.arrow-icon.back {
-  @apply rotate-0;
-}
-
 .arrow-icon.top {
   @apply rotate-90;
-}
-
-.arrow-icon.forward {
-  @apply rotate-180;
-}
-
-.star-icon.filled {
-  @apply text-blue-400;
 }
 
 #content-layout {
@@ -629,44 +617,12 @@
   @apply text-[10px] text-muted sm:col-span-2;
 }
 
-.character-vitals {
-  @apply grid grid-cols-[1fr_auto] gap-3;
-}
-
-.character-health, .character-vital-card {
-  @apply canvas-panel p-3;
-}
-
-.character-health > div:first-child {
-  @apply flex justify-between gap-3 text-xs text-muted;
-}
-
-.character-health strong {
-  @apply font-normal text-foreground;
-}
-
 .character-health-track {
   @apply mt-3 h-1 overflow-hidden rounded-full bg-border;
 }
 
 .character-health-track span {
   @apply block h-full rounded-full bg-success;
-}
-
-.character-vital-card {
-  @apply stack-1 min-w-20 justify-center;
-}
-
-.character-vital-card span {
-  @apply text-xs text-muted;
-}
-
-.character-vital-card strong {
-  @apply text-lg font-medium;
-}
-
-.character-track-grid {
-  @apply grid grid-cols-2 gap-2 sm:grid-cols-3;
 }
 
 .character-avatar {
@@ -1989,20 +1945,12 @@
   @apply flex flex-wrap items-center gap-2;
 }
 
-.combat-attack-stats > span, .combat-attack-stats > button {
-  @apply flex min-h-10 items-center gap-2 rounded-lg bg-canvas px-3 text-sm text-foreground;
-}
-
 .combat-attack-stats > span {
-  @apply flex-col items-start justify-center gap-0;
+  @apply flex min-h-10 flex-col items-start justify-center gap-0 rounded-lg bg-canvas px-3 text-sm text-foreground;
 }
 
 .combat-attack-stats small {
   @apply text-[10px] uppercase tracking-wide text-muted;
-}
-
-.combat-attack-stats > button {
-  @apply cursor-pointer text-accent hover:bg-accent-soft focus-visible:focus-outline;
 }
 
 .combat-tags {
@@ -2728,10 +2676,6 @@
   @apply min-h-10 px-4 py-2.5;
 }
 
-.button-large {
-  @apply min-h-12 px-5 py-3 text-base;
-}
-
 .button-primary {
   @apply border-accent bg-accent text-accent-foreground hover:border-accent-hover hover:bg-accent-hover;
 }
@@ -2769,10 +2713,6 @@
   @apply placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/20;
   @apply disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted disabled:opacity-60;
   @apply md:text-sm;
-}
-
-.input[aria-invalid='true'], .select-trigger[aria-invalid='true'] {
-  @apply border-danger focus:border-danger focus:ring-danger/20;
 }
 
 .checkbox {
@@ -3248,11 +3188,11 @@
   @apply flex flex-wrap items-center justify-end gap-2;
 }
 
-.dc20-inline-form, .damage-effects-form {
+.damage-effects-form {
   @apply flex flex-wrap items-end gap-3;
 }
 
-.dc20-inline-form > .field, .damage-effects-form > .field {
+.damage-effects-form > .field {
   @apply min-w-32 flex-1;
 }
 

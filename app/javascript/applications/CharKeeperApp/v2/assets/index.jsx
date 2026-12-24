@@ -6,7 +6,6 @@ export * from './Body';
 export * from './Campaigns';
 export * from './Campfire';
 export * from './ChevronDown';
-export * from './ChevronRight';
 export * from './Close';
 export * from './CombatRest';
 export * from './Craft';

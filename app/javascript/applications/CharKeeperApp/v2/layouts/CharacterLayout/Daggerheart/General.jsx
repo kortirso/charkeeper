@@ -10,15 +10,12 @@ import { DaggerheartMechanics } from './Mechanics';
 
 const TRANSLATION = {
   en: {
-    level: 'Level',
     characteristics: 'Traits'
   },
   ru: {
-    level: 'Уровень',
     characteristics: 'Характеристики'
   },
   es: {
-    level: 'Nivel',
     characteristics: 'Rasgos'
   }
 }

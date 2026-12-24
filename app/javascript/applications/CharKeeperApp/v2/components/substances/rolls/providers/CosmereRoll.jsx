@@ -14,7 +14,6 @@ import { RollTotal } from '../RollTotal';
 const TRANSLATION = {
   en: {
     advantage: 'Advantage',
-    blank: 'Blank',
     complication: 'Complication',
     criticalFailure: 'Complication',
     criticalSuccess: 'Opportunity',
@@ -32,7 +31,6 @@ const TRANSLATION = {
   },
   ru: {
     advantage: 'Преимущество',
-    blank: 'Пусто',
     complication: 'Осложнение',
     criticalFailure: 'Осложнение',
     criticalSuccess: 'Возможность',
@@ -50,7 +48,6 @@ const TRANSLATION = {
   },
   es: {
     advantage: 'Ventaja',
-    blank: 'Vacío',
     complication: 'Complicación',
     criticalFailure: 'Complicación',
     criticalSuccess: 'Oportunidad',

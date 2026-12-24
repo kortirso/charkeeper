@@ -9,8 +9,7 @@ const VARIANT_CLASSES = {
 
 const SIZE_CLASSES = {
   small: 'button-small',
-  medium: 'button-medium',
-  large: 'button-large'
+  medium: 'button-medium'
 };
 
 export const Button = (props) => {

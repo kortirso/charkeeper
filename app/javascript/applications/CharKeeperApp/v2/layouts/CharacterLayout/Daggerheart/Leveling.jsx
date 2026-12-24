@@ -10,7 +10,6 @@ import { updateCharacterAttributesRequest } from '../../../components/substances
 const TRANSLATION = {
   en: {
     available: 'Available advancements',
-    cancel: 'Cancel',
     classSelect: 'Multiclass',
     confirmLevel: 'Confirm level {{level}}',
     currentLevel: 'Current level',
@@ -38,7 +37,6 @@ const TRANSLATION = {
   },
   ru: {
     available: 'Доступно улучшений',
-    cancel: 'Отмена',
     classSelect: 'Новый класс',
     confirmLevel: 'Подтвердить {{level}} уровень',
     currentLevel: 'Текущий уровень',
@@ -66,7 +64,6 @@ const TRANSLATION = {
   },
   es: {
     available: 'Mejoras disponibles',
-    cancel: 'Cancelar',
     classSelect: 'Nueva clase',
     confirmLevel: 'Confirmar nivel {{level}}',
     currentLevel: 'Nivel actual',

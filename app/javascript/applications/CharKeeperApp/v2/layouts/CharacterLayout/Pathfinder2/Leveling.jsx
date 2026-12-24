@@ -30,8 +30,7 @@ const TRANSLATION = {
     feat: 'Feat',
     empty: 'No feats match these filters.',
     cancel: 'Cancel',
-    loading: 'Loading feats…',
-    retry: 'Retry'
+    loading: 'Loading feats…'
   },
   ru: {
     level: 'Текущий уровень',
@@ -55,8 +54,7 @@ const TRANSLATION = {
     feat: 'Черта',
     empty: 'По этим фильтрам черт нет.',
     cancel: 'Отмена',
-    loading: 'Загружаем черты…',
-    retry: 'Повторить'
+    loading: 'Загружаем черты…'
   },
   es: {
     level: 'Nivel actual',
@@ -80,8 +78,7 @@ const TRANSLATION = {
     feat: 'Dote',
     empty: 'No hay dotes que coincidan con los filtros.',
     cancel: 'Cancelar',
-    loading: 'Cargando dotes…',
-    retry: 'Reintentar'
+    loading: 'Cargando dotes…'
   }
 };
 

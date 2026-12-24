@@ -8,9 +8,7 @@ export const Arrow = (props) => (
     aria-hidden="true"
     class="arrow-icon"
     classList={{
-      back: props.back,
       top: props.top,
-      forward: props.forward,
       bottom: props.bottom
     }}
   >

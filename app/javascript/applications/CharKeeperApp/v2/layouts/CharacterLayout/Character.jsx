@@ -14,8 +14,7 @@ const TRANSLATION = {
     closeSettings: 'Close character settings',
     closeLeveling: 'Close level up',
     leveling: 'Level up',
-    loading: 'Loading character…',
-    loadError: 'Could not load character data.'
+    loading: 'Loading character…'
   },
   ru: {
     general: 'Общее',
@@ -24,8 +23,7 @@ const TRANSLATION = {
     closeSettings: 'Закрыть настройки персонажа',
     closeLeveling: 'Закрыть повышение уровня',
     leveling: 'Повышение уровня',
-    loading: 'Загружаем персонажа…',
-    loadError: 'Не удалось загрузить данные персонажа.'
+    loading: 'Загружаем персонажа…'
   },
   es: {
     general: 'General',
@@ -34,8 +32,7 @@ const TRANSLATION = {
     closeSettings: 'Cerrar configuración del personaje',
     closeLeveling: 'Cerrar subida de nivel',
     leveling: 'Subir de nivel',
-    loading: 'Cargando personaje…',
-    loadError: 'No se pudieron cargar los datos del personaje.'
+    loading: 'Cargando personaje…'
   }
 }
 

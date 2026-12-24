@@ -9,20 +9,17 @@ const TRANSLATION = {
   en: {
     abilities: 'Attributes',
     keyPoints: 'Key attribute points',
-    secondaryPoints: 'Secondary attribute points',
-    armorAndShield: 'Defense / shield'
+    secondaryPoints: 'Secondary attribute points'
   },
   ru: {
     abilities: 'Характеристики',
     keyPoints: 'Очки основных характеристик',
-    secondaryPoints: 'Очки второстепенных характеристик',
-    armorAndShield: 'Защита / щит'
+    secondaryPoints: 'Очки второстепенных характеристик'
   },
   es: {
     abilities: 'Características',
     keyPoints: 'Puntos de características clave',
-    secondaryPoints: 'Puntos de características secundarias',
-    armorAndShield: 'Defensa / escudo'
+    secondaryPoints: 'Puntos de características secundarias'
   }
 };
 

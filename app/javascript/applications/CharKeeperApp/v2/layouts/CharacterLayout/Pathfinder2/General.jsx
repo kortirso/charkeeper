@@ -9,20 +9,17 @@ const TRANSLATION = {
   en: {
     abilities: 'Abilities',
     savingThrows: 'Saving throws',
-    halfStep: 'One of two boosts above +4',
-    level: 'Level'
+    halfStep: 'One of two boosts above +4'
   },
   ru: {
     abilities: 'Характеристики',
     savingThrows: 'Спасброски',
-    halfStep: 'Одно из двух повышений после +4',
-    level: 'Уровень'
+    halfStep: 'Одно из двух повышений после +4'
   },
   es: {
     abilities: 'Características',
     savingThrows: 'Tiradas de salvación',
-    halfStep: 'Una de dos mejoras por encima de +4',
-    level: 'Nivel'
+    halfStep: 'Una de dos mejoras por encima de +4'
   }
 }
 

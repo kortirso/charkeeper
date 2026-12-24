@@ -70,15 +70,11 @@
   @apply py-1 px-1 cursor-pointer;
 }
 
-.btn-big {
-  @apply py-4 px-6 cursor-pointer text-xl;
-}
-
 .table thead tr td {
   @apply uppercase pb-1 text-xs dark:text-snow;
 }
 
-.table:not(.no-darks) tbody tr {
+.table tbody tr {
   @apply border-b border-gray-200 dark:border-neutral-800;
 }
 
@@ -86,7 +82,7 @@
   @apply align-top;
 }
 
-.table:not(.no-darks) tbody tr:nth-of-type(2n) {
+.table tbody tr:nth-of-type(2n) {
   @apply bg-gray-50 dark:bg-neutral-700;
 }
 
@@ -95,13 +91,6 @@
 }
 
 .table.first-column-full-width tbody tr td:nth-of-type(n+2) {
-  @apply px-2;
-
-  width: 1%;
-  white-space: nowrap;
-}
-
-.table tbody tr td.minimum-width {
   @apply px-2;
 
   width: 1%;
@@ -142,10 +131,6 @@
 
 .form-field .form-dropdown.full {
   max-height: none;
-}
-
-.form-field .form-dropdown.relative {
-  @apply relative;
 }
 
 .form-field .form-dropdown li {
