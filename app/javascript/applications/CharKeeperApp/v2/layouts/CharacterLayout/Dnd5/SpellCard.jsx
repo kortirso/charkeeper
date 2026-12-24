@@ -4,14 +4,16 @@ import { Button, DisclosureCard, TextArea } from '../../../components';
 import { useAppState } from '../../../context';
 import { localize, signed } from '../../../helpers';
 import config from '../../../data/dnd2024.json';
-import { useDndLocale } from '../Dnd5/locale';
-import { fetchSpellDescription } from './api';
+import { useDndLocale } from './locale';
+import { fetchSpellDescription } from '../Dnd2024/api';
 
 const TRANSLATION = {
   en: {
     level: 'Level',
     cantrip: 'Cantrip',
     attack: 'Spell attack',
+    dc: 'Save DC',
+    castLevel: 'Cast at level',
     ritual: 'Ritual',
     concentration: 'Concentration',
     notes: 'Notes',
@@ -38,6 +40,8 @@ const TRANSLATION = {
     level: 'Уровень',
     cantrip: 'Заговор',
     attack: 'Атака заклинанием',
+    dc: 'Сл спасброска',
+    castLevel: 'Как заклинание уровня',
     ritual: 'Ритуал',
     concentration: 'Концентрация',
     notes: 'Заметка',
@@ -64,6 +68,8 @@ const TRANSLATION = {
     level: 'Nivel',
     cantrip: 'Truco',
     attack: 'Ataque de conjuro',
+    dc: 'CD de salvación',
+    castLevel: 'Lanzado a nivel',
     ritual: 'Ritual',
     concentration: 'Concentración',
     notes: 'Notas',
@@ -98,9 +104,10 @@ export const SpellCard = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const spell = () => props.spell;
-  
+  const classic = () => props.character.provider === 'dnd5';
+
   const [description] = createResource(
-    () => expanded() && spell().id,
+    () => !classic() && expanded() && spell().id,
     async (id) => (await fetchSpellDescription(appState.accessToken, id)).description
   );
 
@@ -129,6 +136,16 @@ export const SpellCard = (props) => {
 
   const details = createMemo(() => {
     const item = spell();
+    if (classic()) {
+      const bonuses = item.data || props.entry?.spell_ability ? stats() : undefined;
+      return [
+        item.data?.limit && `${item.data.limit} ${i18n().perDay}`,
+        item.data?.level && `${i18n().castLevel} ${item.data.level}`,
+        bonuses?.attack_bonus != null && `${i18n().attack} ${signed(bonuses.attack_bonus)}`,
+        bonuses?.save_dc != null && `${i18n().dc} ${bonuses.save_dc}`
+      ].filter(Boolean).join(' · ');
+    }
+
     const save = config.abilities[item.dc]?.shortName;
     const components = item.components?.toUpperCase().replaceAll(',', '/');
     return [
@@ -146,7 +163,7 @@ export const SpellCard = (props) => {
   const roll = () => {
     const damage = spell().effects?.find((value) => value.startsWith('damage,'));
     props.onOpenRoll({
-      provider: 'dnd2024',
+      provider: props.character.provider,
       kind: 'attack',
       command: `/check attack "${spell().title}"`,
       title: spell().title,
@@ -155,34 +172,47 @@ export const SpellCard = (props) => {
     });
   };
 
+  const title = () => (
+    <span class="dnd-spell-title">
+      <span>{spell().title}</span>
+      <small>{Number(spell().level) ? `${i18n().level} ${spell().level}` : i18n().cantrip}{props.owner && ` · ${props.owner}`}</small>
+      <Show when={details()}><small>{details()}</small></Show>
+      <Show when={props.entry?.notes}><small>{props.entry.notes}</small></Show>
+    </span>
+  );
+
   return (
-    <DisclosureCard
-      expanded={expanded()}
-      onToggle={() => setExpanded(!expanded())}
-      title={
-        <span class="dnd-spell-title">
-          <span>{spell().title}</span>
-          <small>{Number(spell().level) ? `${i18n().level} ${spell().level}` : i18n().cantrip}{props.owner && ` · ${props.owner}`}</small>
-          <small>{details()}</small>
-          <Show when={props.entry?.notes}><small>{props.entry.notes}</small></Show>
-        </span>
-      }
-      actions={props.actions}
-    >
-      <div class="dnd-panel">
-        <Show when={spell().hit && stats()?.attack_bonus != null && props.onOpenRoll}>
-          <Button size="small" variant="secondary" onClick={roll}>{i18n().attack} {signed(stats().attack_bonus)}</Button>
-        </Show>
-        <Show when={!description.loading} fallback={<p class="loading">{i18n().loading}</p>}>
-          <div class="markdown-content" innerHTML={scale(description()) || ''} />{/* eslint-disable-line solid/no-innerhtml */}
-        </Show>
-        <Show when={props.entry?.id}>
-          <TextArea rows="2" maxlength="100" label={i18n().notes} value={notes() ?? props.entry.notes ?? ''} onInput={setNotes} />
-          <Button size="small" disabled={props.disabled || notes() === undefined || notes() === props.entry.notes} onClick={() => props.onSave(notes())}>
-            {i18n().save}
-          </Button>
-        </Show>
-      </div>
-    </DisclosureCard>
+    <Show when={!classic() || props.entry?.id} fallback={
+      <article class="feat-card">
+        <div class="disclosure-card-heading">
+          <div class="dnd-spell-summary">{title()}</div>
+          {props.actions}
+        </div>
+      </article>
+    }>
+      <DisclosureCard
+        expanded={expanded()}
+        onToggle={() => setExpanded(!expanded())}
+        title={title()}
+        actions={props.actions}
+      >
+        <div class="dnd-panel">
+          <Show when={spell().hit && stats()?.attack_bonus != null && props.onOpenRoll}>
+            <Button size="small" variant="secondary" onClick={roll}>{i18n().attack} {signed(stats().attack_bonus)}</Button>
+          </Show>
+          <Show when={!classic()}>
+            <Show when={!description.loading} fallback={<p class="loading">{i18n().loading}</p>}>
+              <div class="markdown-content" innerHTML={scale(description()) || ''} />{/* eslint-disable-line solid/no-innerhtml */}
+            </Show>
+          </Show>
+          <Show when={props.entry?.id}>
+            <TextArea rows="2" maxlength="100" label={i18n().notes} value={notes() ?? props.entry.notes ?? ''} onInput={setNotes} />
+            <Button size="small" disabled={props.disabled || notes() === undefined || notes() === props.entry.notes} onClick={() => props.onSave(notes())}>
+              {i18n().save}
+            </Button>
+          </Show>
+        </div>
+      </DisclosureCard>
+    </Show>
   );
 };

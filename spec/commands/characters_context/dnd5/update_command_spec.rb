@@ -26,6 +26,15 @@ describe CharactersContext::Dnd5::UpdateCommand do
     end
   end
 
+  context 'when adding a wizard level' do
+    let(:params) { valid_params.merge(classes: { 'monk' => 4, 'wizard' => 1 }) }
+
+    it 'does not learn the entire wizard list', :aggregate_failures do
+      expect { command_call }.not_to change(Character::Spell, :count)
+      expect(character.reload.data.classes).to include('wizard' => 1)
+    end
+  end
+
   context 'for valid params' do
     let(:params) { valid_params }
 

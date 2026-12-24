@@ -1,7 +1,7 @@
 import { createMemo } from 'solid-js';
 
 import { Bonuses, Feats, Notes } from '../../components';
-import { Character, Dnd2024Equipment, Dnd2024General, Dnd2024Spells, DndCombat, DndLeveling, DndProficiencies, DndCraft } from '../../layouts';
+import { Character, Dnd2024Equipment, Dnd2024General, DndSpells, DndCombat, DndLeveling, DndProficiencies, DndCraft } from '../../layouts';
 import { useDndLocale } from './Dnd5/locale';
 import { dndMapping } from './Dnd5/mapping';
 import { localize } from '../../helpers';
@@ -51,9 +51,9 @@ export const Dnd2024 = (props) => {
   const tabs = createMemo(() => [
     { id: 'general', label: i18n().general, component: Dnd2024General },
     { id: 'combat', label: i18n().combat, component: DndCombat },
-    { id: 'spells', label: i18n().spells, component: Dnd2024Spells },
     { id: 'feats', label: i18n().feats, component: Feats, props: { mapping: mapping() } },
     { id: 'equipment', label: i18n().equipment, component: Dnd2024Equipment, props: { mapping: mapping() } },
+    { id: 'spells', label: i18n().spells, component: DndSpells },
     { id: 'proficiencies', label: i18n().proficiencies, component: DndProficiencies },
     { id: 'craft', label: i18n().craft, component: DndCraft },
     { id: 'bonuses', label: i18n().bonuses, component: Bonuses, props: {

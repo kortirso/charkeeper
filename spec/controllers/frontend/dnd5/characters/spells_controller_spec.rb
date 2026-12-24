@@ -82,11 +82,12 @@ describe Frontend::Dnd5::Characters::SpellsController do
         end
 
         context 'for existing spell' do
+          let(:target) { Dnd5::Character::WIZARD }
           let(:request) {
             post :create, params: {
               character_id: user_character.id,
               spell_id: spell.id,
-              target_spell_class: Dnd5::Character::WIZARD,
+              target_spell_class: target,
               charkeeper_access_token: access_token
             }
           }
@@ -94,6 +95,25 @@ describe Frontend::Dnd5::Characters::SpellsController do
           it 'creates character spell', :aggregate_failures do
             expect { request }.to change(user_character.spells, :count).by(1)
             expect(response).to have_http_status :created
+            expect(response.parsed_body['spell']).to include('prepared_by' => 'wizard', 'ready_to_use' => false)
+          end
+
+          context 'when a cleric relearns a spell' do
+            let(:target) { 'cleric' }
+
+            it 'still requires preparation' do
+              request
+              expect(response.parsed_body['spell']).to include('prepared_by' => 'cleric', 'ready_to_use' => false)
+            end
+          end
+
+          context 'when a monk selects a spell' do
+            let(:target) { 'monk' }
+
+            it 'can be used immediately' do
+              request
+              expect(response.parsed_body['spell']).to include('prepared_by' => 'monk', 'ready_to_use' => true)
+            end
           end
         end
       end
@@ -196,6 +216,19 @@ describe Frontend::Dnd5::Characters::SpellsController do
           it 'does not delete character spell', :aggregate_failures do
             expect { request }.not_to change(Dnd5::Character::Spell, :count)
             expect(response).to have_http_status :not_found
+          end
+        end
+
+        context 'when the spell has two sources' do
+          let!(:cleric) { create :character_spell, spell: spell, character: user_character, data: { prepared_by: 'cleric' } }
+          let!(:innate) { create :character_spell, spell: spell, character: user_character, data: { prepared_by: 'innate' } }
+
+          it 'only forgets the chosen entry' do
+            delete :destroy, params: {
+              character_id: user_character.id, id: spell.id, character_spell_id: innate.id, charkeeper_access_token: access_token
+            }
+
+            expect(user_character.spells.where(spell: spell)).to contain_exactly(cleric)
           end
         end
 

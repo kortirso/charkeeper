@@ -45,6 +45,7 @@ export * from './CharacterLayout/Daggerheart/Leveling';
 
 export * from './CharacterLayout/Dnd5';
 export * from './CharacterLayout/Dnd5/Combat';
+export * from './CharacterLayout/Dnd5/Spells';
 export * from './CharacterLayout/Dnd5/Damages';
 export * from './CharacterLayout/Dnd5/Leveling';
 export * from './CharacterLayout/Dnd5/Proficiencies';
@@ -55,7 +56,6 @@ export * from './CharacterLayout/Dnd5/Resources';
 export * from './CharacterLayout/Dnd2024';
 export * from './CharacterLayout/Dnd2024/Craft';
 export * from './CharacterLayout/Dnd2024/Talents';
-export * from './CharacterLayout/Dnd2024/Spells';
 export * from './CharacterLayout/Dnd2024/WildShapes';
 export * from './CharacterLayout/Dnd2024/General';
 export * from './CharacterLayout/Dnd2024/Equipment';

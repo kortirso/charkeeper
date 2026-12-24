@@ -28,6 +28,7 @@ const CLASS_ICONS = {
 const TRANSLATION = {
   en: {
     cantrips: 'Cantrips',
+    innate: 'Innate',
     level: 'level',
     knownSpells: 'Learning spells',
     prepared: 'Prepared',
@@ -43,6 +44,7 @@ const TRANSLATION = {
   },
   ru: {
     cantrips: 'Заговоры',
+    innate: 'Врождённое',
     level: 'уровень',
     knownSpells: 'Изучение заклинаний',
     prepared: 'Подготовленные',
@@ -58,6 +60,7 @@ const TRANSLATION = {
   },
   es: {
     cantrips: 'Trucos',
+    innate: 'Innato',
     level: 'nivel',
     knownSpells: 'Aprender hechizos',
     prepared: 'Preparados',
@@ -172,6 +175,11 @@ export const Dnd5Spells = (props) => {
     return character().provider === 'dnd5' ? DND5_CLASSES_PREPARE_SPELLS.includes(activeSpellClass()) : DND2024_CLASSES_PREPARE_SPELLS.includes(activeSpellClass());
   });
 
+  const spellSource = (id) => {
+    const slug = characterSpells().find((item) => item.spell_id === id)?.prepared_by;
+    return config.classes[slug] ? localize(config.classes[slug].name, locale()) : localize(TRANSLATION, locale()).innate;
+  };
+
   const learnSpell = async (spellId, targetSpellClass) => {
     const result = await createCharacterSpellRequest(
       appState.accessToken,
@@ -284,7 +292,7 @@ export const Dnd5Spells = (props) => {
                                   fallback={
                                     <Show when={knownSpellIds().includes(spell.id) && !staticSpellIds().includes(spell.id)}>
                                       <p class="text-xs mt-1">
-                                        {localize(config.classes[characterSpells().find((item) => item.spell_id === spell.id).prepared_by]['name'], locale())}
+                                        {spellSource(spell.id)}
                                       </p>
                                     </Show>
                                   }

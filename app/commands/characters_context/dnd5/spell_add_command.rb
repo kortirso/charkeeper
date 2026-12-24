@@ -24,7 +24,7 @@ module CharactersContext
           spell: input[:spell],
           data: {
             prepared_by: input[:target_spell_class],
-            ready_to_use: input[:target_spell_class] != ::Dnd5::Character::WIZARD,
+            ready_to_use: ::Dnd5::Character::CLASSES_PREPARE_SPELLS.exclude?(input[:target_spell_class]),
             spell_ability: input[:spell_ability]
           }.compact
         )

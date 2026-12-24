@@ -146,7 +146,7 @@ module CharactersContext
       # rubocop: enable Metrics/AbcSize, Metrics/PerceivedComplexity
 
       def refresh_spells(input)
-        input[:added_classes].each do |added_class|
+        (input[:added_classes] & ::Dnd5::Character::CLASSES_KNOW_SPELLS_LIST).each do |added_class|
           spells =
             ::Dnd5::Spell
               .where('available_for && ?', "{#{added_class}}")

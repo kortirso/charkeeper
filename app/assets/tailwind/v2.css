@@ -3432,8 +3432,16 @@
   @apply flex flex-wrap items-baseline gap-x-2;
 }
 
-.dnd-spell-stats:not(.studying) .character-key-stats {
+.dnd-spell-stats.four .character-key-stats {
   @apply grid-cols-2 sm:grid-cols-4;
+}
+
+.dnd-spell-stats.five .character-key-stats {
+  @apply grid-cols-2 sm:grid-cols-5;
+}
+
+.dnd-spell-stats.five .character-stat:last-child {
+  @apply col-span-2 sm:col-span-1;
 }
 
 .dnd-spell-stats .character-stat {
@@ -3442,6 +3450,10 @@
 
 .dnd-spell-filters {
   @apply grid gap-3 sm:grid-cols-2;
+}
+
+.dnd-spell-summary {
+  @apply flex min-h-11 min-w-0 flex-1 items-center px-3 py-2 text-sm text-foreground;
 }
 
 .dnd-spell-title {
