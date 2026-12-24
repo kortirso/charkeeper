@@ -356,8 +356,9 @@ export const Pathfinder2Companion = (props) => {
     ];
   });
 
-  const bonuses = (values, labels, command) => Object.entries(values || {}).map(([slug, bonus]) => {
-    const name = labels[slug] ? localize(labels[slug].name, locale()) : slug;
+  const bonuses = (values, labels, command) => Object.entries(labels).map(([slug, names]) => {
+    const name = localize(names.name, locale());
+    const bonus = values[slug];
     return { name, value: signed(bonus), scenario: roll(`/check ${command} ${slug}`, name, bonus) };
   });
 
