@@ -8,7 +8,12 @@ export const CharacterKeyStats = (props) => {
   const content = (item) => (
     <>
       <span class="character-stat-title">{item.name}</span>
-      <strong>{item.value}</strong>
+      <Show when={item.action && !item.scenario} fallback={<strong>{item.value}</strong>}>
+        <div class="character-stat-actions">
+          <strong>{item.value}</strong>
+          {item.action}
+        </div>
+      </Show>
       <Show when={item.detail}><small>{item.detail}</small></Show>
     </>
   );

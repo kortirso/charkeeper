@@ -1,7 +1,9 @@
-import { createMemo } from 'solid-js';
+import { createMemo, createSignal } from 'solid-js';
 
+import { Edit } from '../../../assets';
 import {
-  CharacterHealth, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots, RestButton, CharacterKeyStats
+  CharacterHealth, CharacterKeyStats, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots,
+  Checkbox, createSheet, RestButton
 } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, signed } from '../../../helpers';
@@ -15,6 +17,10 @@ const TRANSLATION = {
     increase: 'Restore',
     wounds: 'Wounds',
     armor: 'Defense',
+    armorAndShield: 'Armor / Shield',
+    armorSettings: 'Defense settings',
+    close: 'Back',
+    separateShield: 'Shield blocks damage separately',
     size: 'Size',
     initiative: 'Initiative',
     speed: 'Speed'
@@ -25,6 +31,10 @@ const TRANSLATION = {
     increase: 'Восстановить',
     wounds: 'Раны',
     armor: 'Защита',
+    armorAndShield: 'Доспех / Щит',
+    armorSettings: 'Настройки защиты',
+    close: 'Назад',
+    separateShield: 'Щит блокирует урон отдельно',
     size: 'Размер',
     initiative: 'Инициатива',
     speed: 'Скорость'
@@ -35,6 +45,10 @@ const TRANSLATION = {
     increase: 'Restaurar',
     wounds: 'Heridas',
     armor: 'Defensa',
+    armorAndShield: 'Armadura / Escudo',
+    armorSettings: 'Ajustes de defensa',
+    close: 'Volver',
+    separateShield: 'El escudo bloquea el daño por separado',
     size: 'Tamaño',
     initiative: 'Iniciativa',
     speed: 'Velocidad'
@@ -42,8 +56,11 @@ const TRANSLATION = {
 };
 
 export const NimbleResources = (props) => {
+  const [pendingSeparateShield, setPendingSeparateShield] = createSignal();
+
   const [locale] = useAppLocale();
   const [appState] = useAppState();
+  const { Sheet: ArmorSheet, openSheet: openArmorSheet, closeSheet: closeArmorSheet } = createSheet();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
@@ -52,9 +69,21 @@ export const NimbleResources = (props) => {
     Number(props.character.hit_die_max || 0) - Number(props.character.hit_die_spent || 0), 0
   );
 
+  const armorSettings = (
+    <button
+      type="button"
+      class="character-stat-settings"
+      aria-label={i18n().armorSettings}
+      title={i18n().armorSettings}
+      aria-haspopup="dialog"
+      onClick={openArmorSheet}
+    ><Edit size={18} /></button>
+  );
+
   const keyStats = createMemo(() => [
     {
       name: props.character.separate_shield ? i18n().armorAndShield : i18n().armor,
+      action: armorSettings,
       value: props.character.separate_shield
         ? `${props.character.armor ?? 0} / ${props.character.shield ?? 0}`
         : Number(props.character.armor || 0) + Number(props.character.shield || 0)
@@ -74,14 +103,24 @@ export const NimbleResources = (props) => {
     { name: i18n().size, value: localize(config.sizes[props.character.size]?.name || {}, locale()) || props.character.size }
   ]);
 
-  const updateCharacter = async (payload) => {
+  const updateCharacter = async (payload, onSuccess) => {
     const result = await updateCharacterAttributesRequest(appState.accessToken, 'nimble', props.character.id, payload);
     performResponse(
       result,
       function() { // eslint-disable-line solid/reactivity
         props.onReplaceCharacter(result.character);
+        onSuccess?.();
       }
     );
+  };
+
+  const toggleSeparateShield = async (value) => {
+    setPendingSeparateShield(value);
+    try {
+      await updateCharacter({ separate_shield: value }, closeArmorSheet);
+    } finally {
+      setPendingSeparateShield(undefined);
+    }
   };
 
   const damageHealth = (amount) => {
@@ -139,6 +178,14 @@ export const NimbleResources = (props) => {
           onIncrease={props.character.hit_die_spent > 0 ? () => updateCharacter({ hit_die_spent: props.character.hit_die_spent - 1 }) : undefined}
         />
       </CharacterResourceSection>
+      <ArmorSheet padded title={i18n().armorSettings} closeLabel={i18n().close}>
+        <Checkbox
+          checked={pendingSeparateShield() ?? props.character.separate_shield}
+          disabled={pendingSeparateShield() !== undefined}
+          label={i18n().separateShield}
+          onChange={toggleSeparateShield}
+        />
+      </ArmorSheet>
     </section>
   );
 };

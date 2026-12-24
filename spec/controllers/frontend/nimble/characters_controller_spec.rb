@@ -48,6 +48,16 @@ describe Frontend::Nimble::CharactersController do
       patch :update, params: { id: character.id, character: attributes, charkeeper_access_token: access_token }
     end
 
+    it 'persists and returns both shield blocking modes', :aggregate_failures do
+      [true, false].each do |separate_shield|
+        update_character(separate_shield: separate_shield)
+
+        expect(response).to have_http_status :ok
+        expect(response.parsed_body.dig('character', 'separate_shield')).to be(separate_shield)
+        expect(character.reload.data.separate_shield).to be(separate_shield)
+      end
+    end
+
     it 'awards eligible subclass features when the subclass is selected after level 3', :aggregate_failures do
       character.update!(data: character.reload.data.attributes.merge('level' => 7))
       subclass_feature = Nimble::Feat.create!(

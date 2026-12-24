@@ -2526,16 +2526,16 @@
   @apply text-lg font-medium text-foreground;
 }
 
-.domain-spellcast-stat button {
+.domain-spellcast-stat button, .character-stat-settings {
   @apply flex cursor-pointer items-center gap-2 text-accent;
   @apply hover:text-accent-hover focus-visible:focus-outline;
 }
 
-.domain-spellcast-actions {
+.domain-spellcast-actions, .character-stat-actions {
   @apply flex items-center justify-between gap-2;
 }
 
-.domain-spellcast-stat .domain-spellcast-settings {
+.domain-spellcast-stat .domain-spellcast-settings, .character-stat-settings {
   @apply rounded-md border border-border p-1 text-muted hover:border-accent hover:text-accent;
 }
 
