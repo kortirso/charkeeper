@@ -14,14 +14,14 @@ module Dc20
                :selected_talents, :subclass, :speeds, :jump, :size, :breath, :spell_list, :spell_check, :spell_class,
                :selected_additional_talents, :ancestry_points, :damages, :resistances, :conditions_v2, :abilities, :martial_check,
                :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms, :untrained_equipment,
-               :wild_form_discount_used
+               :wild_form_discount_used, :ancestry_limit, :save_advantages
 
     delegate :features, :name, :modified_abilities, :health, :combat_mastery, :save_dc, :precision_defense, :breath, :size,
              :area_defense, :attack, :skills, :trades, :attribute_saves, :starting_movement, :tier, :attacks,
              :mana_points, :maneuver_points, :stamina_points, :grit_points, :rest_points, :damages, :mana_spend_limit,
              :stamina_spend_limit, :cantrips, :spells, :speeds, :jump, :visions, :spell_check, :spell_list, :spell_class,
              :martial_check, :spell_attack, :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms,
-             :untrained_equipment, :save_points, to: :decorator
+             :untrained_equipment, :save_points, :save_advantages, to: :decorator
     delegate :id, :created_at, :data, to: :object
     delegate :save_bonuses, :guide_step, :selected_talents, :subclass, :selected_additional_talents,
              :ancestry_points, :abilities, :attribute_points, :classes, :ancestries, :conditions, :conditions_v2,
@@ -29,6 +29,10 @@ module Dc20
              :trade_points, :trade_expertise_points, :language_points, :trade_knowledge, :language_levels,
              :paths, :path_points, :maneuvers, :talent_points, :level, :main_class,
              :resistances, :epic_boon_points, :wild_form_discount_used, to: :data
+
+    def ancestry_limit
+      ::Dc20::AncestrySelection.limit(data)
+    end
 
     def provider
       'dc20'

@@ -2,6 +2,10 @@
 
 module Dc20
   class AncestrySelection
+    def self.limit(data)
+      data&.main_class == 'sorcerer' && data.selected_features['innate_power'] == 'ancestral_bloodline' ? 3 : 2
+    end
+
     def self.saved(character)
       data = character.data
       return data.ancestry_feats if data.ancestry_feats.present?
@@ -33,7 +37,7 @@ module Dc20
     private
 
     def valid_lists?
-      return false unless @selection.size.between?(1, 2)
+      return false unless @selection.size.between?(1, self.class.limit(@character&.data))
       return false unless @selection.values.all? { |slugs| slugs.is_a?(Array) && slugs.present? && slugs.all?(String) }
 
       @selection.all? { |ancestry, slugs| available?(ancestry, slugs) }

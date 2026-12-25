@@ -92,8 +92,12 @@
     "sorcerer": {
       "name": { "en": "Sorcerer", "ru": "Чародей" },
       "subclasses": {
-        "angelic": { "name": { "en": "Angelic", "ru": "Ангельский" } },
-        "draconic": { "name": { "en": "Draconic", "ru": "Драконий" } }
+        "spellweaver": { "name": { "en": "Spellweaver", "ru": "Ткач заклинаний", "es": "Tejedor de hechizos" } },
+        "chaos": { "name": { "en": "Chaos", "ru": "Хаос", "es": "Caos" } }
+      },
+      "legacy_subclasses": {
+        "angelic": { "name": { "en": "Angelic", "ru": "Ангельский", "es": "Angélico" } },
+        "draconic": { "name": { "en": "Draconic", "ru": "Драконий", "es": "Dracónico" } }
       }
     },
     "spellblade": {

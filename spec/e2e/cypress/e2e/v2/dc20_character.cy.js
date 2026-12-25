@@ -43,6 +43,33 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
+  it('keeps a legacy sorcerer subclass until the player confirms its replacement', () => {
+    prepareV2Dc20CharacterTest('Legacy sorcerer', { main_class: 'sorcerer', level: 7, subclass: 'draconic' });
+    cy.appEval(`
+      require Rails.root.join('spec/support/dc20_catalog').to_s
+      Dc20Catalog.load_feats
+      true
+    `);
+    const assertNoErrors = watchFrontendErrors();
+    cy.get('.character-identity button[aria-label="Level up"]').click();
+    cy.contains('.leveling-summary', 'Draconic').should('be.visible');
+    cy.contains('Choose a new subclass').should('exist');
+    selectNamedOption('Subclass', 'Chaos');
+    cy.contains('.leveling-summary', 'Draconic').should('exist');
+    cy.intercept('PATCH', '/frontend/dc20/characters/*.json*').as('saveSubclass');
+    cy.contains('button', 'Save subclass').click();
+    cy.wait('@saveSubclass').then(({ response }) => {
+      expect(response.statusCode).to.equal(200);
+      const sheet = response.body.character;
+      expect(sheet.subclass).to.equal('chaos');
+      expect(sheet.spell_filter.tags).to.deep.equal(['chaos']);
+      expect(sheet.features.map((feat) => feat.slug)).to.include.members(['surge_of_chaos', 'expert_chaos']);
+    });
+    cy.contains('button', 'Save subclass').should('not.exist');
+    cy.contains('.leveling-summary', 'Chaos').should('exist');
+    assertNoErrors();
+  });
+
   it('shows only current conditions and counts only listed maneuvers on an older sheet', () => {
     prepareV2Dc20CharacterTest('DC20 legacy', {
       main_class: 'barbarian',

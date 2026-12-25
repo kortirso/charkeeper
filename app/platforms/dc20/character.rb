@@ -58,7 +58,7 @@ module Dc20
 
   class Character < Character
     def self.config
-      PlatformConfig.data('dc20', version: '0.11.1')
+      PlatformConfig.data('dc20', version: '1.0.0')
     end
 
     def self.ancestries

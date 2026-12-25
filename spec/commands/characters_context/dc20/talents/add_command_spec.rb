@@ -5,6 +5,14 @@ describe CharactersContext::Dc20::Talents::AddCommand do
 
   before { Dc20Catalog.load_feats }
 
+  it 'rejects a retired multiclass feature even when requested directly', :aggregate_failures do
+    character = Dc20::Character.find(create(:dc20_character).id)
+    talent = Dc20::Feat.create!(slug: 'multiclass', origin: 'talent', kind: 'static')
+    retired = Dc20::Feat.find_by!(slug: 'battlecry')
+    expect(command.call(character: character, talent: talent, feat: retired)).to have_key(:errors)
+    expect(character.reload.feats).to be_empty
+  end
+
   it 'allows Grit only once and restores the spent points on a long rest', :aggregate_failures do
     character = Dc20::Character.find(create(:dc20_character).id)
     talent = Dc20::Feat.find_by!(slug: 'grit')

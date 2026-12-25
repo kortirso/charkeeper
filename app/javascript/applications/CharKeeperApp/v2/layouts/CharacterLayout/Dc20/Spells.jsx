@@ -28,6 +28,7 @@ const TRANSLATION = {
     search: 'Search spells',
     spellClass: 'Spellcasting class',
     chooseSchools: 'Choose schools',
+    originTags: 'Awakening Event · choose two spell tags',
     save: 'Save',
     duration: 'Duration',
     instant: 'Instantaneous',
@@ -52,6 +53,7 @@ const TRANSLATION = {
     search: 'Поиск заклинаний',
     spellClass: 'Заклинательный класс',
     chooseSchools: 'Выберите школы',
+    originTags: 'Пробуждение · выберите две метки заклинаний',
     save: 'Сохранить',
     duration: 'Длительность',
     instant: 'Мгновенно',
@@ -76,6 +78,7 @@ const TRANSLATION = {
     search: 'Buscar conjuros',
     spellClass: 'Clase lanzadora',
     chooseSchools: 'Elige escuelas',
+    originTags: 'Despertar · elige dos etiquetas de conjuro',
     save: 'Guardar',
     duration: 'Duración',
     instant: 'Instantánea',
@@ -102,6 +105,7 @@ export const Dc20Spells = (props) => {
   const [learnedSchool, setLearnedSchool] = createSignal('');
   const [query, setQuery] = createSignal('');
   const [choice, setChoice] = createSignal();
+  const [originTags, setOriginTags] = createSignal();
   const [pending, setPending] = createSignal(false);
 
   const [appState] = useAppState();
@@ -122,12 +126,16 @@ export const Dc20Spells = (props) => {
   ])));
   const spellClass = () => character().spell_class;
   const filter = () => character().spell_filter || {};
+  const tagChoices = createMemo(() => Object.fromEntries((catalog() || []).flatMap((spell) => (
+    (spell.base_origin_values || []).map((tag, index) => [tag, spell.origin_values?.[index] || tag])
+  ))));
   const schoolCount = () => SCHOOL_COUNTS[spellClass()];
   const requiresSchools = () => schoolCount() && filter().schools?.length !== schoolCount();
   const requiresSource = () => spellClass() === 'sorcerer' && !filter().source;
   const ready = () => spellClass() && !requiresSchools() && !requiresSource();
   const allowedSource = () => filter().source || CLASS_SOURCES[spellClass()];
-  const source = () => catalogOpen() ? catalogSource() ?? allowedSource() ?? '' : learnedSource();
+  const defaultSource = () => filter().tags?.length ? '' : allowedSource() ?? '';
+  const source = () => catalogOpen() ? catalogSource() ?? defaultSource() : learnedSource();
   const school = () => catalogOpen() ? catalogSchool() : learnedSchool();
   const setSource = (slug) => (catalogOpen() ? setCatalogSource : setLearnedSource)(slug);
   const setSchool = (slug) => (catalogOpen() ? setCatalogSchool : setLearnedSchool)(slug);
@@ -144,8 +152,8 @@ export const Dc20Spells = (props) => {
     ));
   });
 
-  const availableSources = createMemo(() => new Set(allowedSource()
-    ? [allowedSource()]
+  const availableSources = createMemo(() => new Set(defaultSource()
+    ? [defaultSource()]
     : availableSpells().flatMap((spell) => spell.origin_value)));
 
   const availableSchools = createMemo(() => new Set(filter().schools?.length
@@ -177,6 +185,10 @@ export const Dc20Spells = (props) => {
       ? { spell_class: choice(), spell_filter: { schools: [] } }
       : { spell_filter: requiresSchools() ? { schools: choice() } : { source: choice() } };
 
+    await saveFilter(payload);
+  };
+
+  const saveFilter = async (payload) => {
     setPending(true);
     const result = await updateCharacterAttributesRequest(appState.accessToken, 'dc20', character().id, payload);
 
@@ -184,6 +196,7 @@ export const Dc20Spells = (props) => {
       result,
       function() { // eslint-disable-line solid/reactivity
         setChoice(undefined);
+        setOriginTags(undefined);
         props.onReplaceCharacter(result.character);
       }
     );
@@ -243,6 +256,25 @@ export const Dc20Spells = (props) => {
         </div>
       </Show>
       <Show when={!loading()} fallback={<div class="loading">…</div>}>
+        <Show when={ready() && filter().origin_tags}>
+          <div class="inset-panel dc20-panel">
+            <Select
+              searchable
+              multiple
+              maxSelected={2}
+              label={i18n().originTags}
+              options={tagChoices()}
+              value={originTags() ?? filter().origin_tags}
+              onSelect={setOriginTags}
+            />
+            <Button
+              disabled={pending() || originTags()?.length !== 2}
+              onClick={() => saveFilter({ spell_filter: { source: filter().source, origin_tags: originTags() } })}
+            >
+              {i18n().save}
+            </Button>
+          </div>
+        </Show>
         <Show when={ready()}>
           <div class="domain-card-toolbar">
             <Show when={spellClass() !== character().main_class}><span>{classOptions()[spellClass()]}</span></Show>

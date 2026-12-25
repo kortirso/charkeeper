@@ -17,6 +17,7 @@ const TRANSLATION = {
     advance: 'Advance to level',
     confirm: 'Confirm level',
     subclass: 'Subclass',
+    replaceSubclass: 'Choose a new subclass for DC20 0.11. You keep your previous choice until you save.',
     paragon: 'Paragon',
     ancestry: 'Ancestry',
     path: 'Character path',
@@ -47,6 +48,7 @@ const TRANSLATION = {
     advance: 'Повысить уровень до',
     confirm: 'Подтвердить уровень',
     subclass: 'Подкласс',
+    replaceSubclass: 'Выберите новый подкласс для DC20 0.11. Прежний выбор сохранится до подтверждения.',
     paragon: 'Эталон',
     ancestry: 'Родословная',
     path: 'Путь персонажа',
@@ -77,6 +79,7 @@ const TRANSLATION = {
     advance: 'Subir al nivel',
     confirm: 'Confirmar nivel',
     subclass: 'Subclase',
+    replaceSubclass: 'Elige una nueva subclase para DC20 0.11. Mantendrás la anterior hasta que guardes.',
     paragon: 'Paragón',
     ancestry: 'Ancestría',
     path: 'Trayectoria del personaje',
@@ -128,7 +131,15 @@ const AncestryEditor = (props) => {
 
   return (
     <Show when={features() && saved()} fallback={<div class="loading">…</div>}>
-      <Dc20AncestryBuilder editing features={features()} pointBudget={budget()} value={value()} onChange={setDraft} onValidityChange={setValid} />
+      <Dc20AncestryBuilder
+        editing
+        features={features()}
+        ancestryLimit={props.character.ancestry_limit}
+        pointBudget={budget()}
+        value={value()}
+        onChange={setDraft}
+        onValidityChange={setValid}
+      />
       <Show when={draft()}>
         <div class="dc20-panel-actions">
           <Button size="small" variant="secondary" disabled={props.pending} onClick={() => setDraft(undefined)}>
@@ -165,8 +176,10 @@ export const Dc20Leveling = (props) => {
   );
 
   const className = (slug) => config.classes[slug] ? localize(config.classes[slug].name, locale()) : slug;
+  const currentClass = () => config.classes[character().main_class];
+  const previousSubclass = () => currentClass()?.legacy_subclasses?.[character().subclass];
   const subclasses = createMemo(() => ({
-    ...translate(config.classes[character().main_class]?.subclasses || {}, locale()),
+    ...translate(currentClass()?.subclasses || {}, locale()),
     paragon: i18n().paragon
   }));
 
@@ -215,7 +228,7 @@ export const Dc20Leveling = (props) => {
       function() { // eslint-disable-line solid/reactivity
         onSaved?.();
         props.onReplaceCharacter(result.character);
-        if (payload.level || payload.ancestry_feats) props.onCharacterUpdated?.(result.character);
+        if (payload.level || payload.ancestry_feats || payload.subclass) props.onCharacterUpdated?.(result.character);
       }
     );
     setPending(false);
@@ -287,11 +300,12 @@ export const Dc20Leveling = (props) => {
         <Show when={character().subclass}>
           <div>
             <span>{i18n().subclass}</span>
-            <strong>{subclasses()[character().subclass] || character().subclass}</strong>
+            <strong>{previousSubclass() ? localize(previousSubclass().name, locale()) : subclasses()[character().subclass] || character().subclass}</strong>
           </div>
         </Show>
       </div>
-      <Show when={character().level >= 3 && !character().subclass}>
+      <Show when={character().level >= 3 && (!character().subclass || previousSubclass())}>
+        <Show when={previousSubclass()}><p class="dc20-detail">{i18n().replaceSubclass}</p></Show>
         <div class="leveling-dependent-fields">
           <Select
             label={i18n().subclass}

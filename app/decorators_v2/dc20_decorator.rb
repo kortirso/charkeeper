@@ -81,6 +81,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['tier'] = 1 + (level / 5)
     @result['jump'] = [modified_abilities['agi'], 1].max
     @result['breath'] = [modified_abilities['mig'], 1].max
+    @result['melee_damage'] = 0
     @result['attack'] = modified_abilities['prime'] + combat_mastery
     @result['spell_attack'] = modified_abilities['prime'] + combat_mastery
     @result['spell_check'] = modified_abilities['prime'] + combat_mastery
@@ -190,12 +191,30 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['attacks'] = calc_attacks.each { |item| add_hit_damage(item) }
     @result['untrained_equipment'] = calc_untrained_equipment
     @result['features'] = apply_features
+    @result['save_advantages'] = class_save_advantages
     @result['cantrips'] = 0
     @result['precision_defense'] = { default: pd_base, heavy: pd_base + 5, brutal: pd_base + 10 }
     @result['area_defense'] = { default: ad_base, heavy: ad_base + 5, brutal: ad_base + 10 }
     @result['speeds'] = speeds.transform_values { |item| item&.zero? ? speeds['ground'] : item }.compact
     @result['wild_form_available'] = available_features_slugs.include?('wild_form')
     @result['wild_forms'] = find_wild_forms
+  end
+
+  def class_save_advantages
+    active = features.select { |feat| feat[:active] }.pluck(:slug)
+    bonuses = BASE_MODIFIERS.index_with(0)
+    if active.include?('rage')
+      abilities = available_features_slugs.include?('ancestral_guardian') ? BASE_MODIFIERS : %w[mig agi]
+      abilities.each { |slug| bonuses[slug] += 1 }
+    end
+    overload_penalties.each { |slug| bonuses[slug] -= 1 } if active.include?('overload_magic')
+    bonuses
+  end
+
+  def overload_penalties
+    return [] if available_features_slugs.include?('expert_spellweaver')
+
+    available_features_slugs.include?('exacting_hand') ? %w[mig agi] : BASE_MODIFIERS
   end
 
   def threshold_health
@@ -304,7 +323,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     {
       name: translate({ en: 'Unarmed', ru: 'Безоружная' }),
       attack_bonus: attack,
-      damage: 0,
+      damage: melee_damage,
       damage_types: ['b'],
       features: [],
       features_text: [],
@@ -341,7 +360,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       name: item[:name] || translate(item[:items_name]),
       attack_bonus: attack,
       distance: item.dig(:items_info, 'distance'),
-      damage: item.dig(:items_info, 'damage'),
+      damage: item.dig(:items_info, 'damage').to_i + (item.dig(:items_info, 'range') == 'melee' ? melee_damage : 0),
       damage_types: item.dig(:items_info, 'damage_types'),
       features: item.dig(:items_info, 'features'),
       features_text: [],
@@ -589,7 +608,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     {
       name: translate({ en: 'Iron Palm', ru: 'Железная ладонь' }),
       attack_bonus: attack,
-      damage: 2,
+      damage: 2 + melee_damage,
       damage_types: ['b'],
       features: [],
       features_text: [],
@@ -628,7 +647,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       name: translate({ en: 'Natural Weapon', ru: 'Природное оружие' }),
       natural_weapon: true,
       attack_bonus: attack,
-      damage: 1,
+      damage: 1 + melee_damage,
       damage_types: [type],
       distance: distance,
       features: [],

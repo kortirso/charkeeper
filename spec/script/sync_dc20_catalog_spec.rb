@@ -25,6 +25,22 @@ describe SyncDc20Catalog do
     expect(Dc20::Item.find_by!(slug: 'tower_shield').modifiers.keys).to eq %w[ad_base]
   end
 
+  it 'updates existing class mechanics and creates the new subclass features once', :aggregate_failures do
+    rage = Dc20::Feat.find_by!(slug: 'expert_rage')
+    rage.update!(exclude: ['rage'], continious: true)
+    2.times { sync.call(apply: true) }
+
+    expect(rage.reload.exclude).to be_empty
+    expect(rage.continious).to be false
+    expect(rage.conditions['level']).to eq 5
+    expect(Dc20::Feat.find_by!(slug: 'innate_power').options.keys).to contain_exactly(
+      'ancestral_bloodline', 'awakening_event', 'unstable_soul'
+    )
+    expect(Dc20::Feat.where(origin: 'subclass', origin_value: 'chaos').pluck(:slug)).to contain_exactly(
+      'surge_of_chaos', 'expert_chaos', 'master_chaos'
+    )
+  end
+
   it 'rolls back ambiguous catalog changes', :aggregate_failures do
     2.times { Dc20::Item.create!(kind: 'shield', slug: 'crescent_shield') }
     expect { sync.call(apply: true) }.to raise_error(ActiveRecord::SoleRecordExceeded)

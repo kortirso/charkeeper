@@ -120,6 +120,7 @@ export const Dc20General = (props) => {
           command: `/check save ${slug}`,
           title: `${i18n().save}: ${localize(config.abilities[slug].name, locale())}`,
           bonus: props.character.attribute_saves?.[slug],
+          initialAdvantage: props.character.save_advantages?.[slug],
           maxAdvantage: 10
         })}
         onOpenRoll={props.onOpenRoll}

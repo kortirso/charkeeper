@@ -47,10 +47,13 @@ class SyncDc20Catalog
     record = lookup(::Dc20::Feat.where(origin: row.fetch('origin'), user_id: nil), row)
     return unless record
 
-    record.assign_attributes(row.slice('title', 'description', 'origin_value', 'modifiers', 'limit_refresh', 'conditions'))
+    attributes = row.slice(
+      'title', 'description', 'origin_value', 'kind', 'modifiers', 'limit_refresh', 'conditions',
+      'continious', 'options', 'exclude'
+    )
+    record.assign_attributes(attributes)
     record.info = record.info.merge(row.fetch('info'))
     record.info = record.info.except('increase') if %w[attribute_increase skill_increase].include?(record.slug)
-    record.kind = row.fetch('kind') if record.new_record?
     record
   end
 

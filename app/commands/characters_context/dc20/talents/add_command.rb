@@ -23,10 +23,10 @@ module CharactersContext
         def lock_time = 0
 
         def validate_content(input)
-          character = input[:character].reload
+          data = input[:character].reload.data
           talent = input[:talent]
-          return [I18n.t('validation_error')] if character.data.level < talent.conditions['level'].to_i
-          return if talent.info['multiple'] || !character.data.selected_talents.key?(talent.id)
+          return [I18n.t('validation_error')] if input[:feat]&.retired? || data.level < talent.conditions['level'].to_i
+          return if talent.info['multiple'] || !data.selected_talents.key?(talent.id)
 
           [I18n.t('validation_error')]
         end

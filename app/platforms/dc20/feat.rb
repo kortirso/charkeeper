@@ -30,6 +30,8 @@ module Dc20
 
     SELECTABLE_ORIGINS = [0, 3, 4, 7, 10, 11, 12].freeze
 
+    def retired? = info['retired'] == true
+
     def self.wild_form_traits
       beasts = ::Dc20::Character.ancestries.select { |_, ancestry| ancestry['default'] == false }.keys
       where(origin: ANCESTRY_ORIGIN, origin_value: beasts).or(where(origin: WILD_FORM_ORIGIN))

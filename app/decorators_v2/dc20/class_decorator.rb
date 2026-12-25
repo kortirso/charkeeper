@@ -31,6 +31,19 @@ module Dc20
       might + paths['martial'] + prestige
     end
 
+    def sorcerer_filter
+      filter = spell_filter.slice('source')
+      tags = []
+      if selected_features['innate_power'] == 'awakening_event'
+        @result['spells'] += level >= 5 ? 4 : 2
+        filter['origin_tags'] = spell_filter.fetch('origin_tags', [])
+        tags.concat(filter['origin_tags'])
+      end
+      tags << 'chaos' if subclass == 'chaos' && level >= 3
+      filter['tags'] = tags.uniq if tags.any?
+      filter
+    end
+
     def apply_spell_list
       @result['spell_class'] = main_class
       @result['spell_filter'] =
@@ -38,7 +51,7 @@ module Dc20
         when 'bard' then spell_filter.slice('schools').merge('tags' => %w[embolden enfeeble healing illusion sound])
         when 'spellblade' then spell_filter.slice('schools').merge('tags' => %w[weapon ward])
         when 'warlock' then spell_filter.slice('schools')
-        when 'sorcerer' then spell_filter.slice('source')
+        when 'sorcerer' then sorcerer_filter
         else { 'source' => SPELL_SOURCES.fetch(main_class) }
         end
     end

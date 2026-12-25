@@ -38,6 +38,7 @@ module CharactersContext
 
             # если добавляется классовый навык - то увеличить счетчик классовых навыков
             if input[:feat].origin == 'class' && input[:feat].origin_value
+              input[:character].data.classes ||= {}
               input[:character].data['classes'][input[:feat].origin_value] ||= 0
               input[:character].data['classes'][input[:feat].origin_value] += 1
             end
@@ -45,13 +46,7 @@ module CharactersContext
             input[:character].save!
           end
 
-          # если есть 2 навыка класса, то class_flavor назначается автоматически
-          if input[:character].data['classes'] && input[:character].data['classes'][input[:feat].origin_value] == 2
-            Charkeeper::Container.resolve('commands.characters_context.dc20.feats.add').call({
-              character: input[:character],
-              feat: ::Dc20::Feat.where(origin: 2).find_by(origin_value: input[:feat].origin_value)
-            })
-          end
+          add_multiclass_flavor(input[:character], input[:feat]) if input[:feat].origin == 'class'
           # если есть автовыбираемые навыки, то они тоже добавляются
           input[:with_subfeats] && input[:feat].info['feats']&.each do |value|
             Charkeeper::Container.resolve('commands.characters_context.dc20.feats.add').call({
@@ -61,6 +56,13 @@ module CharactersContext
           end
 
           { result: :ok }
+        end
+
+        def add_multiclass_flavor(character, feat)
+          return if character.data.main_class == feat.origin_value || character.data.classes&.dig(feat.origin_value) != 2
+
+          flavor = ::Dc20::Feat.find_by(origin: 'class_flavor', origin_value: feat.origin_value)
+          call(character: character, feat: flavor) if flavor
         end
       end
     end

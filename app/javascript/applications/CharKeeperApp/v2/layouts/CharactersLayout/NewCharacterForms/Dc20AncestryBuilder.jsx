@@ -84,7 +84,8 @@ export const Dc20AncestryBuilder = (props) => {
   const negativePoints = () => selectedFeatures().reduce((sum, item) => sum - Math.min(0, item.price), 0);
   const count = (slug) => selected().filter((value) => value === slug).length;
   const dependenciesMet = (info) => (!info?.requires || count(info.requires) > 0);
-  const valid = () => Object.keys(selectedFeats()).length > 0 && Object.keys(selectedFeats()).length <= 2
+  const ancestryLimit = () => props.ancestryLimit ?? 2;
+  const valid = () => Object.keys(selectedFeats()).length > 0 && Object.keys(selectedFeats()).length <= ancestryLimit()
     && negativePoints() <= 2 && (props.editing ? pointsLeft() >= 0 : pointsLeft() === 0)
     && selectedFeatures().every(({ slug, info }) => dependenciesMet(info) && (!info?.per_trait || count(slug) <= count(info.per_trait)));
 
@@ -99,7 +100,7 @@ export const Dc20AncestryBuilder = (props) => {
 
   const canAdd = (feature, ancestry) => {
     if (ancestry === 'beastborn') return false;
-    if (!selectedFeats()[ancestry] && Object.keys(selectedFeats()).length >= 2) return false;
+    if (!selectedFeats()[ancestry] && Object.keys(selectedFeats()).length >= ancestryLimit()) return false;
     if (!dependenciesMet(feature.info)) return false;
     if (feature.info?.per_trait && count(feature.slug) >= count(feature.info.per_trait)) return false;
     if (feature.info?.max && count(feature.slug) >= feature.info.max) return false;

@@ -947,7 +947,16 @@
     "description": {
       "en": "You have ADV on Checks to recall information about the history of your Ancestries (such as Human, Dwarf, or Elf). Additionally, once per Long Rest when you make a Trade or Language Check, you can choose to gain ADV on the Check as a spirit lends you its experience.",
       "ru": "Вы получаете преимущество на проверки, позволяющие узнать информацию об истории вашей родословной. Также, один раз после длинного отдыха, когда вы совершает проверку ремесла или языка, вы можете получить преимущество на эту проверку, так как дух делится с вами своей мудростью."
-    }
+    },
+    "origin_value": "spirit_guardian",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 3
+    },
+    "limit_refresh": "long_rest"
   },
   {
     "id": "c7cc8c90-e5fb-48d9-811b-30bf0f86c052",
@@ -955,11 +964,23 @@
     "origin": "subclass",
     "title": {
       "en": "Ancestral Guardian",
-      "ru": "Родовой защитник"
+      "ru": "Страж предков"
     },
     "description": {
-      "en": "- **Bestowed Protection:** You learn 1 of the following Maneuvers: Brace, Parry, or Protect. If you already know all 3, then you can learn any Maneuver of your choice instead.\n- **Spiritual Aura:** While Raging, you gain Mystical Resistance (1) and a 5 Space Aura that grants the following benefits:\n\n- You can use the Shove Action on any creature within your Aura. When you do, the creature is pushed horizontally in a direction of your choice.\n- You can use the Brace, Parry, or Protect Maneuvers on any creature within your Aura, provided you know the Maneuver.",
-      "ru": "- **Наследственная защита:** Вы изучаете +1 приём из следующих: Парировать, Защитить или Поднять щит. Если все они уже изучены, взамен вы можете изучить любой приём на ваш выбор.\n- **Аура духов:** Находясь в **Ярости**, вы получаете сопротивление мистическому урону (1) и ауру в 5 Клеток, дающую следующие бонусы:\n\n- Вы можете толкать существ в вашей ауре. При этом цель отталкивается горизонтально в направлении на ваш выбор.\n- Вы можете использовать изученные приёмы парировать, поднять щит и защитить на существ в вашей ауре. При этом поднять щит не требует от вас использования щита."
+      "en": "Learn two maneuvers from Brace, Endure, Parry and Protect. While raging, their range becomes your 10-Space aura and you have ADV on INT, CHA and Death Saves.",
+      "ru": "Выберите два приёма из списка «Поднять щит», «Выстоять», «Парировать» и «Защитить». В ярости их дистанция равна радиусу ауры в 10 клеток. Получите преимущество на спасброски интеллекта, харизмы и от смерти в ярости."
+    },
+    "origin_value": "spirit_guardian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "modifiers": {
+      "maneuver_points": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -1149,12 +1170,34 @@
     "slug": "expert_rage",
     "origin": "class",
     "title": {
-      "en": "Rage",
-      "ru": "Ярость"
+      "en": "Expert Berserker",
+      "ru": "Берсерк-эксперт"
     },
     "description": {
-      "en": "You can immediately enter a Rage for 1 minute for free as a Reaction upon rolling for Initiative. For the duration, you're subjected to the following effects:\n\n- You deal +1 damage on Martial Attacks made using Unarmed Strikes or Melee Weapons.\n- You have ADV on Might Saves.\n- Your PD gain calculated penalty -5.\n- You gain Resistance (Half) to Elemental and Physical damage.\n**Ending Early:** Your Rage ends early if you fall Unconscious, die, or you choose to end it for free on your turn.",
-      "ru": "Вы можете войти в состояние **Ярости** на 1 минуту в качестве реакции при проверке инициативы. В течение этого времени на вас действуют следующие эффекты:\n\n- Вы наносите +1 урона атаками ближнего боя, совершёнными безоружным ударом или оружием ближнего боя.\n- Вы получаете преимущество на спасы мощи.\n- Вы получаете добавленный штраф -5 к ТЗ.\n- Вы получаете сопротивление (половина) к стихийному и физическому урону.\n**Окончание:** Ваша **Ярость** заканчивается, если вы вырубаетесь, умираете или решаете бесплатно окончить её во время своего хода."
+      "en": "You can enter Rage as a Reaction when combat starts. On entering Rage, you may pay 2 extra SP to increase its damage bonus by 1. Primal Strength grants another +1 to maximum HP, Speed and Jump Distance.",
+      "ru": "В начале боя можно войти в ярость реакцией. При входе в ярость можно потратить ещё 2 ОВ и увеличить бонус к урону на 1. Первобытная сила дополнительно увеличивает максимум ОЗ, скорость и дальность прыжка на 1."
+    },
+    "origin_value": "barbarian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "continious": false,
+    "exclude": [],
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 1
+      },
+      "jump": {
+        "type": "add",
+        "value": 1
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -2466,8 +2509,46 @@
       "ru": "Ярость"
     },
     "description": {
-      "en": "You can **spend 1 AP and 1 SP** to enter a **Rage** for 1 minute. For the duration, you're subjected to the following effects:\n\n- You deal +1 damage on Martial Attacks made using Unarmed Strikes or Melee Weapons.\n- You have ADV on Might Saves.\n- Your PD gain calculated penalty -5.\n- You gain Resistance (Half) to Elemental and Physical damage.\n**Ending Early:** Your Rage ends early if you fall Unconscious, die, or you choose to end it for free on your turn.",
-      "ru": "Во время боя вы можете **потратить 1 ОД и 1 ОВ**, чтобы войти в состояние **Ярости** на 1 минуту. В течение этого времени на вас действуют следующие эффекты:\n\n- Вы наносите +1 урона атаками ближнего боя, совершёнными безоружным ударом или оружием ближнего боя.\n- Вы получаете преимущество на спасы мощи.\n- Вы получаете добавленный штраф -5 к ТЗ.\n- Вы получаете сопротивление (половина) к стихийному и физическому урону.\n**Окончание:** Ваша **Ярость** заканчивается, если вы вырубаетесь, умираете или решаете бесплатно окончить её во время своего хода."
+      "en": "Spend 1 AP and 1 SP to rage for 1 minute. Deal +1 damage with unarmed and melee weapon Martial Attacks, gain ADV on MIG and AGI Saves and resist all non-True damage. Lose 5 PD and 5 AD. Rage ends if you lose consciousness, die or end it freely on your turn.",
+      "ru": "Потратьте 1 ОД и 1 ОВ на минуту ярости. Безоружные боевые атаки и боевые атаки оружием ближнего боя наносят на 1 урон больше. Получите преимущество на спасброски мощи и ловкости и сопротивление всему урону, кроме истинного. Обе защиты снижаются на 5. Ярость заканчивается при потере сознания, смерти или бесплатно по вашему желанию в свой ход."
+    },
+    "origin_value": "barbarian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "continious": true,
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": -5
+      },
+      "ad_base": {
+        "type": "add",
+        "value": -5
+      },
+      "melee_damage": {
+        "type": "add",
+        "value": 1
+      },
+      "damages": {
+        "type": "concat",
+        "value": [
+          [
+            "physical",
+            "resist"
+          ],
+          [
+            "elemental",
+            "resist"
+          ],
+          [
+            "mystical",
+            "resist"
+          ]
+        ]
+      }
     }
   },
   {
@@ -2481,6 +2562,9 @@
     "description": {
       "en": "You can **spend 1 AP and 1 SP** to release a shout of your choice listed below. Until the start of your next turn, you and creatures of your choice within 5 Spaces that can see or hear you are subjected to the effects of your shout. A creature can only benefit from the same type of shout once at a time.\n\n- **Fortitude Shout:** Each creature gains Re  sistance (1) against the next source of Physical or Elemental damage.\n- **Fury Shout:** Each creature deals +1 damage on their next Attack against 1 target.\n- **Urgent Shout:** Each creature gains +1 Speed until the start of your next turn.",
       "ru": "Вы можете **потратить 1 ОД и 1 ОВ**, чтобы издать один из нижеперечисленных кличей. До начала вашего следующего хода на вас и всех выбранных вами существ в пределах 5 клеток, которые могут вас видеть или слышать, действует эффект выбранного клича. Если на существо действует два или больше одинаковых клича, оно получает бонусы только от одного из них.\n\n- **Клич стойкости:** Каждое существо получает сопротивление (1) к первому прошедшему по нему физическому или стихийному урону.\n- **Клич неистовства:** Каждое существо наносит +1 урона при следующей атаке.\n- **Клич спешки:** Каждое существо получает +1 к скорости до начала вашего следующего хода."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -2494,6 +2578,9 @@
     "description": {
       "en": "You can **spend 1 AP and 1 SP** to release a shout of your choice listed below. Until the start of your next turn, you and creatures of your choice within 10 Spaces that can see or hear you are subjected to the effects of your shout. A creature can only benefit from the same type of shout once at a time.\n\n- **Fortitude Shout:** Each creature gains Re  sistance (1 or Half - price 1 SP) against the next source of Physical or Elemental damage.\n- **Fury Shout:** Each creature deals +1 (or +2 - price 3 SP) damage on their next Attack against 1 target.\n- **Urgent Shout:** Each creature gains +1 (or +2 for each SP - price up to 2 SP) Speed until the start of your next turn.",
       "ru": "Вы можете **потратить 1 ОД и 1 ОВ**, чтобы издать один из нижеперечисленных кличей. До начала вашего следующего хода на вас и всех выбранных вами существ в пределах 10 клеток, которые могут вас видеть или слышать, действует эффект выбранного клича. Если на существо действует два или больше одинаковых клича, оно получает бонусы только от одного из них.\n\n- **Клич стойкости:** Каждое существо получает сопротивление (1 или Половина - цена 1 ОВ) к первому прошедшему по нему физическому или стихийному урону.\n- **Клич неистовства:** Каждое существо наносит +1 (или +2 - цена 3 ОВ) урона при следующей атаке.\n- **Клич спешки:** Каждое существо получает +1 (или +2 за каждое ОВ - цена до 2 ОВ) к скорости до начала вашего следующего хода."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -3415,8 +3502,34 @@
       "ru": "Врождённая сила"
     },
     "description": {
-      "en": "Choose a Sorcerous Origin.\n\n- Your Maximum MP increases by 1.\n\n- You gain the benefit of Focus Properties of your choice - {{amount|1}}. You can change them when you complete a Long Rest.",
-      "ru": "Выберите происхождение чар.\n\n- Ваш максимум ОМ увеличивается на 1.\n\n- Вы получаете преимущества использования фокусов по вашему выбору - {{amount|1}}. Вы можете поменять их после длинного отдыха."
+      "en": "Gain 1 maximum MP and one 1-point Focus Property, which you can exchange after a Long Rest. Choose your origin.\n\n- **Ancestral Bloodline** grants access to another ancestry and 2 Ancestry Points.\n- **Awakening Event** grants two spell tags. Learn two spells with those tags and use either tag when learning spells.\n- **Unstable Soul** lets you roll on the Wild Magic table with ADV on a critical success or failure on a Spell Attack or Check. The result lasts through your next turn unless specified otherwise. Gain ADV on your next such roll before that turn ends.",
+      "ru": "Максимум ОМ увеличивается на 1. Выберите свойство фокуса ценой 1 очко. Его можно сменить после длинного отдыха. Выберите происхождение чар.\n\n- **Наследие предков** открывает доступ к ещё одной родословной и даёт 2 очка родословной.\n- **Пробуждение** даёт две метки заклинаний. Изучите два заклинания с этими метками. В дальнейшем можно изучать заклинания с любой из них.\n- **Нестабильная душа** при критическом успехе или провале атаки или проверки заклинания позволяет бросить по таблице дикой магии с преимуществом. Эффект длится до конца следующего хода, если не указано иное. До конца этого хода следующая такая атака или проверка получает преимущество."
+    },
+    "origin_value": "sorcerer",
+    "kind": "one_from_list",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "modifiers": {
+      "max_mana_points": {
+        "type": "add",
+        "value": 1
+      }
+    },
+    "options": {
+      "ancestral_bloodline": {
+        "en": "Ancestral Bloodline",
+        "ru": "Наследие предков"
+      },
+      "awakening_event": {
+        "en": "Awakening Event",
+        "ru": "Пробуждение"
+      },
+      "unstable_soul": {
+        "en": "Unstable Soul",
+        "ru": "Нестабильная душа"
+      }
     }
   },
   {
@@ -3545,9 +3658,29 @@
       "ru": "Перегрузка магии"
     },
     "description": {
-      "en": "You can **spend 1 AP + 1 MP** in Combat to channel raw magical energy for 1 minute, or until you become *Incapacitated*, die, or choose to end it early at any time for free. For the duration, your magic is overloaded and you're subjected to the following effects:\n\n- You gain +5 to all Spell Attacks and Spell Checks you make.\n\n- You must immediately make an Attribute Save (your choice) against your Save DC upon using this Feature (no need at 5th level), and again at the start of each of your turns. **Failure**: You gain Exhaustion. You lose any Exhaustion gained in this way when you complete a Short Rest.",
-      "ru": "В бою вы можете **потратить 1 ОД + 1 ОМ**, чтобы выпустить бурлящую в вас необузданную магию. В течение 1 минуты, либо пока вы не станете *Шокированы*, не умрёте или не решите бесплатно окончить эффект, ваша магия перегружена, и вы подвергаетесь следующим эффектам:\n\n- Вы получаете +5 ко всем проверкам и атакам заклинаниями.\n\n- Сразу при использовании **Перегрузки магии** (с 5 уровня - не надо) и в начале каждого своего хода, пока Перегрузка активна, вы должны совершать Спас атрибута (на ваш выбор) против вашей СЛ. **Провал:** Вы получаете истощение. Вы избавляетесь от всего истощения, вызванного **Перегрузкой магии**, когда завершаете короткий отдых."
-    }
+      "en": "Spend 1 AP to overload for up to 1 minute. Gain +5 on Spell Attacks and Spell Checks and suffer DisADV on Saves. End it for free on your turn. It also ends if you die or cannot take Actions. Recover the use at the start of combat or after a Long Rest.",
+      "ru": "Потратьте 1 ОД на перегрузку до 1 минуты. Получите +5 к атакам и проверкам заклинаний и помеху на спасброски. Можно бесплатно закончить эффект в свой ход. Он также заканчивается при смерти или потере возможности действовать. Применение восстанавливается в начале боя или после длинного отдыха."
+    },
+    "origin_value": "sorcerer",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 1
+    },
+    "continious": true,
+    "modifiers": {
+      "spell_attack": {
+        "type": "add",
+        "value": 5
+      },
+      "spell_check": {
+        "type": "add",
+        "value": 5
+      }
+    },
+    "limit_refresh": "combat"
   },
   {
     "id": "26d2e45d-9c71-4ddd-a2d2-e965c956af1b",
@@ -3560,6 +3693,9 @@
     "description": {
       "en": "You gain unique Spell Enhancements from the list below - {{amount|2}}. You can only use {{meta|1}} of these Spell Enhancements per Spell you cast. MP spent on these Spell Enhancements don't count against your Mana Spend Limit.\n\nOnce per Long Rest, you can use 1 of these unique Spell Enhancements without spending MP. You regain the ability to do so again when you roll for Initiative.",
       "ru": "Вы получаете уникальные улучшения заклинаний из списка ниже - {{amount|2}}. Вы можете использовать улучшения на накладываемое заклинание - {{meta|1}}. Потраченные на Метамагию ОМ не учитываются для предела траты маны.\n\nОдин раз после длинного отдыха или броска инициативы вы можете использовать одно из этих улучшений без затрат ОМ."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -4041,6 +4177,30 @@
     "description": {
       "en": "Without armor, gain +2 AD. Increase maximum HP by 3, Speed by 1 and Jump Distance by 1. On your turn, you may move up to half your Speed just before a melee martial attack. At level 5, increase maximum HP, Speed and Jump Distance by 1 more each.",
       "ru": "Без доспехов вы получаете +2 к AD. Максимум ОЗ увеличивается на 3, скорость и дальность прыжка — на 1. В свой ход перед рукопашной боевой атакой можно переместиться на расстояние до половины скорости. На 5-м уровне максимум ОЗ, скорость и дальность прыжка увеличиваются ещё на 1 каждый."
+    },
+    "origin_value": "barbarian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 3
+      },
+      "ad_base": {
+        "type": "add",
+        "value": "if (no_armor, 2, 0)"
+      },
+      "jump": {
+        "type": "add",
+        "value": 1
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -4080,6 +4240,12 @@
     "description": {
       "en": "When you Hit a structure or mundane object with a Melee Attack, it's considered a Critical Hit.",
       "ru": "Если вы попадаете ближней атакой по строению или немагическому предмету, это считается Критическим Ударом."
+    },
+    "origin_value": "barbarian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
     }
   },
   {
@@ -8902,5 +9068,334 @@
       }
     },
     "kind": "static"
+  },
+  {
+    "slug": "sorcerer_sorcery",
+    "origin": "class_flavor",
+    "title": {
+      "en": "Sorcery",
+      "ru": "Чародейство"
+    },
+    "description": {
+      "en": "At any time, for free, amplify your voice up to threefold, make your eyes glow without providing light, or surround yourself with harmless magic within 1 Space for up to 1 round.",
+      "ru": "В любое время бесплатно усильте голос до трёх раз, заставьте глаза светиться без освещения вокруг или окружите себя безвредной магией в пределах 1 клетки на 1 раунд."
+    },
+    "origin_value": "sorcerer",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    }
+  },
+  {
+    "slug": "expert_sorcerer",
+    "origin": "class",
+    "title": {
+      "en": "Expert Sorcerer",
+      "ru": "Чародей-эксперт"
+    },
+    "description": {
+      "en": "Start Overload Magic for free on your turn. When it would end, spend 1 MP to extend it for a round. Improve one origin. Bloodline grants 2 more Ancestry Points, Awakening grants 2 spells, or Unstable Soul restores 2 MP on a Wild Magic roll once per Long Rest.",
+      "ru": "В свой ход начинайте перегрузку бесплатно. При её завершении можно потратить 1 ОМ для продления на раунд. Усильте одно происхождение. Наследие даёт ещё 2 очка родословной, Пробуждение — 2 заклинания, Нестабильная душа восстанавливает 2 ОМ при броске по таблице дикой магии раз за длинный отдых."
+    },
+    "origin_value": "sorcerer",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    }
+  },
+  {
+    "slug": "master_sorcerer",
+    "origin": "class",
+    "title": {
+      "en": "Master Sorcerer",
+      "ru": "Чародей-мастер"
+    },
+    "description": {
+      "en": "On the turn you start Overload Magic, reduce the cost of one magical effect by 1 AP and 1 MP. On later turns while overloaded, once per round spend 2 MP to reduce one effect’s cost by 1 AP.",
+      "ru": "В ход начала перегрузки уменьшите стоимость одного магического эффекта на 1 ОД и 1 ОМ. В последующие ходы перегрузки раз за раунд можно потратить 2 ОМ, чтобы снизить стоимость одного эффекта на 1 ОД."
+    },
+    "origin_value": "sorcerer",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 9
+    }
+  },
+  {
+    "slug": "exacting_hand",
+    "origin": "subclass",
+    "title": {
+      "en": "Exacting Hand",
+      "ru": "Точная рука"
+    },
+    "description": {
+      "en": "Overload Magic no longer penalizes INT or CHA Saves. Exclude chosen targets from an area magical effect. Once per round after missing a single-target Spell Attack, repeat it for free against another target in range without changing the Multiple Check Penalty. The original target makes any associated Saves. Gain 1 Trade Point as your temporary flavor benefit.",
+      "ru": "Перегрузка больше не даёт помеху на спасброски ИНТ и ХАР. Исключайте выбранные цели из магических эффектов по области. Раз за раунд при промахе атакой заклинания по одной цели бесплатно повторите атаку по другой цели в пределах дистанции. Штраф за несколько проверок не меняется. Спасброски совершает исходная цель. Временная особенность подкласса даёт 1 очко ремесла."
+    },
+    "origin_value": "spellweaver",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    }
+  },
+  {
+    "slug": "expert_spellweaver",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Spellweaver",
+      "ru": "Ткач заклинаний — эксперт"
+    },
+    "description": {
+      "en": "Overload Magic no longer penalizes Saves. When your magic forces a Save, you may swap MIG with AGI or INT with CHA. If the target normally chooses a Save, you choose instead.",
+      "ru": "Перегрузка больше не даёт помеху на спасброски. Когда ваша магия требует спасброска, можно поменять местами мощь и ловкость или интеллект и харизму. Если у цели есть выбор спасброска, его делаете вы."
+    },
+    "origin_value": "spellweaver",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    }
+  },
+  {
+    "slug": "master_spellweaver",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Spellweaver",
+      "ru": "Ткач заклинаний — мастер"
+    },
+    "description": {
+      "en": "For each Spell Attack, choose which of the target’s two Defenses to attack.",
+      "ru": "При каждой атаке заклинанием выбирайте, против какой из двух защит цели совершить атаку."
+    },
+    "origin_value": "spellweaver",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    }
+  },
+  {
+    "slug": "surge_of_chaos",
+    "origin": "subclass",
+    "title": {
+      "en": "Surge of Chaos",
+      "ru": "Всплеск хаоса"
+    },
+    "description": {
+      "en": "Learn one Chaos spell and gain access to all spells tagged Chaos. Gain 1 Trade Point as your temporary flavor benefit.\n\nStart each Overload with a d12. Roll it on every Spell Attack or Spell Check. A middle result steps the die down through d10, d8, d6 and d4. On either extreme regain 1 MP and roll a d10 on the Wild Magic table, adding 10 for the highest result. The effect lasts through your next turn. Reset to d12 after a surge or when Overload ends.",
+      "ru": "Изучите одно заклинание с меткой «Хаос» и получите доступ ко всем заклинаниям с этой меткой. Временная особенность подкласса даёт 1 очко ремесла.\n\nНачинайте перегрузку с к12. Бросайте её при каждой атаке или проверке заклинания. Промежуточный результат уменьшает кость по цепочке к10, к8, к6, к4. При минимуме или максимуме восстановите 1 ОМ и бросьте к10 по таблице дикой магии, прибавив 10 при максимуме. Эффект длится до конца следующего хода. После всплеска или окончания перегрузки вернитесь к к12."
+    },
+    "origin_value": "chaos",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "modifiers": {
+      "spells": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "expert_chaos",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Chaos",
+      "ru": "Эксперт хаоса"
+    },
+    "description": {
+      "en": "When your Surge Die would shrink, you may keep its size or shrink it twice. A surge now restores 2 MP. After rolling Wild Magic you may pay 1 MP to delay the effect by 1 round.",
+      "ru": "При уменьшении кости всплеска можно оставить её прежней или уменьшить на две ступени. Всплеск теперь восстанавливает 2 ОМ. После броска дикой магии можно потратить 1 ОМ и отложить эффект на 1 раунд."
+    },
+    "origin_value": "chaos",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    }
+  },
+  {
+    "slug": "master_chaos",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Chaos",
+      "ru": "Мастер хаоса"
+    },
+    "description": {
+      "en": "Once per Overload when you trigger a surge, force a creature within 10 Spaces to also roll a d10 on the Wild Magic table. Add 10 to its roll if your Surge Die showed its maximum.",
+      "ru": "Раз за перегрузку при всплеске заставьте существо в пределах 10 клеток также бросить к10 по таблице дикой магии. При максимуме на вашей кости всплеска добавьте 10 к его броску."
+    },
+    "origin_value": "chaos",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    }
+  },
+  {
+    "slug": "master_berserker",
+    "origin": "class",
+    "title": {
+      "en": "Master Berserker",
+      "ru": "Берсерк-мастер"
+    },
+    "description": {
+      "en": "When entering Rage, you may gain ADV on attacks that benefit from its damage for the duration. Attacks against you then have ADV too. Once per round regain 1 SP when hit. Once per Long Rest while raging, reduce damage that would bring you to Death’s Door or kill you by 4 before resistance.",
+      "ru": "При входе в ярость можно получить преимущество до её конца на атаки с бонусом урона ярости. Тогда атаки против вас тоже получают преимущество. Раз за раунд при попадании по вам восстановите 1 ОВ. Раз за длинный отдых в ярости уменьшите на 4 до сопротивления урон, который убил бы вас или довёл до порога смерти."
+    },
+    "origin_value": "barbarian",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 9
+    },
+    "limit_refresh": "long_rest"
+  },
+  {
+    "slug": "raging_elements",
+    "origin": "subclass",
+    "title": {
+      "en": "Raging Elements",
+      "ru": "Буйство стихий"
+    },
+    "description": {
+      "en": "Choose cold, corrosion, fire, lightning, poison or physical damage for your Rage bonus. For physical, choose bludgeoning, piercing or slashing each Rage.\n\nOn entering Rage, choose an aura within 2 Spaces. Slow chosen creatures, deal 1 elemental damage to an attacker inside who hits you, or once per round on attacking a creature inside force a MIG Save against your DC to avoid moving 1 Space horizontally in your chosen direction.\n\nOnce per round spend 2 AP to make an area Martial Attack against each target’s AD in the aura. A hit deals your elemental Rage damage. Add 1 damage per 2 SP spent.",
+      "ru": "Выберите тип бонусного урона ярости. Для физического типа при каждом входе в ярость выберите дробящий, колющий или рубящий урон.\n\nПри входе в ярость выберите эффект ауры в пределах 2 клеток. Замедляйте выбранных существ, наносите 1 урон стихией попавшему по вам противнику внутри ауры или раз за раунд при атаке существа в ней требуйте спасбросок мощи против вашей СЛ. При провале сдвиньте цель на 1 клетку по горизонтали в выбранном направлении.\n\nРаз за раунд за 2 ОД совершите боевую атаку по области против защиты от области каждой цели в ауре. Попадание наносит урон стихии ярости. Каждые потраченные 2 ОВ дают +1 урон."
+    },
+    "origin_value": "elemental_fury",
+    "kind": "one_from_list",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "options": {
+      "cold": {
+        "en": "Cold",
+        "ru": "Холод"
+      },
+      "corrosion": {
+        "en": "Corrosion",
+        "ru": "Коррозия"
+      },
+      "fire": {
+        "en": "Fire",
+        "ru": "Огонь"
+      },
+      "lightning": {
+        "en": "Lightning",
+        "ru": "Молния"
+      },
+      "poison": {
+        "en": "Poison",
+        "ru": "Яд"
+      },
+      "physical": {
+        "en": "Physical",
+        "ru": "Физический"
+      }
+    }
+  },
+  {
+    "slug": "elemental_affinity",
+    "origin": "subclass_flavor",
+    "title": {
+      "en": "Elemental Affinity",
+      "ru": "Сродство со стихией"
+    },
+    "description": {
+      "en": "Triple your voice volume, create harmless displays of your element and resist exhaustion caused by the environment.",
+      "ru": "Усильте голос втрое, создавайте безвредные проявления своей стихии и получите сопротивление истощению от окружающей среды."
+    },
+    "origin_value": "elemental_fury",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    }
+  },
+  {
+    "slug": "expert_elemental_fury",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Elemental Fury",
+      "ru": "Эксперт стихийной ярости"
+    },
+    "description": {
+      "en": "Your aura reaches 3 Spaces. Spend 1 SP when entering Rage to enhance the aura. When you attack inside the slowing aura, once per round force an AGI Save or immobilize the target for a round. Retaliation deals 2 damage. A push moves the target 1 extra Space or knocks it prone.",
+      "ru": "Радиус ауры увеличивается до 3 клеток. За 1 ОВ при входе в ярость усильте эффект. Раз за раунд при атаке в замедляющей ауре требуйте спасбросок ловкости, при провале обездвижьте цель на раунд. Ответный урон увеличивается до 2. Толчок сдвигает цель на 1 клетку дальше или сбивает её с ног."
+    },
+    "origin_value": "elemental_fury",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    }
+  },
+  {
+    "slug": "master_elemental_fury",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Elemental Fury",
+      "ru": "Мастер стихийной ярости"
+    },
+    "description": {
+      "en": "Ignore resistance to your elemental Rage damage type. Once per combat add 2 damage to your Elemental Blast.",
+      "ru": "Игнорируйте сопротивление выбранному типу урона ярости. Раз за бой добавьте 2 урона к стихийному взрыву."
+    },
+    "origin_value": "elemental_fury",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 10
+    },
+    "limit_refresh": "combat"
+  },
+  {
+    "slug": "expert_ancestral_guardian",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Ancestral Guardian",
+      "ru": "Страж предков — эксперт"
+    },
+    "description": {
+      "en": "Gain ADV with one trade, exchangeable after a Long Rest. Shove any creature within your aura horizontally in a direction you choose. Chosen creatures in the aura, including you, cannot be flanked and can stand up without spending movement.",
+      "ru": "Получите преимущество на одно ремесло, которое можно сменить после длинного отдыха. Толкайте любое существо в ауре по горизонтали в выбранном направлении. Выбранные существа в ауре, включая вас, невосприимчивы к окружению и встают без затрат движения."
+    },
+    "origin_value": "spirit_guardian",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    }
+  },
+  {
+    "slug": "master_ancestral_guardian",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Ancestral Guardian",
+      "ru": "Страж предков — мастер"
+    },
+    "description": {
+      "en": "Once per Long Rest give 8 temporary HP to a creature in your aura, including yourself, before taking damage that would reduce it to 0 HP or less. Allies in the aura resist mystical damage and have ADV on Death Saves.",
+      "ru": "Раз за длинный отдых дайте существу в ауре, включая себя, 8 временных ОЗ перед получением урона, который снизил бы его ОЗ до нуля или ниже. Союзники в ауре получают сопротивление мистическому урону и преимущество на спасброски от смерти."
+    },
+    "origin_value": "spirit_guardian",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 10
+    },
+    "limit_refresh": "long_rest"
   }
 ]

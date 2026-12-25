@@ -56,8 +56,12 @@ module CharactersContext
       def do_persist(input)
         character = ::Dc20::Character.create!(input.slice(:user, :name, :data))
 
-        attach_feats(character, input[:ancestry_feats].values.flatten)
+        attach_ancestry_feats(character, input[:ancestry_feats].values.flatten)
         refresh_feats.call(character: character)
+        if character.data.main_class == 'sorcerer'
+          character.data.mana_points = { 'current' => character.decorator.mana_points.fetch('max') }
+          character.save!
+        end
 
         { result: character }
       end
@@ -67,18 +71,10 @@ module CharactersContext
           .then { |result| Dc20Character::ClassBuilder.new.call(result: result) }
       end
 
-      def attach_feats(character, feat_slugs)
-        feats_relation(character, feat_slugs).each do |feat|
+      def attach_ancestry_feats(character, feat_slugs)
+        ::Dc20::Feat.where(origin: 'ancestry', slug: feat_slugs).find_each do |feat|
           add_feat.call({ character: character, feat: feat, with_subfeats: true })
         end
-      end
-
-      # при создании присвоить выбранные расовые, классовые и class_flavor навыки 1 уровня, с любыми поднавыками
-      def feats_relation(character, feat_slugs)
-        ::Dc20::Feat.where(origin: 0, slug: feat_slugs)
-          .or(
-            ::Dc20::Feat.where(origin: [1, 2], origin_value: character.data.main_class).where("conditions ->> 'level' = '1'")
-          )
       end
     end
   end

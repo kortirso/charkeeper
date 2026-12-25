@@ -73,9 +73,15 @@ module CharactersContext
           optional(:spell_filter).hash do
             optional(:source).maybe(:string)
             optional(:schools).maybe(:array).each(:string)
+            optional(:origin_tags).value(:array, size?: 2).each(:string)
           end
           optional(:wild_form).maybe(:string)
           optional(:reduced_cost).filled(:bool)
+        end
+
+        rule(:spell_filter) do
+          tags = value&.dig(:origin_tags)
+          key.failure(I18n.t('validation_error')) if tags && tags.uniq.size != 2
         end
 
         rule(:avatar_file, :avatar_url, :file).validate(:check_only_one_present)
@@ -88,7 +94,7 @@ module CharactersContext
 
       def validate_content(input)
         input[:character].reload
-        return [I18n.t('validation_error')] unless valid_saves?(input)
+        return [I18n.t('validation_error')] unless valid_saves?(input) && valid_subclass?(input)
 
         if input.key?(:ancestry_feats)
           selection = ::Dc20::AncestrySelection.new(input[:ancestry_feats], character: input[:character])
@@ -98,6 +104,19 @@ module CharactersContext
         end
 
         nil
+      end
+
+      def valid_subclass?(input)
+        return true unless input.key?(:subclass)
+
+        data = input[:character].data
+        return false if input.fetch(:level, data.level) < 3
+
+        info = ::Dc20::Character.class_info(data.main_class)
+        choice = input[:subclass]
+        return false unless choice == 'paragon' || info.fetch('subclasses').key?(choice)
+
+        data.subclass.blank? || data.subclass == choice || info.dig('legacy_subclasses', data.subclass).present?
       end
 
       def valid_saves?(input)
@@ -115,7 +134,7 @@ module CharactersContext
         bonuses.values.all? { |points| points.is_a?(Integer) && points.between?(0, 3) }
       end
 
-      def do_prepare(input) # rubocop: disable Metrics/AbcSize, Metrics/PerceivedComplexity
+      def do_prepare(input)
         data = input[:character].data
         if input.key?(:save_bonuses)
           input[:save_bonuses] = ::Dc20::CharacterData::BASE_SAVES.merge(input[:save_bonuses].stringify_keys)
@@ -127,9 +146,36 @@ module CharactersContext
         prepare_languages(input, data) if input.key?(:language_levels)
         apply_doomed(input, data) if input.key?(:conditions_v2)
 
+        prepare_progression(input, data)
+      end
+
+      def prepare_progression(input, data)
         prepare_abilities(input, data) if input.key?(:abilities)
         apply_ancestry(input, data) if input.key?(:ancestry_feats)
         apply_level_gains(input, data) if input.key?(:level)
+        apply_subclass(input, data) if input.key?(:subclass)
+        apply_bloodline(input, data) if data.main_class == 'sorcerer' && %i[level selected_features].intersect?(input.keys)
+      end
+
+      def apply_bloodline(input, data)
+        previous = bloodline_points(data.selected_features, data.level)
+        features = input.fetch(:selected_features, data.selected_features).stringify_keys
+        current = bloodline_points(features, input.fetch(:level, data.level))
+        input[:ancestry_points] = input.fetch(:ancestry_points, data.ancestry_points) + current - previous
+      end
+
+      def bloodline_points(features, level)
+        return 0 unless features['innate_power'] == 'ancestral_bloodline'
+
+        level >= 5 ? 4 : 2
+      end
+
+      def apply_subclass(input, data)
+        return if data.subclass == input[:subclass]
+        return unless %w[chaos spellweaver].include?(input[:subclass])
+
+        # Both beta subclasses use the Paragon flavor benefit until they have their own.
+        input[:trade_points] = input.fetch(:trade_points, data.trade_points) + 1
       end
 
       def apply_ancestry(input, data)
