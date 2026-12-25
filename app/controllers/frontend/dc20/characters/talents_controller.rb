@@ -15,12 +15,12 @@ module Frontend
 
         def index
           rules = ::Dc20::TalentRules.new(@character)
-          serialize_relation(rules.available, ::Dc20::Characters::TalentSerializer, :talents, {},
-                             { rules: rules, data: @character.data })
+          serialize_relation(
+            rules.available, ::Dc20::Characters::TalentSerializer, :talents, {}, { rules: rules, data: @character.data }
+          )
         end
 
         def create
-          selection = params.permit(:additional, :paragon, picks: []).to_h.symbolize_keys
           case add_talent.call(selection.merge(character: @character, talent: @talent, feat: @feat).compact)
           in { errors: errors, errors_list: errors_list } then unprocessable_response(errors, errors_list)
           else only_head_response
@@ -39,6 +39,10 @@ module Frontend
 
         def find_feat
           @feat = ::Dc20::Feat.find(params.expect(:talent_feature_id)) if params[:talent_feature_id].present?
+        end
+
+        def selection
+          params.permit(:additional, :paragon, picks: []).to_h.symbolize_keys
         end
       end
     end
