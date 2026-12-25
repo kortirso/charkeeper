@@ -7,6 +7,6 @@ export const SYSTEM_NAMES = {
   nimble: 'Nimble',
   fate: 'Fate',
   cthulhu7: 'Call of Cthulhu 7',
-  dc20: 'DC20 0.10.5',
+  dc20: 'DC20 0.11',
   fallout: 'Fallout'
 };

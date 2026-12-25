@@ -25,7 +25,10 @@ const TRANSLATION = {
     combatMastery: 'Combat mastery',
     flightSpeed: 'Flight speed',
     glideSpeed: 'Glide speed',
-    initiative: 'Initiative',
+    startingMovement: 'Starting movement',
+    stamina: 'Stamina',
+    tier: 'Tier',
+    spendLimit: 'Spend limit',
     martialCheck: 'Martial',
     precisionDefense: 'Precision defense',
     speed: 'Speed',
@@ -50,7 +53,10 @@ const TRANSLATION = {
     combatMastery: 'Боевое мастерство',
     flightSpeed: 'Скорость полёта',
     glideSpeed: 'Скорость планирования',
-    initiative: 'Инициатива',
+    startingMovement: 'Стартовое движение',
+    stamina: 'Выносливость',
+    tier: 'Ступень',
+    spendLimit: 'Лимит расхода',
     martialCheck: 'Проверка ближнего боя',
     precisionDefense: 'Точечная защита',
     speed: 'Скорость',
@@ -75,7 +81,10 @@ const TRANSLATION = {
     combatMastery: 'Maestría de combate',
     flightSpeed: 'Velocidad de vuelo',
     glideSpeed: 'Velocidad de planeo',
-    initiative: 'Iniciativa',
+    startingMovement: 'Movimiento inicial',
+    stamina: 'Aguante',
+    tier: 'Grado',
+    spendLimit: 'Límite de gasto',
     martialCheck: 'Marcial',
     precisionDefense: 'Defensa de precisión',
     speed: 'Velocidad',
@@ -115,7 +124,8 @@ export const Dc20Resources = (props) => {
     { name: i18n().precisionDefense, value: props.character.precision_defense?.default },
     { name: i18n().areaDefense, value: props.character.area_defense?.default },
     { name: i18n().saveDc, value: props.character.save_dc },
-    rollableStat(i18n().initiative, props.character.initiative, '/check initiative self'),
+    { name: i18n().startingMovement, value: props.character.starting_movement },
+    { name: i18n().tier, value: props.character.tier },
     { name: i18n().speed, value: speeds().ground, detail: additionalSpeeds() },
     rollableStat(i18n().attack, props.character.attack, '/check attack self'),
     rollableStat(i18n().spellCheck, props.character.spell_check, '/check attack self'),
@@ -123,10 +133,10 @@ export const Dc20Resources = (props) => {
   ]);
 
   const healthStatus = createMemo(() => {
-    const { current, temp, bloodied, well_bloodied, death_threshold } = health();
+    const { current, bloodied, well_bloodied, death_threshold } = health();
     if (current == null) return;
 
-    const total = Number(current) + Number(temp ?? 0);
+    const total = Number(current);
     if (total > bloodied) return i18n().healthy;
     if (total > well_bloodied) return i18n().bloodied;
     if (total > 0) return i18n().wellBloodied;
@@ -136,7 +146,8 @@ export const Dc20Resources = (props) => {
   });
 
   const resources = () => [
-    ['mana_points', i18n().mana, props.character.mana_points],
+    ['stamina_points', i18n().stamina, props.character.stamina_points, props.character.stamina_spend_limit],
+    ['mana_points', i18n().mana, props.character.mana_points, props.character.mana_spend_limit],
     ['rest_points', i18n().rest, props.character.rest_points],
     ['grit_points', i18n().grit, props.character.grit_points]
   ].filter(([, , values]) => values && values.max > 0);
@@ -158,15 +169,19 @@ export const Dc20Resources = (props) => {
 
     return updateResource('health', {
       ...health(),
-      current: Math.max(deathThreshold, Number(health().current || 0) - (amount - absorbed)),
+      current: Math.max(props.character.wild_form ? -Infinity : deathThreshold, Number(health().current || 0) - (amount - absorbed)),
       temp: temporary - absorbed
     });
   };
 
-  const healHealth = (amount) => updateResource('health', {
-    ...health(),
-    current: Math.min(Number(health().max || 0), Number(health().current || 0) + amount)
-  });
+  const healHealth = (amount) => {
+    const healing = Math.max(0, amount - (props.character.conditions_v2?.doomed || 0));
+    const total = Number(health().current || 0) + healing;
+    return updateResource('health', {
+      ...health(),
+      current: props.character.wild_form ? total : Math.min(Number(health().max || 0), total)
+    });
+  };
 
   const changeTemporaryHealth = (direction) => updateResource('health', {
     ...health(),
@@ -192,15 +207,15 @@ export const Dc20Resources = (props) => {
         temporary={health().temp}
         status={healthStatus()}
         onDamage={damageHealth}
-        onHeal={Number(health().current || 0) < Number(health().max || 0) ? healHealth : undefined}
+        onHeal={props.character.wild_form || Number(health().current || 0) < Number(health().max || 0) ? healHealth : undefined}
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}
         onTemporaryIncrease={() => changeTemporaryHealth(1)}
       />
       <CharacterResourceSection>
         <For each={resources()}>
-          {([slug, label, values]) =>
+          {([slug, label, values, limit]) =>
             <CharacterResourceBar
-              label={label}
+              label={limit ? `${label} · ${i18n().spendLimit}: ${limit}` : label}
               value={values.current}
               maximum={values.max}
               decreaseLabel={i18n().decrease}

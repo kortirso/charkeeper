@@ -5,7 +5,7 @@ describe Frontend::Dc20::Characters::SpellsController do
   let(:access_token) { Authkeeper::GenerateTokenService.new.call(user_session: user_session)[:result] }
   let!(:user_character) do
     CharactersContext::Dc20::CreateCommand.new.call(
-      user: user_session.user, name: 'name', main_class: 'wizard', ancestry_feats: {}
+      user: user_session.user, name: 'name', main_class: 'wizard', default_ancestry: 'human'
     )[:result]
   end
   let!(:spell) { create :feat, :rally, type: 'Dc20::Feat', origin: 7, origin_value: 'arcane', info: {} }

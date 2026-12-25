@@ -9,28 +9,8 @@ module CharactersContext
         refresh_feats: 'services.characters_context.dc20.refresh_feats',
         cache: 'cache.avatars',
         add_feat: 'commands.characters_context.dc20.feats.add',
-        update_wild_form: 'commands.characters_context.dc20.wild_forms.update'
+        change_form: 'commands.characters_context.dc20.wild_forms.change'
       ]
-
-      LEVELING = {
-        2 => { 'talent_points' => 1, 'path_points' => 1 },
-        3 => { 'attribute_points' => 1, 'skill_points' => 1, 'trade_points' => 1 },
-        4 => { 'ancestry_points' => 2, 'talent_points' => 1, 'path_points' => 1 },
-        5 => { 'attribute_points' => 1, 'skill_points' => 2, 'trade_points' => 1 },
-        6 => { 'skill_points' => 1, 'talent_points' => 1, 'path_points' => 1 },
-        7 => {},
-        8 => {
-          'attribute_points' => 1,
-          'skill_points' => 1,
-          'trade_points' => 1,
-          'ancestry_points' => 2,
-          'talent_points' => 1,
-          'path_points' => 1
-        },
-        9 => {},
-        10 => { 'attribute_points' => 1, 'skill_points' => 2, 'trade_points' => 1 }
-      }.freeze
-      NEW_CLASS_FEATURES_LEVELS = [2, 3, 5].freeze
 
       # rubocop: disable-next Metrics/BlockLength
       use_contract do
@@ -39,13 +19,14 @@ module CharactersContext
         params do
           required(:character).filled(type?: ::Dc20::Character)
           optional(:subclass).filled(:string)
-          optional(:level).filled(:integer)
+          optional(:level).filled(:integer, gteq?: 1, lteq?: 20)
           optional(:abilities).hash do
             required(:mig).filled(:integer, gteq?: -2, lteq?: 7)
             required(:agi).filled(:integer, gteq?: -2, lteq?: 7)
             required(:int).filled(:integer, gteq?: -2, lteq?: 7)
             required(:cha).filled(:integer, gteq?: -2, lteq?: 7)
           end
+          optional(:save_bonuses).hash
           optional(:health).hash do
             required(:current).filled(:integer)
             required(:temp).filled(:integer)
@@ -59,7 +40,6 @@ module CharactersContext
           end
           optional(:avatar_url).filled(:string)
           optional(:file)
-          optional(:guide_step).maybe(:integer)
           optional(:skill_levels).hash
           optional(:skill_expertise).value(:array)
           optional(:trade_levels).hash
@@ -88,7 +68,6 @@ module CharactersContext
           optional(:maneuvers).value(:array)
           optional(:selected_features).hash
           optional(:ancestry_feats).hash
-          optional(:ancestry_points).filled(:integer)
           optional(:resistances).value(:array)
           optional(:spell_class).filled(:string)
           optional(:spell_filter).hash do
@@ -96,6 +75,7 @@ module CharactersContext
             optional(:schools).maybe(:array).each(:string)
           end
           optional(:wild_form).maybe(:string)
+          optional(:reduced_cost).filled(:bool)
         end
 
         rule(:avatar_file, :avatar_url, :file).validate(:check_only_one_present)
@@ -107,98 +87,152 @@ module CharactersContext
       def lock_time = 0
 
       def validate_content(input)
-        form_id = input[:wild_form]
-        return if form_id.nil? || input[:character].children.dc20_wild_form.exists?(form_id)
-
-        [I18n.t('not_found')]
-      end
-
-      def do_prepare(input) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
-        data = input[:character].reload.data
+        input[:character].reload
+        return [I18n.t('validation_error')] unless valid_saves?(input)
 
         if input.key?(:ancestry_feats)
-          input[:ancestries] = input[:ancestry_feats].keys
-          input[:ancestry_features] = input[:ancestry_feats].values.flatten.tally
-        end
-        if input.key?(:abilities)
-          input[:attribute_points] = 0
-          input[:skill_points] = data.skill_points + input[:abilities][:int] if data.guide_step == 1
+          selection = ::Dc20::AncestrySelection.new(input[:ancestry_feats], character: input[:character])
+          return [I18n.t('validation_error')] unless selection.valid?
+
+          input[:ancestry_points] = selection.remaining
         end
 
-        if input.key?(:skill_levels)
-          expertise_change = input[:skill_expertise].count - data.skill_expertise.count
-          levels_change = input[:skill_levels].values.sum - data.skill_levels.values.sum
+        nil
+      end
 
-          spent_expertise_points = [data.skill_expertise_points, expertise_change].min
-          spent_points = [data.skill_points, levels_change].min
-          spent_additonal_points =
-            expertise_change > data.skill_expertise_points ? (expertise_change - data.skill_expertise_points) : 0
+      def valid_saves?(input)
+        return true unless input.key?(:save_bonuses) || input.key?(:abilities)
 
-          input[:skill_points] = data.skill_points - spent_points - spent_additonal_points
-          input[:skill_expertise_points] = data.skill_expertise_points - spent_expertise_points
+        data = input[:character].data
+        bonuses = input.fetch(:save_bonuses, data.save_bonuses)
+        charisma = input.dig(:abilities, :cha) || data.abilities.fetch('cha')
+        valid_save_bonuses?(bonuses) && bonuses.values.sum <= charisma + 2
+      end
+
+      def valid_save_bonuses?(bonuses)
+        return false unless (bonuses.keys.map(&:to_s) - ::Dc20::CharacterData::BASE_SAVES.keys).empty?
+
+        bonuses.values.all? { |points| points.is_a?(Integer) && points.between?(0, 3) }
+      end
+
+      def do_prepare(input) # rubocop: disable Metrics/AbcSize, Metrics/PerceivedComplexity
+        data = input[:character].data
+        if input.key?(:save_bonuses)
+          input[:save_bonuses] = ::Dc20::CharacterData::BASE_SAVES.merge(input[:save_bonuses].stringify_keys)
         end
 
-        if input.key?(:trade_levels)
-          expertise_change = input[:trade_expertise].count - data.trade_expertise.count
-          levels_change = input[:trade_levels].values.sum - data.trade_levels.values.sum
+        prepare_mastery(input, data, :skill) if input.key?(:skill_levels)
+        prepare_mastery(input, data, :trade) if input.key?(:trade_levels)
 
-          spent_expertise_points = [data.trade_expertise_points, expertise_change].min
-          spent_points = [data.trade_points, levels_change].min
-          spent_additonal_points =
-            expertise_change > data.trade_expertise_points ? (expertise_change - data.trade_expertise_points) : 0
+        prepare_languages(input, data) if input.key?(:language_levels)
+        apply_doomed(input, data) if input.key?(:conditions_v2)
 
-          input[:trade_points] = data.trade_points - spent_points - spent_additonal_points
-          input[:trade_expertise_points] = data.trade_expertise_points - spent_expertise_points
+        prepare_abilities(input, data) if input.key?(:abilities)
+        apply_ancestry(input, data) if input.key?(:ancestry_feats)
+        apply_level_gains(input, data) if input.key?(:level)
+      end
+
+      def apply_ancestry(input, data)
+        input[:ancestries] = input[:ancestry_feats].keys.map(&:to_s)
+        counts = input[:ancestry_feats].values.flatten.tally
+        input[:ancestry_features] = counts
+        apply_trait_points(input, data, counts)
+      end
+
+      def apply_trait_points(input, data, counts)
+        { 'attribute' => 1, 'skill' => 2 }.each do |kind, amount|
+          slug = "#{kind}_increase"
+          points = :"#{kind}_points"
+          change = counts.fetch(slug, 0) - data.ancestry_features.fetch(slug, 0)
+          input[points] = input.fetch(points, data[points]) + (change * amount)
         end
+      end
 
-        if input.key?(:language_levels)
-          input[:language_points] =
-            [data.language_points - (input[:language_levels].values.sum - data.language_levels.values.sum), 0].max
+      def prepare_languages(input, data)
+        levels = input[:language_levels].stringify_keys
+        levels['common'] = 2 if data.language_levels['common'] == 2
+        input[:language_levels] = levels
+        input[:language_points] = points_after_ranks(data.language_points, data.language_levels, levels)
+      end
+
+      def apply_doomed(input, data)
+        return if data.wild_form || input.key?(:health)
+
+        loss = input[:conditions_v2].stringify_keys['doomed'].to_i - data.conditions_v2['doomed'].to_i
+        input[:health] = data.health.merge('current' => data.health.fetch('current') - loss) if loss.positive?
+      end
+
+      def prepare_mastery(input, data, kind)
+        levels = :"#{kind}_levels"
+        expertise = :"#{kind}_expertise"
+        points = :"#{kind}_points"
+        expertise_points = :"#{kind}_expertise_points"
+        change = input.fetch(expertise, data[expertise]).size - data[expertise].size
+        reserved = [data[expertise_points], change].min
+
+        input[points] = points_after_ranks(data[points], data[levels], input[levels]) - (change - reserved)
+        input[expertise_points] = data[expertise_points] - reserved
+      end
+
+      def points_after_ranks(points, previous, current)
+        [points + previous.values.sum - current.values.sum, 0].max
+      end
+
+      def apply_level_gains(input, data)
+        previous = [data.level, data.highest_level].max
+        input[:highest_level] = [previous, input[:level]].max
+        (previous.next..input[:level]).each do |level|
+          ::Dc20::ClassTable.gains(level).each do |key, amount|
+            input[key] = input.fetch(key, data[key.to_s]) + amount
+          end
         end
+      end
+
+      def prepare_abilities(input, data)
+        first_assignment = data.guide_step == 1
+        previous_int = first_assignment ? 0 : data.abilities.fetch('int')
+        input[:skill_points] = input.fetch(:skill_points, data.skill_points) + input[:abilities][:int] - previous_int
+        input[:attribute_points] = points_after_ranks(data.attribute_points, data.abilities, input[:abilities])
+        input[:guide_step] = nil if first_assignment
       end
 
       def do_persist(input) # rubocop: disable Metrics/AbcSize
-        if input.key?(:health) && input[:character].data.wild_form
-          return update_wild_form.call(
-            input.slice(:health).merge({ wild_form: ::Dc20::WildForm.find(input[:character].data.wild_form) })
-          )
+        if input[:wild_form] || (input[:health] && input[:character].data.wild_form)
+          return change_form.call(input.slice(:character, :wild_form, :reduced_cost, :health).compact)
         end
 
-        input[:character].data =
-          input[:character].data.attributes.merge(
-            input.except(:character, :avatar_file, :avatar_url, :file, :name, :ancestry_feats).stringify_keys
-          )
+        input.delete(:reduced_cost)
+
+        assign_data(input[:character], input)
         input[:character].assign_attributes(input.slice(:name))
         input[:character].save!
-
-        refresh_points(input[:character]) if input.key?(:level)
-        attach_feats(input[:character], input[:level]) if input[:level].in?(NEW_CLASS_FEATURES_LEVELS)
 
         refresh_ancestry_feats(input) if input.key?(:ancestry_feats)
         refresh_maneuver_feats(input[:character]) if input.key?(:maneuvers)
 
-        refresh_feats.call(character: input[:character]) if %i[level subclass selected_features].intersect?(input.keys)
+        if %i[level subclass selected_features ancestry_feats].intersect?(input.keys)
+          refresh_feats.call(character: input[:character])
+        end
         upload_avatar(input)
 
         { result: input[:character] }
       end
 
-      def attach_feats(character, level)
-        feats_relation(character, level).map do |feat|
-          add_feat.call({ character: character, feat: feat, with_subfeats: true })
-        end
+      def assign_data(character, input)
+        initial = input.key?(:guide_step) && character.data.level == 1 && !character.data.wild_form
+        fields = input.except(:character, :avatar_file, :avatar_url, :file, :name)
+        character.data = character.data.attributes.merge(fields.deep_stringify_keys)
+        initialize_health(character) if initial
       end
 
-      def feats_relation(character, level)
-        ::Dc20::Feat.where(origin: [1, 2], origin_value: character.data.main_class).where("conditions ->> 'level' = '#{level}'")
-      end
+      def initialize_health(character)
+        data = character.data
+        base = ::Dc20::ClassTable.new(data.main_class).at(1).fetch(:hp)
+        return unless data.health.fetch('current') == base && data.rest_points.fetch('current').zero?
 
-      def refresh_points(character)
-        return if LEVELING[character.data.level].nil?
-
-        character.data =
-          character.data.attributes.merge(LEVELING[character.data.level]) { |_key, oldval, newval| newval + oldval }
-        character.save
+        sheet = character.decorator
+        data.health = data.health.merge('current' => sheet.health.fetch('max'))
+        data.rest_points = { 'current' => sheet.rest_points.fetch('max') }
       end
 
       def refresh_ancestry_feats(input) # rubocop: disable Metrics/AbcSize

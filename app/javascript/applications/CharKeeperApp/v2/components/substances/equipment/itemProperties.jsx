@@ -160,7 +160,7 @@ export const itemProperties = (item, provider, locale, labels, skills = []) => {
     }
     case 'dc20': {
       const attack = name(equipment.attackTypes, info.range === 'ranged' ? 'range' : info.range);
-      properties.type = name(system.combatExpertise, info.type) || attack || properties.type;
+      properties.type = name(system.combatExpertise, kind === 'shield' ? 'shield' : info.type) || attack || properties.type;
       properties.range = localized(info.distance);
       properties.style = join((info.styles || []).map((key) => name(system.weaponStyles, key)), ', ');
       properties.tags = formatTraits(info.features?.filter((feature) => typeof feature === 'string')) || properties.tags;

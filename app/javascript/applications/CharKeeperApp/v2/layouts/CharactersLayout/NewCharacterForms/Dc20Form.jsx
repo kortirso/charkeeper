@@ -1,5 +1,4 @@
 import { createEffect, createMemo, createSignal } from 'solid-js';
-import { createStore } from 'solid-js/store';
 
 import { Input, Select } from '../../../components';
 import config from '../../../data/dc20.json';
@@ -26,7 +25,7 @@ const TRANSLATION = {
   }
 }
 
-const DEFAULT_FORM = { name: '', main_class: undefined, default_ancestry: undefined, ancestry_feats: {}, skip_guide: true };
+const DEFAULT_FORM = { name: '', main_class: undefined, default_ancestry: undefined, ancestry_feats: {} };
 
 const fetchAncestriesRequest = async (accessToken) => apiRequest({
   url: '/frontend/dc20/ancestries.json',
@@ -34,7 +33,7 @@ const fetchAncestriesRequest = async (accessToken) => apiRequest({
 });
 
 export const Dc20Form = (props) => {
-  const [form, setForm] = createStore(DEFAULT_FORM);
+  const [form, setForm] = createSignal(DEFAULT_FORM);
   const [ancestryFeatures, setAncestryFeatures] = createSignal(undefined);
 
   const [locale] = useAppLocale();
@@ -51,16 +50,16 @@ export const Dc20Form = (props) => {
   });
 
   const changeForm = (payload) => {
-    const attributes = { ...form, ...payload };
+    const attributes = { ...form(), ...payload };
     setForm(attributes);
     props.onChangeData(attributes);
   }
 
   return (
     <>
-      <Input label={i18n().name} placeholder={i18n().namePlaceholder} value={form.name} onInput={(value) => changeForm({ name: value })} />
-      <Select searchable label={i18n().characterClass} options={translate(config.classes, locale(), true)} value={form.main_class} onSelect={(value) => changeForm({ main_class: value })} />
-      <Dc20AncestryBuilder features={ancestryFeatures()} value={form} onChange={changeForm} />
+      <Input label={i18n().name} placeholder={i18n().namePlaceholder} value={form().name} onInput={(value) => changeForm({ name: value })} />
+      <Select searchable label={i18n().characterClass} options={translate(config.classes, locale(), true)} value={form().main_class} onSelect={(value) => changeForm({ main_class: value })} />
+      <Dc20AncestryBuilder features={ancestryFeatures()} value={form()} onChange={changeForm} onValidityChange={props.onValidityChange} />
     </>
   );
 }

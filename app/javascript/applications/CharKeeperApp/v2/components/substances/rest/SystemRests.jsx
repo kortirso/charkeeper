@@ -127,6 +127,7 @@ const NIMBLE_TRANSLATION = {
 
 const DC20_TRANSLATION = {
   en: {
+    turn: 'End turn',
     combat: 'After combat',
     completeLong: 'Complete long rest',
     description: 'Choose the rest duration. Quick and short rests can spend Rest Points to recover health.',
@@ -138,6 +139,7 @@ const DC20_TRANSLATION = {
     type: 'Rest type'
   },
   ru: {
+    turn: 'Завершить ход',
     combat: 'После сражения',
     completeLong: 'Длинный отдых',
     description: 'Выберите длительность отдыха. При быстром и коротком отдыхе можно потратить очки отдыха на лечение.',
@@ -149,6 +151,7 @@ const DC20_TRANSLATION = {
     type: 'Тип отдыха'
   },
   es: {
+    turn: 'Fin del turno',
     combat: 'Después del combate',
     completeLong: 'Descanso largo completo',
     description: 'Elige la duración. Los descansos rápidos y cortos pueden gastar Puntos de Descanso para curar.',
@@ -451,6 +454,7 @@ export const Dc20Rest = (props) => {
   const i18n = createMemo(() => localize(DC20_TRANSLATION, locale()));
 
   const types = createMemo(() => ({
+    turn: i18n().turn,
     combat: i18n().combat,
     quick: i18n().quick,
     short: i18n().short,
@@ -470,8 +474,7 @@ export const Dc20Rest = (props) => {
       character: {
         value: value(),
         options: {
-          spend_rest_points: Number(spendRestPoints()),
-          max_health: props.character.health?.max
+          spend_rest_points: Number(spendRestPoints())
         }
       }
     });

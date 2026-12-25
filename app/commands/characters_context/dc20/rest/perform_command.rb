@@ -4,25 +4,20 @@ module CharactersContext
   module Dc20
     module Rest
       class PerformCommand < BaseCommand
-        include Deps[
-          update_wild_form: 'commands.characters_context.dc20.wild_forms.update'
-        ]
-
-        NO_FEAT_REFRESH = %w[quick].freeze
+        NO_FEAT_REFRESH = %w[turn quick].freeze
         RESTORE_REST_POINTS = %w[half_long complete_long full].freeze
-        RESTORE_WILD_FORMS = %w[complete_long full].freeze
+        COMPLETE_RESTS = %w[complete_long full].freeze
 
         use_contract do
           config.messages.namespace = :dc20_rest
 
-          Rests = Dry::Types['strict.string'].enum('combat', 'quick', 'short', 'half_long', 'complete_long', 'full')
+          Rests = Dry::Types['strict.string'].enum('turn', 'combat', 'quick', 'short', 'half_long', 'complete_long', 'full')
 
           params do
             required(:character).filled(type?: ::Dc20::Character)
             required(:value).filled(Rests)
             optional(:options).hash do
               required(:spend_rest_points).filled(:integer, gteq?: 0)
-              required(:max_health).filled(:integer, gteq?: 0)
             end
           end
         end
@@ -32,43 +27,68 @@ module CharactersContext
         def lock_key(input) = "character_update_#{input[:character].id}"
         def lock_time = 0
 
-        def do_prepare(input) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
-          return if input[:options].nil?
-          return if input[:value] == 'combat'
+        def do_prepare(input)
+          character = input[:character].reload
+          rest = input[:value]
+          complete_rest(character, rest) if COMPLETE_RESTS.include?(rest)
+          character.data.wild_form_discount_used = false if rest == 'combat'
+          sheet = character.decorator
+          restore_resources(character.data, sheet, rest)
+          return if rest.in?(%w[turn combat])
 
-          if RESTORE_WILD_FORMS.include?(input[:value])
-            input[:character].children.dc20_wild_form.each do |wild_form|
-              health = wild_form.data.health
-              update_wild_form.call(
-                wild_form: wild_form, health: wild_form.data.health.merge(
-                  'current' => health['max'] || 3, 'temp' => health['temp'], 'max' => health['max']
-                )
-              )
-            end
+          restore_health(character.data, sheet, rest, input.dig(:options, :spend_rest_points).to_i)
+        end
+
+        def complete_rest(character, rest)
+          character.data.wild_form = nil
+          character.data.wild_form_discount_used = false
+          removed = rest == 'full' ? %w[doomed exhaustion] : %w[doomed]
+          character.data.conditions_v2 = character.data.conditions_v2.except(*removed)
+          restore_wild_forms(character)
+        end
+
+        def restore_wild_forms(character)
+          character.children.dc20_wild_form.each do |wild_form|
+            wild_form.data.available = false
+            health = wild_form.data.health
+            wild_form.data.health = health.merge('current' => health.fetch('max', 3), 'temp' => 0)
+            wild_form.save!
           end
+        end
 
-          data = input[:character].data
-          spend_rest_points =
-            input[:value].in?(RESTORE_REST_POINTS) ? data.rest_points['current'] : input.dig(:options, :spend_rest_points)
+        def restore_health(data, sheet, rest, requested)
+          return if data.wild_form
 
-          input[:data] = {}
-          input[:data][:health] =
-            data.health.merge({ 'current' => [data.health['current'] + spend_rest_points, input.dig(:options, :max_health)].min })
-          input[:data][:rest_points] =
-            if input[:value].in?(RESTORE_REST_POINTS)
-              data.rest_points.merge({ 'current' => input.dig(:options, :max_health) })
-            else
-              data.rest_points.merge({ 'current' => data.rest_points['current'] - spend_rest_points })
-            end
+          refresh = RESTORE_REST_POINTS.include?(rest)
+          remaining = data.rest_points.fetch('current')
+          spent = refresh ? remaining : [requested, remaining].min
+          apply_healing(data, spent, sheet.health.fetch('max'))
+          data.rest_points = { 'current' => refresh ? sheet.rest_points['max'] : remaining - spent }
+        end
+
+        def apply_healing(data, spent, maximum)
+          healing = [spent - data.conditions_v2['doomed'].to_i, 0].max
+          return if healing.zero?
+
+          data.health = data.health.merge('current' => [data.health['current'] + healing, maximum].min)
+        end
+
+        def restore_resources(data, sheet, rest)
+          return if rest == 'quick' || data.wild_form
+
+          maximum = sheet.stamina_points.fetch('max')
+          regenerated = data.stamina_points.fetch('current') + (maximum / 2.0).ceil
+          data.stamina_points = { 'current' => rest == 'turn' ? [regenerated, maximum].min : maximum }
+          return unless COMPLETE_RESTS.include?(rest)
+
+          data.mana_points = { 'current' => sheet.mana_points.fetch('max') }
+          data.grit_points = { 'current' => sheet.grit_points.fetch('max') }
         end
 
         def do_persist(input)
           update_refresh(input)
 
-          if input[:data]
-            input[:character].data = ::Dc20::CharacterData.new(input[:character].data.attributes.merge(input[:data]))
-            input[:character].save
-          end
+          input[:character].save!
 
           { result: input[:character] }
         end

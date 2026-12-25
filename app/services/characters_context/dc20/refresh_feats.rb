@@ -70,6 +70,7 @@ module CharactersContext
       def add_new_available_feats(character, available_feats, existing_ids)
         available_feats.each do |item|
           next if item.id.in?(existing_ids)
+          next if item.origin.in?(%w[class class_flavor]) && item.conditions['level'] == 2
 
           add_feat.call({ character: character, feat: item, with_subfeats: true })
         end

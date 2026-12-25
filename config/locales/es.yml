@@ -276,7 +276,7 @@ es:
         ad: AD
         speed: Speed
         save: Save DC
-        initiative: Initiative
+        starting_movement: Inicio
         attack: Attack
         spell: Spell check
         martial: Martial check
@@ -931,7 +931,7 @@ es:
         Unwieldy: Tienes Desventaja en los Ataques realizados con el arma contra objetivos que se encuentren a 1 espacio de distancia de ti.
         Versatile: Esta arma se puede empuñar con 1 o 2 manos. Cuando la empuñas con 2 manos, obtienes una bonificación situacional de +2 para golpear con ella.
         Returning: When you Miss a Ranged Attack with the Weapon, it returns to your hand.
-        Grasp: The Shield is considered to be a free hand when Grappling, Reloading a Weapon, or Attacking with Versatile Weapon.
+        Grasp: La mano del escudo cuenta como libre al agarrar o recargar un arma.
         Mounted: The Shield's Bonus also applies to your Mount's Defense.
         b: Cosas que te golpean con contundencia, como un martillo o un puño.
         p: Cosas que te perforan, como una flecha o unos colmillos.
@@ -949,6 +949,7 @@ es:
           Sword: Espada
           Whip: Whip
           Ammo: Munición
+          quick_draw: Desenfundado rápido
           Concealable: Ocultable
           Cumbersome: Cumbersome
           Deft: Deft
@@ -965,7 +966,7 @@ es:
           Unwieldy: Díficil de manejar
           Versatile: Versatíl
           Returning: Returning
-          Grasp: Grasp
+          Grasp: Agarre
           Mounted: Mounted
           b: Contundente
           p: Perforante

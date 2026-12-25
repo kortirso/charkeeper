@@ -46,6 +46,7 @@ export const importCharacterRequest = async (accessToken, payload) => {
 
 export const NewCharacterForm = (props) => {
   const [platform, setPlatform] = createSignal(undefined);
+  const [ancestryValid, setAncestryValid] = createSignal(false);
   const [platformData, setPlatformData] = createSignal({});
   const [importData, setImportData] = createSignal({});
   const [homebrews, setHomebrews] = createSignal(undefined);
@@ -65,6 +66,7 @@ export const NewCharacterForm = (props) => {
   });
 
   const changePlatform = (value) => batch(() => {
+    setAncestryValid(false);
     setPlatformData({});
     setImportData({});
     setPlatform(value);
@@ -135,7 +137,7 @@ export const NewCharacterForm = (props) => {
             <NimbleForm homebrews={homebrews()} onChangeData={setPlatformData} />
           </Match>
           <Match when={platform() === 'dc20'}>
-            <Dc20Form onChangeData={setPlatformData} />
+            <Dc20Form onChangeData={setPlatformData} onValidityChange={setAncestryValid} />
           </Match>
           <Match when={platform() === 'cosmere'}>
             <CosmereForm homebrews={homebrews()} onChangeData={setPlatformData} />
@@ -147,7 +149,7 @@ export const NewCharacterForm = (props) => {
       </div>
       <div class="new-character-form-footer">
         <Button variant="secondary" class="new-character-form-footer-action" onClick={props.onCancel}>{i18n().cancel}</Button>
-        <Button class="new-character-form-footer-action" onClick={saveCharacter}>{i18n().save}</Button>
+        <Button class="new-character-form-footer-action" disabled={platform() === 'dc20' && !ancestryValid()} onClick={saveCharacter}>{i18n().save}</Button>
       </div>
     </div>
   );

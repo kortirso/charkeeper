@@ -71,6 +71,7 @@ module Charkeeper
     register('commands.characters_context.cosmere.feats.add') { CharactersContext::Cosmere::Feats::AddCommand.new }
 
     register('commands.characters_context.dc20.wild_forms.create') { CharactersContext::Dc20::WildForms::CreateCommand.new }
+    register('commands.characters_context.dc20.wild_forms.change') { CharactersContext::Dc20::WildForms::ChangeCommand.new }
     register('commands.characters_context.dc20.wild_forms.update') { CharactersContext::Dc20::WildForms::UpdateCommand.new }
 
     register('commands.characters_context.dc20.summons.create') { CharactersContext::Dc20::Summons::CreateCommand.new }

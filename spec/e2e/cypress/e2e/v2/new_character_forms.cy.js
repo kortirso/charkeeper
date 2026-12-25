@@ -40,12 +40,10 @@ const systems = [
   },
   {
     provider: 'dc20',
-    title: 'DC20',
+    title: 'DC20 0.11',
     fill: () => {
       selectRandomOption('Class');
-      cy.contains('.checkbox-label', /^Use a standard ancestry$/).click();
-      cy.get('.dc20-ancestry-group').first().find('summary').click();
-      cy.get('.dc20-ancestry-feature .checkbox:not(.checkbox-disabled)').first().click();
+      selectNamedOption('Ancestry', 'Elf');
     }
   },
   {

@@ -861,6 +861,17 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "shield",
+    "info": {
+      "type": "shield",
+      "features": []
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -873,6 +884,19 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "shield",
+    "info": {
+      "type": "shield",
+      "features": [
+        "Toss"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -885,6 +909,21 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "shield",
+    "info": {
+      "type": "shield",
+      "features": []
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      },
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -897,6 +936,19 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "shield",
+    "info": {
+      "type": "shield",
+      "features": [
+        "Mounted"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -905,6 +957,41 @@
     "name": {
       "en": "Tower Shield",
       "ru": "Башенный щит"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "shield",
+    "info": {
+      "type": "shield",
+      "features": []
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 2
+      }
+    }
+  },
+  {
+    "slug": "crescent_shield",
+    "kind": "shield",
+    "name": {
+      "en": "Crescent Shield",
+      "ru": "Щит-полумесяц"
+    },
+    "info": {
+      "type": "shield",
+      "features": [
+        "Grasp"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     },
     "description": {
       "en": "",

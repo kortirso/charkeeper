@@ -30,6 +30,12 @@ module Dc20
 
     SELECTABLE_ORIGINS = [0, 3, 4, 7, 10, 11, 12].freeze
 
+    def self.wild_form_traits
+      beasts = ::Dc20::Character.ancestries.select { |_, ancestry| ancestry['default'] == false }.keys
+      where(origin: ANCESTRY_ORIGIN, origin_value: beasts).or(where(origin: WILD_FORM_ORIGIN))
+        .where("COALESCE((info->>'price')::integer, 0) >= 0")
+    end
+
     enum :origin, {
       ANCESTRY_ORIGIN => 0,
       CLASS_ORIGIN => 1,

@@ -12,12 +12,11 @@ module Frontend
       private
 
       def relation
-        ::Dc20::Feat.where(origin: 0, origin_value: 'beastborn')
-          .or(::Dc20::Feat.where(origin: 10))
+        ::Dc20::Feat.wild_form_traits
       end
 
       def cache_options
-        { key: "dc20_wild_forms/#{I18n.locale}/v2", expires_in: 24.hours }
+        { key: "dc20_wild_forms/#{I18n.locale}/v3", expires_in: 24.hours }
       end
     end
   end

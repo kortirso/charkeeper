@@ -3,15 +3,14 @@
 module Dc20Character
   class ClassBuilder
     def call(result:)
-      class_builder(result[:main_class]).call(result: result)
-    end
-
-    private
-
-    def class_builder(main_class)
-      "Dc20Character::Classes::#{main_class.camelize}Builder".constantize.new
-    rescue NameError => _e
-      DummyBuilder.new
+      table = Dc20::ClassTable.new(result.fetch(:main_class))
+      stats = table.at(1)
+      result.merge(
+        combat_expertise: table.training,
+        health: { current: stats.fetch(:hp), temp: 0 },
+        mana_points: { current: stats.fetch(:mp, 0) },
+        stamina_points: { current: stats.fetch(:sp, 0) }
+      )
     end
   end
 end

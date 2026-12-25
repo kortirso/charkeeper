@@ -7,24 +7,28 @@ module Dc20
     attributes :features, :provider, :id, :name, :level, :main_class, :modified_abilities, :created_at, :avatar, :visions,
                :attribute_points, :classes, :ancestries, :combat_mastery, :save_dc, :precision_defense, :area_defense, :attack,
                :skills, :skill_points, :skill_expertise_points, :guide_step, :trade_points, :trade_expertise_points,
-               :language_points, :trades, :trade_knowledge, :language_levels, :attribute_saves, :physical_save, :mental_save,
-               :initiative, :conditions, :attacks, :health, :path_points, :paths, :mana_points, :maneuvers, :maneuver_points,
-               :stamina_points, :grit_points, :rest_points, :mana_spend_limit, :cantrips, :spells, :talent_points, :spell_attack,
+               :language_points, :trades, :trade_knowledge, :language_levels, :attribute_saves, :save_bonuses, :save_points,
+               :starting_movement, :tier, :conditions, :attacks, :health, :path_points, :paths, :mana_points, :maneuvers,
+               :maneuver_points, :stamina_points, :grit_points, :rest_points, :mana_spend_limit, :stamina_spend_limit,
+               :cantrips, :spells, :talent_points, :epic_boon_points, :spell_attack,
                :selected_talents, :subclass, :speeds, :jump, :size, :breath, :spell_list, :spell_check, :spell_class,
                :selected_additional_talents, :ancestry_points, :damages, :resistances, :conditions_v2, :abilities, :martial_check,
-               :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms, :untrained_equipment
+               :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms, :untrained_equipment,
+               :wild_form_discount_used
 
     delegate :features, :name, :modified_abilities, :health, :combat_mastery, :save_dc, :precision_defense, :breath, :size,
-             :area_defense, :attack, :skills, :trades, :attribute_saves, :physical_save, :mental_save, :initiative, :attacks,
+             :area_defense, :attack, :skills, :trades, :attribute_saves, :starting_movement, :tier, :attacks,
              :mana_points, :maneuver_points, :stamina_points, :grit_points, :rest_points, :damages, :mana_spend_limit,
              :stamina_spend_limit, :cantrips, :spells, :speeds, :jump, :visions, :spell_check, :spell_list, :spell_class,
              :martial_check, :spell_attack, :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms,
-             :untrained_equipment, to: :decorator
+             :untrained_equipment, :save_points, to: :decorator
     delegate :id, :created_at, :data, to: :object
-    delegate :guide_step, :selected_talents, :subclass, :selected_additional_talents, :ancestry_points,
-             :conditions_v2, :abilities, :attribute_points, :classes, :ancestries, :skill_points, :skill_expertise_points,
-             :trade_points, :trade_expertise_points, :language_points, :trade_knowledge, :language_levels, :conditions,
-             :paths, :path_points, :maneuvers, :talent_points, :level, :main_class, :resistances, to: :data
+    delegate :save_bonuses, :guide_step, :selected_talents, :subclass, :selected_additional_talents,
+             :ancestry_points, :abilities, :attribute_points, :classes, :ancestries, :conditions, :conditions_v2,
+             :skill_points, :skill_expertise_points,
+             :trade_points, :trade_expertise_points, :language_points, :trade_knowledge, :language_levels,
+             :paths, :path_points, :maneuvers, :talent_points, :level, :main_class,
+             :resistances, :epic_boon_points, :wild_form_discount_used, to: :data
 
     def provider
       'dc20'

@@ -57,6 +57,13 @@ export const Conditions = (props) => {
     ? Object.fromEntries((rawSelected() || []).map((slug) => [slug, 1]))
     : (rawSelected() || {}));
 
+  const visibleConditions = createMemo(() => {
+    const entries = Object.entries(selectedConditions());
+    if (props.character.provider !== 'dc20') return entries;
+
+    return entries.filter(([slug]) => conditions()?.[slug]);
+  });
+
   const availableConditions = createMemo(() => {
     const config = conditions();
     if (!config) return {};
@@ -162,9 +169,9 @@ export const Conditions = (props) => {
       </Show>
 
       <Show when={conditions()} fallback={<div class="loading">…</div>}>
-        <Show when={Object.keys(selectedConditions()).length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
+        <Show when={visibleConditions().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
           <div class="conditions-list">
-            <For each={Object.entries(selectedConditions())}>
+            <For each={visibleConditions()}>
               {([slug, value]) =>
                 <ConditionCard
                   title={conditionName(slug)}

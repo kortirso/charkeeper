@@ -18,11 +18,16 @@
     "giantborn": { "name": { "en": "Giantborn", "ru": "Великанорожденный" } },
     "angelborn": { "name": { "en": "Angelborn", "ru": "Ангелорожденный" } },
     "fiendborn": { "name": { "en": "Fiendborn", "ru": "Демонорожденный" } },
-    "beastborn": { "name": { "en": "Beastborn", "ru": "Зверорожденный" }, "default": false }
+    "beastborn": { "name": { "en": "Beastborn", "ru": "Зверорождённый", "es": "Bestial" }, "default": false, "legacy": true },
+    "furborn": { "name": { "en": "Furborn", "ru": "Мехорождённый", "es": "Pelífero" }, "default": false },
+    "featherborn": { "name": { "en": "Featherborn", "ru": "Перорождённый", "es": "Emplumado" }, "default": false },
+    "finborn": { "name": { "en": "Finborn", "ru": "Плавникорождённый", "es": "Aletado" }, "default": false },
+    "scaleborn": { "name": { "en": "Scaleborn", "ru": "Чешуерождённый", "es": "Escamoso" }, "default": false },
+    "chitinborn": { "name": { "en": "Chitinborn", "ru": "Хитинорождённый", "es": "Quitinoso" }, "default": false }
   },
   "classes": {
     "barbarian": {
-      "name": { "en": "Barbarian", "ru": "Варвар" },
+      "name": { "en": "Berserker", "ru": "Берсерк", "es": "Bersérker" },
       "subclasses": {
         "spirit_guardian": { "name": { "en": "Spirit Guardian", "ru": "Духовный защитник" } },
         "elemental_fury": { "name": { "en": "Elemental Fury", "ru": "Стихийная ярость" } }
@@ -73,7 +78,7 @@
     "monk": {
       "name": { "en": "Monk", "ru": "Монах" },
       "subclasses": {
-        "astral_self": { "name": { "en": "Astral Self", "ru": "Астральная сущность" } },
+        "astral_self": { "name": { "en": "Mystic Soul", "ru": "Мистическая душа", "es": "Alma mística" } },
         "shifting_tide": { "name": { "en": "Shifting Tide", "ru": "Изменчивый поток" } }
       }
     },
@@ -102,13 +107,13 @@
       "name": { "en": "Warlock", "ru": "Колдун" },
       "subclasses": {
         "eldritch": { "name": { "en": "Eldritch", "ru": "Искажённый" } },
-        "fey": { "name": { "en": "Fey", "ru": "Фея" } }
+        "fey": { "name": { "en": "Trickster", "ru": "Трикстер", "es": "Embaucador" } }
       }
     },
     "wizard": {
       "name": { "en": "Wizard", "ru": "Волшебник" },
       "subclasses": {
-        "portal_mage": { "name": { "en": "Portal Mage", "ru": "Порталист" } },
+        "portal_mage": { "name": { "en": "Gateweaver", "ru": "Ткач врат", "es": "Tejedor de portales" } },
         "witch": { "name": { "en": "Witch", "ru": "Ведьма" } }
       }
     }
@@ -138,8 +143,7 @@
     "weapon": { "name": { "en": "Weapon", "ru": "Оружие" } },
     "light_armor": { "name": { "en": "Light Armor", "ru": "Лёгкая броня", "es": "Armadura ligera" } },
     "heavy_armor": { "name": { "en": "Heavy Armor", "ru": "Тяжёлая броня", "es": "Armadura pesada" } },
-    "light_shield": { "name": { "en": "Light Shield", "ru": "Лёгкие щиты", "es": "Escudo ligero" } },
-    "heavy_shield": { "name": { "en": "Heavy Shield", "ru": "Тяжёлые щиты", "es": "Escudo pesado" } },
+    "shield": { "name": { "en": "Shields", "ru": "Щиты", "es": "Escudos" } },
     "focuses": { "name": { "en": "Spell Focuses", "ru": "Фокусировка" } }
   },
   "damages": {

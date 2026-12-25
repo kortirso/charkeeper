@@ -14,10 +14,11 @@ module Frontend
         private
 
         def conditions
-          ::Config.data('dc20', 'conditions').transform_values do |value|
-            value['name'] = translate(value['name'])
-            value['description'] = markdown.call(value: translate(value['description']), version: '0.4.9')
-            value
+          ::Config.data('dc20', 'conditions', version: '1.0.0').transform_values do |value|
+            value.merge(
+              'name' => translate(value['name']),
+              'description' => markdown.call(value: translate(value['description']), version: '0.4.9')
+            )
           end
         end
       end

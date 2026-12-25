@@ -5,8 +5,8 @@ module CharactersContext
     module Bonuses
       class AddCommand < BaseCommand
         ONLY_ADD_TYPE_FIELDS = %i[
-          mig agi int cha 'attribute_saves.mig' 'attribute_saves.agi' 'attribute_saves.int' 'attribute_saves.cha' pd_base ad_base
-          initiative attack damage max_stamina_points max_mana_points maneuver_points max_health
+          mig agi int cha attribute_saves.mig attribute_saves.agi attribute_saves.int attribute_saves.cha pd_base ad_base
+          starting_movement attack damage max_stamina_points max_mana_points maneuver_points max_health
         ].freeze
 
         # rubocop: disable-next Metrics/BlockLength
@@ -25,7 +25,7 @@ module CharactersContext
               optional(:'attribute_saves.cha').hash
               optional(:pd_base).hash
               optional(:ad_base).hash
-              optional(:initiative).hash
+              optional(:starting_movement).hash
               optional(:attack).hash
               optional(:damage).hash
               optional(:max_stamina_points).hash

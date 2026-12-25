@@ -19,11 +19,23 @@ module CharactersContext
 
         private
 
+        def lock_key(input) = input[:character].update_lock_key
+        def lock_time = 0
+
+        def validate_content(input)
+          character = input[:character].reload
+          talent = input[:talent]
+          return [I18n.t('validation_error')] if character.data.level < talent.conditions['level'].to_i
+          return if talent.info['multiple'] || !character.data.selected_talents.key?(talent.id)
+
+          [I18n.t('validation_error')]
+        end
+
         def do_persist(input) # rubocop: disable Metrics/AbcSize
           ActiveRecord::Base.transaction do
             feat_id = input[:talent].id
 
-            input[:character].feats.create_with(ready_to_use: true).find_or_create_by(feat_id: feat_id)
+            input[:character].feats.create_with(ready_to_use: true).find_or_create_by!(feat_id: feat_id)
 
             selected_talents = input[:character].data.selected_talents
             selected_talents.key?(feat_id) ? selected_talents[feat_id] += 1 : selected_talents[feat_id] = 1

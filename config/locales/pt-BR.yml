@@ -187,7 +187,7 @@ pt-BR:
         ad: AD
         speed: Speed
         save: Save DC
-        initiative: Initiative
+        starting_movement: Início
         attack: Attack
         spell: Spell check
         martial: Martial check
@@ -838,7 +838,7 @@ pt-BR:
         Unwieldy: You have DisADV on Attacks made with the weapon against targets within 1 Space of you.
         Versatile: This weapon can be wielded with 1 or 2 hands. When you wield the weapon with 2 hands, you gain a +2  situational bonus to Hit using it.
         Returning: When you Miss a Ranged Attack with the Weapon, it returns to your hand.
-        Grasp: The Shield is considered to be a free hand when Grappling, Reloading a Weapon, or Attacking with Versatile Weapon.
+        Grasp: A mão do escudo conta como livre para agarrar ou recarregar uma arma.
         Mounted: The Shield's Bonus also applies to your Mount's Defense.
         b: Things that bludgeon you, like a hammer or fist.
         p: Things that pierce you, like an arrow or fangs.
@@ -856,6 +856,7 @@ pt-BR:
           Sword: Sword
           Whip: Whip
           Ammo: Ammo
+          quick_draw: Saque rápido
           Concealable: Concealable
           Cumbersome: Cumbersome
           Deft: Deft
@@ -872,7 +873,7 @@ pt-BR:
           Unwieldy: Unwieldy
           Versatile: Versatile
           Returning: Returning
-          Grasp: Grasp
+          Grasp: Empunhadura
           Mounted: Mounted
           b: Bludgeoning
           p: Piercing

@@ -11,7 +11,7 @@ module BotContextV2
           target = arguments.shift
           result =
             case type
-            when 'attr', 'save', 'skill', 'trade', 'language', 'attack', 'initiative' then attr_check(arguments)
+            when 'attr', 'save', 'skill', 'trade', 'language', 'attack' then attr_check(arguments)
             end
 
           {

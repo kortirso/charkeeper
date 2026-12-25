@@ -57,11 +57,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Peerless Sight",
-      "ru": "Острый взор"
+      "ru": "Непревзойдённое зрение"
     },
     "description": {
-      "en": "You don't have DisADV as a result of making an Attack with a Weapon at Long Range.",
-      "ru": "Вы не получаете помеху при атаке оружием на предельную дальность."
+      "en": "Resist blindness. Roll against illusions with advantage and ignore disadvantage on visual awareness checks.",
+      "ru": "Сопротивление ослеплению, преимущество против иллюзий и отсутствие помех на зрительные проверки бдительности."
+    },
+    "origin_value": "elf",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -69,12 +74,27 @@
     "slug": "speed_increase",
     "origin": "ancestry",
     "title": {
-      "en": "Speed Increase",
-      "ru": "Увеличение скорости"
+      "en": "Quick",
+      "ru": "Быстрота"
     },
     "description": {
-      "en": "Your Speed increases by 1 Space.",
-      "ru": "Ваша скорость увеличивается на 1 клетку."
+      "en": "Add 2 spaces to both speed and starting movement.",
+      "ru": "Скорость и стартовое движение увеличиваются на 2 клетки."
+    },
+    "origin_value": "elf",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "starting_movement": {
+        "type": "add",
+        "value": 2
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -147,12 +167,23 @@
     "slug": "tough",
     "origin": "ancestry",
     "title": {
-      "en": "Tough",
-      "ru": "Крепкий"
+      "en": "HP Increase",
+      "ru": "Запас здоровья"
     },
     "description": {
-      "en": "Your HP maximum increases by 1.",
-      "ru": "Максимальное количество HP увеличивается на 1."
+      "en": "Gain 1 maximum HP.",
+      "ru": "Максимум ОЗ увеличивается на 1."
+    },
+    "origin_value": "dwarf",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -160,12 +191,23 @@
     "slug": "thick-skinned",
     "origin": "ancestry",
     "title": {
-      "en": "Thick-Skinned",
-      "ru": "Толстокожий"
+      "en": "AD Increase",
+      "ru": "Площадная защита"
     },
     "description": {
-      "en": "While you aren't wearing Armor, you gain calculated bonus +1 to AD.",
-      "ru": "Без брони вы получаете добавленный бонус +1 к ПЗ."
+      "en": "Gain 1 AD.",
+      "ru": "Площадная защита увеличивается на 1."
+    },
+    "origin_value": "dwarf",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -242,8 +284,22 @@
       "ru": "Каменная кровь"
     },
     "description": {
-      "en": "You have ADV on Saves against Bleeding. Additionally, you can spend 1 AP to end the Bleeding Condition on yourself.",
-      "ru": "Вы получаете преимущество на спасы от кровотечения. Также вы можете потратить 1 ОД, чтобы избавиться от кровотечения."
+      "en": "Resist bleeding and poison. Spend 1 AP to clear all bleeding or basic poison stacks on yourself.",
+      "ru": "Сопротивление кровотечению и яду. За 1 ОД снимите с себя все уровни кровотечения или простого отравления."
+    },
+    "origin_value": "dwarf",
+    "info": {
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "damages": {
+        "type": "concat",
+        "value": [
+          "poison",
+          "resist"
+        ]
+      }
     }
   },
   {
@@ -291,11 +347,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Deft Footwork",
-      "ru": "Проворные ноги"
+      "ru": "Ловкие ноги"
     },
     "description": {
-      "en": "You can move through the space of a hostile creature 1 size larger than you as if it were Difficult Terrain.",
-      "ru": "Вы можете перемещаться через пространство враждебных существ, которые на 1 размер больше вас, как через труднопроходимую местность."
+      "en": "Ignore difficult terrain. You can move through enemies one size larger while slowed.",
+      "ru": "Игнорируйте труднопроходимую местность. Можно проходить сквозь врагов на размер крупнее с замедлением."
+    },
+    "origin_value": "halfling",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -303,12 +364,17 @@
     "slug": "beast_whisperer",
     "origin": "ancestry",
     "title": {
-      "en": "Beast Whisperer",
-      "ru": "Шепчущий зверям"
+      "en": "Beast Charmer",
+      "ru": "Обаяние зверей"
     },
     "description": {
-      "en": "You can speak to Beasts in a limited manner. They can understand the meanings of simple words, concepts, or states of emotion. You don't have a special ability to understand them in return.",
-      "ru": "Вы получаете ограниченную способность разговаривать со зверями. При общении они понимают значения ваших простых слов, концепций и эмоций. Эта черта не даёт вам возможности понимать зверей в ответ."
+      "en": "Beasts are charmed by you.",
+      "ru": "Звери очарованы вами."
+    },
+    "origin_value": "halfling",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -329,25 +395,37 @@
     "slug": "halfling_endurance",
     "origin": "ancestry",
     "title": {
-      "en": "Halfling Endurance",
-      "ru": "Полуросличья выносливость"
+      "en": "Endurance",
+      "ru": "Выносливость"
     },
     "description": {
-      "en": "You have Exhaustion Resistance.",
-      "ru": "Вы получаете сопротивление истощению."
-    }
+      "en": "Resist exhaustion. Once per long rest, restore 3 HP or 3 rest points while resting.",
+      "ru": "Сопротивление истощению. Раз за продолжительный отдых восстановите при отдыхе 3 ОЗ или 3 очка отдыха."
+    },
+    "origin_value": "halfling",
+    "info": {
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "long_rest"
   },
   {
     "id": "f7913818-20b4-4229-88da-95a9e7be468e",
     "slug": "halfling_bravery",
     "origin": "ancestry",
     "title": {
-      "en": "Halfling Bravery",
-      "ru": "Полуросличья храбрость"
+      "en": "Bravery",
+      "ru": "Храбрость"
     },
     "description": {
-      "en": "You have ADV on Saves against being Frightened, Intimidated, or Terrified.",
-      "ru": "Вы получаете преимущество на cпасы от запуганности, смятения и устрашения."
+      "en": "Resist intimidation and spend 1 AP to end it on yourself.",
+      "ru": "Сопротивление запугиванию. За 1 ОД снимите с себя запугивание."
+    },
+    "origin_value": "halfling",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -434,11 +512,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Magnified Vision",
-      "ru": "Детальный взор"
+      "ru": "Зоркость"
     },
     "description": {
-      "en": "You have ADV on Investigation Checks made on something you're holding or touching.",
-      "ru": "Вы получаете преимущество на проверки анализа, связанные с изучением объектов, которые вы держите или которых касаетесь."
+      "en": "Roll Investigation checks with advantage.",
+      "ru": "Преимущество на проверки анализа."
+    },
+    "origin_value": "gnome",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -577,11 +660,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Escape Artist",
-      "ru": "Изворотливый"
+      "ru": "Мастер побега"
     },
     "description": {
-      "en": "You have ADV on Checks and Saves to avoid or escape being Grappled or Restrained.",
-      "ru": "Вы получаете преимущество на проверки и спасы, совершённые для избегания или выхода из захвата или обездвиживания."
+      "en": "Resist grapples, immobilization and restraint.",
+      "ru": "Сопротивление захвату, обездвиживанию и опутыванию."
+    },
+    "origin_value": "gnome",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -606,8 +694,13 @@
       "ru": "Жестокие удары"
     },
     "description": {
-      "en": "You deal +1 damage when you score a Brutal or Critical Hit with a Melee Weapon or Unarmed Strike.",
-      "ru": "Ваши жестокие или критические удары ближним оружием и безоружными ударами наносят +1 урона."
+      "en": "Deal 1 extra damage on a brutal or critical hit.",
+      "ru": "Жестокое или критическое попадание наносит на 1 урон больше."
+    },
+    "origin_value": "orc",
+    "info": {
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -616,11 +709,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Orcish Resolve",
-      "ru": "Орочье упорство"
+      "ru": "Орочья решимость"
     },
     "description": {
-      "en": "You gain 1 additional AP while on Death's Door.",
-      "ru": "При смерти вы получаете +1 к максимуму ОД."
+      "en": "At death’s door, reduce the penalty to current and maximum AP by 1.",
+      "ru": "На пороге смерти штраф к текущим и максимальным ОД уменьшается на 1."
+    },
+    "origin_value": "orc",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -784,13 +882,20 @@
     "slug": "orc_rush",
     "origin": "ancestry",
     "title": {
-      "en": "Orc Rush",
-      "ru": "Орочье неистовство"
+      "en": "Rush",
+      "ru": "Рывок"
     },
     "description": {
-      "en": "When you willingly move toward an enemy, you can spend 1 AP to gain Temp HP equal to your Prime Modifier.",
-      "ru": "Когда вы добровольно передвигаетесь в сторону врага, вы можете потратить 1 ОД, чтобы получить временные ОЗ в количестве, равном вашему высшему модификатору."
-    }
+      "en": "Once per combat, move up to your speed toward an enemy.",
+      "ru": "Раз за бой переместитесь к врагу на расстояние до своей скорости."
+    },
+    "origin_value": "orc",
+    "info": {
+      "price": 1,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat"
   },
   {
     "id": "c1e1bd2e-dcea-4cf0-884b-14bf683fbe48",
@@ -1477,8 +1582,19 @@
       "ru": "Тёмное зрение"
     },
     "description": {
-      "en": "You have Darkvision 10 Spaces.",
-      "ru": "Вы получаете тёмное зрение на 10 Клеток."
+      "en": "See in darkness within 10 spaces.",
+      "ru": "Тёмное зрение на 10 клеток."
+    },
+    "origin_value": "dragonborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "visions.dark": {
+        "type": "set",
+        "value": 10
+      }
     }
   },
   {
@@ -1490,8 +1606,13 @@
       "ru": "Драконье сопротивление"
     },
     "description": {
-      "en": "You gain Resistance (Half) to your **Draconic damage** type.",
-      "ru": "Вы получаете сопротивление (половина) к вашему **Драконьему урону**."
+      "en": "Resist your chosen draconic damage type.",
+      "ru": "Сопротивление выбранному типу драконьего урона."
+    },
+    "origin_value": "dragonborn",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -1499,12 +1620,17 @@
     "slug": "draconic_breath_weapon",
     "origin": "ancestry",
     "title": {
-      "en": "Draconic Breath Weapon",
-      "ru": "Драконье дыхание"
+      "en": "Breath Weapon",
+      "ru": "Дыхательное оружие"
     },
     "description": {
-      "en": "You gain a Breath Weapon that you can use by spending 2 AP to exhale destructive power in an Area or Focused against a specific target. You can use this ability once per Long Rest, and regain the ability to use it again when you roll for Initiative.\n\n- **Area:** Make a Spell Attack against every target's AD within a 3 Space Cone or 6 Space Line. **Hit:** The target takes 2 Draconic damage.\n\n- **Focused:** Make a Spell Attack against 1 target's PD within 6 Spaces. **Hit:** The target takes 4 Draconic damage.\n\nBefore you make your Spell Check, you can spend 1 or more SP, MP, or a combination of both to increase the damage. When you do, the Area damage increases by 1 per 2 SP spent or 1 MP spent, and the Focused damage increases by 1 per SP spent and by 2 per MP spent.",
-      "ru": "Один раз после Длинного отдыха или Броска инициативы вы можете потратить 2 ОД, чтобы выплеснуть разрушительную силу точечно или по площади.\n\n- **По Площади:** Совершите Проверку заклинания против ПЗ всех целей в Конусе в 3 Клетки или Линии в 6 Клеток. **Попадание:** 2 Драконьего урона.\n\n- **Точечное:** Совершите Проверку заклинания против ТЗ цели в пределах 6 Клеток. **Попадание:** 4 Драконьего урона.\n\nПеред проверкой заклинаний вы можете потратить 1 или более очков ОВ, ОМ или их комбинацию, чтобы увеличить урон. При этом урон по области увеличивается на 1 за каждые 2 потраченных ОВ или 1 потраченное ОМ, а сфокусированный урон увеличивается на 1 за каждое потраченное ОВ и на 2 за каждое потраченное ОМ."
+      "en": "Deal 1 draconic damage with a spell attack. For 1 AP target PD within 10 spaces, adding 1 per extra AP or SP and 2 per MP. For 2 AP target AD in a 3-space cone or 8-space line, adding 1 per 2 AP, 2 SP or 1 MP.",
+      "ru": "Атака заклинанием наносит 1 драконьего урона. За 1 ОД атакуйте ТЗ в 10 клетках, добавляя 1 за ОД или ОВ и 2 за ОМ. За 2 ОД атакуйте ПЗ в конусе 3 или линии 8 клеток, добавляя 1 за 2 ОД, 2 ОВ или 1 ОМ."
+    },
+    "origin_value": "dragonborn",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -1617,12 +1743,19 @@
     "origin": "ancestry",
     "title": {
       "en": "Draconic Protection",
-      "ru": "Драконий защитник"
+      "ru": "Драконья защита"
     },
     "description": {
-      "en": "When an ally within 20 Spaces is on Death's Door, you begin to surge with an ancient power. While they remain on Death's Door their PD and AD increases by 5 until Combat ends.",
-      "ru": "Когда вы оказываетесь в пределах 20 Клеток от союзника При смерти, вы можете укрыть его древней силой. До конца боя, пока этот союзник находится При смерти, он получает +5 ТЗ и ПЗ."
-    }
+      "en": "Once per combat, react for 1 AP when another bloodied creature within 10 spaces is attacked. It gains 5 PD and AD for one round.",
+      "ru": "Раз за бой при атаке на другое раненое существо в 10 клетках потратьте реакцию за 1 ОД. Обе его защиты увеличиваются на 5 на раунд."
+    },
+    "origin_value": "dragonborn",
+    "info": {
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat"
   },
   {
     "id": "bf34bdde-a1b2-4b33-9f02-6fedae93365c",
@@ -1655,12 +1788,23 @@
     "slug": "giantborn_tough",
     "origin": "ancestry",
     "title": {
-      "en": "Tough",
-      "ru": "Крепкий"
+      "en": "HP Increase",
+      "ru": "Запас здоровья"
     },
     "description": {
-      "en": "Your HP maximum increases by 1",
-      "ru": "Ваш максимум ОЗ увеличивается на 1."
+      "en": "Gain 1 maximum HP.",
+      "ru": "Максимум ОЗ увеличивается на 1."
+    },
+    "origin_value": "giantborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -1669,11 +1813,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Unstoppable",
-      "ru": "Неостановимый"
+      "ru": "Неудержимость"
     },
     "description": {
-      "en": "You have ADV on Saves against being *Slowed* or *Stunned*.",
-      "ru": "Вы получаете преимущество на Спасы от *Замедления* или *Ошеломления*."
+      "en": "Resist immobilization, restraint, slowing and tethering.",
+      "ru": "Сопротивление обездвиживанию, опутыванию, замедлению и привязыванию."
+    },
+    "origin_value": "giantborn",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -1681,12 +1830,17 @@
     "slug": "giant_resolve",
     "origin": "ancestry",
     "title": {
-      "en": "Giant's Resolve",
-      "ru": "Великанье упорство"
+      "en": "Giant’s Resolve",
+      "ru": "Решимость великана"
     },
     "description": {
-      "en": "While on Death's Door, you reduce all damage taken by 1.",
-      "ru": "Когда вы При смерти, весь получаемый вами урон уменьшается на 1."
+      "en": "While well-bloodied, resist all damage except true damage.",
+      "ru": "При тяжёлом ранении получаете сопротивление всему урону, кроме истинного."
+    },
+    "origin_value": "giantborn",
+    "info": {
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -1837,12 +1991,26 @@
     "slug": "radiant_resistance",
     "origin": "ancestry",
     "title": {
-      "en": "Radiant Resistance",
-      "ru": "Сопротивление сиянию"
+      "en": "Radiant Soul",
+      "ru": "Сияющая душа"
     },
     "description": {
-      "en": "You have Resistance (Half) to Radiant damage.",
-      "ru": "Вы получаете Сопротивление сияющему (Половина)."
+      "en": "Resist radiant damage, blindness and curses.",
+      "ru": "Сопротивление излучению, ослеплению и проклятиям."
+    },
+    "origin_value": "angelborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "damages": {
+        "type": "concat",
+        "value": [
+          "radiant",
+          "resist"
+        ]
+      }
     }
   },
   {
@@ -1864,12 +2032,19 @@
     "origin": "ancestry",
     "title": {
       "en": "Healing Touch",
-      "ru": "Исцеляющее касание"
+      "ru": "Целительное касание"
     },
     "description": {
-      "en": "You can spend 1 AP to touch a creature and Heal it. Make a DC 10 Spell Check. **Success:** You can restore up to 2 HP to the target. Success (each 5): +1 HP. **Failure:** You only restore 1 HP.",
-      "ru": "Вы можете потратить 1 ОД, чтобы коснуться существа и исцелить его. Совершите Проверку заклинания СЛ 10. **Успех:** Цель восстанавливает 2 ОЗ. **Успех (каждые 5):** +1 ОЗ. **Провал:** Цель восстанавливаете только 1 ОЗ."
-    }
+      "en": "Once per long rest, spend 1 AP to heal a creature within 1 space for 4 HP.",
+      "ru": "Раз за продолжительный отдых за 1 ОД восстановите 4 ОЗ существу в пределах 1 клетки."
+    },
+    "origin_value": "angelborn",
+    "info": {
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "long_rest"
   },
   {
     "id": "48dafd8e-f9c4-4b01-b6d1-d73a2a22b7fc",
@@ -1877,11 +2052,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Divine Glow",
-      "ru": "Божественное сияние"
+      "ru": "Божественное свечение"
     },
     "description": {
-      "en": "Your body can emit a Bright Light in a 5 Space radius around you at will.",
-      "ru": "Ваше тело может испускать Яркий свет в радиусе 5 Клеток по вашему желанию."
+      "en": "Emit bright light out to 3 spaces. Adjust or extinguish it freely.",
+      "ru": "Излучайте яркий свет на 3 клетки. Свободно меняйте яркость или гасите его."
+    },
+    "origin_value": "angelborn",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -2023,8 +2203,13 @@
       "ru": "Демоническое сопротивление"
     },
     "description": {
-      "en": "You gain Resistance (Half) to your Fiendish damage type.",
-      "ru": "Вы получаете Сопротивление (Половина) к вашему Демоническому урону."
+      "en": "Resist your chosen fiendish damage type.",
+      "ru": "Сопротивление выбранному типу демонического урона."
+    },
+    "origin_value": "fiendborn",
+    "info": {
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -2049,8 +2234,19 @@
       "ru": "Тёмное зрение"
     },
     "description": {
-      "en": "You have a Darkvision of 10 Spaces.",
-      "ru": "Вы получаете Тёмное зрение на 10 Клеток."
+      "en": "See in darkness within 10 spaces.",
+      "ru": "Тёмное зрение на 10 клеток."
+    },
+    "origin_value": "fiendborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "visions.dark": {
+        "type": "set",
+        "value": 10
+      }
     }
   },
   {
@@ -3839,12 +4035,12 @@
     "slug": "berserker",
     "origin": "class",
     "title": {
-      "en": "Berserker",
-      "ru": "Берсерк"
+      "en": "Primal Strength",
+      "ru": "Первобытная сила"
     },
     "description": {
-      "en": "When you make a Melee Martial Attack on your turn, you can move up to {{amount|2}} Spaces immediately before making the Attack.",
-      "ru": "В свой ход сразу перед вашей атакой ближнего боя вы можете переместиться на {{amount|2}} клетки."
+      "en": "Without armor, gain +2 AD. Increase maximum HP by 3, Speed by 1 and Jump Distance by 1. On your turn, you may move up to half your Speed just before a melee martial attack. At level 5, increase maximum HP, Speed and Jump Distance by 1 more each.",
+      "ru": "Без доспехов вы получаете +2 к AD. Максимум ОЗ увеличивается на 3, скорость и дальность прыжка — на 1. В свой ход перед рукопашной боевой атакой можно переместиться на расстояние до половины скорости. На 5-м уровне максимум ОЗ, скорость и дальность прыжка увеличиваются ещё на 1 каждый."
     }
   },
   {
@@ -4269,11 +4465,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Nimble",
-      "ru": "Подвижный"
+      "ru": "Проворство"
     },
     "description": {
-      "en": "When you take the Dodge Action, you instead gain the benefits of the Full Dodge Action.",
-      "ru": "Когда вы уклоняетесь, вы получаете бонусы, как если бы активно уклонялись."
+      "en": "Dodge twice with one action. Both disadvantages may affect the same attack or grapple.",
+      "ru": "Одно уклонение даёт двойной эффект. Обе помехи можно применить к одной атаке или захвату."
+    },
+    "origin_value": "elf",
+    "info": {
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -4282,11 +4483,16 @@
     "origin": "ancestry",
     "title": {
       "en": "Attribute Increase",
-      "ru": "Увеличение атрибута"
+      "ru": "Повышение характеристики"
     },
     "description": {
-      "en": "The chosen Attribute increases by 1.",
-      "ru": "Значение атрибута увеличивается на 1."
+      "en": "Raise one attribute by 1 within its limit.",
+      "ru": "Увеличьте одну характеристику на 1 в пределах лимита."
+    },
+    "origin_value": "human",
+    "info": {
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -4506,8 +4712,8 @@
       "ru": "Боевое посвящение"
     },
     "description": {
-      "en": "",
-      "ru": ""
+      "en": "Gain training with weapons, heavy armor and shields. Increase maximum SP and HP by 1 each and learn one maneuver. You can take this talent more than once.",
+      "ru": "Вы получаете владение оружием, тяжёлыми доспехами и щитами. Максимум очков выносливости и максимум ОЗ увеличиваются на 1 каждый. Изучите один приём. Талант можно брать несколько раз."
     }
   },
   {
@@ -4519,8 +4725,8 @@
       "ru": "Магическое посвящение"
     },
     "description": {
-      "en": "",
-      "ru": ""
+      "en": "Gain training with spell focuses, increase maximum MP by 3 and learn one spell from your spell list. You can take this talent more than once.",
+      "ru": "Вы получаете владение магическими фокусировками. Максимум очков маны увеличивается на 3. Изучите одно заклинание из своего списка. Талант можно брать несколько раз."
     }
   },
   {
@@ -6547,8 +6753,18 @@
       "ru": "Крошечный размер"
     },
     "description": {
-      "en": "Your size changes to tiny.",
-      "ru": "Ваш размер изменяется на крошечный."
+      "en": "Change size to Tiny. Choose only one size.",
+      "ru": "Размер становится крошечным. Выберите один размер."
+    },
+    "info": {
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "size": {
+        "type": "set",
+        "value": "tiny"
+      }
     }
   },
   {
@@ -6560,8 +6776,18 @@
       "ru": "Большой размер"
     },
     "description": {
-      "en": "Your size changes to large.",
-      "ru": "Ваш размер изменяется на большой."
+      "en": "Change size to Large. Choose only one size.",
+      "ru": "Размер становится большим. Выберите один размер."
+    },
+    "info": {
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "size": {
+        "type": "set",
+        "value": "large"
+      }
     }
   },
   {
@@ -6573,8 +6799,18 @@
       "ru": "Увеличение мощи"
     },
     "description": {
-      "en": "You gain +2 to Might.",
-      "ru": "Вы получаете +2 к мощи."
+      "en": "Gain 1 Might up to the attribute limit.",
+      "ru": "Повысьте мощь на 1 в пределах лимита."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {
+      "mig": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -6586,8 +6822,18 @@
       "ru": "Увеличение ловкости"
     },
     "description": {
-      "en": "You gain +2 to Agility.",
-      "ru": "Вы получаете +2 к ловкости."
+      "en": "Gain 1 Agility up to the attribute limit.",
+      "ru": "Повысьте ловкость на 1 в пределах лимита."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {
+      "agi": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -6599,8 +6845,18 @@
       "ru": "Точечная защищённость"
     },
     "description": {
-      "en": "Your PD increases by 2.",
-      "ru": "Ваша ТЗ увеличивается на 2."
+      "en": "Gain 1 PD. Choose Defensive at most four times across both defenses.",
+      "ru": "Повысьте точечную защиту на 1. Всего можно взять до четырёх повышений защиты."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -6612,8 +6868,18 @@
       "ru": "Площадная защищённость"
     },
     "description": {
-      "en": "Your AD increases by 2.",
-      "ru": "Ваша ПЗ увеличивается на 2."
+      "en": "Gain 1 AD. Choose Defensive at most four times across both defenses.",
+      "ru": "Повысьте площадную защиту на 1. Всего можно взять до четырёх повышений защиты."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -6625,9 +6891,14 @@
       "ru": "Здоровый"
     },
     "description": {
-      "en": "You gain +2 maximum HP.",
-      "ru": "Ваш максимум ОЗ увеличивается на 2."
-    }
+      "en": "Gain 1 maximum HP in this form.",
+      "ru": "Максимум ОЗ этой формы увеличивается на 1."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {}
   },
   {
     "id": "06e8f1fc-440a-4efa-a38b-101254734328",
@@ -6638,8 +6909,18 @@
       "ru": "Быстрый"
     },
     "description": {
-      "en": "Your Speed is increased by 1 Space.",
-      "ru": "Ваша скорость увеличивается на 1 клетку."
+      "en": "Gain 4 speed. Take this trait once.",
+      "ru": "Скорость увеличивается на 4. Можно выбрать один раз."
+    },
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "speeds.ground": {
+        "type": "add",
+        "value": 4
+      }
     }
   },
   {
@@ -6651,9 +6932,14 @@
       "ru": "Умелый"
     },
     "description": {
-      "en": "You gain Skill Mastery in 2 of the following Skills of your choice, up to your Skill Mastery Cap: Acrobatics, Animal, Athletics, Awareness, Intimidation, Stealth, or Survival. If your Mastery with the chosen Skill is already equal to your Skill Mastery Cap, you instead gain ADV on the Check.",
-      "ru": "Вы повышаете ступень мастерства в 2 из следующих навыков по вашему выбору, вплоть до вашего предела мастерства: Акробатика, Атлетика, Выживание, Бдительность, Животные, Запугивание или Скрытность. Если ступень мастерства уже равна пределу мастерства, вместо этого вы получаете преимущество на проверки этого навыка."
-    }
+      "en": "Choose Acrobatics, Athletics, Awareness, Intimidation, Stealth or Survival. Raise two skills by one rank or one skill by two within the mastery cap. Alternatively raise one skill and its cap by one.",
+      "ru": "Выберите акробатику, атлетику, бдительность, запугивание, скрытность или выживание. В пределах лимита повысьте два навыка на ранг или один на два ранга. Вместо этого можно поднять один навык и его лимит на ранг."
+    },
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "modifiers": {}
   },
   {
     "id": "a23bd6c1-d96f-499c-9043-24497774ebe1",
@@ -6677,8 +6963,26 @@
       "ru": "Тёмное зрение"
     },
     "description": {
-      "en": "You have Darkvision 10 Spaces.",
-      "ru": "Вы получаете тёмное зрение на 10 Клеток."
+      "en": "See in darkness within 10 spaces.",
+      "ru": "Тёмное зрение на 10 клеток."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn",
+        "finborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "visions.dark": {
+        "type": "set",
+        "value": 10
+      }
     }
   },
   {
@@ -6703,8 +7007,17 @@
       "ru": "Эхолокация"
     },
     "description": {
-      "en": "You can spend 1 AP to roar, scream, or screech to gain **Blindsight** in a 10 Spaces radius that lasts until the start of your next turn. The sound can be heard from up to 100 Spaces away. You gain no benefit from this Trait in an area of *Silence*.",
-      "ru": "Вы можете **потратить 1 ОД**, чтобы издать рык, крик или визг и получить эффект *Слепого зрения* в радиусе 10 клеток, который действует до начала вашего следующего хода. Звук слышен на расстоянии до 100 клеток. В зоне действия *Тишины* вы не получаете никаких преимуществ от этой особенности."
+      "en": "Spend 1 AP to gain blindsight within 10 spaces for a round. Audible within 100 spaces. Requires sound.",
+      "ru": "За 1 ОД получите слепое зрение на 10 клеток на раунд. Сигнал слышен на 100 клеток. Требуется звук."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn",
+        "finborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -6713,11 +7026,24 @@
     "origin": "ancestry",
     "title": {
       "en": "Keen Sense",
-      "ru": "Острое чутье"
+      "ru": "Острое чувство"
     },
     "description": {
-      "en": "Choose 1 of the following senses: hearing, sight, or smell. You make Awareness Checks with ADV using the chosen sense. You can choose this trait multiple times, choosing a different sense each time.",
-      "ru": "Выберите одно из следующих чувств: слух, зрение или обоняние. Вы совершаете проверки внимательности с преимуществом, используя выбранное чувство. Вы можете выбирать эту характеристику несколько раз, каждый раз выбирая другое чувство."
+      "en": "Choose hearing, sight or smell for advantage on related awareness checks. Choose a different sense each time.",
+      "ru": "Выберите слух, зрение или обоняние для проверок бдительности с преимуществом. При повторе выберите другое чувство."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn",
+        "finborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": true,
+      "max": 3
     }
   },
   {
@@ -6739,11 +7065,27 @@
     "origin": "ancestry",
     "title": {
       "en": "Climb Speed",
-      "ru": "Скорость лазания"
+      "ru": "Лазание"
     },
     "description": {
-      "en": "You gain a Climb Speed equal to your Ground Speed.",
-      "ru": "Вы получаете скорость лазания, равную вашей скорости."
+      "en": "Climb at your normal speed.",
+      "ru": "Скорость лазания равна обычной скорости."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "speeds.climb": {
+        "type": "set",
+        "value": 0
+      }
     }
   },
   {
@@ -6751,12 +7093,21 @@
     "slug": "spider_climb",
     "origin": "ancestry",
     "title": {
-      "en": "Spider Climb",
-      "ru": "Паучье лазание"
+      "en": "Truewalk",
+      "ru": "Хождение по стенам"
     },
     "description": {
-      "en": "If you have **Climb Speed** you can walk without falling on the ceiling and vertical surfaces normally without needing to Climb.",
-      "ru": "Если у вас есть **Скорость лазания**, вы можете ходить, не падая, на потолке и вертикальных поверхностях, как обычно, без необходимости использовать способность лазания."
+      "en": "Walk on solid surfaces regardless of orientation.",
+      "ru": "Ходите по твёрдым поверхностям независимо от их наклона."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false,
+      "requires": "climb_speed"
     }
   },
   {
@@ -6765,11 +7116,19 @@
     "origin": "ancestry",
     "title": {
       "en": "Web Walk",
-      "ru": "Прогулка по паутине"
+      "ru": "Хождение по паутине"
     },
     "description": {
-      "en": "You can walk along and through webs unimpeded. Additionally, you know the location of any creature that's in contact with the same web.",
-      "ru": "Вы можете беспрепятственно ходить по паутине и сквозь неё. Кроме того, вы знаете местонахождение любого существа, которое соприкасается с той же паутиной."
+      "en": "Move freely on webs and locate creatures touching the same web.",
+      "ru": "Свободно ходите по паутине и знайте положение всех, кто её касается."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -6791,11 +7150,25 @@
     "origin": "ancestry",
     "title": {
       "en": "Swim Speed",
-      "ru": "Скорость плавания"
+      "ru": "Плавание"
     },
     "description": {
-      "en": "You gain a Swim Speed equal to your Ground Speed. Additionally, your Breath Duration increases by 3.",
-      "ru": "Вы получаете скорость плавания, равную вашей скорости. Кроме того, продолжительность вашего дыхания увеличивается на 3."
+      "en": "Swim at full speed. Choose underwater breathing or +3 breath duration.",
+      "ru": "Плавайте с полной скоростью. Выберите подводное дыхание или +3 к задержке дыхания."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "speeds.swim": {
+        "type": "set",
+        "value": 0
+      }
     }
   },
   {
@@ -6817,11 +7190,20 @@
     "origin": "ancestry",
     "title": {
       "en": "Charge",
-      "ru": "Заряд"
+      "ru": "Разбег"
     },
     "description": {
-      "en": "If you move at least 2 Spaces in a straight line before making a Melee Attack, the damage of the Attack increases by 1.",
-      "ru": "Если перед совершением рукопашной атаки вы переместитесь как минимум на 2 клетки по прямой линии, урон от атаки увеличится на 1."
+      "en": "Move straight at least 3 spaces before a melee attack. On a failed Might or Agility save, push the target 1 space or knock it prone.",
+      "ru": "Перед рукопашной атакой пройдите прямо хотя бы 3 клетки. При провале спаса мощи или ловкости оттолкните цель на клетку или сбейте с ног."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn"
+      ],
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -6829,12 +7211,20 @@
     "slug": "burrow_speed",
     "origin": "ancestry",
     "title": {
-      "en": "Burrow Speed",
-      "ru": "Скорость закапывания"
+      "en": "Limited Burrow Speed",
+      "ru": "Ограниченное рытьё"
     },
     "description": {
-      "en": "You gain a Burrow Speed equal to half your Movement Speed.",
-      "ru": "Вы получаете бонус к Cкорости закапывания, равный половине вашей скорости."
+      "en": "Burrow at half speed.",
+      "ru": "Ройте с половиной скорости."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -6859,8 +7249,23 @@
       "ru": "Сильный прыгун"
     },
     "description": {
-      "en": "You no longer need to move 2 Spaces before performing a **Running Jump**, and you take 0 damage from **Controlled Falling** 5 Spaces or less.",
-      "ru": "Вам больше не нужно перемещаться на 2 клетки перед выполнением **Прыжка с разбега**, и вы не получаете урона от **Контролируемого падения** с расстояния 5 клеток или меньше."
+      "en": "Jump 4 spaces farther and resist falling damage.",
+      "ru": "Дальность прыжка увеличивается на 4 клетки. Вы сопротивляетесь урону от падения."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "scaleborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "jump": {
+        "type": "add",
+        "value": 4
+      }
     }
   },
   {
@@ -6869,11 +7274,19 @@
     "origin": "ancestry",
     "title": {
       "en": "Glide Speed",
-      "ru": "Скорость планирования"
+      "ru": "Планирование"
     },
     "description": {
-      "en": "You have a set of wings that you can use to horizontally glide and slow your descent. Provided you aren't **Incapacitated**, you gain the following benefits while in the air:\n\n- **Controlled Falling:** You suffer no damage from Controlled Falling.\n\n- **Altitude Drop:** If you end your turn midair, you Controlled Fall 4 Spaces.\n\n- **Glide Speed:** You can use your movement to glide horizontally.",
-      "ru": "У вас есть набор крыльев, которые вы можете использовать для горизонтального планирования и замедления снижения. При условии, что вы не **Шокированы**, вы получаете следующие преимущества в воздухе:\n\n- **Контролируемое падение:** Вы не получаете урона от контролируемого падения.\n\n- **Падение с высоты:** Если вы заканчиваете свой ход в воздухе, вы можете совершить контролируемое падение на 4 клетки.\n\n- **Скорость планирования:** Вы можете использовать свое движение для горизонтального планирования."
+      "en": "While able to act, glide 1 space per 2 movement. Take no controlled falling damage. Descend 2 spaces at turn end unless you can fly.",
+      "ru": "Пока можете действовать, планируйте на клетку за 2 движения. Контролируемое падение безопасно. Без полёта в конце хода снижайтесь на 2 клетки."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -6881,12 +7294,21 @@
     "slug": "limited_flight",
     "origin": "ancestry",
     "title": {
-      "en": "Limited Flight",
-      "ru": "Ограниченный полет"
+      "en": "Limited Fly Speed",
+      "ru": "Ограниченный полёт"
     },
     "description": {
-      "en": "If you have **Glide Speed** you have a set of wings that grant you limited flight. Provided you aren't **Incapacitated**, you gain the following benefits:\n\n- **Vertical Ascent:** You can spend 2 Spaces of movement to ascend 1 Space vertically.\n\n- **Hover:** When you end your turn in the air, you maintain your altitude.",
-      "ru": "Если у вас есть **Скорость планирования**, у вас есть набор крыльев, которые позволяют вам совершать ограниченные полёты. При условии, что вы не **Шокированы**, вы получаете следующие преимущества:\n\n- **Вертикальный подъём:** Вы можете потратить 2 клетки движения, чтобы подняться на 1 клетку вертикально.\n\n- **Зависание:** Когда вы заканчиваете свой ход в воздухе, вы сохраняете свою высоту."
+      "en": "Fly at half speed.",
+      "ru": "Летайте с половиной скорости."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "beastborn_glide_speed"
     }
   },
   {
@@ -6894,12 +7316,27 @@
     "slug": "full_flight",
     "origin": "ancestry",
     "title": {
-      "en": "Full Flight",
-      "ru": "Полный полет"
+      "en": "Fly Speed",
+      "ru": "Полёт"
     },
     "description": {
-      "en": "If you have **Limited Flight** you have a Fly Speed equal to your Ground Speed.",
-      "ru": "Если у вас есть **Ограниченный полет**, ваша скорость полета равна вашей скорости."
+      "en": "Fly at full speed.",
+      "ru": "Летайте с полной скоростью."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "limited_flight"
+    },
+    "modifiers": {
+      "speeds.flight": {
+        "type": "set",
+        "value": 0
+      }
     }
   },
   {
@@ -6934,11 +7371,20 @@
     "origin": "ancestry",
     "title": {
       "en": "Winged Arms",
-      "ru": "Крылатые руки"
+      "ru": "Руки-крылья"
     },
     "description": {
-      "en": "If you have any Flying Beast Trait, your arms are also your wings. Anytime you use a Glide Speed or Flying Speed, you can't hold anything in your hands.",
-      "ru": "Если вы имеете любую черту Летающего зверя, то ваши руки — это также ваши крылья. Каждый раз, когда вы используете скорость планирования или скорость полета, вы не можете ничего держать в руках."
+      "en": "Your hands must be empty while gliding or flying.",
+      "ru": "Во время полёта или планирования руки должны быть пусты."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": -1,
+      "multiple": false,
+      "requires": "beastborn_glide_speed"
     }
   },
   {
@@ -6963,8 +7409,16 @@
       "ru": "Опасная шкура"
     },
     "description": {
-      "en": "You have spikes, retractable barbs, poisonous skin, or some other form of defense mechanism to keep creatures from touching you. Choose 1 of the following damage types: Corrosion, Piercing, or Poison. While you're physically Grappled, your Grappler takes 1 damage of the chosen type at the start of each of its turns. Creatures that start their turn Grappled by you also take this damage.",
-      "ru": "У вас есть шипы, выдвижные зазубрины, ядовитая кожа или другой защитный механизм, чтобы не дать существам коснуться вас. Выберите один из следующих типов урона: Коррозия, Проникающий урон или Яд. Пока вы физически захвачены, ваш Захватчик получает 1 единицу урона выбранного типа в начале каждого своего хода. Существа, которые начинают свой ход, будучи захваченными вами, также получают этот урон."
+      "en": "Creatures touching you take 1 corrosion, piercing or poison damage at the start of their turn. Choose the type once.",
+      "ru": "В начале своего хода касающееся вас существо получает 1 урон коррозией, колющий или ядом. Тип выберите один раз."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -6973,11 +7427,20 @@
     "origin": "ancestry",
     "title": {
       "en": "Powerful Build",
-      "ru": "Мощная сборка"
+      "ru": "Могучее телосложение"
     },
     "description": {
-      "en": "You increase by 1 Size, but you occupy the Space of a creature 1 Size smaller.",
-      "ru": "Вы увеличиваетесь на 1 размер, но занимаете пространство существа на 1 размер меньше."
+      "en": "Increase size by one category without occupying more spaces.",
+      "ru": "Станьте на размер крупнее, занимая столько же клеток."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -6999,11 +7462,21 @@
     "origin": "ancestry",
     "title": {
       "en": "Additional Limb",
-      "ru": "Доп. конечность"
+      "ru": "Дополнительная конечность"
     },
     "description": {
-      "en": "You have an additional limb (such as an extra arm or prehensile tail or trunk) that has a range of 1 Space. You can use it to lift, hold, or drop objects, and to push, pull, or grapple creatures. It can't wield Weapons, Shields, or Spell Focuses, and you can't use it to perform the Somatic Components of Spells.",
-      "ru": "У вас есть дополнительная конечность (например, дополнительная рука, цепкий хвост или туловище) с дальностью действия 1 клетка. Вы можете использовать её для подъёма, удержания или сброса предметов, а также для толкания, тяги или захвата существ. Она не может использовать оружие, щиты или магические фокусы, и вы не можете использовать её для выполнения соматических компонентов заклинаний."
+      "en": "Reach 1 space to handle objects, push, pull, grapple or gesture. Cannot wield weapons, shields or focuses.",
+      "ru": "В пределах клетки можно брать предметы, толкать, тянуть, захватывать и жестикулировать. Нельзя использовать оружие, щит или фокусировку."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "finborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": true
     }
   },
   {
@@ -7012,11 +7485,22 @@
     "origin": "ancestry",
     "title": {
       "en": "Capable Limb",
-      "ru": "Способная конечность"
+      "ru": "Умелая конечность"
     },
     "description": {
-      "en": "If you have **Additional Limb** you can now use your limb to wield Weapons, Shields, or Spell Focuses, and perform the Somatic Components of Spells. You can choose this Trait multiple times, but only once per Additional Limb.",
-      "ru": "Если у вас есть **Дополнительная конечность**, вы теперь можете использовать её для владения оружием, щитами или магическими фокусами, а также для выполнения соматических компонентов заклинаний. Вы можете выбрать эту особенность несколько раз, но только один раз для каждой дополнительной конечности."
+      "en": "One additional limb can wield weapons, shields or focuses.",
+      "ru": "Одна дополнительная конечность может использовать оружие, щит или фокусировку."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "finborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": true,
+      "per_trait": "additional_limb"
     }
   },
   {
@@ -7024,12 +7508,31 @@
     "slug": "natural_armor",
     "origin": "ancestry",
     "title": {
-      "en": "Natural Armor",
-      "ru": "Естественная броня"
+      "en": "Defense Increase",
+      "ru": "Усиление защиты"
     },
     "description": {
-      "en": "If you have **Thick-Skinned**, while not wearing Armor, you gain PDR.",
-      "ru": "Если у вас **Толстая кожа**, и вы не носите броню, вы получаете ФСУ."
+      "en": "Gain 1 PD and 1 AD.",
+      "ru": "Обе защиты увеличиваются на 1."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      },
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -7038,11 +7541,28 @@
     "origin": "ancestry",
     "title": {
       "en": "Hard Shell",
-      "ru": "Твердая оболочка"
+      "ru": "Прочный панцирь"
     },
     "description": {
-      "en": "If you have **Thick-Skinned**, you have a large shell around your body for protection. Your AD increases by 1 (while you're not wearing Armor), your Movement Speed decreases by 1, and you're immune to being Flanked.",
-      "ru": "Если у вас есть **Толстая кожа**, ваше тело покрыто большим панцирем для защиты. Ваша ПЗ увеличивается на 1 (когда вы не носите броню), скорость передвижения уменьшается на 1, и вы неуязвимы для фланговых атак."
+      "en": "Gain limited physical resistance and disadvantage on Agility saves.",
+      "ru": "Ограниченное сопротивление физическому урону и помеха на спасы ловкости."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn"
+      ],
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "damages": {
+        "type": "concat",
+        "value": [
+          "physical",
+          "limited"
+        ]
+      }
     }
   },
   {
@@ -7051,11 +7571,20 @@
     "origin": "ancestry",
     "title": {
       "en": "Shell Retreat",
-      "ru": "Укрыться в оболочку"
+      "ru": "Укрытие в панцире"
     },
     "description": {
-      "en": "If you have **Thick-Skinned**, your body has a shell that you can retreat into. You can spend 1 AP to retreat into or come back out of your shell. You gain +5 PD and AD, PDR, EDR and ADV on Might Saves. While in your shell, you're Prone, you can't move, you have DisADV on Agility Saves, and you can't take Reactions.",
-      "ru": "Если у вас есть **Толстая кожа**, то ваше тело имеет оболочку, в которую вы можете спрятаться. Вы можете потратить 1 ОД, чтобы спрятаться в неё или выйти из неё. Вы получаете +5 к ТЗ и ПЗ, ФСУ, ССУ и преимущество к спасам Силы. Находясь в своей оболочке, вы лежите на земле, не можете двигаться, получаете штраф к спасам Ловкости и не можете совершать реакции."
+      "en": "Spend 1 AP on your turn or react after damage or a save. Gain three-quarters cover and advantage on saves. You are immobilized, cannot react and have disadvantage on checks. Leave freely at turn start.",
+      "ru": "За 1 ОД в свой ход или реакцией после урона или спаса получите укрытие на три четверти и преимущество на спасы. Вы обездвижены, без реакций, с помехой на проверки. В начале хода можно выйти бесплатно."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "hard_shell"
     }
   },
   {
@@ -7064,11 +7593,20 @@
     "origin": "ancestry",
     "title": {
       "en": "Camouflage",
-      "ru": "Камуфляж"
+      "ru": "Маскировка"
     },
     "description": {
-      "en": "You can change the color and pattern of your body. You have ADV on Stealth Checks while motionless.",
-      "ru": "Вы можете менять цвет и узор своего тела. У вас есть преимущество при проверках скрытности, когда вы неподвижны."
+      "en": "While still, checks to see you have disadvantage.",
+      "ru": "Пока вы неподвижны, проверки, чтобы заметить вас, совершаются с помехой."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn",
+        "scaleborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -7115,12 +7653,28 @@
     "slug": "short_legged",
     "origin": "ancestry",
     "title": {
-      "en": "Short-Legged",
-      "ru": "Коротконогий"
+      "en": "Slow",
+      "ru": "Медлительность"
     },
     "description": {
-      "en": "Your Speed decreases by 1 Space.",
-      "ru": "Ваша скорость уменьшится на 1 клетку."
+      "en": "Lose 2 speed and become vulnerable to slowing.",
+      "ru": "Скорость снижается на 2. Вы уязвимы к замедлению."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "finborn",
+        "scaleborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "modifiers": {
+      "speeds.ground": {
+        "type": "add",
+        "value": -2
+      }
     }
   },
   {
@@ -7154,12 +7708,24 @@
     "slug": "natural_weapon",
     "origin": "ancestry",
     "title": {
-      "en": "Natural Weapon",
+      "en": "Natural Weapons",
       "ru": "Природное оружие"
     },
     "description": {
-      "en": "You have up to 2 **Natural Weapons** (claws, horns, fangs, tail, etc.) which you can use to make Unarmed Strikes that deal 1 Bludgeoning, Piercing, or Slashing damage (your choice upon gaining this Trait). You can perform Martial Enhancements with your **Natural Weapons**.",
-      "ru": "У вас есть до 2 **Природных оружий** (когти, рога, клыки, хвост и т. д.), которые вы можете использовать для нанесения безоружных ударов, причиняющих 1 дробящий, колющий или рубящий урон (на ваш выбор после получения этой особенности). Вы можете выполнять боевые улучшения с помощью своего **Природного оружия**."
+      "en": "Choose up to two natural weapons, a style and 1 bludgeoning, piercing, slashing or poison damage. Impact adds 1 damage on heavy, brutal or critical hits.",
+      "ru": "Выберите до двух видов природного оружия, стиль и 1 дробящего, колющего, рубящего урона или урона ядом. Пробивное оружие добавляет 1 урон при тяжёлом, жестоком или критическом попадании."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn",
+        "finborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -7171,8 +7737,19 @@
       "ru": "Длинное природное оружие"
     },
     "description": {
-      "en": "Your **Natural Weapon** now has the *Reach* Property.",
-      "ru": "Ваше **Природное оружие** теперь обладает свойством *Досягаемость*."
+      "en": "Your natural weapon gains Reach.",
+      "ru": "Природное оружие получает увеличенную досягаемость."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "natural_weapon"
     }
   },
   {
@@ -7220,11 +7797,22 @@
     "origin": "ancestry",
     "title": {
       "en": "Retractable Natural Weapon",
-      "ru": "Выдвижное природное оружие"
+      "ru": "Втяжное природное оружие"
     },
     "description": {
-      "en": "Your **Natural Weapon** is able to be concealed or retracted and gains the *Concealable* Property (gain ADV on the first Attack Check you make in Combat).",
-      "ru": "Ваше естественное оружие может быть скрыто или убрано и приобретает свойство *Скрытное* (получает преимущество к атаке при первой проверке в бою)."
+      "en": "One natural weapon can be concealed and gains Quick Draw. Repeat for another weapon.",
+      "ru": "Одно природное оружие можно скрыть и быстро извлечь. Можно повторить для другого оружия."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "scaleborn"
+      ],
+      "price": 1,
+      "multiple": true,
+      "max": 2,
+      "requires": "natural_weapon"
     }
   },
   {
@@ -7232,12 +7820,23 @@
     "slug": "venomous_natural_weapon",
     "origin": "ancestry",
     "title": {
-      "en": "Venomous Natural Weapon",
+      "en": "Venomous Natural Weapons",
       "ru": "Ядовитое природное оружие"
     },
     "description": {
-      "en": "When you Hit a creature with your **Natural Weapon**, they make a Physical Save against your Save DC. **Failure:** The target becomes *Impaired* until the start of your next turn.",
-      "ru": "Когда вы попадаете по существу своим **Природным оружием**, оно совершает физический спас против вашего СЛ спаса. **Провал:** цель становится *Ослабленой* до начала вашего следующего хода."
+      "en": "Spend X AP on a natural attack. A failed repeated Might save causes basic poisoning for a minute and X poison damage at each turn start. Save 1 AP once per combat.",
+      "ru": "Потратьте X ОД при природной атаке. Провал повторного спаса мощи вызывает простое отравление на минуту и X урона ядом в начале каждого хода. Раз за бой снизьте цену на 1 ОД."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false,
+      "requires": "natural_weapon"
     }
   },
   {
@@ -7258,12 +7857,20 @@
     "slug": "mimicry",
     "origin": "ancestry",
     "title": {
-      "en": "Mimicry",
-      "ru": "Имитация"
+      "en": "Audio Mimicry",
+      "ru": "Подражание звукам"
     },
     "description": {
-      "en": "You can mimic simple sounds that you've heard (such as a baby's crying, the creak of a door, or single words) and repeat short 3 word phrases that sound identical to what you heard. A creature can make an Insight Check contested by your Trickery Check to determine if this sound is real.",
-      "ru": "Вы можете имитировать простые звуки, которые слышали (например, плач младенца, скрип двери или отдельные слова), и повторять короткие фразы из 3 слов, которые звучат идентично услышанному. Существо может совершить проверку Проницательности, которая будет оспорена вашей проверкой Обмана, чтобы определить, является ли этот звук реальным."
+      "en": "Copy a sound or up to three words. Insight against your save DC reveals the imitation.",
+      "ru": "Повторите звук или до трёх слов. Проницательность против вашей СЛ спаса раскрывает подражание."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": 1,
+      "multiple": false
     }
   },
   {
@@ -7297,12 +7904,20 @@
     "slug": "shoot_web",
     "origin": "ancestry",
     "title": {
-      "en": "Shoot Web",
+      "en": "Web Shooter",
       "ru": "Выстрел паутиной"
     },
     "description": {
-      "en": "You can spend 1 AP to shoot web at a target within 5 Spaces. Make an Attack Check contested by the target's Physical Save. **Success:** The target is Restrained by webbing and can spend 1 AP on their turn to attempt to escape (Acrobatics or Athletics Check vs your Save DC). The webbing can also be attacked and destroyed (PD 5, AD 10, 2 HP; Immunity to Bludgeoning, Poison, and Psychic damage).",
-      "ru": "Вы можете потратить 1 AP, чтобы выстрелить паутиной в цель в пределах 5 клеток. Совершите проверку атаки, которая будет оспорена физическим спасом цели. **Успех:** цель будет обездвижена паутиной и сможет потратить 1 AP в свой ход, чтобы попытаться освободиться (проверка акробатики или атлетики против вашей СЛ спаса). Паутину также можно атаковать и уничтожить (ТЗ 5, ПЗ 10, 2 ОЗ; иммунитет к дробящему, ядовитому и психическому урону)."
+      "en": "Spend 1 AP to make a martial check against Agility within 10 spaces. Failure immobilizes the target for one round.",
+      "ru": "За 1 ОД совершите боевую проверку против ловкости в пределах 10 клеток. При провале цель обездвижена на раунд."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false
     }
   },
   {
@@ -7336,12 +7951,23 @@
     "slug": "orc_tough",
     "origin": "ancestry",
     "title": {
-      "en": "Tough",
-      "ru": "Крепкий"
+      "en": "HP Increase",
+      "ru": "Запас здоровья"
     },
     "description": {
-      "en": "Your HP maximum increases by 1.",
-      "ru": "Ваш максимум ОЗ увеличивается на 1."
+      "en": "Gain 1 maximum HP.",
+      "ru": "Максимум ОЗ увеличивается на 1."
+    },
+    "origin_value": "orc",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -7590,5 +8216,691 @@
       "en": "- **Flourishes:** Your Cunning Action now also includes the Disarm and Dodge Actions.\n- **Taunting Shot:** Once per round, when you make an Attack against a creature that fulfills the criteria for Cheap Shot, you can forgo your Cheap Shot damage to force the target to make a Charisma Save instead. **Failure:** The target is Taunted by you until the end of your next turn.\n- **Riposte:** When a creature within your Melee Range misses you with an Attack, it provokes an Opportunity Attack from you.",
       "ru": "- **Росчерк Клинка:** Вы также получаете бонусы **Хитрого действия** когда разоружаете или уклоняетесь.\n- **Провоцирующий удар:** Один раз за каждый свой ход, когда вы атакуете существо, вместо урона **Коварного удара** вы можете заставить цель совершить спас харизмы. **Провал:** Цель спровоцирована вами до конца вашего следующего хода.\n- **Ответный удар:** Когда существо в вашей досягаемости промахивается по вам атакой, вы можете совершить по нему атаку по возможности."
     }
+  },
+  {
+    "slug": "human_resilient",
+    "origin": "ancestry",
+    "title": {
+      "en": "Resilient",
+      "ru": "Стойкость"
+    },
+    "description": {
+      "en": "While bloodied, roll attribute saves with advantage. This excludes death saves.",
+      "ru": "При ранении вы получаете преимущество на спасброски характеристик, кроме спасбросков от смерти."
+    },
+    "origin_value": "human",
+    "info": {
+      "price": 2,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "skill_increase",
+    "origin": "ancestry",
+    "title": {
+      "en": "Skill Increase",
+      "ru": "Развитие навыков"
+    },
+    "description": {
+      "en": "Gain 2 skill points each time you take this trait.",
+      "ru": "Каждый выбор даёт 2 очка навыков."
+    },
+    "origin_value": "human",
+    "info": {
+      "price": 1,
+      "multiple": true
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "elf_pd_increase",
+    "origin": "ancestry",
+    "title": {
+      "en": "PD Increase",
+      "ru": "Точечная защита"
+    },
+    "description": {
+      "en": "Gain 1 PD.",
+      "ru": "Точечная защита увеличивается на 1."
+    },
+    "origin_value": "elf",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "stoic",
+    "origin": "ancestry",
+    "title": {
+      "en": "Stoic",
+      "ru": "Невозмутимость"
+    },
+    "description": {
+      "en": "Resist taunts and being knocked prone. Roll with advantage to avoid forced movement.",
+      "ru": "Сопротивление провокации и сбиванию с ног. Преимущество против принудительного перемещения."
+    },
+    "origin_value": "dwarf",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "rapid_analysis",
+    "origin": "ancestry",
+    "title": {
+      "en": "Rapid Analysis",
+      "ru": "Быстрый анализ"
+    },
+    "description": {
+      "en": "Once per combat, analyze a creature for free with advantage.",
+      "ru": "Раз за бой бесплатно проанализируйте существо с преимуществом."
+    },
+    "origin_value": "gnome",
+    "info": {
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat",
+    "kind": "static"
+  },
+  {
+    "slug": "fortified_intellect",
+    "origin": "ancestry",
+    "title": {
+      "en": "Fortified Intellect",
+      "ru": "Крепкий разум"
+    },
+    "description": {
+      "en": "Roll Intelligence saves with advantage.",
+      "ru": "Преимущество на спасброски интеллекта."
+    },
+    "origin_value": "gnome",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "giant_willpower",
+    "origin": "ancestry",
+    "title": {
+      "en": "Willpower",
+      "ru": "Сила воли"
+    },
+    "description": {
+      "en": "Roll Charisma saves with advantage.",
+      "ru": "Преимущество на спасброски харизмы."
+    },
+    "origin_value": "giantborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "angelborn_guidance",
+    "origin": "ancestry",
+    "title": {
+      "en": "Guidance",
+      "ru": "Наставление"
+    },
+    "description": {
+      "en": "Once per combat, grant advantage on a check or save within 10 spaces.",
+      "ru": "Раз за бой дайте преимущество на проверку или спасбросок в пределах 10 клеток."
+    },
+    "origin_value": "angelborn",
+    "info": {
+      "price": 1,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat",
+    "kind": "static"
+  },
+  {
+    "slug": "intimidating_presence",
+    "origin": "ancestry",
+    "title": {
+      "en": "Intimidating Presence",
+      "ru": "Устрашающее присутствие"
+    },
+    "description": {
+      "en": "Once per combat, intimidate for free with advantage.",
+      "ru": "Раз за бой бесплатно запугайте с преимуществом."
+    },
+    "origin_value": "fiendborn",
+    "info": {
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat",
+    "kind": "static"
+  },
+  {
+    "slug": "infernal_constitution",
+    "origin": "ancestry",
+    "title": {
+      "en": "Infernal Constitution",
+      "ru": "Адское телосложение"
+    },
+    "description": {
+      "en": "Resist burning, charm and doom.",
+      "ru": "Сопротивление горению, очарованию и обречённости."
+    },
+    "origin_value": "fiendborn",
+    "info": {
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "multi_attack",
+    "origin": "ancestry",
+    "title": {
+      "en": "Multi-Attack",
+      "ru": "Мультиатака"
+    },
+    "description": {
+      "en": "Use your natural weapons for dual wielding.",
+      "ru": "Используйте природное оружие для боя двумя оружиями."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn",
+        "finborn",
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "natural_weapon"
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "beast_quick",
+    "origin": "ancestry",
+    "title": {
+      "en": "Quick",
+      "ru": "Быстрота"
+    },
+    "description": {
+      "en": "Add 2 spaces to speed and starting movement.",
+      "ru": "Скорость и стартовое движение увеличиваются на 2 клетки."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "modifiers": {
+      "starting_movement": {
+        "type": "add",
+        "value": 2
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": 2
+      }
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "beast_elusive",
+    "origin": "ancestry",
+    "title": {
+      "en": "Elusive",
+      "ru": "Неуловимость"
+    },
+    "description": {
+      "en": "Opportunity attacks against you have disadvantage.",
+      "ru": "Провоцированные атаки по вам совершаются с помехой."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "featherborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "pack_tactics",
+    "origin": "ancestry",
+    "title": {
+      "en": "Pack Tactics",
+      "ru": "Тактика стаи"
+    },
+    "description": {
+      "en": "Gain +2 on attacks when flanking.",
+      "ru": "Бонус +2 к атакам при окружении."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "panoramic_vision",
+    "origin": "ancestry",
+    "title": {
+      "en": "Panoramic Vision",
+      "ru": "Панорамное зрение"
+    },
+    "description": {
+      "en": "Enemies gain no benefit from flanking you.",
+      "ru": "Враги не получают бонусов за ваше окружение."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn",
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "beast_heavy_riser",
+    "origin": "ancestry",
+    "title": {
+      "en": "Heavy Riser",
+      "ru": "Тяжёлый подъём"
+    },
+    "description": {
+      "en": "Standing up from prone costs an extra 1 AP.",
+      "ru": "Чтобы встать из положения лёжа, потратьте ещё 1 ОД."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "furborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "innate_compass",
+    "origin": "ancestry",
+    "title": {
+      "en": "Innate Compass",
+      "ru": "Врождённый компас"
+    },
+    "description": {
+      "en": "Always know north and the approximate bearing and distance to places visited on this plane. Your sense of direction cannot be fooled.",
+      "ru": "Всегда знаете север, примерные направление и расстояние до посещённых мест на этом плане. Ваше чувство направления нельзя обмануть."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "beast_defense_decrease",
+    "origin": "ancestry",
+    "title": {
+      "en": "Defense Decrease",
+      "ru": "Снижение защиты"
+    },
+    "description": {
+      "en": "Lose 1 PD and 1 AD.",
+      "ru": "Обе защиты снижаются на 1."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "featherborn"
+      ],
+      "price": -2,
+      "multiple": false
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": -1
+      },
+      "pd_base": {
+        "type": "add",
+        "value": -1
+      }
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "ink_spray",
+    "origin": "ancestry",
+    "title": {
+      "en": "Ink Spray",
+      "ru": "Чернильная струя"
+    },
+    "description": {
+      "en": "Once per combat for 1 AP, make a martial check against Might or Agility within 2 spaces. Failure blinds the target for a round.",
+      "ru": "Раз за бой за 1 ОД совершите боевую проверку против мощи или ловкости в пределах 2 клеток. При провале цель слепнет на раунд."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "limit": 1
+    },
+    "limit_refresh": "combat",
+    "kind": "static"
+  },
+  {
+    "slug": "constricting_limbs",
+    "origin": "ancestry",
+    "title": {
+      "en": "Constricting Limbs",
+      "ru": "Цепкие конечности"
+    },
+    "description": {
+      "en": "Checks and saves to escape your grapple have disadvantage.",
+      "ru": "Проверки и спасы для выхода из вашего захвата совершаются с помехой."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "sonar",
+    "origin": "ancestry",
+    "title": {
+      "en": "Sonar",
+      "ru": "Сонар"
+    },
+    "description": {
+      "en": "In water detect sounds, positions and sizes of huge or larger creatures and ships within a mile in the same body of water.",
+      "ru": "В воде определяйте звуки, положение и размер огромных и более крупных существ и кораблей в миле в том же водоёме."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "dehydration",
+    "origin": "ancestry",
+    "title": {
+      "en": "Dehydration",
+      "ru": "Обезвоживание"
+    },
+    "description": {
+      "en": "Gain exhaustion after a long rest unless submerged for at least 4 hours since the last one.",
+      "ru": "После продолжительного отдыха получите истощение, если с прошлого отдыха провели под водой меньше 4 часов."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "finborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "beast_tremorsense",
+    "origin": "ancestry",
+    "title": {
+      "en": "Tremorsense",
+      "ru": "Чувство вибрации"
+    },
+    "description": {
+      "en": "Sense vibrations within 5 spaces.",
+      "ru": "Чувствуйте вибрации в пределах 5 клеток."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn"
+      ],
+      "price": 2,
+      "multiple": false
+    },
+    "modifiers": {
+      "visions.tremor": {
+        "type": "set",
+        "value": 5
+      }
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "heatvision",
+    "origin": "ancestry",
+    "title": {
+      "en": "Heatvision",
+      "ru": "Тепловое зрение"
+    },
+    "description": {
+      "en": "Sense heat within 10 spaces.",
+      "ru": "Тепловое зрение на 10 клеток."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn"
+      ],
+      "price": 2,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "reduced_metabolism",
+    "origin": "ancestry",
+    "title": {
+      "en": "Reduced Metabolism",
+      "ru": "Замедленный обмен веществ"
+    },
+    "description": {
+      "en": "Become vulnerable to exhaustion and recover 3 fewer rest points after a long rest.",
+      "ru": "Уязвимость к истощению. После продолжительного отдыха восстановите на 3 очка отдыха меньше."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "scaleborn",
+        "chitinborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "full_burrow_speed",
+    "origin": "ancestry",
+    "title": {
+      "en": "Full Burrow Speed",
+      "ru": "Полное рытьё"
+    },
+    "description": {
+      "en": "Burrow at full speed.",
+      "ru": "Ройте с полной скоростью."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 2,
+      "multiple": false,
+      "requires": "burrow_speed"
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "web_weaver",
+    "origin": "ancestry",
+    "title": {
+      "en": "Web Weaver",
+      "ru": "Плетение паутины"
+    },
+    "description": {
+      "en": "Spend X AP to spin X spaces of thread or 10 minutes per 4 spaces of web. Medium or smaller creatures must pass a repeated Might save to avoid restraint. Web lasts 24 hours or until destroyed.",
+      "ru": "За X ОД создайте X клеток нити или за 10 минут сплетите 4 клетки паутины. Средние и меньшие существа при провале повторного спаса мощи опутаны. Паутина держится сутки или до разрушения."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": 1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "night_blindness",
+    "origin": "ancestry",
+    "title": {
+      "en": "Night Blindness",
+      "ru": "Куриная слепота"
+    },
+    "description": {
+      "en": "Treat dim light as darkness or reduce existing darkvision by 10 spaces.",
+      "ru": "Считайте тусклый свет темнотой или сократите имеющееся тёмное зрение на 10 клеток."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "hive_minded",
+    "origin": "ancestry",
+    "title": {
+      "en": "Hive Minded",
+      "ru": "Коллективный разум"
+    },
+    "description": {
+      "en": "Become vulnerable to charm and take −2 on Charisma checks.",
+      "ru": "Уязвимость к очарованию и −2 к проверкам харизмы."
+    },
+    "origin_value": "beastborn",
+    "info": {
+      "ancestries": [
+        "chitinborn"
+      ],
+      "price": -1,
+      "multiple": false
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "grit",
+    "origin": "talent",
+    "title": {
+      "en": "Grit",
+      "ru": "Решимость"
+    },
+    "description": {
+      "en": "You have 4 Grit Points, restored on completing a long rest. When an attack hits, each point spent reduces its damage by 2. Before rolling a save, you can spend a point to gain advantage on saves for one round.",
+      "ru": "Вы получаете 4 очка решимости и восстанавливаете их после продолжительного отдыха. При попадании атакой каждое потраченное очко снижает урон на 2. Перед спасброском можно потратить очко, чтобы получить преимущество на спасброски на один раунд."
+    },
+    "origin_value": "general",
+    "info": {
+      "multiple": false,
+      "rewrite": {
+        "grit_points": {
+          "current": 4
+        }
+      }
+    },
+    "conditions": {
+      "level": 1
+    },
+    "modifiers": {
+      "max_grit_points": {
+        "type": "set",
+        "value": 4
+      }
+    },
+    "kind": "static"
+  },
+  {
+    "slug": "talent_healthy",
+    "origin": "talent",
+    "title": {
+      "en": "Healthy",
+      "ru": "Крепкое здоровье"
+    },
+    "description": {
+      "en": "Increase your maximum HP by 6.",
+      "ru": "Максимум ОЗ увеличивается на 6."
+    },
+    "origin_value": "general",
+    "info": {
+      "multiple": false
+    },
+    "conditions": {
+      "level": 6
+    },
+    "modifiers": {
+      "max_health": {
+        "type": "add",
+        "value": 6
+      }
+    },
+    "kind": "static"
   }
 ]

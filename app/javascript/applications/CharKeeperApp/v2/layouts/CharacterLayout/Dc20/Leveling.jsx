@@ -5,7 +5,7 @@ import { useAppLocale, useAppState } from '../../../context';
 import { isSuccessResponse, localize, performResponse, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
-import { Dc20AncestryBuilder } from '../../CharactersLayout/NewCharacterForms/Dc20AncestryBuilder';
+import { ancestryCost, Dc20AncestryBuilder } from '../../CharactersLayout/NewCharacterForms/Dc20AncestryBuilder';
 import {
   fetchAncestries, fetchCharacterAncestries, fetchManeuvers, fetchMulticlassFeatures, fetchTalents, learnTalent
 } from './api';
@@ -13,6 +13,7 @@ import {
 const TRANSLATION = {
   en: {
     level: 'Current level',
+    epicBoons: 'Epic Boons',
     advance: 'Advance to level',
     confirm: 'Confirm level',
     subclass: 'Subclass',
@@ -42,6 +43,7 @@ const TRANSLATION = {
   },
   ru: {
     level: 'Текущий уровень',
+    epicBoons: 'Эпические дары',
     advance: 'Повысить уровень до',
     confirm: 'Подтвердить уровень',
     subclass: 'Подкласс',
@@ -71,6 +73,7 @@ const TRANSLATION = {
   },
   es: {
     level: 'Nivel actual',
+    epicBoons: 'Dones épicos',
     advance: 'Subir al nivel',
     confirm: 'Confirmar nivel',
     subclass: 'Subclase',
@@ -109,17 +112,13 @@ const AncestryEditor = (props) => {
   const [saved, { mutate: setSaved }] = createResource(() => props.character.id, (id) => fetchCharacterAncestries(appState.accessToken, id));
 
   const value = () => draft() || { ancestry_feats: saved() || {} };
-  const budget = () => props.character.ancestry_points + cost(saved() || {});
-  const pointsLeft = () => budget() - cost(value().ancestry_feats);
-
-  const cost = (feats) => Object.entries(feats).reduce((total, [ancestry, slugs]) => total + slugs.reduce(
-    (spent, slug) => spent + (features()?.find((feature) => feature.origin_value === ancestry && feature.slug === slug)?.price || 0), 0
-  ), 0);
+  const [valid, setValid] = createSignal(false);
+  const budget = () => props.character.ancestry_points + ancestryCost(saved() || {}, features() || []);
 
   const save = () => {
     const ancestryFeats = value().ancestry_feats;
 
-    props.onUpdate({ ancestry_feats: ancestryFeats, ancestry_points: pointsLeft() }, () => {
+    props.onUpdate({ ancestry_feats: ancestryFeats }, () => {
       batch(() => {
         setSaved(ancestryFeats);
         setDraft(undefined);
@@ -129,13 +128,13 @@ const AncestryEditor = (props) => {
 
   return (
     <Show when={features() && saved()} fallback={<div class="loading">…</div>}>
-      <Dc20AncestryBuilder editing features={features()} pointBudget={budget()} value={value()} onChange={setDraft} />
+      <Dc20AncestryBuilder editing features={features()} pointBudget={budget()} value={value()} onChange={setDraft} onValidityChange={setValid} />
       <Show when={draft()}>
         <div class="dc20-panel-actions">
           <Button size="small" variant="secondary" disabled={props.pending} onClick={() => setDraft(undefined)}>
             {props.i18n.cancel}
           </Button>
-          <Button size="small" disabled={props.pending || pointsLeft() < 0} onClick={save}>{props.i18n.save}</Button>
+          <Button size="small" disabled={props.pending || !valid()} onClick={save}>{props.i18n.save}</Button>
         </div>
       </Show>
     </Show>
@@ -182,7 +181,11 @@ export const Dc20Leveling = (props) => {
   const spent = () => Object.values(selectedTalents()).reduce((sum, count) => sum + count, 0) - character().selected_additional_talents;
 
   const talentPoints = () => character().talent_points - spent();
-  const maneuverPoints = () => character().maneuver_points - character().maneuvers.length;
+  const maneuverPoints = () => {
+    if (!maneuvers()) return '…';
+
+    return character().maneuver_points - maneuvers().filter((item) => character().maneuvers.includes(item.slug)).length;
+  };
   const talentCategory = (slug) => ['general', 'multiclass'].includes(slug) ? i18n()[slug] : className(slug);
   const availableTalents = createMemo(() => (talents.latest || []).filter((item) => item.multiple || !selectedTalents()[item.id]));
 
@@ -278,6 +281,9 @@ export const Dc20Leveling = (props) => {
     <div class="leveling-form">
       <div class="leveling-summary">
         <div><span>{i18n().level}</span><strong>{character().level}</strong></div>
+        <Show when={character().epic_boon_points > 0}>
+          <div><span>{i18n().epicBoons}</span><strong>{character().epic_boon_points}</strong></div>
+        </Show>
         <Show when={character().subclass}>
           <div>
             <span>{i18n().subclass}</span>
@@ -303,11 +309,13 @@ export const Dc20Leveling = (props) => {
           </Button>
         </div>
       </Show>
-      <div class="leveling-actions">
-        <Button disabled={pending()} onClick={levelUp}>
-          {confirmLevel() ? i18n().confirm : i18n().advance} {nextLevel()}
-        </Button>
-      </div>
+      <Show when={character().level < 20}>
+        <div class="leveling-actions">
+          <Button disabled={pending()} onClick={levelUp}>
+            {confirmLevel() ? i18n().confirm : i18n().advance} {nextLevel()}
+          </Button>
+        </div>
+      </Show>
       <div class="dc20-options">
         <details class="dc20-option-group" onToggle={handleAncestryToggle}>
           <summary><span>{i18n().ancestry}</span><span class="dc20-option-group-count">{character().ancestry_points}</span></summary>
