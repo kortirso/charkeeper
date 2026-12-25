@@ -1,6 +1,6 @@
 import { createMemo, createResource, createSignal, For, Show, batch } from 'solid-js';
 
-import { Button, Checkbox, Dc20Enhancements, Dc20Range, Select, dc20PriceText } from '../../../components';
+import { Button, Checkbox, Select, dc20PriceText, dc20RangeText } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { isSuccessResponse, localize, performResponse, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -578,12 +578,11 @@ export const Dc20Leveling = (props) => {
                               onChange={(checked) => toggleManeuver(item.slug, checked)}
                             />
                             <details class="dc20-ancestry-feature-description">
-                              <summary class="dc20-spell-summary">
-                                <span>{dc20PriceText(item.price, locale()) || item.title}</span>
-                                <Dc20Range value={item.info?.range} />
-                              </summary>
+                              <summary>{[
+                                dc20PriceText(item.price, locale()),
+                                dc20RangeText(item.info?.range, locale())
+                              ].filter(Boolean).join(' · ') || item.title}</summary>
                               <div class="markdown-content" innerHTML={item.description} /> {/* eslint-disable-line solid/no-innerhtml */}
-                              <Dc20Enhancements items={item.info?.enhancements} />
                             </details>
                           </div>
                         }

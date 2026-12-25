@@ -1,8 +1,8 @@
 import { batch, createMemo, createSignal, For, Show } from 'solid-js';
 
-import { Button, CharacterAttributes, CharacterIdentity, Conditions, Dc20Skills } from '../../../components';
+import { Button, CharacterAttributes, CharacterIdentity, CharacterKeyStats, Conditions, Dc20Skills, SectionHeading } from '../../../components';
 import { useAppLocale } from '../../../context';
-import { localize } from '../../../helpers';
+import { localize, signed } from '../../../helpers';
 import config from '../../../data/dc20.json';
 
 const TRANSLATION = {
@@ -22,8 +22,12 @@ const TRANSLATION = {
     ancestry: 'Ancestry',
     abilities: 'Attributes',
     attributePoints: 'Attribute points left',
-    prime: 'Prime',
+    combatMastery: 'Combat mastery',
+    tier: 'Tier',
+    size: 'Size',
+    breath: 'Breath',
     save: 'Save',
+    saveBonus: 'Save bonus',
     savePoints: 'Save points left',
     releasePoints: 'Free up save points before lowering Charisma.'
   },
@@ -43,8 +47,12 @@ const TRANSLATION = {
     ancestry: 'Происхождение',
     abilities: 'Характеристики',
     attributePoints: 'Осталось очков характеристик',
-    prime: 'Основная',
+    combatMastery: 'Боевое мастерство',
+    tier: 'Ранг',
+    size: 'Размер',
+    breath: 'Задержка дыхания',
     save: 'Спас',
+    saveBonus: 'Бонус спаса',
     savePoints: 'Осталось очков спасов',
     releasePoints: 'Перед снижением харизмы освободите очки спасов.'
   },
@@ -64,8 +72,12 @@ const TRANSLATION = {
     ancestry: 'Linaje',
     abilities: 'Características',
     attributePoints: 'Puntos de atributo restantes',
-    prime: 'Principal',
+    combatMastery: 'Maestría de combate',
+    tier: 'Grado',
+    size: 'Tamaño',
+    breath: 'Aliento',
     save: 'Salvación',
+    saveBonus: 'Bono de salvación',
     savePoints: 'Puntos de salvación disponibles',
     releasePoints: 'Libera puntos de salvación antes de reducir el carisma.'
   }
@@ -76,6 +88,7 @@ export const Dc20General = (props) => {
   const [rolled, setRolled] = createSignal(false);
   const [base, setBase] = createSignal();
   const [first, setFirst] = createSignal();
+  const [saveBonuses, setSaveBonuses] = createSignal({});
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
@@ -95,10 +108,51 @@ export const Dc20General = (props) => {
     name: localize(values.name, locale())
   })));
 
+  const primarySlug = createMemo(() => {
+    const values = props.character.modified_abilities;
+    const highest = Math.max(...items().map(({ slug }) => values[slug]));
+    return items().find(({ slug }) => values[slug] === highest)?.slug;
+  });
+
+  const passiveStats = createMemo(() => [
+    ...props.character.skills
+      .filter(({ slug }) => ['awareness', 'insight', 'investigation', 'stealth'].includes(slug))
+      .map(({ name, modifier }) => ({ name, value: 10 + modifier })),
+    { name: i18n().combatMastery, value: props.character.combat_mastery },
+    { name: i18n().tier, value: props.character.tier },
+    { name: i18n().size, value: localize(config.sizes[props.character.size]?.name || {}, locale()) },
+    { name: i18n().breath, value: props.character.breath }
+  ]);
+
   const checkBonus = (slug) => props.character.modified_abilities[slug] - (props.character.conditions_v2?.exhaustion || 0);
   const assigned = (values) => Object.values(values).reduce((sum, value) => sum + value, 0);
-  const remaining = (draft) => props.character.save_points + assigned(props.character.save_bonuses) - assigned(draft);
-  const minimumCharisma = () => props.character.abilities.cha - props.character.save_points;
+  const minimumCharisma = () => assigned(saveBonuses()) - 2;
+  const savePoints = (draft) => draft.cha - minimumCharisma();
+
+  const editAttributes = () => {
+    resetMethod();
+    setSaveBonuses({ ...props.character.save_bonuses });
+  };
+
+  const updateSave = (slug, amount) => setSaveBonuses((current) => ({ ...current, [slug]: amount }));
+
+  const saveEditor = (item, draft) => {
+    const bonus = () => saveBonuses()[item.slug] ?? 0;
+    const label = () => `${i18n().saveBonus} · ${item.name}`;
+
+    return (
+      <div class="dc20-save-editor">
+        <span>{i18n().saveBonus}</span>
+        <div class="character-attribute-controls">
+          <button type="button" class="stepper-button" aria-label={`− ${label()}`}
+            disabled={bonus() <= 0} onClick={() => updateSave(item.slug, bonus() - 1)}>−</button>
+          <strong>{signed(bonus())}</strong>
+          <button type="button" class="stepper-button" aria-label={`+ ${label()}`}
+            disabled={bonus() >= 3 || savePoints(draft()) <= 0} onClick={() => updateSave(item.slug, bonus() + 1)}>+</button>
+        </div>
+      </div>
+    );
+  };
 
   const rolls = createMemo(() => rolled() && base() ? Object.values(base()) : undefined);
   const starting = () => props.character.guide_step === 1 && props.character.level === 1;
@@ -183,8 +237,9 @@ export const Dc20General = (props) => {
     return !starting() || balance(draft) >= 0;
   };
 
+  const pointSummary = (attributes, saves) => `${i18n().attributePoints}: ${attributes} · ${i18n().savePoints}: ${saves}`;
   const pointsLeft = (draft) => {
-    const notice = `${i18n().attributePoints}: ${balance(draft)}`;
+    const notice = pointSummary(balance(draft), savePoints(draft));
     if (minimumCharisma() > -2 && draft.cha <= minimumCharisma()) return `${notice} · ${i18n().releasePoints}`;
 
     return notice;
@@ -199,11 +254,16 @@ export const Dc20General = (props) => {
         values={props.character.abilities || {}}
         displayValues={props.character.modified_abilities || {}}
         gridClass="character-stat-grid-four"
-        hint={`${i18n().attributePoints}: ${props.character.attribute_points}`}
+        hint={pointSummary(props.character.attribute_points, props.character.save_points)}
         editorNotice={pointsLeft}
         editorTools={starting() ? methods : undefined}
-        onStartEdit={resetMethod}
-        buildPayload={(abilities) => ({ abilities, ...(rolls() ? { starting_rolls: rolls() } : {}) })}
+        onStartEdit={editAttributes}
+        saveEditor={saveEditor}
+        buildPayload={(abilities) => ({
+          abilities,
+          save_bonuses: saveBonuses(),
+          ...(rolls() ? { starting_rolls: rolls() } : {})
+        })}
         canSave={canSave}
         canDecrease={canDecrease}
         canIncrease={canIncrease}
@@ -215,36 +275,10 @@ export const Dc20General = (props) => {
           initialAdvantage: -props.character.equipment_penalty,
           maxAdvantage: 10
         })}
-        derivedItems={[
-          {
-            name: i18n().prime,
-            value: props.character.modified_abilities?.prime,
-            scenario: {
-              provider: 'dc20',
-              command: '/check attr prime',
-              title: i18n().prime,
-              bonus: checkBonus('prime'),
-              initialAdvantage: -props.character.equipment_penalty,
-              maxAdvantage: 10
-            }
-          }
-        ]}
-        onOpenRoll={props.onOpenRoll}
-        onSaved={props.onReplaceCharacter}
-      />
-      <CharacterAttributes
-        character={props.character}
-        title={i18n().save}
-        items={items()}
-        values={props.character.save_bonuses}
-        displayValues={props.character.attribute_saves}
-        field="save_bonuses"
-        gridClass="character-stat-grid-four"
-        hint={`${i18n().savePoints}: ${props.character.save_points}`}
-        editorNotice={(draft) => `${i18n().savePoints}: ${remaining(draft)}`}
-        canDecrease={(value) => value > 0}
-        canIncrease={(value, _, draft) => value < 3 && remaining(draft) > 0}
-        scenarioFor={(slug) => ({
+        primarySlug={primarySlug()}
+        saveValues={props.character.attribute_saves}
+        saveLabel={i18n().save}
+        saveScenarioFor={(slug) => ({
           provider: 'dc20',
           command: `/check save ${slug}`,
           title: `${i18n().save}: ${localize(config.abilities[slug].name, locale())}`,
@@ -255,14 +289,10 @@ export const Dc20General = (props) => {
         onOpenRoll={props.onOpenRoll}
         onSaved={props.onReplaceCharacter}
       />
-      <details class="dc20-option-group" open>
-        <summary>{i18n().passive}</summary>
-        <div class="dc20-option-group-content">
-          <For each={props.character.skills.filter((item) => ['awareness', 'insight', 'investigation', 'stealth'].includes(item.slug))}>
-            {(item) => <div class="dc20-option-row"><span>{item.name}</span><strong>{10 + item.modifier}</strong></div>}
-          </For>
-        </div>
-      </details>
+      <section class="character-stat-section" lang={locale()}>
+        <SectionHeading title={i18n().passive} variant="stat" />
+        <CharacterKeyStats gridClass="dc20-stat-grid" items={passiveStats()} />
+      </section>
       <Show when={props.character.level === 1}>
         <details class="dc20-option-group">
           <summary>{i18n().finish}</summary>

@@ -303,7 +303,7 @@ export const addFateSkillAndStunt = (skillName, stuntTitle, stuntDescription) =>
 export const addInventoryItem = (name) => {
   cy.contains('.character-tab', exactText('Equipment')).click();
   cy.get('.equipment').should('have.attr', 'aria-busy', 'false');
-  cy.contains('.equipment-add', exactText('Add items')).click();
+  cy.contains('.equipment button', exactText('Add items')).click();
   cy.get('.equipment-category[aria-label="Items"]').click();
   cy.intercept('POST', '/frontend/*/characters/*/items.json*').as('addInventoryItem');
   cy.contains('.equipment-catalog-item strong', exactText(name))

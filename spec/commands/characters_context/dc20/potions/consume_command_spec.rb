@@ -2,7 +2,7 @@
 
 describe CharactersContext::Dc20::Potions::ConsumeCommand do
   let(:pc) { Dc20::Character.find(create(:dc20_character).id) }
-  let(:potion) { Dc20::Item.create!(Dc20Catalog.rows('items').find { |row| row['slug'] == 'healing_potion_2' }) }
+  let(:potion) { create(:dc20_item, :healing_potion, tier: 2) }
 
   it 'keeps the existing healing limits and consumes exactly one potion from the selected stack', :aggregate_failures do
     link = pc.items.create!(item: potion, states: Character::Item.default_states.merge('backpack' => 2))

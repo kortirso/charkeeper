@@ -1,11 +1,18 @@
 # frozen_string_literal: true
 
-# Rails console
-# load Rails.root.join('script/sync_dc20_catalog.rb')
-# SyncDc20Catalog.new.call
-# SyncDc20Catalog.new.call(apply: true)
+require 'net/http'
+
+# Reuse the same instance to apply the files reviewed in the preview.
+# sync = SyncDc20Catalog.new
+# sync.call
+# sync.call(apply: true)
 class SyncDc20Catalog
+  def initialize(locale: I18n.default_locale)
+    @locale = locale
+  end
+
   def call(apply: false)
+    @catalog ||= download_catalog
     ApplicationRecord.with_advisory_lock!('dc20_sync_catalog', timeout_seconds: 0) do
       ApplicationRecord.transaction { sync(apply) }
     end
@@ -13,9 +20,25 @@ class SyncDc20Catalog
 
   private
 
+  def download_catalog
+    path = "/kortirso/charkeeper_data/refs/heads/master/prod/#{@locale}/dc20"
+    Net::HTTP.start('raw.githubusercontent.com', 443, use_ssl: true, open_timeout: 5, read_timeout: 30) do |http|
+      %w[feats items].index_with { |name| download(http, "#{path}/#{name}.json") }
+    end
+  end
+
+  def download(http, path)
+    response = http.get(path)
+    response.value
+    rows = JSON.parse(response.body)
+    raise ArgumentError, "Invalid DC20 catalog at #{path}" unless rows.is_a?(Array) && rows.any? && rows.all?(Hash)
+
+    rows
+  end
+
   def records
-    feats = rows('feats').filter_map { |row| feat(row) if row.key?('info') }
-    items = rows('items').filter_map { |row| item(row) }
+    feats = @catalog.fetch('feats').filter_map { |row| feat(row) if row.key?('info') }
+    items = @catalog.fetch('items').filter_map { |row| item(row) }
     feats + items
   end
 
@@ -27,10 +50,6 @@ class SyncDc20Catalog
       record.save! if apply
       change
     end
-  end
-
-  def rows(filename)
-    JSON.parse(Rails.root.join("db/data_prod/#{I18n.default_locale}/dc20/#{filename}.json").read)
   end
 
   def item(row)
@@ -77,11 +96,4 @@ class SyncDc20Catalog
   rescue ActiveRecord::RecordNotFound
     scope.new
   end
-end
-
-if $PROGRAM_NAME == __FILE__
-  apply = ENV['DC20_APPLY'] == '1'
-  changes = SyncDc20Catalog.new.call(apply: apply)
-  changes.each { |change| puts "#{change[:action]} #{change[:slug]}" }
-  puts "#{apply ? 'Applied' : 'Planned'} changes: #{changes.size}"
 end

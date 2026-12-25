@@ -58,10 +58,47 @@ describe('DC20 character skills in v2', () => {
       expect(pc.health.current).to.eq(12);
       expect(pc.rest_points.current).to.eq(12);
     });
-    cy.contains('details', 'Passive scores').find('.dc20-option-row').should('have.length', 4);
-    cy.contains('details', 'Passive scores').should('contain.text', 'Awareness13');
+    cy.get('.character-attribute-check .character-stat-title svg').should('have.length', 1)
+      .parent().should('contain.text', 'Might');
+    cy.contains('.character-stat-section', 'Passive scores').within(() => {
+      cy.get('.character-stat').should('have.length', 8);
+      cy.get('button').should('not.exist');
+      cy.contains('.character-stat', 'Awareness').find('strong').should('have.text', '13');
+      ['Combat mastery', 'Tier', 'Size', 'Breath'].forEach((stat) => cy.contains('.character-stat', stat).should('exist'));
+    });
     cy.contains('summary', 'Starting points left').click();
     cy.contains('details', 'Starting points left').should('contain.text', 'Skills5');
+    assertNoErrors();
+  });
+
+  it('keeps four stats per row in General and Combat and rolls only the three combat checks', () => {
+    prepareV2Dc20CharacterTest('Ranks', { level: 5, abilities: { mig: 0, agi: 3, int: 1, cha: 2 } });
+    const assertNoErrors = watchFrontendErrors();
+    cy.contains('.character-tab', /^General$/).click();
+    cy.contains('.character-attribute-check', 'Agility').find('svg').should('exist');
+    cy.contains('.character-stat', 'Tier').find('strong').should('have.text', '2');
+
+    const checkGrid = (selector) => {
+      cy.get(selector).should(($grid) => {
+        expect($grid.css('grid-template-columns').split(' ')).to.have.length(4);
+        expect($grid.children()).to.have.length(8);
+        [...$grid.children()].forEach((card) => expect(card.scrollWidth).to.be.at.most(card.clientWidth));
+      });
+    };
+    [390, 1279, 1280].forEach((width) => {
+      cy.viewport(width, 900);
+      if (width < 1280) cy.contains('.character-tab', /^General$/).click();
+      checkGrid('.character-general .dc20-stat-grid');
+      cy.contains('.character-tab', /^Combat$/).click();
+      ['dark', 'light'].forEach((mode) => {
+        cy.get('.ck-v2').invoke('attr', 'data-color-mode', mode);
+        checkGrid('.character-health-resources .dc20-stat-grid');
+      });
+    });
+    cy.get('.character-health-resources .dc20-stat-grid button').should('have.length', 3);
+    cy.contains('.character-health-resources .character-stat', 'Combat mastery').should('not.exist');
+    cy.get('.character-health-resources .character-stat').first().should('have.css', 'border-top-width', '1px');
+    cy.contains('.combat-attack-stats span', 'Critical').find('strong').should('have.text', '+2');
     assertNoErrors();
   });
 
@@ -93,11 +130,7 @@ describe('DC20 character skills in v2', () => {
 
   it('previews Prestige and exchanges an Epic Boon for a talent and a bonus', () => {
     prepareV2Dc20CharacterTest('Prestige', { level: 14, talent_points: 0, path_points: 0 });
-    cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.rows('feats').select { |row| row['origin'] == 'epic_boon' }.each { |row| Dc20::Feat.create!(row) }
-      true
-    `);
+    cy.appFactories([['create', 'dc20_boon', 'epic_talent']]);
     const assertNoErrors = watchFrontendErrors();
     cy.intercept('POST', '/frontend/dc20/characters/*/epic_boons.json*').as('boon');
     cy.get('.character-identity button[aria-label="Level up"]').click();
@@ -129,11 +162,14 @@ describe('DC20 character skills in v2', () => {
 
   it('builds a Finborn druid and switches to a saved wild form', () => {
     const name = 'Finborn druid';
-    prepareV2CharacterTest('dc20', [], `
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+    prepareV2CharacterTest('dc20', [
+      ['create', 'dc20_ancestry_feat', 'natural_weapon'],
+      ['create', 'dc20_ancestry_feat', 'multi_attack'],
+      ['create', 'dc20_ancestry_feat', 'ink_spray'],
+      ['create', 'dc20_feat', { slug: 'wild_form', origin_value: 'druid' }],
+      ['create', 'dc20_wild_trait', { slug: 'healthy' }],
+      ['create', 'dc20_wild_trait', { slug: 'skillful' }]
+    ]);
     const assertNoErrors = watchFrontendErrors();
     selectNamedOption('Game system', 'DC20 0.11');
     cy.contains('label', /^Character name$/).invoke('attr', 'for').then((id) => cy.get(`[id="${id}"]`).type(name));
@@ -177,8 +213,8 @@ describe('DC20 character skills in v2', () => {
     const name = 'Grove druid';
     prepareV2Dc20CharacterTest(name, { main_class: 'druid', level: 9, health: { current: 8, temp: 0 } });
     cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
+      FactoryBot.create(:dc20_feat, slug: 'wild_form', origin_value: 'druid')
+      FactoryBot.create(:dc20_wild_trait, slug: 'healthy')
       pc = Dc20::Character.find_by!(name: 'Grove druid')
       CharactersContext::Dc20::UpdateCommand.new.call(character: pc, level: 9).fetch(:result)
       true
@@ -203,12 +239,8 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  const openClassFeatures = (className, name) => {
-    prepareV2CharacterTest('dc20', [], `
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+  const openClassFeatures = (className, name, factories) => {
+    prepareV2CharacterTest('dc20', factories);
     const assertNoErrors = watchFrontendErrors();
     selectNamedOption('Game system', 'DC20 0.11');
     cy.contains('label', /^Character name$/).invoke('attr', 'for').then((id) => cy.get(`[id="${id}"]`).type(name));
@@ -231,7 +263,11 @@ describe('DC20 character skills in v2', () => {
   };
 
   it('limits active stances independently of known monk stances', () => {
-    const assertNoErrors = openClassFeatures('Monk', 'Stance monk');
+    const assertNoErrors = openClassFeatures('Monk', 'Stance monk', [
+      ['create', 'dc20_feat', 'monk_stance'],
+      ['create', 'dc20_option', 'stance', { slug: 'gazelle_stance' }],
+      ['create', 'dc20_option', 'stance', { slug: 'turtle_stance' }]
+    ]);
     const card = (name) => cy.contains('.feat-title', name).closest('.feat-card');
     ['Gazelle Stance', 'Turtle Stance'].forEach((choice) => {
       openChoices('Monk Stance');
@@ -258,7 +294,11 @@ describe('DC20 character skills in v2', () => {
   });
 
   it('applies two cleric domains and prevents a third selection at level one', () => {
-    const assertNoErrors = openClassFeatures('Cleric', 'Domain cleric');
+    const assertNoErrors = openClassFeatures('Cleric', 'Domain cleric', [
+      ['create', 'dc20_feat', 'divine_domain'],
+      ['create', 'dc20_option', { parent_slug: 'divine_domain', slug: 'knowledge_domain', title: { en: 'Knowledge' } }],
+      ['create', 'dc20_option', { parent_slug: 'divine_domain', slug: 'peace_domain', title: { en: 'Peace' } }]
+    ]);
     ['Knowledge', 'Peace'].forEach((choice) => {
       openChoices('Divine Domain');
       cy.contains('[role="option"]', choice).click();
@@ -276,11 +316,7 @@ describe('DC20 character skills in v2', () => {
 
   it('gives a rogue two skill ranks without charging for mastery', () => {
     const name = 'Rogue skills';
-    prepareV2CharacterTest('dc20', [], `
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+    prepareV2CharacterTest('dc20', [['create', 'dc20_feat', 'roguish_finesse']]);
     const assertNoErrors = watchFrontendErrors();
     selectNamedOption('Game system', 'DC20 0.11');
     cy.contains('label', /^Character name$/).invoke('attr', 'for').then((id) => cy.get(`[id="${id}"]`).type(name));
@@ -320,6 +356,7 @@ describe('DC20 character skills in v2', () => {
     });
     cy.contains('.character-tab', /^Spells$/).click();
     cy.contains('button', 'Choose spells').click();
+    cy.contains('Choose magical enhancements before rolling').should('not.exist');
     cy.contains('.domain-filter', 'Enchantment').should('have.class', 'available');
     cy.contains('.domain-filter', 'Invocation').should('have.class', 'available');
     cy.contains('.domain-filter', 'Divination').should('not.have.class', 'available');
@@ -345,11 +382,7 @@ describe('DC20 character skills in v2', () => {
 
   it('selects the same benefit twice within one Paragon Origin Increase', () => {
     prepareV2Dc20CharacterTest('Paragon talents', { level: 3, subclass: 'paragon', talent_points: 1 });
-    cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+    cy.appFactories([['create', 'dc20_talent', 'origin_increase']]);
     const assertNoErrors = watchFrontendErrors();
     cy.get('.character-identity button[aria-label="Level up"]').click();
     cy.contains('summary', /^Talents/).click();
@@ -367,11 +400,10 @@ describe('DC20 character skills in v2', () => {
 
   it('keeps a legacy sorcerer subclass until the player confirms its replacement', () => {
     prepareV2Dc20CharacterTest('Legacy sorcerer', { main_class: 'sorcerer', level: 7, subclass: 'draconic' });
-    cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+    cy.appFactories([
+      ['create', 'dc20_feat', { origin: 'subclass', origin_value: 'chaos', level: 3, slug: 'surge_of_chaos' }],
+      ['create', 'dc20_feat', { origin: 'subclass', origin_value: 'chaos', level: 7, slug: 'expert_chaos' }]
+    ]);
     const assertNoErrors = watchFrontendErrors();
     cy.get('.character-identity button[aria-label="Level up"]').click();
     cy.contains('.leveling-summary', 'Draconic').should('be.visible');
@@ -392,24 +424,19 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  const openRulesCharacter = (name, data) => {
+  const openRulesCharacter = (name, data, factories) => {
     prepareV2Dc20CharacterTest(name, data);
-    cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.load_feats
-      true
-    `);
+    cy.appFactories(factories);
     return watchFrontendErrors();
   };
 
   it('moves a second weapon into the hand and applies the multiple check penalty before dual wielding', () => {
     prepareV2Dc20CharacterTest('Two blades', { combat_expertise: ['weapon'] });
     cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
       pc = Dc20::Character.find_by!(name: 'Two blades')
-      Dc20Catalog.rows('items').select { |row| %w[hand_axe short_sword].include?(row['slug']) }.each do |row|
-        state = row['slug'] == 'short_sword' ? 'hands' : 'backpack'
-        pc.items.create!(item: Dc20::Item.create!(row), states: Character::Item.default_states.merge(state => 1))
+      { hand_axe: 'backpack', short_sword: 'hands' }.each do |trait, state|
+        item = FactoryBot.create(:dc20_item, trait)
+        pc.items.create!(item: item, states: Character::Item.default_states.merge(state => 1))
       end
       true
     `);
@@ -456,11 +483,10 @@ describe('DC20 character skills in v2', () => {
 
   it('shows equipment costs, adds a healing potion and consumes it from the backpack', () => {
     prepareV2Dc20CharacterTest('Apothecary', { health: { current: 1, temp: 0 } });
-    cy.appEval(`
-      require Rails.root.join('spec/support/dc20_catalog').to_s
-      Dc20Catalog.rows('items').each { |row| Dc20::Item.create!(row) }
-      true
-    `);
+    cy.appFactories([
+      ['create', 'dc20_item', { slug: 'survival_kit' }],
+      ['create', 'dc20_item', 'healing_potion']
+    ]);
     const assertNoErrors = watchFrontendErrors();
     cy.contains('.character-tab', /^Equipment$/).click();
     cy.contains('button', 'Add items').click();
@@ -468,6 +494,7 @@ describe('DC20 character skills in v2', () => {
     cy.contains('.combat-modifier', 'Provoking · -1').scrollIntoView().should('be.visible');
     cy.contains('summary', 'Custom equipment').click();
     cy.get('.equipment-category[aria-label="Adventuring supplies"]').click();
+    cy.contains('.equipment-catalog-item', 'Survival Kit').should('exist');
     cy.contains('.equipment-catalog-item', 'Healing Potion · Tier 1').within(() => {
       cy.contains('Price: 10 gp').should('exist');
       cy.contains('button', '+').click();
@@ -484,24 +511,34 @@ describe('DC20 character skills in v2', () => {
     const assertNoErrors = openRulesCharacter('Extra maneuvers', {
       main_class: 'barbarian', maneuvers: ['heroic_pass_through', 'throw_creature'],
       abilities: { mig: 1, agi: 3, int: 0, cha: 0 }
-    });
+    }, [
+      ['create', 'dc20_maneuver', { slug: 'heroic_pass_through' }],
+      ['create', 'dc20_maneuver', { slug: 'throw_creature' }],
+      ['create', 'dc20_maneuver', { slug: 'heroic_tumble', info: { range: 1 } }],
+      ['create', 'dc20_maneuver', {
+        slug: 'feint', info: { range: 'Melee Weapon or Unarmed Strike', enhancements: [{ name: 'Unreadable' }] }
+      }]
+    ]);
     cy.contains('.character-tab', /^Combat$/).click();
-    cy.contains('.disclosure-card-toggle', 'Actions and reactions').click();
-    cy.contains('summary', 'Jump and fall').click();
-    cy.contains('Jump up to 3 spaces horizontally or 1 vertically').should('be.visible');
-    cy.contains('summary', 'Wild Magic · d20').click().parent().within(() => {
-      cy.get('li').should('have.length', 20);
-      cy.get('li').eq(1).should('contain.text', 'Take 4 true damage');
-      cy.get('li').eq(18).should('contain.text', 'regain 4 HP');
+    cy.contains('.character-resource', 'Stamina').within(() => {
+      cy.get('.character-resource-heading span').should('have.text', 'Stamina');
+      cy.get('.character-resource-heading').next('small').should('have.text', 'Spend limit: 1')
+        .next().should('have.class', 'character-resource-track');
     });
+    cy.contains('Actions and reactions').should('not.exist');
+    cy.contains('.disclosure-card-toggle', 'Attack tips').click();
+    cy.contains('Weapon training').should('be.visible');
+    cy.contains('Non-lethal attack').should('be.visible');
     cy.contains('.character-tab', /^General$/).click();
     cy.get('.character-identity button[aria-label="Level up"]').click();
     cy.contains('summary', 'Maneuvers').should('contain.text', 'Remaining · 0').click();
     cy.contains('summary', /^Utility$/).click();
+    cy.contains('summary', '1 AP · Range · 1 sp.').should('exist');
     cy.contains('.checkbox-label', 'Heroic Tumble').should('exist');
     cy.contains('.checkbox-label', 'Feint').closest('.dc20-ancestry-feature').within(() => {
-      cy.contains('summary', '1 AP').click();
-      cy.contains('.dc20-enhancement', 'Unreadable').should('contain.text', '1 AP');
+      cy.contains('summary', '1 AP · Range · Melee Weapon or Unarmed Strike').click();
+      cy.get('.markdown-content').should('be.visible');
+      cy.get('.dc20-enhancements').should('not.exist');
       cy.contains('.checkbox-label', 'Feint').click();
     });
     cy.contains('summary', 'Maneuvers').should('contain.text', 'Extra · 1');
@@ -518,7 +555,12 @@ describe('DC20 character skills in v2', () => {
   });
 
   it('shows spell and enhancement durations and hides retired spells from selection', () => {
-    const assertNoErrors = openRulesCharacter('Spell durations', { main_class: 'wizard' });
+    const assertNoErrors = openRulesCharacter('Spell durations', { main_class: 'wizard' }, [
+      ['create', 'dc20_spell', { slug: 'sorcery', info: { school: 'invocation', retired: true, enhancements: [{ name: 'Multiple Effects' }] } }],
+      ['create', 'dc20_spell', { slug: 'time_stop', info: { school: 'invocation', duration: 'end_turn' } }],
+      ['create', 'dc20_spell', { slug: 'locate_target', info: { school: 'divination', duration: '1,r' } }],
+      ['create', 'dc20_spell', { slug: 'gravity_well', info: { school: 'invocation', enhancements: [{ name: 'Greater Pull' }] } }]
+    ]);
     cy.appEval(`
       pc = Dc20::Character.find_by!(name: 'Spell durations')
       pc.feats.create!(feat: Dc20::Feat.find_by!(origin: 'spell', slug: 'sorcery'))
@@ -534,7 +576,7 @@ describe('DC20 character skills in v2', () => {
     cy.contains('summary', 'Locate Target').click();
     cy.contains('details[open] .dc20-detail', '1 round').should('be.visible');
     cy.contains('summary', 'Gravity Well').click();
-    cy.contains('details[open] .dc20-enhancement', 'Lingering').should('contain.text', 'Sustained');
+    cy.get('.domain-card-list .dc20-enhancements').should('not.exist');
     [390, 1279, 1280].forEach((width) => {
       cy.viewport(width, 900);
       ['dark', 'light'].forEach((mode) => {
@@ -548,34 +590,43 @@ describe('DC20 character skills in v2', () => {
   });
 
   it('learns Unholy Aura under Nullification and forgets it after reopening', () => {
-    const assertNoErrors = openRulesCharacter('Divine spells', { main_class: 'cleric' });
+    const assertNoErrors = openRulesCharacter('Divine spells', { main_class: 'cleric' }, [
+      ['create', 'dc20_spell', { slug: 'invisibility', origin_value: 'divine', info: { school: 'illusion' } }],
+      ['create', 'dc20_spell', {
+        slug: 'unholy_aura', origin_value: 'divine',
+        info: { school: 'nullification', enhancements: [{ name: 'Grasping Wisps', price: { mp: 1 } }] }
+      }]
+    ]);
     cy.contains('.character-tab', /^Spells$/).click();
     cy.contains('button', 'Choose spells').click();
     cy.contains('.domain-filter', 'Nullification').should('have.class', 'available').click();
     cy.contains('summary', 'Invisibility').should('not.exist');
     cy.contains('summary', 'Unholy Aura').click();
-    cy.get('.domain-card-list details[open]').within(() => {
-      cy.contains('Magical enhancements').scrollIntoView().should('be.visible');
-      cy.contains('.dc20-enhancement', 'Grasping Wisps').should('contain.text', '1 MP');
-    });
+    cy.get('.domain-card-list details[open] .markdown-content').scrollIntoView().should('be.visible');
+    cy.get('.domain-card-list .dc20-enhancements').should('not.exist');
     cy.contains('.domain-card-list details[open] button', /^Learn$/).click();
     cy.contains('.domain-card-list details[open] button', /^Forget$/).scrollIntoView().should('be.visible');
     cy.visit('/dashboard_v2');
     cy.contains('.collection-item-title', 'Divine spells').click();
     cy.contains('.character-tab', /^Spells$/).click();
     cy.contains('summary', 'Unholy Aura').click();
+    cy.contains('.dc20-enhancement', 'Grasping Wisps').should('contain.text', '1 MP');
     cy.contains('.domain-card-list details[open] button', /^Forget$/).click();
     cy.contains('No spells found.').should('be.visible');
     assertNoErrors();
   });
 
   it('learns Summon Aberration and calls a saved creature with a specific trait', () => {
-    const assertNoErrors = openRulesCharacter('Arcane summons', { main_class: 'wizard' });
+    const assertNoErrors = openRulesCharacter('Arcane summons', { main_class: 'wizard' }, [
+      ['create', 'dc20_spell', {
+        slug: 'summon_aberration', info: { school: 'invocation', duration: '10,m', sustained: true }
+      }]
+    ]);
     cy.contains('.character-tab', /^Spells$/).click();
     cy.contains('button', 'Choose spells').click();
     cy.contains('summary', 'Summon Aberration').click();
     cy.contains('.domain-card-list details[open] .dc20-detail', '10 min').should('contain.text', 'Sustained');
-    cy.contains('.domain-card-list details[open] .dc20-enhancement', 'Additional Creature').should('contain.text', '2 MP');
+    cy.get('.domain-card-list .dc20-enhancements').should('not.exist');
     cy.contains('.domain-card-list details[open] button', /^Learn$/).click();
     cy.contains('.domain-card-list details[open] button', /^Forget$/).scrollIntoView().should('be.visible');
     cy.contains('.character-tab', /^Summons$/).click();
@@ -611,29 +662,49 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  it('allocates Save Points without exceeding Charisma or the per-save cap', () => {
+  it('edits attributes and saves together and tracks the draft Charisma and per-save limits', () => {
     prepareV2Dc20CharacterTest('DC20 saves');
     const assertNoErrors = watchFrontendErrors();
+    cy.intercept('PATCH', '/frontend/dc20/characters/*.json*').as('saveStats');
     cy.contains('.character-tab', /^General$/).click();
-    cy.get('.character-skill-group').first().find('.character-skill').should('have.length', 9);
-    cy.contains('Save points left: 3').should('exist');
-    cy.contains('.character-stat-heading h2', /^Save$/).closest('.character-stat-section').within(() => {
+    cy.get('.character-skill-group').first().within(() => {
+      cy.get('h3').should('not.exist');
+      cy.get('.character-skill').should('have.length', 9);
+    });
+    cy.contains('.character-stat-section', 'Attributes').within(() => {
+      cy.get('.character-attribute-save').should('have.length', 4);
+      cy.contains('Save points left: 3').should('exist');
       cy.contains('button', /^Edit$/).click();
-      Cypress._.times(3, () => cy.get('button[aria-label="Increase: Agility"]').click());
-      cy.get('button[aria-label^="Increase:"]').should('be.disabled');
-      cy.contains('Save points left: 0').scrollIntoView({ offset: { top: -150, left: 0 } }).should('be.visible');
+      Cypress._.times(3, () => cy.get('button[aria-label="+ Save bonus · Agility"]').click());
+      cy.contains('Save points left: 0').should('exist');
+      cy.get('button[aria-label="Decrease: Charisma"]').should('be.disabled');
+      cy.get('button[aria-label="Increase: Charisma"]').click();
+      cy.contains('Save points left: 1').should('exist');
+      cy.get('button[aria-label="+ Save bonus · Agility"]').should('be.disabled');
+      cy.get('button[aria-label="+ Save bonus · Might"]').click();
+      cy.get('.dc20-save-editor button[aria-label^="+"]').should('be.disabled');
       cy.contains('button', /^Save$/).click();
     });
-    cy.contains('.character-stat-section', 'Save points left: 0')
-      .contains('.character-attribute-check', 'Agility').should('contain.text', '+5');
+    cy.wait('@saveStats').then(({ request, response }) => {
+      expect(request.body.character.abilities.cha).to.eq(2);
+      expect(request.body.character.save_bonuses).to.deep.equal({ mig: 1, agi: 3, int: 0, cha: 0 });
+      expect(response.body.character.save_points).to.eq(0);
+    });
+    cy.contains('.character-attribute-card', 'Agility').find('.character-attribute-save').should('contain.text', '+5');
+    rollFrom('.character-attribute-card:contains("Agility") .character-attribute-save', 5);
     cy.contains('.character-stat-section', 'Attributes').within(() => {
       cy.contains('button', /^Edit$/).click();
-      cy.get('button[aria-label="Decrease: Charisma"]').should('be.disabled');
+      cy.get('button[aria-label="− Save bonus · Might"]').click();
+      cy.get('button[aria-label="Decrease: Charisma"]').click();
+      cy.contains('button', /^Cancel$/).click();
+      cy.contains('button', /^Edit$/).click();
+      cy.contains('.character-attribute-card', 'Might').find('.dc20-save-editor strong').should('have.text', '+1');
+      cy.contains('.character-attribute-card', 'Charisma').find('.character-attribute-edit-value').should('have.text', '2');
     });
     assertNoErrors();
   });
 
-  it('enters Death’s Door once and trades healing for Bleeding before applying the kit cap', () => {
+  it('enters Death’s Door once and spends healing on Bleeding without a kit toggle', () => {
     prepareV2Dc20CharacterTest('DC20 wounds', {
       main_class: 'barbarian', level: 1, health: { current: 2, temp: 0 }, conditions_v2: { bleeding: 2, doomed: 1 },
       abilities: { mig: 1, agi: 1, int: 1, cha: 1 }
@@ -646,11 +717,10 @@ describe('DC20 character skills in v2', () => {
     cy.contains('Exhaustion 1').should('exist');
     rollFrom('button:contains("Death save · DC 10")', -1);
     selectNamedOption('Healing to spend on Bleeding', '2');
-    cy.contains('.disclosure-card-toggle', 'Survival Kit').click();
-    cy.contains('.checkbox-label', 'Limit the next heal to Bloodied (5)').click();
+    cy.contains('Survival Kit').should('not.exist');
     cy.get('.character-health-panel input[type="number"]').clear().type('10');
-    cy.contains('.character-health-panel button', 'Survival Kit').click();
-    cy.get('.character-health-value strong').should('have.text', '5');
+    cy.contains('.character-health-panel button', /^Heal$/).click();
+    cy.get('.character-health-value strong').should('have.text', '7');
     cy.contains('button', 'Take start-of-turn damage').should('not.exist');
     cy.contains('button', 'Death save · DC 10').should('not.exist');
     cy.contains('.character-health-panel button', /^Heal$/).should('exist');

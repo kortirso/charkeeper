@@ -12,7 +12,9 @@ describe CharactersContext::Dc20::UpdateCommand do
 
   it 'includes ancestry bonuses in initial class resources', :aggregate_failures do
     traits = %w[draconic_protection darkvision draconic_resistance dragonborn_mana_increase]
-    Dc20Catalog.load_feats
+    create(:dc20_ancestry_feat, slug: 'draconic_protection', origin_value: 'dragonborn', cost: 2)
+    %w[darkvision draconic_resistance].each { |slug| create(:dc20_ancestry_feat, slug: slug, origin_value: 'dragonborn') }
+    create(:dc20_ancestry_feat, slug: 'dragonborn_mana_increase', origin_value: 'dragonborn', bonuses: { max_mana_points: 1 })
     result = CharactersContext::Dc20::CreateCommand.new.call(
       user: pc.user, name: 'Sera', main_class: 'druid', ancestry_feats: { dragonborn: traits }
     ).fetch(:result)

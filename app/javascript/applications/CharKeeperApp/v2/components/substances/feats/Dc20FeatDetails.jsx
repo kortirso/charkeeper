@@ -49,21 +49,23 @@ export const dc20PriceText = (price, locale) => {
   return Object.entries(price || {}).map(([slug, value]) => `${value ?? 'X'} ${labels[slug] || slug}`).join(', ');
 };
 
+export const dc20RangeText = (range, locale) => {
+  const value = String(localizedText(range, locale) ?? '').trim();
+  if (!value) return '';
+
+  const labels = localize(TRANSLATION, locale);
+  const spaces = value.match(/^(\d+(?:\.\d+)?)(?:\s+spaces?)?$/i);
+  if (/^(self|0)$/i.test(value)) return `${labels.range} · ${labels.self}`;
+
+  return `${labels.range} · ${spaces ? `${spaces[1]} ${labels.spaces}` : value}`;
+};
+
 export const Dc20Range = (props) => {
   const [locale] = useAppLocale();
 
-  const i18n = () => localize(TRANSLATION, locale());
-  const range = () => {
-    const value = String(localizedText(props.value, locale()) ?? '').trim();
-    if (/^(self|0)$/i.test(value)) return i18n().self;
-
-    const spaces = value.match(/^(\d+(?:\.\d+)?)(?:\s+spaces?)?$/i);
-    return spaces ? `${spaces[1]} ${i18n().spaces}` : value;
-  };
-
   return (
-    <Show when={range()}>
-      {(value) => <span class="dc20-detail">{i18n().range} · {value()}</span>}
+    <Show when={dc20RangeText(props.value, locale())}>
+      {(text) => <span class="dc20-detail">{text()}</span>}
     </Show>
   );
 };

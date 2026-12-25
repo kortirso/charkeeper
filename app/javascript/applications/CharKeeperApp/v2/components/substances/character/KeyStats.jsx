@@ -20,7 +20,7 @@ export const CharacterKeyStats = (props) => {
 
   return (
     <div
-      class="character-stat-grid character-stat-grid-three character-key-stats"
+      class={`character-stat-grid ${props.gridClass || 'character-stat-grid-three character-key-stats'}`}
       classList={{ raised: props.raised }}
     >
       <For each={items()}>

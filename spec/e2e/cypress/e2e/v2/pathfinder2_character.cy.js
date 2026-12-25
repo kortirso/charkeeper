@@ -38,8 +38,8 @@ describe('Pathfinder 2 character in v2', () => {
 
     cy.contains('.character-tab', /^Feats$/).click();
     cy.intercept('POST', '/frontend/pathfinder2/characters/*/feats.json*').as('createAbility');
-    cy.contains('.feats-add', /^\+ Add feat$/).click();
-    cy.get('.feat-form').within(() => {
+    cy.contains('.feats-add', /^Add feat$/).click();
+    cy.get('.form-panel').within(() => {
       cy.contains('label', /^Title$/).invoke('attr', 'for').then((inputId) => cy.get(`[id="${inputId}"]`).type(featName));
       cy.contains('label', /^Description$/).invoke('attr', 'for').then((inputId) => cy.get(`[id="${inputId}"]`).type('Custom **description**'));
       cy.contains('button', /^Save$/).click();

@@ -4,15 +4,14 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
   let(:pc) { Dc20::Character.find(create(:dc20_character).id) }
   let(:update) { CharactersContext::Dc20::UpdateCommand.new }
   let(:command) { described_class.new }
+  let(:boons) { Hash.new { |hash, slug| hash[slug] = create(:dc20_boon, slug) } }
 
   before do
-    Dc20Catalog.rows('feats').select { |row| row['origin'] == 'epic_boon' }.each { |row| Dc20::Feat.create!(row) }
     pc.update!(data: { level: 10, main_class: 'bard', abilities: { mig: -2, agi: 1, int: 2, cha: 3 } })
   end
 
   def take(slug, **)
-    boon = Dc20::Feat.epic_boons.find_by!(slug: slug)
-    command.call(character: pc, boon_id: boon.id, **)
+    command.call(character: pc, boon_id: boons[slug].id, **)
   end
 
   def advance(level)
@@ -24,7 +23,7 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     advance(11)
     expect(pc.decorator.max_health).to eq 14
     expect(pc.data).to have_attributes(path_points: 1, talent_points: 1)
-    expect(take('warmaster')).to have_key(:errors)
+    expect(take(:warmaster)).to have_key(:errors)
     advance(15)
     expect(pc.data.talent_points).to eq 4
     expect(pc.data.epic_boon_points).to eq 1
@@ -45,19 +44,19 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
   it 'checks level, options and remaining points under the character lock', :aggregate_failures do
     pc.data.epic_boon_points = 1
     pc.save!
-    expect(take('archmage')).to have_key(:errors)
+    expect(take(:archmage)).to have_key(:errors)
     pc.data.epic_boon_points = 0
     pc.save!
     advance(15)
-    expect(take('archmage', option: 'attribute')).to have_key(:errors)
-    expect(take('archmage')).to have_key(:result)
+    expect(take(:archmage, option: 'attribute')).to have_key(:errors)
+    expect(take(:archmage)).to have_key(:result)
     expect(pc.decorator.mana_points['max']).to eq 26
     expect(pc.decorator.mana_spend_limit).to eq 9
     expect(pc.decorator.wild_form_limits['mana']).to eq 9
-    expect(take('warmaster')).to have_key(:errors)
+    expect(take(:warmaster)).to have_key(:errors)
     advance(20)
-    expect(take('archmage')).to have_key(:errors)
-    expect(take('warmaster')).to have_key(:result)
+    expect(take(:archmage)).to have_key(:errors)
+    expect(take(:warmaster)).to have_key(:result)
     expect(pc.decorator.stamina_points['max']).to eq 2
     expect(pc.decorator.stamina_spend_limit).to eq 12
     expect(pc.feats.count).to eq 2
@@ -65,9 +64,9 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
 
   it 'grants both rewards each time Epic Talent is taken', :aggregate_failures do
     advance(20)
-    expect(take('epic_talent')).to have_key(:errors)
-    expect(take('epic_talent', option: 'unknown')).to have_key(:errors)
-    %w[ancestry skill].each { |option| expect(take('epic_talent', option: option)).to have_key(:result) }
+    expect(take(:epic_talent)).to have_key(:errors)
+    expect(take(:epic_talent, option: 'unknown')).to have_key(:errors)
+    %w[ancestry skill].each { |option| expect(take(:epic_talent, option: option)).to have_key(:result) }
     expect(pc.reload.data.epic_boons.pluck('option')).to eq %w[ancestry skill]
     expect(pc.data.epic_boon_points).to eq 0
     expect(pc.data.remaining_talents).to eq 10
@@ -80,7 +79,7 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     advance(15)
     stats = pc.data.abilities.merge('mig' => 7)
     expect(update.call(character: pc, abilities: stats)).to have_key(:errors)
-    take('epic_potential').fetch(:result)
+    take(:epic_potential).fetch(:result)
     expect(pc.data.attribute_points).to eq 15
     expect(update.call(character: pc, abilities: stats)).to have_key(:result)
     expect(pc.decorator.max_health).to eq 36
@@ -89,10 +88,10 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     expect(pc.decorator.modified_abilities['prime']).to eq 8
   end
 
-  it 'applies resistances, saves, immunities and movement from the catalog', :aggregate_failures do
+  it 'applies resistances, saves, immunities and movement from selected boons', :aggregate_failures do
     advance(20)
-    take('transcendent').fetch(:result)
-    take('sea_lord').fetch(:result)
+    take(:transcendent).fetch(:result)
+    take(:sea_lord).fetch(:result)
     sheet = pc.decorator
     expect(sheet.attribute_saves['agi']).to eq 13
     expect(sheet.death_save_bonus).to eq 2
@@ -102,11 +101,10 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     expect(pc.reload.data.conditions_v2).to be_empty
   end
 
-  it 'loads all 16 boons and supports triggered resistances', :aggregate_failures do
-    expect(Dc20::Feat.epic_boons.count).to eq 16
+  it 'applies triggered resistances only while a boon is active', :aggregate_failures do
     advance(20)
-    take('ghost_walk').fetch(:result)
-    take('perfect_senses').fetch(:result)
+    take(:ghost_walk).fetch(:result)
+    take(:perfect_senses).fetch(:result)
     expect(pc.decorator.visions['true']).to eq 10
     expect(pc.decorator.damages).to be_empty
     pc.feats.joins(:feat).find_by!(feats: { slug: 'ghost_walk' }).update!(active: true)

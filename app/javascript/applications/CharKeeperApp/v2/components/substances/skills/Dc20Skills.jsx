@@ -213,9 +213,9 @@ export const Dc20Skills = (props) => {
     initialAdvantage: item.advantage, maxAdvantage: 10
   });
 
-  const renderGroup = (title, items, setter, type) => (
+  const renderGroup = (items, setter, type) => (
     <div class="character-skill-group">
-      <h3>{title}</h3>
+      <Show when={type === 'trade'}><h3>{i18n().trades}</h3></Show>
       <div class="character-skills-grid">
         <For each={sortByName(items(), locale())}>
           {(item) =>
@@ -307,8 +307,8 @@ export const Dc20Skills = (props) => {
           <p class="character-skill-converter-warning">{i18n().irreversible}</p>
         </div>
       </Show>
-      {renderGroup(i18n().skills, skills, setSkills, 'skill')}
-      {renderGroup(i18n().trades, trades, setTrades, 'trade')}
+      {renderGroup(skills, setSkills, 'skill')}
+      {renderGroup(trades, setTrades, 'trade')}
       <Show when={editing()}>
         <div class="character-skill-add">
           <Input value={newTrade()} onInput={setNewTrade} />

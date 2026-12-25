@@ -9,7 +9,6 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
 
   before do
     pc.update!(data: { main_class: 'druid', level: 5, mana_points: { current: 6 }, health: { current: 6, temp: 0 } })
-    Dc20Catalog.load_feats
   end
 
   it 'validates the requested operation before changing either record', :aggregate_failures do
@@ -31,6 +30,13 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'allows positive traits across branches and grants Natural Weapons without charging for them', :aggregate_failures do
+    create(:dc20_ancestry_feat, :multi_attack)
+    create(:dc20_ancestry_feat, :ink_spray)
+    create(:dc20_ancestry_feat, slug: 'sonar', origin_value: 'finborn')
+    create(:dc20_ancestry_feat, slug: 'pack_tactics', origin_value: 'furborn')
+    create(:dc20_ancestry_feat, slug: 'nimble', origin_value: 'elf')
+    create(:dc20_ancestry_feat, slug: 'short_legged', origin_value: 'furborn', cost: -1)
+    create(:dc20_ancestry_feat, slug: 'keen_sense', origin_value: 'furborn')
     form = create_form.call(parent: pc, name: 'Hybrid', ancestry_features: { sonar: 1, pack_tactics: 1 }).fetch(:result)
     expect(form.reload.data.ancestry_features).to eq('natural_weapon' => 1, 'sonar' => 1, 'pack_tactics' => 1)
     [{ short_legged: 1 }, { nimble: 1 }, { sonar: 2 }, { ink_spray: 1, pack_tactics: 1 }, { keen_sense: -1 }].each do |traits|
@@ -40,6 +46,7 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'keeps Skillful ranks temporary and respects both mastery limits', :aggregate_failures do
+    create(:dc20_wild_trait, slug: 'skillful')
     options = { parent: pc, name: 'Cat', ancestry_features: { skillful: 2 } }
     expect(create_form.call(**options, skill_choices: %w[stealth expertise insight awareness])).to have_key(:errors)
     expect(create_form.call(**options, skill_choices: %w[stealth expertise])).to have_key(:errors)
@@ -57,6 +64,7 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'keeps poison separate from piercing and saves the weapon style for each form', :aggregate_failures do
+    create(:dc20_ancestry_feat, :natural_weapon)
     update.call(character: pc, wild_form: owl.id)
     weapon = owl.feats.joins(:feat).find_by!(feats: { slug: 'natural_weapon' })
     change = CharactersContext::ChangeFeatCommand.new
@@ -77,7 +85,15 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
     expect(update.call(character: pc, wild_form: owl.id)).to have_key(:errors)
   end
 
+  def create_rebirth_features
+    create(:dc20_feat, slug: 'master_phoenix', origin: 'subclass', origin_value: 'phoenix', level: 10,
+                       limit_refresh: 'long_rest')
+    create(:dc20_ancestry_feat, :natural_weapon)
+    create(:dc20_wild_trait, slug: 'healthy')
+  end
+
   it 'uses Phoenix Rebirth once per long rest without spending MP or a discount', :aggregate_failures do
+    create_rebirth_features
     params = { parent: pc, name: 'Fire', small: true, rebirth: true, ancestry_features: { healthy: 6 } }
     expect(create_form.call(**params)).to have_key(:errors)
     update.call(character: pc, level: 10, subclass: 'phoenix')
@@ -98,7 +114,8 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'keeps retired traits on existing forms without offering them to new ones', :aggregate_failures do
-    retired = Dc20::Feat.find_by!(slug: 'natural_projectile', origin: 'ancestry')
+    create(:dc20_wild_trait, slug: 'healthy')
+    retired = create(:dc20_ancestry_feat, slug: 'natural_projectile', origin_value: 'finborn', info: { retired: true })
     expect(Dc20::Feat.wild_form_traits).not_to include(retired)
     expect(create_form.call(parent: pc, name: 'New', ancestry_features: { retired.slug => 1 })).to have_key(:errors)
     owl.feats.create!(feat: retired)
@@ -111,6 +128,10 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'applies the selected swim benefit and limits Keen Sense to the purchased ranks', :aggregate_failures do
+    create(:dc20_ancestry_feat, slug: 'keen_sense', origin_value: 'finborn', choices: %w[sight hearing],
+                                info: { price: 1, choice_per_rank: true })
+    create(:dc20_ancestry_feat, slug: 'swim_speed', origin_value: 'finborn', choices: %w[duration underwater],
+                                modifiers: { breath: { type: 'add', value: '3', requires_value: 'duration' } })
     traits = { swim_speed: 1, keen_sense: 1 }
     form = create_form.call(parent: pc, name: 'Otter', ancestry_features: traits).fetch(:result)
     update.call(character: pc, wild_form: form.id)
@@ -171,6 +192,7 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'allows a ninth-level extra trait only when paying the reduced cost', :aggregate_failures do
+    create(:dc20_wild_trait, slug: 'healthy')
     params = { parent: pc, name: 'Hawk', ancestry_features: { healthy: 3 } }
     expect(create_form.call(params)).to have_key(:errors)
     update.call(character: pc, level: 9)

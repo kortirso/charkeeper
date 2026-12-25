@@ -167,6 +167,7 @@ export const CharacterAttributes = (props) => {
                         >+</button>
                       </div>
                     </Show>
+                    {props.saveEditor?.(item, draft)}
                   </>
                 }
               >
@@ -209,23 +210,6 @@ export const CharacterAttributes = (props) => {
           }
         </For>
       </div>
-      <Show when={props.derivedItems?.length > 0 && !editing()}>
-        <div class="character-stat-grid character-stat-grid-derived">
-          <For each={props.derivedItems}>
-            {(item) =>
-              <button
-                type="button"
-                class="character-stat character-stat-rollable"
-                disabled={!item.scenario}
-                onClick={() => openScenario(item.scenario)}
-              >
-                <span class="character-stat-title">{item.name}</span>
-                <strong>{formatValue(item.value)}</strong>
-              </button>
-            }
-          </For>
-        </div>
-      </Show>
     </section>
   );
 };

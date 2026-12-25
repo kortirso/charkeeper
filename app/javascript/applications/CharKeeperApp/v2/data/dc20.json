@@ -122,28 +122,6 @@
       }
     }
   },
-  "wild_magic": [
-    {"en": "Become a Small sheep with 5 HP, PD and AD 8, melee attack +2 and damage 1.", "ru": "Превратитесь в маленькую овцу. ОЗ 5, ТЗ и ПЗ 8, рукопашная атака +2, урон 1.", "es": "Te conviertes en una oveja pequeña con 5 PV, DP y DA 8, ataque cuerpo a cuerpo +2 y daño 1."},
-    {"en": "Take {power} true damage. Creatures within 5 spaces take as much unless they pass a Might or Agility Save of their choice against your Save DC.", "ru": "Получите {power} истинного урона. Существа в пределах 5 клеток получают столько же, если провалят спас мощи или ловкости на выбор против вашей СЛ.", "es": "Recibes {power} de daño verdadero. Las criaturas a 5 casillas reciben lo mismo si fallan una salvación de Poder o Agilidad a su elección contra tu CD."},
-    {"en": "You are Stunned 3.", "ru": "Вы ошеломлены 3.", "es": "Quedas aturdido 3."},
-    {"en": "You have disadvantage on checks and saves.", "ru": "Делайте проверки и спасы с помехой.", "es": "Tienes desventaja en pruebas y salvaciones."},
-    {"en": "You are Stunned 1.", "ru": "Вы ошеломлены 1.", "es": "Quedas aturdido 1."},
-    {"en": "You are Blinded and Deafened.", "ru": "Вы ослеплены и оглушены.", "es": "Quedas ciego y sordo."},
-    {"en": "All living creatures are Unseen to you as if invisible.", "ru": "Вы не видите живых существ, словно они невидимы.", "es": "No ves a ninguna criatura viva, como si fuera invisible."},
-    {"en": "Subtract 1d4 from checks and saves.", "ru": "Вычитайте 1к4 из проверок и спасов.", "es": "Resta 1d4 a las pruebas y salvaciones."},
-    {"en": "Shrink one size, weigh two thirds as much and gain 2 Speed.", "ru": "Уменьшитесь на один размер. Ваш вес снижается до двух третей прежнего, скорость растёт на 2.", "es": "Disminuyes una talla, pesas dos tercios de lo normal y ganas 2 de velocidad."},
-    {"en": "Creatures within 5 spaces must pass a Might Save or be pulled 4 spaces toward you.", "ru": "Существ в пределах 5 клеток при провале спаса мощи притягивает к вам на 4 клетки.", "es": "Las criaturas a 5 casillas que fallen una salvación de Poder se ven atraídas 4 casillas hacia ti."},
-    {"en": "All other creatures within 5 spaces must pass a Might Save or be pushed 4 spaces away.", "ru": "Остальных существ в пределах 5 клеток при провале спаса мощи отбрасывает на 4 клетки от вас.", "es": "Las demás criaturas a 5 casillas que fallen una salvación de Poder son empujadas 4 casillas lejos de ti."},
-    {"en": "Grow one size, double your weight and lose 2 Speed.", "ru": "Увеличьтесь на один размер. Вес удваивается, скорость уменьшается на 2.", "es": "Aumentas una talla, duplicas tu peso y pierdes 2 de velocidad."},
-    {"en": "Add 1d4 to checks and saves.", "ru": "Прибавляйте 1к4 к проверкам и спасам.", "es": "Suma 1d4 a las pruebas y salvaciones."},
-    {"en": "Gain Truesight out to 10 spaces.", "ru": "Получите истинное зрение в пределах 10 клеток.", "es": "Obtienes visión verdadera a 10 casillas."},
-    {"en": "Gain the effects of Invisibility.", "ru": "На вас действует заклинание «Невидимость».", "es": "Recibes los efectos de Invisibilidad."},
-    {"en": "Increase maximum AP by 1 and gain 1 AP.", "ru": "Увеличьте максимум ОД на 1 и получите 1 ОД.", "es": "Aumenta el máximo de PA en 1 y ganas 1 PA."},
-    {"en": "You have advantage on checks and saves.", "ru": "Делайте проверки и спасы с преимуществом.", "es": "Tienes ventaja en pruebas y salvaciones."},
-    {"en": "Gain +5 to Spell Attacks and Spell Checks.", "ru": "Получите +5 к атакам и проверкам заклинаний.", "es": "Ganas +5 a los ataques y pruebas de conjuro."},
-    {"en": "You and creatures within 5 spaces regain {power} HP. Excess healing becomes temporary HP.", "ru": "Вы и существа в пределах 5 клеток восстанавливаете по {power} ОЗ. Излишек становится временными ОЗ.", "es": "Tú y las criaturas a 5 casillas recuperáis {power} PV. El exceso se convierte en PV temporales."},
-    {"en": "Become a Large young purple dragon without a breath weapon. HP 30, PD and AD 16, attack +10, damage 2, fly speed 6.", "ru": "Превратитесь в большого молодого пурпурного дракона без оружия дыхания. ОЗ 30, ТЗ и ПЗ 16, атака +10, урон 2, скорость полёта 6.", "es": "Te conviertes en un dragón púrpura joven de tamaño grande sin arma de aliento. PV 30, DP y DA 16, ataque +10, daño 2, vuelo 6."}
-  ],
   "spell_classes": ["bard", "cleric", "druid", "sorcerer", "spellblade", "warlock", "wizard"],
   "spell_lists": {
     "arcane": { "name": { "en": "Arcane", "ru": "Арканный" } },

@@ -8,9 +8,8 @@ describe Frontend::Dc20::Characters::EpicBoonsController do
 
   it 'returns eligibility and persists only valid, system-owned boons', :aggregate_failures do
     pc.update!(data: { level: 20, main_class: 'bard', epic_boon_points: 2 })
-    row = Dc20Catalog.rows('feats').find { |entry| entry['slug'] == 'archmage' }
-    boon = Dc20::Feat.create!(row)
-    custom = Dc20::Feat.create!(row.merge('user' => pc.user))
+    boon = create(:dc20_boon, :archmage)
+    custom = create(:dc20_boon, :archmage, user: pc.user)
     get :index, params: credentials
     expect(response.parsed_body.fetch('epic_boons').pluck('id')).to eq [boon.id]
     post :create, params: credentials.merge(boon_id: custom.id)

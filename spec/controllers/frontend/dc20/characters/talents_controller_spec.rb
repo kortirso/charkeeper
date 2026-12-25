@@ -8,19 +8,17 @@ describe Frontend::Dc20::Characters::TalentsController do
       user: user_session.user, name: 'name', main_class: 'commander', default_ancestry: 'human'
     )[:result]
   end
-  let!(:feat) { create :feat, :rally, type: 'Dc20::Feat', origin: 4, origin_value: 'general', info: { multiple: false } }
 
   describe 'POST#create' do
     let(:credentials) { { character_id: user_character.id, charkeeper_access_token: access_token } }
 
     before do
-      Dc20Catalog.load_feats
       user_character.data.talent_points = 2
       user_character.save!
     end
 
     it 'keeps the two Spell Scholar selections visible and rejects another purchase', :aggregate_failures do
-      scholar = Dc20::Feat.find_by!(slug: 'spell_scholar')
+      scholar = create(:dc20_talent, :spell_scholar)
       params = credentials.merge(talent_id: scholar.id)
       post :create, params: params.merge(picks: %w[arcane elemental])
       expect(response).to have_http_status :unprocessable_content
@@ -39,8 +37,8 @@ describe Frontend::Dc20::Characters::TalentsController do
     end
 
     it 'rejects a class master feature sent directly at level one', :aggregate_failures do
-      talent = Dc20::Feat.find_by!(slug: 'novice_multiclass')
-      master = Dc20::Feat.find_by!(slug: 'master_monk')
+      talent = create(:dc20_talent, :novice_multiclass)
+      master = create(:dc20_feat, slug: 'master_monk', origin_value: 'monk', level: 9)
       post :create, params: credentials.merge(talent_id: talent.id, talent_feature_id: master.id)
       expect(response).to have_http_status :unprocessable_content
       expect(user_character.reload.data.remaining_talents).to eq 2
@@ -59,6 +57,8 @@ describe Frontend::Dc20::Characters::TalentsController do
       end
 
       context 'for user character' do
+        let!(:feat) { create(:dc20_talent) }
+
         context 'without feats' do
           it 'returns data', :aggregate_failures do
             get :index, params: { character_id: user_character.id, charkeeper_access_token: access_token }

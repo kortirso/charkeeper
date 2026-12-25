@@ -2,10 +2,9 @@
 
 describe Dc20Decorator do
   let(:pc) { Dc20::Character.find(create(:dc20_character).id) }
-  let(:catalog) { Dc20Catalog.rows('items').index_by { |row| row.fetch('slug') } }
 
-  def equip(slug, state='hands', count=1)
-    item = Dc20::Item.create!(catalog.fetch(slug))
+  def equip(trait, state='hands', count=1)
+    item = create(:dc20_item, trait)
     pc.items.create!(item: item, states: Character::Item.default_states.merge(state => count))
   end
 
@@ -15,8 +14,8 @@ describe Dc20Decorator do
 
   it 'applies armor and shield modifiers only while worn and wielded', :aggregate_failures do
     original = pc.decorator
-    armor = equip('defensive_insulated', 'equipment')
-    shield = equip('round_shield')
+    armor = equip(:defensive_insulated, 'equipment')
+    shield = equip(:round_shield)
     sheet = pc.decorator
     expect(sheet.pd_base).to eq original.pd_base + 1
     expect(sheet.ad_base).to eq original.ad_base + 1
@@ -36,7 +35,7 @@ describe Dc20Decorator do
   end
 
   it 'applies both copies of a focus property after training, including training from a bonus', :aggregate_failures do
-    focus = equip('grimoire')
+    focus = equip(:grimoire)
     expect(pc.decorator.untrained_equipment).to eq ['focuses']
     expect(pc.decorator.equipment_penalty).to eq 0
     expect(pc.decorator.spell_attack).to eq 3
@@ -48,7 +47,7 @@ describe Dc20Decorator do
     expect(pc.data.combat_expertise).to be_empty
     move(focus, 'equipment')
     expect(pc.decorator.spell_attack).to eq 3
-    equip('tarot_deck')
+    equip(:tarot_deck)
     expect(pc.decorator.spell_check).to eq 5
   end
 
@@ -62,8 +61,8 @@ describe Dc20Decorator do
   end
 
   it 'counts wielded weapons and copies, and grants style enhancements only with training', :aggregate_failures do
-    sword = equip('short_sword')
-    axe = equip('hand_axe', 'equipment')
+    sword = equip(:short_sword)
+    axe = equip(:hand_axe, 'equipment')
     attack = pc.decorator.attacks.find { |row| row[:tags].key?('Pinpoint') }
     expect(attack[:tags]).not_to have_key('Sword')
     expect(attack[:dual_wield]).to be false

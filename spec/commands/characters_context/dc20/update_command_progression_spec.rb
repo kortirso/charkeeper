@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 describe CharactersContext::Dc20::UpdateCommand do
+  include Dc20FeatureHelpers
+
   subject(:update) { described_class.new }
 
   let(:main_class) { 'sorcerer' }
@@ -9,8 +11,6 @@ describe CharactersContext::Dc20::UpdateCommand do
       user: create(:user), name: 'Kei', main_class: main_class, default_ancestry: 'human'
     ).fetch(:result)
   end
-
-  before { Dc20Catalog.load_feats }
 
   def slugs
     pc.reload.feats.joins(:feat).pluck('feats.slug')
@@ -21,8 +21,12 @@ describe CharactersContext::Dc20::UpdateCommand do
   end
 
   it 'keeps specific multiclass features when refreshing the main class', :aggregate_failures do
+    feats = %w[rage berserker].map { |slug| class_feature(slug, origin_value: 'barbarian') }
+    class_feature('expert_rage', 5, origin_value: 'barbarian')
+    class_feature('expert_sorcerer', 5)
+    subclass_feature('chaos', 'shattering_force')
     add = CharactersContext::Dc20::Feats::AddCommand.new
-    %w[rage berserker].each { |slug| add.call(character: pc, feat: Dc20::Feat.find_by!(slug: slug)) }
+    feats.each { |feat| add.call(character: pc, feat: feat) }
     change(level: 5, subclass: 'chaos')
     expect(slugs).to include('rage', 'berserker', 'shattering_force', 'expert_sorcerer')
     expect(slugs).not_to include('expert_rage')
@@ -31,7 +35,7 @@ describe CharactersContext::Dc20::UpdateCommand do
   it 'checks prerequisites on creation and skips retired level two features', :aggregate_failures do
     %w[conditional retired].each_with_index do |slug, index|
       conditions = index.zero? ? { level: 1, selected_feature: 'other' } : { level: 2 }
-      Dc20::Feat.create!(slug: slug, origin: 'class', kind: 'static', origin_value: main_class, conditions: conditions)
+      class_feature(slug, conditions: conditions)
     end
     expect(slugs & %w[conditional retired]).to be_empty
     change(level: 10)
@@ -39,8 +43,7 @@ describe CharactersContext::Dc20::UpdateCommand do
   end
 
   it 'preserves existing retired features without granting them to new characters', :aggregate_failures do
-    legacy = Dc20::Feat.find_by!(slug: 'meta_magic')
-    legacy.update!(origin_value: main_class, conditions: { level: 1 })
+    legacy = class_feature('meta_magic', info: { retired: true })
     expect(slugs).not_to include('meta_magic')
     pc.feats.create!(feat: legacy, ready_to_use: true)
     change(level: 5)
@@ -58,6 +61,8 @@ describe CharactersContext::Dc20::UpdateCommand do
   end
 
   it 'keeps old choices until explicitly replaced and catches up without repeating trade points', :aggregate_failures do
+    subclass_feature('spellweaver', 'exacting_hand')
+    subclass_ranks('spellweaver')
     pc.data.subclass = 'angelic'
     pc.data.level = 10
     pc.save!
@@ -71,7 +76,18 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.decorator.spell_filter).not_to have_key('tags')
   end
 
+  def create_chaos_features
+    class_feature('overload_magic')
+    class_feature('innate_power', bonuses: { max_mana_points: 1 })
+    class_feature('sorcerer_sorcery')
+    class_feature('expert_sorcerer', 5)
+    class_feature('master_sorcerer', 9)
+    subclass_feature('chaos', 'surge_of_chaos', bonuses: { spells: 1 })
+    subclass_ranks('chaos')
+  end
+
   it 'unlocks class and Chaos features at their milestones and grants the bonus spell once', :aggregate_failures do
+    create_chaos_features
     expect(slugs).to include('overload_magic', 'innate_power', 'sorcerer_sorcery')
     expect(pc.decorator.mana_points).to include('current' => 7, 'max' => 7)
     2.times { change(level: 3, subclass: 'chaos') }
@@ -90,6 +106,8 @@ describe CharactersContext::Dc20::UpdateCommand do
   end
 
   it 'uses the chosen origin without stacking it on repeat updates', :aggregate_failures do
+    class_feature('innate_power', choices: %w[ancestral_bloodline awakening_event])
+    subclass_feature('chaos', 'surge_of_chaos', bonuses: { spells: 1 })
     2.times { change(selected_features: { innate_power: 'ancestral_bloodline' }) }
     expect(pc.reload.data.ancestry_points).to eq 2
     expect(Dc20::AncestrySelection.limit(pc.data)).to eq 3
@@ -103,7 +121,16 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.reload.decorator.spell_filter).to include('source' => 'arcane', 'tags' => %w[fire healing chaos])
   end
 
+  def overload_recovery(penalties)
+    penalties.transform_values { { type: 'add', value: '1', requires_active: 'overload_magic' } }
+  end
+
   it 'applies Overload only while active', :aggregate_failures do
+    penalties = %w[mig agi int cha death].index_with { -1 }.transform_keys { |key| "save_advantages.#{key}" }
+    class_feature('overload_magic', continious: true, bonuses: penalties.merge(spell_attack: 5, spell_check: 5))
+    partial = penalties.slice('save_advantages.int', 'save_advantages.cha')
+    subclass_feature('spellweaver', 'exacting_hand', modifiers: overload_recovery(partial))
+    subclass_feature('spellweaver', 'expert_spellweaver', 7, modifiers: overload_recovery(penalties.except(*partial.keys)))
     base = pc.decorator.spell_attack
     pc.feats.joins(:feat).find_by!(feats: { slug: 'overload_magic' }).update!(active: true)
     expect(pc.reload.decorator.spell_attack).to eq(base + 5)
@@ -118,7 +145,7 @@ describe CharactersContext::Dc20::UpdateCommand do
   it 'grants the skill bonus once when multiclassing into Rogue', :aggregate_failures do
     add = CharactersContext::Dc20::Feats::AddCommand.new
     points = pc.data.skill_points
-    finesse = Dc20::Feat.find_by!(slug: 'roguish_finesse')
+    finesse = create(:dc20_feat, :roguish_finesse)
     2.times { add.call(character: pc, feat: finesse) }
     change(level: 2)
     expect(pc.reload.data.skill_points).to eq points + 3
@@ -134,6 +161,8 @@ describe CharactersContext::Dc20::UpdateCommand do
       let(:main_class) { klass }
 
       it 'unlocks subclass features at levels 3, 7 and 10', :aggregate_failures do
+        subclass_feature(subclass, first_feature)
+        subclass_ranks(subclass)
         change(level: 3, subclass: subclass)
         expect(slugs).to include(first_feature)
         expect(slugs).not_to include("expert_#{subclass}")
@@ -150,6 +179,14 @@ describe CharactersContext::Dc20::UpdateCommand do
     let(:main_class) { 'bard' }
 
     it 'applies Maestro bonuses once and fixes the school to Enchantment', :aggregate_failures do
+      class_feature('remarkable_repertoire', info: { increase: { skill_points: 2 } }, bonuses: { spells: 2 })
+      class_feature('bardic_performance')
+      class_feature('crowd_pleaser')
+      class_feature('expert_bard', 5, info: { increase: { skill_points: 2 } }, bonuses: { spells: 1 })
+      class_feature('master_bard', 9)
+      %w[font_of_inspiration bard_stamina_regen].each { |slug| class_feature(slug, info: { retired: true }) }
+      subclass_feature('jester', 'antagonizing_act')
+      subclass_ranks('jester')
       expect(pc.data.skill_points).to eq 8
       expect(pc.decorator.spells).to eq 6
       expect(pc.decorator.spell_filter['schools']).to eq %w[enchantment]
@@ -163,10 +200,11 @@ describe CharactersContext::Dc20::UpdateCommand do
     end
 
     it 'grants Charm and Command exactly once, including a spell learned before subclass selection', :aggregate_failures do
-      Dc20::Feat.create!(slug: 'command', origin: 'spell', kind: 'static', user: create(:user))
-      charm, command = %w[charm command].map do |slug|
-        Dc20::Feat.find_by!(slug: slug, origin: 'spell', user_id: nil)
-      end
+      create(:dc20_spell, slug: 'command', user: create(:user))
+      charm, command = %w[charm command].map { |slug| create(:dc20_spell, slug: slug) }
+      class_feature('remarkable_repertoire', bonuses: { spells: 3 })
+      subclass_feature('eloquence', 'adept_eloquence', info: { feats: ['charm'] }, bonuses: { spells: 1 })
+      subclass_feature('eloquence', 'expert_eloquence', 7, info: { feats: ['command'] }, bonuses: { spells: 1 })
       pc.feats.create!(feat: charm)
       change(level: 3, subclass: 'eloquence')
       expect(slugs.count(charm.slug)).to eq 1
@@ -181,7 +219,16 @@ describe CharactersContext::Dc20::UpdateCommand do
   context 'for a Champion' do
     let(:main_class) { 'champion' }
 
+    def create_hero_features
+      class_feature('adaptive_tactics', limit_refresh: 'turn', bonuses: { maneuver_points: 1 },
+                                        description: { en: 'Tactical die d{{die}}' },
+                                        description_eval_variables: { die: 'if(level >= 9, 12, 8)' })
+      subclass_feature('hero', 'hero resolve', limit_refresh: 'combat')
+      class_feature('master_champion', 9, bonuses: { stamina_spend_limit: 1, max_stamina_points: 1 })
+    end
+
     it 'refreshes only the tactical die at turn end and grants the mastery limits at nine', :aggregate_failures do
+      create_hero_features
       change(level: 3, subclass: 'hero')
       expect(pc.decorator.maneuver_points).to eq 4
       die = pc.feats.joins(:feat).find_by!(feats: { slug: 'adaptive_tactics' })
@@ -207,6 +254,11 @@ describe CharactersContext::Dc20::UpdateCommand do
     let(:main_class) { 'rogue' }
 
     it 'raises the skill cap without spending expertise and gains Agility advantage from Swashbuckler', :aggregate_failures do
+      create(:dc20_feat, :roguish_finesse)
+      class_feature('expert_rogue', 5, info: { increase: { skill_points: 1 } })
+      class_feature('master_rogue', 9)
+      subclass_feature('swashbuckler', 'expert_swashbuckler', 7, bonuses: { 'save_advantages.agi' => 1 })
+      subclass_feature('swashbuckler', 'master_swashbuckler', 10)
       expect(pc.data.skill_points).to eq 9
       expect(pc.decorator.skills).to all(include(class_expertise: true, expertise: false))
       expect(pc.decorator.trades).to all(include(class_expertise: false))
@@ -224,6 +276,15 @@ describe CharactersContext::Dc20::UpdateCommand do
     let(:main_class) { 'commander' }
 
     it 'keeps Call and Aura at expert level and grants only the selected subclass', :aggregate_failures do
+      %w[commander_call commanding_aura].each do |slug|
+        class_feature(slug)
+        class_feature("expert_#{slug}", 5)
+      end
+      class_feature('master_commander', 9)
+      class_feature('inspiring_presence', info: { retired: true })
+      subclass_feature('warlord', 'offensive_tactics')
+      subclass_feature('crusader', 'virtuous_vanguard')
+      %w[crusader warlord].each { |owner| subclass_ranks(owner) }
       2.times { change(level: 10, subclass: 'warlord') }
       expect(slugs).to include('commander_call', 'commanding_aura', 'expert_commander_call', 'expert_commanding_aura')
       expect(slugs).to include('master_commander', 'offensive_tactics', 'expert_warlord', 'master_warlord')
@@ -235,7 +296,23 @@ describe CharactersContext::Dc20::UpdateCommand do
   context 'for a Berserker' do
     let(:main_class) { 'barbarian' }
 
+    before do
+      bonuses = { 'save_advantages.mig' => 1, 'save_advantages.agi' => 1, 'ad_base' => -5, 'melee_damage' => 1 }
+      class_feature('rage', continious: true, bonuses: bonuses)
+      subclass_feature('elemental_fury', 'raging_elements')
+    end
+
+    def create_elemental_fury_features
+      class_feature('berserker', bonuses: { max_health: 4 })
+      class_feature('expert_rage', 5, bonuses: { speed_modifier: 2, jump: 2 })
+      class_feature('master_berserker', 9)
+      subclass_feature('elemental_fury', 'elemental_affinity',
+                       modifiers: { damages: { type: 'concat', value: %w[fire resist], requires_active: 'rage' } })
+      subclass_ranks('elemental_fury')
+    end
+
     it 'keeps Rage on advancement and applies expert bonuses once', :aggregate_failures do
+      create_elemental_fury_features
       change(level: 5, subclass: 'elemental_fury')
       expect(slugs).to include('rage', 'expert_rage', 'berserker', 'raging_elements', 'elemental_affinity')
       sheet = pc.decorator
@@ -254,6 +331,12 @@ describe CharactersContext::Dc20::UpdateCommand do
     end
 
     it 'grants the two Spiritual Ward maneuver slots only to Spirit Guardians', :aggregate_failures do
+      saves = %w[int cha death].to_h do |key|
+        ["save_advantages.#{key}", { type: 'add', value: '1', requires_active: 'rage' }]
+      end
+      subclass_feature('spirit_guardian', 'ancestral_guardian', modifiers: saves)
+      subclass_feature('spirit_guardian', 'ancestral_knowledge', bonuses: { maneuver_points: 2 })
+      subclass_ranks('spirit_guardian', 'ancestral_guardian')
       change(level: 10, subclass: 'spirit_guardian')
       expect(slugs).to include('ancestral_guardian', 'ancestral_knowledge')
       expect(slugs).to include('expert_ancestral_guardian', 'master_ancestral_guardian')

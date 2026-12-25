@@ -12,7 +12,6 @@ import { Dc20TrainingWarning } from './TrainingWarning';
 const TRANSLATION = {
   en: {
     sustained: 'Sustained',
-    enhancements: 'Choose magical enhancements before rolling. Use each once per action unless repeatable. Unless prohibited, spend 1 MP for 2 AP of enhancements. This counts toward your mana spend limit.',
     limit: 'Mana spend limit',
     spells: 'Spells known',
     check: 'Spell check',
@@ -42,7 +41,6 @@ const TRANSLATION = {
   },
   ru: {
     sustained: 'Поддержание',
-    enhancements: 'Выбирайте магические улучшения до броска. Каждое применяется один раз за действие, если не допускает повторений. Если нет запрета, 1 ОМ оплачивает 2 ОД улучшений и учитывается в пределе траты маны.',
     limit: 'Предел траты маны',
     spells: 'Известные заклинания',
     check: 'Проверка заклинания',
@@ -72,7 +70,6 @@ const TRANSLATION = {
   },
   es: {
     sustained: 'Mantenido',
-    enhancements: 'Elige las mejoras mágicas antes de tirar. Usa cada una una vez por acción salvo que sea repetible. Salvo excepción, 1 PM paga 2 PA de mejoras y cuenta para el límite de maná.',
     limit: 'Límite de gasto de maná',
     spells: 'Conjuros conocidos',
     check: 'Prueba de conjuro',
@@ -326,7 +323,6 @@ export const Dc20Spells = (props) => {
           </div>
         </Show>
         <Show when={catalogOpen()}>
-          <p class="dc20-detail">{i18n().enhancements}</p>
           <Input label={i18n().search} value={query()} onInput={setQuery} />
         </Show>
         <div class="dc20-spell-filter-panel">
@@ -383,7 +379,9 @@ export const Dc20Spells = (props) => {
                         spell.info?.sustained && i18n().sustained
                       ].filter(Boolean).join(' / ')}</p>
                       <div class="markdown-content" innerHTML={spell.description} /> {/* eslint-disable-line solid/no-innerhtml */}
-                      <Dc20Enhancements spell items={spell.info?.enhancements} />
+                      <Show when={!catalogOpen()}>
+                        <Dc20Enhancements spell items={spell.info?.enhancements} />
+                      </Show>
                       <Show when={learnedIds().has(spell.id) || catalogOpen()}>
                         <div class="dc20-panel-actions">
                           <Show when={catalogOpen() && learnedIds().has(spell.id)}><span>{i18n().learned}</span></Show>
