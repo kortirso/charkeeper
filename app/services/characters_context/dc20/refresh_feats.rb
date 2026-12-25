@@ -7,7 +7,7 @@ module CharactersContext
         add_feat: 'commands.characters_context.dc20.feats.add'
       ]
 
-      REQUIRED_ATTRIBUTES = %i[id slug conditions origin origin_value limit_refresh exclude tokens info].freeze
+      REQUIRED_ATTRIBUTES = %i[id user_id slug conditions origin origin_value limit_refresh exclude tokens info].freeze
 
       private
 

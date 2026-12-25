@@ -79,7 +79,7 @@ export const Dc20Skills = (props) => {
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const baseMaxRank = createMemo(() => Math.min(Math.floor(Number(props.character.level || 1) / 5) + 1, 5));
-  const maxRank = (item) => Math.min(baseMaxRank() + (item.expertise ? 1 : 0), 5);
+  const maxRank = (item) => Math.min(baseMaxRank() + (item.class_expertise || item.expertise ? 1 : 0), 5);
   const rankLabel = (item) => `${i18n().rank}: ${item.level}`;
 
   const reset = () => batch(() => {
@@ -236,7 +236,12 @@ export const Dc20Skills = (props) => {
                     <button type="button" disabled={item.level === 0} onClick={() => updateRank(setter, items, item.slug, -1)}>−</button>
                     <strong>{item.level}</strong>
                     <button type="button" disabled={item.level >= maxRank(item)} onClick={() => updateRank(setter, items, item.slug, 1)}>+</button>
-                    <Checkbox label={i18n().expertise} checked={item.expertise} onChange={() => toggleExpertise(setter, items, item.slug)} />
+                    <Checkbox
+                      label={i18n().expertise}
+                      checked={item.class_expertise || item.expertise}
+                      disabled={item.class_expertise && !item.expertise}
+                      onChange={() => toggleExpertise(setter, items, item.slug)}
+                    />
                   </div>
                   <Show when={type === 'trade' && Object.prototype.hasOwnProperty.call(tradeKnowledge(), item.slug)}>
                     <Button size="small" variant="danger" onClick={() => removeTrade(item.slug)}>{i18n().remove}</Button>

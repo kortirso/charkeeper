@@ -28,6 +28,19 @@ describe CharactersContext::Dc20::Rest::PerformCommand do
     end
   end
 
+  it 'uses the current feature rules even on sheets with old refresh periods', :aggregate_failures do
+    features = %w[turn combat short_rest one_at_short_rest long_rest].map do |period|
+      feat = Dc20::Feat.create!(slug: period, origin: 'class', kind: 'static', limit_refresh: period)
+      character.feats.create!(feat: feat, used_count: 2, limit_refresh: nil)
+    end
+    command.call(character: character, value: 'quick')
+    expect(features.map { |feature| feature.reload.used_count }).to eq [2, 2, 2, 2, 2]
+    command.call(character: character, value: 'short')
+    expect(features.map { |feature| feature.reload.used_count }).to eq [0, 0, 0, 1, 2]
+    command.call(character: character, value: 'complete_long')
+    expect(features.map { |feature| feature.reload.used_count }).to eq [0, 0, 0, 0, 0]
+  end
+
   it 'removes exhaustion on a full rest' do
     character.data.conditions_v2 = { 'exhaustion' => 2, 'doomed' => 1 }
     character.save!

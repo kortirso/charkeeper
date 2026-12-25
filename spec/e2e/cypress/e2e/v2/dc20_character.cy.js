@@ -43,6 +43,58 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
+  it('gives a rogue two skill ranks without charging for mastery', () => {
+    const name = 'Rogue skills';
+    prepareV2CharacterTest('dc20', [], `
+      require Rails.root.join('spec/support/dc20_catalog').to_s
+      Dc20Catalog.load_feats
+      true
+    `);
+    const assertNoErrors = watchFrontendErrors();
+    selectNamedOption('Game system', 'DC20 0.11');
+    cy.contains('label', /^Character name$/).invoke('attr', 'for').then((id) => cy.get(`[id="${id}"]`).type(name));
+    selectNamedOption('Class', 'Rogue');
+    selectNamedOption('Ancestry', 'Human');
+    createCharacterAndOpenIt(name);
+    cy.contains('.character-tab', /^General$/).click();
+    cy.intercept('PATCH', '/frontend/dc20/characters/*.json*').as('saveRanks');
+    cy.get('.character-skills-section').within(() => {
+      cy.contains('.character-stat-heading button', /^Edit$/).click();
+      cy.get('.character-skill-group').first().find('.character-skill').first().within(() => {
+        cy.get('input[type="checkbox"]').should('be.checked').and('be.disabled');
+        Cypress._.times(2, () => cy.get('.character-skill-rank-controls > button').last().click());
+        cy.get('.character-skill-rank-controls > button').last().should('be.disabled');
+        cy.get('.character-skill-rank-controls > strong').should('have.text', '2');
+      });
+      cy.get('.character-skill-group').eq(1).find('input[type="checkbox"]').first().should('not.be.checked');
+      cy.contains('.character-stat-heading button', /^Save$/).click();
+    });
+    cy.wait('@saveRanks').then(({ response }) => {
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.character.skill_points).to.equal(7);
+      expect(response.body.character.skill_expertise_points).to.equal(0);
+    });
+    assertNoErrors();
+  });
+
+  it('shows Enchantment and schools with matching bard tags without a school selection step', () => {
+    prepareV2Dc20CharacterTest('Bard spells', { main_class: 'bard', spell_filter: { schools: ['divination'] } });
+    const assertNoErrors = watchFrontendErrors();
+    cy.intercept('GET', '/frontend/dc20/spells.json*', {
+      spells: [
+        { id: '1', title: 'Charm', school: 'enchantment', origin_value: ['arcane'] },
+        { id: '2', title: 'Heal', school: 'invocation', origin_value: ['divine'], base_origin_values: ['healing'] },
+        { id: '3', title: 'Sight', school: 'divination', origin_value: ['arcane'] }
+      ]
+    });
+    cy.contains('.character-tab', /^Spells$/).click();
+    cy.contains('button', 'Choose spells').click();
+    cy.contains('.domain-filter', 'Enchantment').should('have.class', 'available');
+    cy.contains('.domain-filter', 'Invocation').should('have.class', 'available');
+    cy.contains('.domain-filter', 'Divination').should('not.have.class', 'available');
+    assertNoErrors();
+  });
+
   it('keeps a legacy sorcerer subclass until the player confirms its replacement', () => {
     prepareV2Dc20CharacterTest('Legacy sorcerer', { main_class: 'sorcerer', level: 7, subclass: 'draconic' });
     cy.appEval(`

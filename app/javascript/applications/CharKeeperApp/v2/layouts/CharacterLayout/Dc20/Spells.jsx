@@ -87,7 +87,7 @@ const TRANSLATION = {
   }
 };
 
-const SCHOOL_COUNTS = { bard: 1, spellblade: 2, warlock: 3 };
+const SCHOOL_COUNTS = { spellblade: 2, warlock: 3 };
 const CLASS_SOURCES = { cleric: 'divine', druid: 'primal', wizard: 'arcane' };
 const CLASS_TAGS = {
   bard: ['embolden', 'enfeeble', 'healing', 'illusion', 'sound'],
@@ -156,9 +156,7 @@ export const Dc20Spells = (props) => {
     ? [defaultSource()]
     : availableSpells().flatMap((spell) => spell.origin_value)));
 
-  const availableSchools = createMemo(() => new Set(filter().schools?.length
-    ? filter().schools
-    : availableSpells().map((spell) => spell.school)));
+  const availableSchools = createMemo(() => new Set(availableSpells().map((spell) => spell.school)));
 
   const visibleSpells = createMemo(() => {
     const browsing = catalogOpen();

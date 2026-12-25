@@ -41,6 +41,20 @@ describe SyncDc20Catalog do
     )
   end
 
+  it 'updates class bonuses, die formulas and refresh periods in place', :aggregate_failures do
+    maestro = Dc20::Feat.find_by!(slug: 'remarkable_repertoire')
+    maestro.update!(info: { 'increase' => { 'skill_points' => 1 }, 'extra' => true })
+    tactics = Dc20::Feat.find_by!(slug: 'adaptive_tactics')
+    tactics.update!(limit_refresh: :combat)
+    sync.call(apply: true)
+
+    expect(maestro.reload.info).to include('increase' => { 'skill_points' => 2 }, 'extra' => true)
+    expect(tactics.reload.limit_refresh).to eq 'turn'
+    expect(tactics.description_eval_variables).to have_key('dice')
+    expect(Dc20::Feat.find_by!(slug: 'font_of_inspiration')).to be_retired
+    expect(Dc20::Feat.where(origin_value: 'long_death', origin: 'subclass').count).to eq 3
+  end
+
   it 'rolls back ambiguous catalog changes', :aggregate_failures do
     2.times { Dc20::Item.create!(kind: 'shield', slug: 'crescent_shield') }
     expect { sync.call(apply: true) }.to raise_error(ActiveRecord::SoleRecordExceeded)

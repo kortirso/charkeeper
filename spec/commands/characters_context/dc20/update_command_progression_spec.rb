@@ -115,6 +115,123 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.reload.decorator.save_advantages.values).to all(eq(0))
   end
 
+  it 'grants the skill bonus once when multiclassing into Rogue', :aggregate_failures do
+    add = CharactersContext::Dc20::Feats::AddCommand.new
+    points = pc.data.skill_points
+    finesse = Dc20::Feat.find_by!(slug: 'roguish_finesse')
+    2.times { add.call(character: pc, feat: finesse) }
+    change(level: 2)
+    expect(pc.reload.data.skill_points).to eq points + 3
+    expect(pc.decorator.skills).to all(include(class_expertise: true))
+  end
+
+  {
+    'champion' => ['sentinel', 'stalwart protector'],
+    'commander' => %w[crusader virtuous_vanguard],
+    'rogue' => %w[long_death thousand_cuts]
+  }.each do |klass, (subclass, first_feature)|
+    context "for a #{klass} with the #{subclass} subclass" do
+      let(:main_class) { klass }
+
+      it 'unlocks subclass features at levels 3, 7 and 10', :aggregate_failures do
+        change(level: 3, subclass: subclass)
+        expect(slugs).to include(first_feature)
+        expect(slugs).not_to include("expert_#{subclass}")
+        change(level: 7)
+        expect(slugs).to include("expert_#{subclass}")
+        expect(slugs).not_to include("master_#{subclass}")
+        change(level: 10)
+        expect(slugs).to include("master_#{subclass}")
+      end
+    end
+  end
+
+  context 'for a Bard' do
+    let(:main_class) { 'bard' }
+
+    it 'applies Maestro bonuses once and fixes the school to Enchantment', :aggregate_failures do
+      expect(pc.data.skill_points).to eq 8
+      expect(pc.decorator.spells).to eq 6
+      expect(pc.decorator.spell_filter['schools']).to eq %w[enchantment]
+      expect(slugs).to include('remarkable_repertoire', 'bardic_performance', 'crowd_pleaser')
+      expect(slugs & %w[font_of_inspiration bard_stamina_regen]).to be_empty
+      2.times { change(level: 5) }
+      expect(pc.reload.data.skill_points).to eq 13
+      expect(pc.decorator.spells).to eq 9
+      change(level: 10, subclass: 'jester')
+      expect(slugs).to include('antagonizing_act', 'expert_jester', 'master_bard', 'master_jester')
+    end
+
+    it 'grants Charm and Command exactly once, including a spell learned before subclass selection', :aggregate_failures do
+      Dc20::Feat.create!(slug: 'command', origin: 'spell', kind: 'static', user: create(:user))
+      charm, command = %w[charm command].map do |slug|
+        Dc20::Feat.create!(slug: slug, origin: 'spell', kind: 'static', origin_value: 'arcane')
+      end
+      pc.feats.create!(feat: charm)
+      change(level: 3, subclass: 'eloquence')
+      expect(slugs.count(charm.slug)).to eq 1
+      expect(slugs).not_to include(command.slug)
+      2.times { change(level: 7) }
+      expect(pc.feats.where(feat: command).count).to eq 1
+      expect(slugs.count(command.slug)).to eq 1
+      expect(pc.decorator.spells).to eq 12
+    end
+  end
+
+  context 'for a Champion' do
+    let(:main_class) { 'champion' }
+
+    it 'refreshes only the tactical die at turn end and grants the mastery limits at nine', :aggregate_failures do
+      change(level: 3, subclass: 'hero')
+      expect(pc.decorator.maneuver_points).to eq 4
+      die = pc.feats.joins(:feat).find_by!(feats: { slug: 'adaptive_tactics' })
+      surge = pc.feats.joins(:feat).find_by!(feats: { slug: 'hero resolve' })
+      [die, surge].each { |feature| feature.update!(used_count: 1) }
+      rest = CharactersContext::Dc20::Rest::PerformCommand.new
+      rest.call(character: pc, value: 'turn')
+      expect(die.reload.used_count).to eq 0
+      expect(surge.reload.used_count).to eq 1
+      rest.call(character: pc, value: 'combat')
+      expect(surge.reload.used_count).to eq 0
+      change(level: 8)
+      expect(pc.decorator.stamina_spend_limit).to eq 4
+      change(level: 9)
+      expect(pc.decorator.stamina_spend_limit).to eq 6
+      expect(pc.decorator.stamina_points['max']).to eq 7
+      expect(pc.decorator.mana_spend_limit).to eq 5
+      expect(pc.decorator.features.find { |item| item[:slug] == 'adaptive_tactics' }[:description]).to include('12')
+    end
+  end
+
+  context 'for a Rogue' do
+    let(:main_class) { 'rogue' }
+
+    it 'raises the skill cap without spending expertise and gains Agility advantage from Swashbuckler', :aggregate_failures do
+      expect(pc.data.skill_points).to eq 9
+      expect(pc.decorator.skills).to all(include(class_expertise: true, expertise: false))
+      expect(pc.decorator.trades.pluck(:class_expertise).compact).to be_empty
+      change(level: 6, subclass: 'swashbuckler')
+      expect(pc.reload.data.skill_points).to eq 14
+      expect(pc.decorator.save_advantages['agi']).to eq 0
+      change(level: 7)
+      expect(pc.decorator.save_advantages['agi']).to eq 1
+      change(level: 10)
+      expect(slugs).to include('master_rogue', 'master_swashbuckler')
+    end
+  end
+
+  context 'for a Commander' do
+    let(:main_class) { 'commander' }
+
+    it 'keeps Call and Aura at expert level and grants only the selected subclass', :aggregate_failures do
+      2.times { change(level: 10, subclass: 'warlord') }
+      expect(slugs).to include('commander_call', 'commanding_aura', 'expert_commander_call', 'expert_commanding_aura')
+      expect(slugs).to include('master_commander', 'offensive_tactics', 'expert_warlord', 'master_warlord')
+      expect(slugs & %w[inspiring_presence virtuous_vanguard expert_crusader master_crusader]).to be_empty
+      expect(slugs).to eq slugs.uniq
+    end
+  end
+
   context 'for a Berserker' do
     let(:main_class) { 'barbarian' }
 

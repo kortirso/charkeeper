@@ -7,7 +7,7 @@ describe CharactersContext::Dc20::UpdateCommand do
   let!(:character) { create :dc20_character }
   let(:valid_params) do
     {
-      character: Dc20::Character.find(character.id), level: 2
+      character: Dc20::Character.find(character.id), level: 5
     }
   end
 
@@ -21,7 +21,7 @@ describe CharactersContext::Dc20::UpdateCommand do
         { 'character' => response.serializer(command_call[:result], Dc20::CharacterSerializer) }
       end
       expect { JSON.parse(json.to_json) }.not_to raise_error
-      expect(character.reload.data.level).to eq 2
+      expect(character.reload.data.level).to eq 5
     end
   end
 
@@ -120,9 +120,16 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.path_points).to eq 14
       expect(pc.data.talent_points).to eq 12
       expect(pc.data.epic_boon_points).to eq 2
-      instance.call(character: pc, level: 19)
-      instance.call(character: pc, level: 20)
-      expect(pc.reload.data.epic_boon_points).to eq 2
+    end
+
+    it 'checks the persisted level before accepting an update', :aggregate_failures do
+      stale = Dc20::Character.find(pc.id)
+      instance.call(character: pc, level: 6)
+      expect(instance.call(character: stale, level: 5)).to have_key(:errors)
+      expect(pc.reload.data.level).to eq 6
+      points = pc.data.skill_points
+      expect(instance.call(character: stale, level: 6)).to have_key(:result)
+      expect(pc.reload.data.skill_points).to eq points
     end
 
     it 'checks Save Point limits against the new Charisma and keeps choices on errors', :aggregate_failures do

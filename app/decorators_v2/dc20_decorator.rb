@@ -203,12 +203,14 @@ class Dc20Decorator < ApplicationDecoratorV2
   def class_save_advantages
     active = features.select { |feat| feat[:active] }.pluck(:slug)
     bonuses = BASE_MODIFIERS.index_with(0)
-    if active.include?('rage')
-      abilities = available_features_slugs.include?('ancestral_guardian') ? BASE_MODIFIERS : %w[mig agi]
-      abilities.each { |slug| bonuses[slug] += 1 }
-    end
+    bonuses['agi'] += 1 if available_features_slugs.include?('expert_swashbuckler')
+    rage_advantages.each { |slug| bonuses[slug] += 1 } if active.include?('rage')
     overload_penalties.each { |slug| bonuses[slug] -= 1 } if active.include?('overload_magic')
     bonuses
+  end
+
+  def rage_advantages
+    available_features_slugs.include?('ancestral_guardian') ? BASE_MODIFIERS : %w[mig agi]
   end
 
   def overload_penalties
@@ -286,6 +288,7 @@ class Dc20Decorator < ApplicationDecoratorV2
       ability: values['ability'],
       modifier: modified_abilities[values['ability']] + (level * 2) - conditions_v2['exhaustion'].to_i,
       level: level,
+      class_expertise: available_features_slugs.include?('roguish_finesse'),
       expertise: skill_expertise.include?(slug)
     }
   end

@@ -7,7 +7,6 @@ module Dc20
     BASE_SAVES = { 'mig' => 0, 'agi' => 0, 'int' => 0, 'cha' => 0 }.freeze
 
     attribute :level, :integer, default: 1
-    attribute :highest_level, :integer, default: 1
     attribute :speeds, array: true, default: { 'ground' => 5 } # ground/swim/climb/flight/glide
     attribute :main_class, :string
     attribute :subclass, :string

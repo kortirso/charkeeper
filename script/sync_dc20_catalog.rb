@@ -49,7 +49,7 @@ class SyncDc20Catalog
 
     attributes = row.slice(
       'title', 'description', 'origin_value', 'kind', 'modifiers', 'limit_refresh', 'conditions',
-      'continious', 'options', 'exclude'
+      'continious', 'options', 'exclude', 'description_eval_variables'
     )
     record.assign_attributes(attributes)
     record.info = record.info.merge(row.fetch('info'))

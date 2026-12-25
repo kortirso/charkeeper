@@ -93,7 +93,8 @@ module CharactersContext
       def lock_time = 0
 
       def validate_content(input)
-        input[:character].reload
+        data = input[:character].reload.data
+        return [I18n.t('validation_error')] if input.fetch(:level, data.level) < data.level
         return [I18n.t('validation_error')] unless valid_saves?(input) && valid_subclass?(input)
 
         if input.key?(:ancestry_feats)
@@ -225,9 +226,7 @@ module CharactersContext
       end
 
       def apply_level_gains(input, data)
-        previous = [data.level, data.highest_level].max
-        input[:highest_level] = [previous, input[:level]].max
-        (previous.next..input[:level]).each do |level|
+        (data.level.next..input[:level]).each do |level|
           ::Dc20::ClassTable.gains(level).each do |key, amount|
             input[key] = input.fetch(key, data[key.to_s]) + amount
           end

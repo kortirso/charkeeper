@@ -34,9 +34,17 @@
       "ru": "Мятежный дуэлянт"
     },
     "description": {
-      "en": "- **Flourishes:** Your Cunning Action now also includes the Disarm and Dodge Actions.\n- **Taunting Shot:** Once per round, when you make an Attack against a creature that fulfills the criteria for Cheap Shot, you can forgo your Cheap Shot damage to force the target to make a Charisma Save instead. **Failure:** The target is Taunted by you until the end of your next turn.\n- **Riposte:** When a creature within your Melee Range misses you with an Attack, it provokes an Opportunity Attack from you.",
-      "ru": "- **Росчерк Клинка:** Вы также получаете бонусы **Хитрого действия** когда разоружаете или уклоняетесь.\n- **Провоцирующий удар:** Один раз за каждый свой ход, когда вы атакуете существо, вместо урона **Коварного удара** вы можете заставить цель совершить спас харизмы. **Провал:** Цель спровоцирована вами до конца вашего следующего хода.\n- **Ответный удар:** Когда существо в вашей досягаемости промахивается по вам атакой, вы можете совершить по нему атаку по возможности."
-    }
+      "en": "Cunning Action also applies to Disarm and Dodge. A creature in melee reach that misses you provokes an Opportunity Attack. Add Taunt to a weapon attack for 1 AP, free once per round. On a failed CHA Save, the target is taunted by you for 1 round.",
+      "ru": "Хитрое действие также работает при обезоруживании и уклонении. Промахнувшееся по вам существо в пределах досягаемости ближнего боя провоцирует атаку. За 1 ОД, а раз за раунд бесплатно, добавьте к атаке оружием провокацию. При провале спасброска харизмы цель спровоцирована вами на 1 раунд."
+    },
+    "origin_value": "swashbuckler",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "8ca55379-f1dc-45dd-938f-4dbf463eb3ef",
@@ -87,7 +95,13 @@
     },
     "description": {
       "en": "You have ADV on Checks made to convince creatures that you are an authority figure. Additionally, you have ADV on the first Charisma Check made to interact with non-hostile members of military groups.",
-      "ru": "Вы получаете преимуществом на проверки, направленные на внушение своего авторитета существам. Также вы получаете преимущество на первую проверку харизмы при взаимодействии с неагрессивными членами военных организаций."
+      "ru": "Вы получаете преимущество на проверки, когда убеждаете существ в своём авторитете. Также вы получаете преимущество на первую проверку харизмы при взаимодействии с неагрессивными членами военных организаций."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
     }
   },
   {
@@ -177,9 +191,20 @@
       "ru": "Наступательные тактики"
     },
     "description": {
-      "en": "\n- **Morale Breaker:** Once per Combat when you use your Commander's Call, you can use the Intimidate Action for free against a creature of your choice within 10 Spaces.\n- **Battlefield Tactics:** Allies within your Commanding Aura deal +1 damage on their first Melee Attack on each of their turns against a creature they're Flanking.\nYou gain a new Commanding Aura option:\n\n- **Priority Target: (1 AP + 1 SP)** Choose a creature within 10 Spaces. Until the start of your next turn, each creature within your Aura has ADV on the first Attack it makes on each of its turns against the chosen creature.",
-      "ru": "\n- **Подавление:** Один раз за бой, при использовании **Приказа командира** вы можете бесплатно запугать существо в пределах 15 Клеток.\n- **Тактика боя:** Первая ближняя атака каждого союзника в вашей **Ауре командования** по окружённым им существам наносит +1 урона.\nВы получаете следующее использование **Ауры командования**:\n\n- **Приоритетная цель (1 ОД + 1 ОВ):** Выберите цель в пределах 15 клеток. До начала вашего следующего хода, каждое существо в вашей **Ауре командования** в свой ход получает преимущество на свою первую атаку по этой цели."
-    }
+      "en": "Once per combat, Intimidate for free when giving an order. Attacks you aid through your aura deal +1 damage to flanked targets. On a hit, pay 1 AP or 1 SP to mark the target for 1 round or until you mark another. Chosen creatures in your aura add a d4 to attacks against it.",
+      "ru": "Раз за бой при отдаче приказа бесплатно примените запугивание. Атаки с вашей помощью в ауре наносят окружённым целям на 1 урон больше. При попадании за 1 ОД или 1 ОВ отметьте цель на раунд или до следующей метки. Выбранные существа в ауре добавляют к4 к атакам против неё."
+    },
+    "origin_value": "warlord",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
   },
   {
     "id": "e49a76b5-f1d6-4d7f-a8f2-8aea79543fd8",
@@ -719,8 +744,19 @@
       "ru": "Коварный удар"
     },
     "description": {
-      "en": "You deal +{{amount|1}} damage on Martial Attacks against a creature that fulfills at least one of the following:\n\n- It's Flanked or Prone.\n- It has any Condition other than Invisible.\n- You're Hidden from it.",
-      "ru": "Вы наносите +{{amount|1}} урона атаками ближнего боя по существу, если:\n\n- Оно окружено или повалено.\n- Оно подвергнуто хотя бы 1 состоянию кроме невидимости.\n- Вы для него скрыты."
+      "en": "Deal +{{amount|1}} damage on Martial Attacks if your target has a condition, is cursed, diseased, flanked, poisoned or prone, or cannot see or hear you. Multiple qualifying circumstances do not stack.",
+      "ru": "Добавьте {{amount|1}} к урону боевой атаки, если у цели есть состояние, она проклята, больна, окружена, отравлена, лежит ничком либо не видит или не слышит вас. Бонус применяется один раз."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {},
+    "description_eval_variables": {
+      "amount": "if (level >= 5, 2, 1)"
     }
   },
   {
@@ -1487,6 +1523,9 @@
     "description": {
       "en": "Once per Round during Combat, when you spend SP you can restore {{amount|1}} HP to a creature of your choice within 10 Spaces (including yourself) that can see or hear you. If the creature is on Death's Door, they regain 1 additional HP.",
       "ru": "Когда вы тратите ОВ во время боя (1 раз за раунд), вы можете восстановить {{amount|1}} ОЗ любому существу в пределах 10 Клеток, которые могут видеть или слышать вас. Если существо на пороге смерти, то оно восстанавливает дополнительно 1 ОЗ."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -1498,9 +1537,17 @@
       "ru": "Приказ командира"
     },
     "description": {
-      "en": "You can **spend 1 AP and 1 SP** to command a willing creature that you can see within 5 Spaces that can also see or hear you. The chosen creature can immediately take 1 of the following Actions of your choice as a Reaction for free. You can only use each of the following commands once on each of your turns.\n\n- The creature makes an Attack with ADV. They can't spend any resources on this Attack.\n\n- The creature takes the Full Dodge Action.\n\n- The creature moves up to their Speed without provoking Opportunity Attacks.",
-      "ru": "Вы можете **потратить 1 ОД и 1 ОВ**, чтобы отдать приказ согласному существу, которое видите в пределах 5 Клеток и которое также может видеть или слышать вас. Выберите одно из нижеперечисленных действий. Выбранное существо может немедленно выполнить его в качестве реакции бесплатно. Вы можете использовать каждый из этих приказов только один раз за ваш ход.\n\n- Существо атакует с преимуществом. Оно не может тратить на эту атаку ресурсы.\n\n- Существо активно уклоняется.\n\n- Существо перемещается до своей скорости, не провоцируя атаки по возможности."
-    }
+      "en": "For 1 AP and 1 SP choose another willing creature you see within 10 Spaces that sees or hears you. It reacts immediately for free. Each order is available once per round.\n\n- **Attack** takes a 1 AP action requiring an Attack Check with ADV and no additional resources.\n- **Evade** imposes DisADV on incoming attacks for 1 round.\n- **Move** travels up to Speed without provoking Opportunity Attacks.",
+      "ru": "За 1 ОД и 1 ОВ выберите другое согласное существо, которое вы видите в пределах 10 клеток и которое видит или слышит вас. Оно немедленно бесплатно реагирует. Каждый приказ доступен раз за раунд.\n\n- **Атака** даёт действие за 1 ОД с проверкой атаки с преимуществом без дополнительных затрат.\n- **Уклонение** даёт помеху атакам против цели на раунд.\n- **Движение** позволяет переместиться в пределах скорости без провоцированных атак."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "89b16063-91f6-4ce8-b2a1-558863018c0e",
@@ -1559,9 +1606,17 @@
       "ru": "Доблестный авангард"
     },
     "description": {
-      "en": "\n- **Aura of Courage:** While within your Commanding Aura, creatures of your choice have Resistance to Frightened and Intimidated.\n- **Protective Orders:** When a creature gains the benefits of your Commander's Call, they also gain Resistance (1) against the next damage they take before the start of your next turn.\n- **Restoring Rally:** When you grant a Bloodied creature Temp HP in Combat using Rally (Commanding Aura), they regain that amount of HP instead.",
-      "ru": "\n- **Аура доблести:** Пока существа на ваш выбор находятся в вашей **Ауре командования**, они получают сопротивление устрашению и запугиванию.\n- **Приказ к обороне:** Когда существо получает бонусы вашего **Приказа командира**, оно также получает сопротивление (1) первому типу урона, который получит до начала его следующего хода.\n- **Вдохновляющее сплочение:** Во время боя, если вы даёте раненному существу временные ОЗ, используя укрепление от **Ауры командования**, вы вместо этого восстанавливаете ему ОЗ в том же количестве."
-    }
+      "en": "Chosen creatures in your aura resist intimidation. Each creature that follows your order gains 1 temporary HP. Inspiring Presence restores 1 extra HP to a Bloodied creature.",
+      "ru": "Выбранные существа в ауре получают сопротивление запугиванию. Выполнивший приказ получает 1 временное ОЗ. Вдохновляющее присутствие восстанавливает раненому существу на 1 ОЗ больше."
+    },
+    "origin_value": "crusader",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "9bf23579-215e-419c-b69b-7e61c3751527",
@@ -2099,9 +2154,17 @@
       "ru": "Изнуряющий удар"
     },
     "description": {
-      "en": "When you make a Weapon Attack, you can spend **1 SP** to force the target to make a Physical Save against your Save DC. **Save Failure:** The target suffers 1 of the following effects of your choice for 1 Round: Deafened, Exposed, Hindered, or Slowed 2. A target can't be affected by the same option more than once at a time.",
-      "ru": "Когда вы совершаете атаку оружием, вы можете потратить **1 ОВ**, чтобы заставить цель совершить физический спас против вашей СЛ спасов. **Провал:** На 1 раунд цель подвергается одному из следующих состояний на ваш выбор: оглушён, раскрыт, скован или замедлен 2. На цель не могут одновременно действовать два одинаковых эффекта **Изнуряющего удара**."
-    }
+      "en": "Enhance a weapon attack for 1 AP per effect. A failed MIG Save deafens or impairs the target for 1 round. For Stun, the target chooses MIG or AGI and is stunned until its next turn begins on a failure.",
+      "ru": "Усильте атаку оружием за 1 ОД за эффект. При провале спасброска мощи цель на раунд оглохнет или получит ослабление восприятия. Для оглушения цель выбирает спасбросок мощи или ловкости. При провале она оглушена до начала своего следующего хода."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "3194af67-7f76-4aef-bdab-ecb87efcca66",
@@ -2127,6 +2190,12 @@
     "description": {
       "en": "You become Fluent in a Mortal Language of your choice. Additionally, you understand how to speak in code with a specific demographic of your choice. Your coded messages can be concealed in normal conversation and written communications. This allows you to leave simple messages such as Safety, Threat, or Wealth, or mark the location of a cache, a secret passageway, a safehouse, or an area of danger.",
       "ru": "Вы полностью владеете одним дополнительным смертным языком на ваш выбор. Кроме того, вы изучаете набор секретных кодовых слов, жаргонизмов, знаков и символов, который можете использовать для общения с определённой группой. Этот способ общения позволяет скрывать в обычной беседе и письмах секретные сообщения, такие как местоположение тайника, секретного прохода, безопасного укрытия или опасной зоны."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
     }
   },
   {
@@ -2164,9 +2233,21 @@
       "ru": "Точность плута"
     },
     "description": {
-      "en": "- **Cunning Action:** You gain movement equal to half your Speed when you take the Disengage, Feint, or Hide Actions. You can use this movement immediately before or after you take the Action.\n- **Skill Expertise:** Your Skill Mastery Limit increases by 1, up to Grandmaster (+10).\n- **Multi-Skilled:** You gain 1 Skill Point.",
-      "ru": "- **Хитрое действие:** Когда вы отступаете, подлавливаете или скрываетесь, вы получаете клетки движения в количестве, равном половине вашей скорости. Вы можете потратить их на передвижение сразу до или после совершения этого действия.\n- **Компетентность в навыке:** Вы получаете компетентность во всех навыках.\n- **Умелый:** Вы получаете +1 очко навыков."
-    }
+      "en": "Move half your Speed immediately before or after a Disengage or Sneak action. Gain 3 Skill Points. Your skill mastery limit rises by 1, up to Grandmaster. Multiple increases to the same skill do not stack.",
+      "ru": "Переместитесь на половину скорости непосредственно до или после отхода или скрытного перемещения. Получите 3 очка навыков. Предел мастерства навыков повышается на 1, максимум до грандмастера. Несколько повышений предела одного навыка не складываются."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {
+      "increase": {
+        "skill_points": 3
+      }
+    },
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "f1e0c8d8-aac1-4951-8aae-b8870c1a13f7",
@@ -2218,6 +2299,12 @@
     "description": {
       "en": "You know how to play to a crowd. You can spend up to 5 minutes telling a story to a crowd of creatures (that are not immediately hostile to you) and keep their rapt attention the entire time. During this story, creatures within the crowd have DisADV on Awareness Checks.",
       "ru": "Вы знаете, как завлечь публику. Вы можете потратить до 5 минут, рассказывая историю существам, которые не относятся к вам явно враждебно, чтобы завладеть их пристальным вниманием. При этом они получают помеху на проверки бдительности."
+    },
+    "origin_value": "swashbuckler",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -2244,6 +2331,12 @@
     "description": {
       "en": "You are an expert at studying and identifying weaknesses in bodies and how best to kill creatures. You have ADV on any Check made to determine how something died or could die easier. This also extends to poisons, toxins, or identifying other materials used to kill.",
       "ru": "Вы достигли мастерства в изучении и определении слабостей и уязвимостей существ. Вы получаете преимущество на проверки, направленные на определение причин смерти или поиск оптимальных способов убийства. Ваш опыт также включает знания о ядах, токсинах и прочих способах убийства."
+    },
+    "origin_value": "long_death",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -2255,9 +2348,17 @@
       "ru": "Тысяча ран"
     },
     "description": {
-      "en": "When a creature fails its Save against your **Debilitating Strike**, it also begins Bleeding (even if it's immune to the Condition). If a creature is affected by Bleeding from this Feature, the DC to end any Bleeding on it is equal to your Save DC and it can no longer be ended by regaining HP.",
-      "ru": "Когда существо проваливает спас от вашего **Изнуряющего удара**, у него также начинается **Кровотечение** (даже при иммунитете). СЛ снятия пунктов **Кровотечения** от этой черты равна вашей СЛ спаса. Это кровотечение нельзя снять исцелением."
-    }
+      "en": "Once per round when Cheap Shot hits, inflict Bleeding even if the target is immune. Restoring HP cannot stop this bleeding.",
+      "ru": "Раз за раунд при попадании Коварным ударом вызовите кровотечение даже у цели с иммунитетом. Восстановление ОЗ не останавливает это кровотечение."
+    },
+    "origin_value": "long_death",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "41cca30c-6b9a-4306-a08c-e07257fd31b7",
@@ -2700,6 +2801,9 @@
     "description": {
       "en": "Once per round, you can regain up to half your maximum SP when you grant a creature a Help Die.",
       "ru": "Один раз за раунд вы можете восстановить половину ОВ, если вы даёте существу Куб помощи."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -2711,8 +2815,20 @@
       "ru": "Аура командования"
     },
     "description": {
-      "en": "You're surrounded by a 5 Space Aura. You can target any creature within your Aura to grant one of the following effects below, provided the target can see or hear you.\n\n- (1 AP) You take the Help Action to aid the target with an Attack. You can also do so as a Reaction whenever a valid target makes an Attack.\n\n- (1 AP) You grant creatures of your choice (including yourself) 1 Temp HP.\n\n- (1 AP) When a creature in your aura is targeted by an Attack, you can impose DisADV on the Attack as a Reaction.",
-      "ru": "Вы окружены аурой в 5 Клеток. Вы можете нацелиться на любое существо в вашей ауре, чтобы дать ему один из следующих эффектов, при условии, что цель может видеть или слышать вас.\n\n- (1 ОД) Вы помогаете цели с атакой. Вы также можете сделать это в качестве реакции, когда подходящая цель совершает атаку.\n\n- (1 ОД) Вы даёте всем выбранным вами существам (включая себя) 1 временный ОЗ.\n\n- (1 ОД) Когда существо в вашей ауре становится целью атаки, вы можете в качестве реакции наложить помеху на эту атаку."
+      "en": "Your aura reaches 10 Spaces. Help an attack made by or against a creature in the aura as an Action or Reaction with a d{{dice|8}}. Once per combat round when you spend SP, restore {{heal|1}} HP to one creature in the aura that sees or hears you, including yourself. As a Reaction spend 1 AP to impose DisADV on an attack against a creature in your aura.",
+      "ru": "Радиус ауры — 10 клеток. Помогайте атаке существа в ауре или атаке против него действием или реакцией с к{{dice|8}}. Раз за раунд боя при трате ОВ восстановите {{heal|1}} ОЗ существу в ауре, которое видит или слышит вас, включая себя. За 1 ОД реакцией дайте помеху атаке против существа в ауре."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {},
+    "description_eval_variables": {
+      "dice": "if (level >= 9, 12, if (level >= 5, 10, 8))",
+      "heal": "if (level >= 5, 2, 1)"
     }
   },
   {
@@ -2720,13 +2836,21 @@
     "slug": "expert_commanding_aura",
     "origin": "class",
     "title": {
-      "en": "Commanding Aura",
-      "ru": "Аура командования"
+      "en": "Expert Commanding Aura",
+      "ru": "Аура командования — эксперт"
     },
     "description": {
-      "en": "You're surrounded by a 5 Space Aura. You can target any creature within your Aura to grant one of the following effects below, provided the target can see or hear you.\n\n- (1 AP) You take the Help Action to aid the target with an Attack. You can also do so as a Reaction whenever a valid target makes an Attack.\n\n- (1 AP) You grant creatures of your choice (including yourself) 1 Temp HP (+1 for each spent 2 SP).\n\n- (1 AP) When a creature in your aura is targeted by an Attack, you can impose DisADV on the Attack as a Reaction. You can spend 1 SP to grant the target ADV on any Saves made as part of the Attack.\n\nWhen you help a creature within your **Commanding Aura**, your Help Die starts at a d10.",
-      "ru": "Вы окружены аурой в 5 Клеток. Вы можете нацелиться на любое существо в вашей ауре, чтобы дать ему один из следующих эффектов, при условии, что цель может видеть или слышать вас.\n\n- (1 ОД) Вы помогаете цели с атакой. Вы также можете сделать это в качестве реакции, когда подходящая цель совершает атаку.\n\n- (1 ОД) Вы даёте всем выбранным вами существам (включая себя) 1 временный ОЗ (+1 за каждые 2 потраченных ОВ).\n\n- (1 ОД) Когда существо в вашей ауре становится целью атаки, вы можете в качестве реакции наложить помеху на эту атаку. Вы можете потратить 1 ОВ, чтобы цель получила преимущество для любого спаса на эту атаку.\n\nКогда вы помогаете существу в пределах **Ауры командования**, то ваш Куб помощи равен d10."
-    }
+      "en": "Your Help Die in the aura becomes a d10. Inspiring Presence now restores 2 HP.",
+      "ru": "Кость помощи в ауре увеличивается до к10. Вдохновляющее присутствие теперь восстанавливает 2 ОЗ."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "3ab2c113-799e-43c8-ac16-1abb22387621",
@@ -2765,6 +2889,9 @@
     "description": {
       "en": "Once per round, you can regain up to half your maximum SP when:\n\n- You Hit a *Flanked* or *Prone* target.\n\n- You Hit a target affected by at least 1 Condition.\n\n- You Hit a target you're Hidden from.\n\n- You gain the benefits of your Cunning Action.",
       "ru": "Один раз за раунд вы можете восстановить половину ОВ, если:\n\n- Вы попадаете по цели, которая *Окружена* или *Повалена*.\n\n- Вы попадаете по цели, на которую воздействует хотя бы 1 состояние.\n\n- Вы попадаете по цели, от которой вы спрятаны.\n\n- Вы получаете эффекты от вашего **Хитрого действия**."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -2772,13 +2899,21 @@
     "slug": "expert_debilitating_strike",
     "origin": "class",
     "title": {
-      "en": "Debilitating Strike",
-      "ru": "Изнуряющий удар"
+      "en": "Expert Debilitating Strike",
+      "ru": "Изнуряющий удар — эксперт"
     },
     "description": {
-      "en": "When you make a Weapon Attack, you can spend **1 SP** to force the target to make a Physical Save against your Save DC. **Save Failure:** The target suffers 1 of the following effects of your choice for 1 Round: Deafened, Exposed, Hindered, or Slowed 2. A target can't be affected by the same option more than once at a time.\n\nYou can spend SP to choose an additional condition per SP spent",
-      "ru": "Когда вы совершаете атаку оружием, вы можете потратить **1 ОВ**, чтобы заставить цель совершить физический спас против вашей СЛ спасов. **Провал:** На 1 раунд цель подвергается одному из следующих состояний на ваш выбор: оглушён, раскрыт, скован или замедлен 2. На цель не могут одновременно действовать два одинаковых эффекта **Изнуряющего удара**.\n\nВы можете потратить больше ОВ и выбрать дополнительное состояние за каждое потраченное ОВ."
-    }
+      "en": "Spend 2 SP on a weapon attack to expose the target for 1 round on a failed MIG or AGI Save of its choice. Alternatively spend 2 SP to immobilize it for 1 round on a failed AGI Save.",
+      "ru": "Потратьте 2 ОВ на атаку оружием, чтобы при провале спасброска мощи или ловкости по выбору цели раскрыть её на 1 раунд. Другой вариант за 2 ОВ обездвиживает цель на раунд при провале спасброска ловкости."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "8be83b2e-df6f-40bf-b72a-0a3296963015",
@@ -3090,6 +3225,12 @@
     "description": {
       "en": "Through years of study and experience, you've mastered military history and strategy. You gain ADV on Checks related to analyzing fields of battle, understanding historical battles and military organizations, or deciphering complex tactical maneuvers.",
       "ru": "Ваш боевой опыт и обучение сделали вас мастером военной истории и стратегии. Вы получаете преимущества на проверки, направленные на анализ ситуации на поле боя, разбор исторических битв, сбор информации о военных организациях и расшифровку сложных тактических приёмов."
+    },
+    "origin_value": "warlord",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -3477,6 +3618,12 @@
     "description": {
       "en": "Your presence is a symbol of hope and safety to those around you. You have ADV on Checks to convince creatures not to be afraid.",
       "ru": "Ваше присутствие является символом надежды и безопасности для окружающих. Вы получаете преимущество на проверки, направленные на то, чтобы убедить существ преодолеть страх."
+    },
+    "origin_value": "crusader",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -4106,6 +4253,9 @@
     "description": {
       "en": "Once per round, you can regain up to half your maximum SP when you use a Spell Enhancement",
       "ru": "Один раз за раунд вы можете восстановить половину ОВ, когда вы используете улучшение заклинания."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -4119,6 +4269,9 @@
     "description": {
       "en": "- **Ranged Help Attack**: The range of your Help Action (d{{dice|8}}) when aiding an Attack increases to 10 Spaces.\n\n- **Help Reaction**: When a creature you can see makes a Check, you can take the Help Action as a Reaction to aid them with their Check, provided you're within range to do so.",
       "ru": "- **Помощь на расстоянии**: Вы можете помогать атакам (d{{dice|8}}) в пределах 10 Клеток.\n\n- **Помощь реакцией**: Когда существо, которое вы видите, совершает проверку, вы можете использовать реакцию, чтобы Помочь ему, если находитесь в пределах дальности."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -4126,12 +4279,42 @@
     "slug": "remarkable_repertoire",
     "origin": "class",
     "title": {
-      "en": "Remarkable Repertoire",
-      "ru": "Выдающийся репертуар"
+      "en": "Magical Maestro",
+      "ru": "Маэстро магии"
     },
     "description": {
-      "en": "**Jack of All Trades**: You gain 2 Skill Points.\n\n**Magical Secrets**: You learn any 2 Spells of your choice from any Spell List.\n\n**Magical Expression**: You learn to express your art in a unique manner, granting you the ability to alter how you cast Spells. Choose the manner of your expression: Visual or Auditory.\n\n- **Visual**: Through acrobatics, dancing, juggling, painting, drawing, or miming, you can ignore the Verbal Components of a Spell you cast, but you must provide a Somatic Component instead.\n\n- **Auditory**: Through singing, playing music, poetry, comedy, or storytelling, you can ignore the Somatic Components of a Spell you cast, but you must provide a Verbal Component instead.",
-      "ru": "**Мастер на все руки**: Вы получаете +2 очка навыков.\n\n**Магические секреты**: Вы изучаете +2 заклинания на ваш выбор из любого списка заклинаний.\n\n**Выражение магии**: Вы научились выражать своё творчество уникальным образом, получив возможность изменять свой способ наложения заклинаний. Выберите, каким образом вы выражаете своё искусство: **Визуально** или **Аудиально**.\n\n- **Визуально**: Вы можете игнорировать вербальный компонент заклинания, но должны вместо этого предоставить соматический. Это может быть акробатикой, танцами, жонглированием, живописью или пантомимой.\n\n- **Аудиально**: Вы можете игнорировать соматический компонент заклинания, но должны вместо этого предоставить вербальный. Это может быть пением, игрой на музыкальных инструментах, поэзией, комедией или рассказом."
+      "en": "Use Help as an Action or Reaction within 10 Spaces with a d{{dice|8}}. Gain 2 Skill Points and learn 2 spells from any source. Choose an expression. Visual lets a somatic component replace the need for a verbal one. Auditory lets a verbal component replace the need for a somatic one.",
+      "ru": "Помогайте действием или реакцией в пределах 10 клеток с помощью к{{dice|8}}. Получите 2 очка навыков и изучите 2 заклинания из любых источников. Выберите способ самовыражения. При визуальном достаточно соматического компонента вместо обоих, при звуковом — вербального."
+    },
+    "origin_value": "bard",
+    "kind": "one_from_list",
+    "info": {
+      "increase": {
+        "skill_points": 2
+      }
+    },
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {
+      "spells": {
+        "type": "add",
+        "value": 2
+      }
+    },
+    "options": {
+      "visual": {
+        "en": "Visual",
+        "ru": "Визуальный"
+      },
+      "auditory": {
+        "en": "Auditory",
+        "ru": "Звуковой"
+      }
+    },
+    "description_eval_variables": {
+      "dice": "if (level >= 9, 12, if (level >= 5, 10, 8))"
     }
   },
   {
@@ -4145,6 +4328,12 @@
     "description": {
       "en": "When you spend at least 5 minutes performing an Artistry Trade for one or more people who are actively watching or listening to your performance, you can make an Artistry Trade Check Contested by the targets' Charisma Save. **Success**: You gain ADV on Charisma Checks against the target for 1 hour or until you become hostile. Creatures have ADV on the Save if they're considered hostile toward you.",
       "ru": "Если вы выступаете перед публикой хотя бы 5 минут, используя артистичное ремесло, и они активно наблюдают или слушают, вы можете провести проверку этого ремесла против спасов харизмы целей. **Успех**: Вы получаете преимущество на проверки харизмы против этих существ на 1 час или пока не проявите к ним враждебность. Существа получают преимущество на спас, если они уже враждебны к вам."
+    },
+    "origin_value": "bard",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
     }
   },
   {
@@ -4156,8 +4345,30 @@
       "ru": "Выступление барда"
     },
     "description": {
-      "en": "You can **spend 1 AP and 1 MP** to start a performance that grants you a 10 Space Aura for 1 minute. Choose 1 of the performances below. While creatures of your choice are within your Aura (and can see or hear you) they benefit from your performance. A creature can only benefit from one instance of each performance at a time.\n\n- **Battle Ballad**: The chosen creatures gain a d4 bonus to the first Attack Check they make on each of their turns.\n\n- **Fast Tempo**: The chosen creatures gain +1 Speed.\n\n- **Inspiring**: The chosen creatures gain 1 Temp HP at the start of each of their turns.\n\n- **Emotional**: Choose 1 of the following Conditions: Charmed, Frightened, Intimidated, or Taunted. The chosen creatures have Resistance against the chosen Condition. If a target is effected by the chosen Condition at the start of its turn, it can immediately attempt to end the Condition on itself by Repeating its Save.\n\n**Changing Performances**: Once on each of your turns, you can **spend 1 AP** to change your performance to a different one.\n\n**Ending Early**: The performance ends early if you become Incapacitated, you die, or choose to end it for free.",
-      "ru": "Вы можете **потратить 1 ОД и 1 ОМ**, чтобы начать выступление, создавая ауру в 10 Клеток на 1 минуту. Выберите одно из нижеперечисленных выступлений. Пока выбранные вами существа находятся в вашей ауре и могут видеть или слышать вас, они получают бонусы от вашего выступления. Если на существо действует два или больше одинаковых выступления, оно получает бонусы только от одного из них.\n\n- **Боевая баллада**: Выбранные существа получают бонус d4 для первой атаки на каждом ходу.\n\n- **Быстрый темп**: Выбранные существа получают +1 к Скорости.\n\n- **Вдохновляющее выступление**: Выбранные существа получают 1 Врем ОЗ в начале каждого своего хода.\n\n- **Эмоциональное выступление**: Выберите одно из следующих состояний: Очарован, Устрашён, Запуган или Спровоцирован. Выбранные существа получают сопротивление выбранному состоянию. Если цель находится под воздействием выбранного состояния в начале своего хода, она может немедленно попытаться избавиться от него, повторив спас.\n\n**Смена выступления**: Один раз за ход вы можете **потратить 1 ОД**, чтобы сменить тип выступления.\n\n**Окончание**: Выступление оканчивается, если вы Вырубаетесь, умираете или решаете прекратить его бесплатно."
+      "en": "Spend 1 AP and 1 MP for a 10-Space aura lasting up to 1 minute. Choose creatures, including yourself, that can see or hear you. Switch performances for free at the start of your turn. Starting again, losing the ability to act, dying or ending it voluntarily stops the performance.\n\n- **Battle Ballad** adds a d4 to each participant’s first attack on their turn.\n- **Fast Tempo** ignores difficult terrain and gives half Speed in movement once each turn.\n- **Inspiring** grants 1 temporary HP at the end of each participant’s turn.",
+      "ru": "За 1 ОД и 1 ОМ создайте ауру радиусом 10 клеток на 1 минуту. Выберите существ, которые видят или слышат вас, включая себя. В начале своего хода можно бесплатно сменить выступление. Оно заканчивается при повторном применении, потере возможности действовать, смерти или по вашему желанию.\n\n- **Боевая баллада** даёт к4 к первой атаке каждого участника в его ход.\n- **Быстрый темп** позволяет игнорировать труднопроходимую местность и раз за свой ход получить движение в половину скорости.\n- **Вдохновение** даёт 1 временное ОЗ в конце хода каждого участника."
+    },
+    "origin_value": "bard",
+    "kind": "one_from_list",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {},
+    "options": {
+      "battle_ballad": {
+        "en": "Battle Ballad",
+        "ru": "Боевая баллада"
+      },
+      "fast_tempo": {
+        "en": "Fast Tempo",
+        "ru": "Быстрый темп"
+      },
+      "inspiring": {
+        "en": "Inspiring",
+        "ru": "Вдохновение"
+      }
     }
   },
   {
@@ -4165,12 +4376,29 @@
     "slug": "expert_remarkable_repertoire",
     "origin": "class",
     "title": {
-      "en": "Expert Remarkable Repertoire",
-      "ru": "Экспертный выдающийся репертуар"
+      "en": "Expert Magical Maestro",
+      "ru": "Маэстро магии — эксперт"
     },
     "description": {
-      "en": "**Jack of All Trades**: You gain 2 Skill Points.\n\n**Magical Secrets**: You learn any 2 Spells of your choice from any Spell List.",
-      "ru": "**Мастер на все руки**: Вы получаете +2 очка навыков.\n\n**Магические секреты**: Вы изучаете +2 заклинания на ваш выбор из любого списка заклинаний."
+      "en": "Your Help Die becomes a d10. Gain 2 more Skill Points and learn one more spell from any source.",
+      "ru": "Кость помощи увеличивается до к10. Получите ещё 2 очка навыков и изучите ещё одно заклинание из любого источника."
+    },
+    "origin_value": "bard",
+    "kind": "static",
+    "info": {
+      "increase": {
+        "skill_points": 2
+      }
+    },
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {
+      "spells": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -4178,26 +4406,42 @@
     "slug": "expert_bardic_performance",
     "origin": "class",
     "title": {
-      "en": "Bardic Performance",
-      "ru": "Выступление барда"
+      "en": "Expert Bardic Performance",
+      "ru": "Выступление барда — эксперт"
     },
     "description": {
-      "en": "You can **spend 1 AP and 1 MP** to start a performance that grants you a 10 Space Aura for 1 minute. Choose 1 of the performances below. While creatures of your choice are within your Aura (and can see or hear you) they benefit from your performance. A creature can only benefit from one instance of each performance at a time.\n\n- **Battle Ballad**: The chosen creatures gain a d4 (+2 MP -> d8) bonus to the first Attack Check they make on each of their turns.\n\n- **Fast Tempo**: The chosen creatures gain +1 (+2 MP -> +3) Speed.\n\n- **Inspiring**: The chosen creatures gain 1 (+2 MP -> 2) Temp HP at the start of each of their turns.\n\n- **Emotional**: Choose 1 (+2 MP -> all) of the following Conditions: Charmed, Frightened, Intimidated, or Taunted. The chosen creatures have Resistance against the chosen Condition. If a target is effected by the chosen Condition at the start of its turn, it can immediately attempt to end the Condition on itself by Repeating its Save.\n\n**Changing Performances**: You can change your performance at the start of each of your turns for free.\n\n**Ending Early**: The performance ends early if you become Incapacitated, you die, or choose to end it for free.",
-      "ru": "Вы можете **потратить 1 ОД и 1 ОМ**, чтобы начать выступление, создавая ауру в 10 Клеток на 1 минуту. Выберите одно из нижеперечисленных выступлений. Пока выбранные вами существа находятся в вашей ауре и могут видеть или слышать вас, они получают бонусы от вашего выступления. Если на существо действует два или больше одинаковых выступления, оно получает бонусы только от одного из них.\n\n- **Боевая баллада**: Выбранные существа получают бонус d4 (+2 MP -> d8) для первой атаки на каждом ходу.\n\n- **Быстрый темп**: Выбранные существа получают +1 (+2 MP -> +3) к Скорости.\n\n- **Вдохновляющее выступление**: Выбранные существа получают 1 (+2 MP -> 2) Врем ОЗ в начале каждого своего хода.\n\n- **Эмоциональное выступление**: Выберите 1 (+2 MP -> все) из следующих состояний: Очарован, Устрашён, Запуган или Спровоцирован. Выбранные существа получают сопротивление выбранному состоянию. Если цель находится под воздействием выбранного состояния в начале своего хода, она может немедленно попытаться избавиться от него, повторив спас.\n\n**Смена выступления**: В начале своего хода вы можете бесплатно изменить выступление.\n\n**Окончание**: Выступление оканчивается, если вы Вырубаетесь, умираете или решаете прекратить его бесплатно."
-    }
+      "en": "Start performing as a Reaction when combat begins. At the start of a performance, pay 1 extra MP per active performance to improve it. Battle Ballad uses a d6, movement from Fast Tempo imposes DisADV on Opportunity Attacks, and Inspiring grants 2 temporary HP.",
+      "ru": "Начинайте выступление реакцией в начале боя. При запуске можно доплатить по 1 ОМ за каждое активное выступление для усиления. Боевая баллада даёт к6, движение от Быстрого темпа даёт помеху на провоцированные атаки, Вдохновение даёт 2 временных ОЗ."
+    },
+    "origin_value": "bard",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "c3e22d53-8d08-4eb8-8191-904a24b65262",
     "slug": "expert_commander_call",
     "origin": "class",
     "title": {
-      "en": "Commander's Call",
-      "ru": "Приказ командира"
+      "en": "Expert Commander’s Call",
+      "ru": "Приказ командира — эксперт"
     },
     "description": {
-      "en": "You can **spend 1 AP and 1 SP** to command a willing creature that you can see within 10 Spaces that can also see or hear you. The chosen creature can immediately take 1 of the following Actions of your choice as a Reaction for free. You can only use each of the following commands once on each of your turns.\n\n- The creature makes an Attack with ADV. They can't spend any resources on this Attack.\n\n- The creature takes the Full Dodge Action.\n\n- The creature moves up to their Speed without provoking Opportunity Attacks.\n\nYou can spend 2 additional SP to issue the creature 1 additional command of your choice.",
-      "ru": "Вы можете **потратить 1 ОД и 1 ОВ**, чтобы отдать приказ согласному существу, которое видите в пределах 10 Клеток и которое также может видеть или слышать вас. Выберите одно из нижеперечисленных действий. Выбранное существо может немедленно выполнить его в качестве реакции бесплатно. Вы можете использовать каждый из этих приказов только один раз за ваш ход.\n\n- Существо атакует с преимуществом. Оно не может тратить на эту атаку ресурсы.\n\n- Существо активно уклоняется.\n\n- Существо перемещается до своей скорости, не провоцируя атаки по возможности.\n\nВы можете потратить 2 ОВ, чтобы скомандовать дополнительную команду."
-    }
+      "en": "Spend extra SP on the Attack order for +1 damage per SP. The new Tackle order grants movement up to Speed with a Grapple at any point during that movement.",
+      "ru": "При приказе атаковать можно доплатить ОВ и добавить по 1 урону за каждое ОВ. Новый приказ «Захват» позволяет переместиться в пределах скорости и совершить захват в любой момент движения."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "6eb7b7b6-5667-44b4-9d6e-dae60de21182",
@@ -4231,12 +4475,24 @@
     "origin": "class",
     "title": {
       "en": "Expert Roguish Finesse",
-      "ru": "Экспертная точность плута"
+      "ru": "Точность плута — эксперт"
     },
     "description": {
-      "en": "You gain 1 Skill Point.",
-      "ru": "Вы получаете +1 очко навыков."
-    }
+      "en": "Gain 1 Skill Point. Cheap Shot now adds 2 damage.",
+      "ru": "Получите 1 очко навыков. Коварный удар теперь добавляет 2 урона."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {
+      "increase": {
+        "skill_points": 1
+      }
+    },
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "9d98002d-e3cd-45d6-a2af-b8556c4ed0cb",
@@ -4275,6 +4531,9 @@
     "description": {
       "en": "Once per round, you can regain up to half your maximum SP when you perform a Maneuver.",
       "ru": "Один раз за раунд вы можете восстановить половину ОВ, если вы выполняете приём."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -4286,8 +4545,21 @@
       "ru": "Мастер вооружений"
     },
     "description": {
-      "en": "**Weapon Master**: At the start of each of your turns, you can freely swap any Weapon you're currently wielding in each hand for any other Weapon without provoking Opportunity Attacks.\n\n**Maneuver Master**: You learn 1 Maneuver of your choice. Once per Round when you perform a Maneuver, you can reduce its SP cost by 1.",
-      "ru": "**Мастер Оружия**: В начале каждого вашего хода вы можете бесплатно сменить оружие в каждой руке. Это не провоцирует атак по возможности.\n\n**Мастер приёмов**: Вы изучаете 1 приём. Один раз за раунд, когда вы выполняете приём, вы можете снизить его стоимость на 1 ОВ."
+      "en": "At the start of your turn swap held weapons and shields freely without provoking Opportunity Attacks. Cumbersome equipment still costs 1 AP to handle. Learn one maneuver. Once per round gain 1 SP of free martial enhancements on a maneuver, outside the Stamina Spend Limit.",
+      "ru": "В начале хода бесплатно смените оружие или щиты в руках без провоцированных атак. Громоздкое снаряжение по-прежнему требует 1 ОД. Изучите один приём. Раз за раунд бесплатно усильте приём на 1 ОВ сверх предела траты выносливости."
+    },
+    "origin_value": "champion",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {
+      "maneuver_points": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -4301,6 +4573,9 @@
     "description": {
       "en": "**Combat Readiness**: At the start of your first turn in Combat, you gain one of the following benefits:\n\n- **Fortify**: You gain the benefits of the Dodge Action and ADV on the next Save you make until the end of Combat.\n\n- **Advance**: You gain the benefits of the Move Action and ADV on the next Martial Attack or Physical Check you make until the end of Combat.\n\n**Second Wind**: Once per Combat when you start your turn Bloodied, you can regain {{restore|2}} HP and {{restore|2}} SP.",
       "ru": "**Боевая готовность**: В начале вашего первого хода в бою вы получаете один из следующих бонусов:\n\n- **Оборона**: Вы получаете эффект уклонения и преимущество на следующий спас до конца боя.\n\n- **Наступление**: Вы получаете эффект движения и преимущество на следующую физическую проверку до конца боя.\n\n**Второе дыхание**: Один раз за бой, когда вы начинаете ход раненным, вы можете восстановить {{restore|2}} ОЗ и {{restore|2}} ОВ."
+    },
+    "info": {
+      "retired": true
     }
   },
   {
@@ -4314,6 +4589,12 @@
     "description": {
       "en": "You can spend 1 minute observing or interacting with a creature out of Combat (or spend 1 AP in Combat) to learn information about its physical capabilities compared to your own. Choose one of the following stats of the creature to assess: Might, Agility, PD, AD, and HP. Make a DC 10 Knowledge or Insight Check (your choice). **Success**: You learn if the chosen stat is higher, lower, or the same as yours.",
       "ru": "Вы можете потратить 1 минуту на наблюдение или взаимодействие с существом вне боя (либо потратить 1 ОД в бою), чтобы сравнить его физические параметры с вашими. Выберите один из следующих параметров существа: Мощь, Ловкость, ТЗ, ПЗ или ОЗ. Совершите проверку знаний или проницательности (на ваш выбор) СЛ 10. **Успех**: Вы узнаете, выше, ниже или равна ли выбранная характеристика вашей."
+    },
+    "origin_value": "champion",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 1
     }
   },
   {
@@ -4325,22 +4606,44 @@
       "ru": "Адаптивные тактики"
     },
     "description": {
-      "en": "When you roll for Initiative, and at the end of each of your turns, you gain a d{{dice|8}} **Tactical Die** if you don't already have one. You can spend a Tactical Die to gain one of the following Tactics:\n\n- **Assault**: When you make a Martial Attack, you can add the die to the Attack's result.\n\n- **Deflect**: When you are Attacked, you can subtract the die from the Attack's result.",
-      "ru": "В начале боя и в конце каждого своего хода вы получаете **Тактическую кость** d{{dice|8}} (у вас может быть не больше одной одновременно). Вы можете использовать её для одной из следующих тактик:\n\n- **Нападение**: Когда вы совершаете атаку ближнего боя, вы можете добавить Тактическую кость к атаке.\n\n- **Отражение**: Когда вас атакуют, вы можете вычесть Тактическую кость из атаки."
-    }
+      "en": "If you lack a Tactical Die, gain a d{{dice|8}} when combat begins and at the end of each of your turns. Spend it to add the roll to your Martial Attack or subtract it from an attack against you.",
+      "ru": "Если у вас нет кости тактики, получите к{{dice|8}} в начале боя и в конце каждого своего хода. Потратьте её, чтобы прибавить результат к своей боевой атаке или вычесть его из атаки против вас."
+    },
+    "origin_value": "champion",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 1
+    },
+    "exclude": [],
+    "modifiers": {},
+    "description_eval_variables": {
+      "dice": "if (level >= 9, 12, if (level >= 5, 10, 8))"
+    },
+    "limit_refresh": "turn"
   },
   {
     "id": "5904f7bd-0ce3-4c1b-a741-07e6c236c5ef",
     "slug": "expert_master-at-arms",
     "origin": "class",
     "title": {
-      "en": "Expert-at-Arms",
-      "ru": "Эксперт вооружений"
+      "en": "Expert Champion",
+      "ru": "Чемпион-эксперт"
     },
     "description": {
-      "en": "You learn 2 additional Maneuvers of your choice.",
-      "ru": "Вы изучаете 2 приёма."
-    }
+      "en": "Your free maneuver enhancement budget rises to 2 SP. Your Tactical Die becomes a d10 and you may also spend it to add its roll to a Save.",
+      "ru": "Бесплатные усиления приёма теперь стоят до 2 ОВ. Кость тактики увеличивается до к10. Её также можно потратить, чтобы прибавить результат к спасброску."
+    },
+    "origin_value": "champion",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 5
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "9ec282a5-2643-47c9-baa5-3a16cd6a79ec",
@@ -4598,8 +4901,25 @@
       "ru": "Чарующее присутствие"
     },
     "description": {
-      "en": "**Enthrall**: You learn the **Charm** Spell, and it doesn't end as a result of the target taking damage. If you already know it, you instead learn another spell with the *Charmed* Tag.\n\n**Misleading Muse**: When a creature within your **Bardic Performance** targets only you with an Attack, you can spend 1 AP as a Reaction to make a Spell Check against the target's Attack Check. **Success**: The creature becomes Charmed by you until the end of your next turn. It must target a different creature of its choice (other than itself) within range, or the Attack fails.\n\n**Mind Games**: When the Charmed Condition ends on a creature Charmed by you, you can choose to immediately deal 1 Psychic damage to them.",
-      "ru": "**Очарование**: Вы изучаете заклинание **Очарование**, и его эффект не оканчивается при получении урона целью. Если оно уже изучено, вы можете изучить другое заклинание с признаком *Очарование*.\n\n**Обманчивая муза**: Когда существо в вашей ауре **Бардовского вдохновения** атакует только вас, вы можете потратить 1 ОД в качестве реакции, чтобы совершить проверку заклинания против этой атаки. **Успех**: Существо *Очаровано* вами до конца вашего следующего хода. Оно должно атаковать другое существо на его выбор, кроме себя самого, иначе атака проваливается.\n\n**Игры разума**: Когда на существе оканчивается ваше очарование, вы можете немедленно нанести ему 1 психического урона."
+      "en": "Learn Charm. Once your charm ends the target does not realize it was charmed. When an attack or forced Save singles you out inside your performance, react for 1 AP and contest the attacker’s CHA Save with a Spell Check. On success, charm it until your next turn ends. It must choose another target in range other than itself or waste the action. Charm immunity applies.",
+      "ru": "Изучите «Очарование». Когда очарование кончается, цель не осознаёт, что была очарована. Если существо в зоне выступления атакует только вас или только от вас требует спасбросок, за 1 ОД реакцией совершите проверку заклинания против его спасброска харизмы. При успехе очаруйте его до конца своего следующего хода. Оно выбирает другую цель в пределах дистанции, кроме себя, или теряет действие. Иммунитет к очарованию защищает от этого эффекта."
+    },
+    "origin_value": "eloquence",
+    "kind": "static",
+    "info": {
+      "feats": [
+        "charm"
+      ]
+    },
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {
+      "spells": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -4613,6 +4933,12 @@
     "description": {
       "en": "Your speech is magically enchanted. Creatures can always understand the words you speak, provided they speak at least 1 Language.",
       "ru": "Ваши слова наполнены магией. Существа всегда понимают вашу речь, если говорят на хотя бы одном языке."
+    },
+    "origin_value": "eloquence",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -4624,9 +4950,17 @@
       "ru": "Осмеяние"
     },
     "description": {
-      "en": "**Heckle**: Once per Round when a creature of your choice within your **Bardic Performance** fails a Save, they're Taunted by you on the next Attack they make before the end of their next turn.\n\n**Distraction**: When a hostile creature within 10 Spaces of you makes an Attack, you can spend 1 AP as a Reaction to roll a Help Die and subtract the result from the target's Check.\n\n**Pratfall**: When you fail a Save imposed by a hostile creature, you can grant a creature within your **Bardic Performance** ADV on a Check of their choice before the end of their next turn.",
-      "ru": "**Подколка**: Один раз за раунд, когда существо на ваш выбор в вашей ауре **Бардовского вдохновения** проваливает спас, оно становится спровоцировано вами на свою следующую атаку до конца его следующего хода.\n\n**Отвлечение**: Когда враждебное существо в пределах 10 Клеток совершает атаку, вы можете потратить 1 ОД в качестве реакции, чтобы бросить Кость помощи и вычесть результат из этой атаки.\n\n**Буффонада**: Когда вы проваливаете спас от эффекта враждебного существа, вы можете дать существу в вашей ауре **Бардовского вдохновения** преимущество на одну любую проверку до конца его следующего хода."
-    }
+      "en": "Once per round, taunt a creature in your performance for 1 round when it fails a Save. For 1 AP react to a hostile creature’s attack in the performance by subtracting your Help Die from its roll. When you fail a Save forced by an enemy, give a participant ADV on a check of their choice before their next turn ends.",
+      "ru": "Раз за раунд провоцируйте на 1 раунд существо в зоне выступления, провалившее спасбросок. За 1 ОД реакцией отвлеките противника в зоне выступления и вычтите бросок кости помощи из его атаки. Провалив спасбросок от противника, дайте участнику выступления преимущество на проверку по его выбору до конца его следующего хода."
+    },
+    "origin_value": "jester",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "04edf5b6-42d5-466d-861a-3d02e3eb2c8b",
@@ -4639,6 +4973,12 @@
     "description": {
       "en": "You have ADV on Checks to make other creatures laugh.",
       "ru": "Вы получаете преимущество на проверки, направленные на то, чтобы кого-либо рассмешить."
+    },
+    "origin_value": "jester",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -4702,9 +5042,20 @@
       "ru": "Героическое упорство"
     },
     "description": {
-      "en": "**Adrenaline Boost**: When you use your **Second Wind**, you gain a +5 bonus to Martial Attacks and Martial Checks you make until the end of your turn.\n\n**Cut Through**: Your Martial Attacks that score Heavy Hits ignore the target's Physical Resistances.\n\n**Unyielding Spirit**: While *Bloodied*, you gain 1 Temp HP at the start of each of your turns.",
-      "ru": "**Прилив адреналина**: При использовании **Второго дыхания** вы получаете бонус +5 ко всем проверкам атаки до конца вашего хода.\n\n**Прорезание**: Ваши атаки ближнего боя игнорируют физические сопротивления цели при сильных ударах.\n\n**Несгибаемый дух**: Пока вы *Ранены*, вы получаете 1 Врем ОЗ в начале каждого вашего хода."
-    }
+      "en": "Adrenaline Surge restores 2 SP for free on your turn once per combat. Separately, once per combat, Legendary Effort lets you roll an extra Tactical Die and add it to the first. Gain 1 additional AP while at Death’s Door.",
+      "ru": "Раз за бой в свой ход бесплатно восстановите 2 ОВ всплеском адреналина. Отдельно раз за бой легендарное усилие позволяет бросить вторую кость тактики и сложить результаты. На пороге смерти получите 1 дополнительное ОД."
+    },
+    "origin_value": "hero",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
   },
   {
     "id": "99b6ed9b-963d-4aa7-af68-1ca938305845",
@@ -4717,6 +5068,12 @@
     "description": {
       "en": "You ignore the penalties of Forced March and being Encumbered (but not Heavily Encumbered).",
       "ru": "Вы не подвержены штрафам форсированного марша и нагруженности (но не перегруженности)."
+    },
+    "origin_value": "hero",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -4728,9 +5085,17 @@
       "ru": "Стойкий заступник"
     },
     "description": {
-      "en": "**Steadfast Defender**: You can use your **Deflect Tactic** against any Attack that targets a creature within your Melee Range.\n\n**Defensive Bash**: When you use a Defensive Maneuver as a Reaction to an Attack from a creature within 1 Space of you, the attacker must make a Physical Save against your Attack Check. **Save Failure**: The target is pushed 1 Space away or *Taunted* by you until the end of its next turn (your choice).\n\n**Not on my Watch**: Creatures *Taunted* by you deal 1 less damage to targets within 1 Space of you.",
-      "ru": "**Стойкая защита**: Вы можете использовать адаптивную тактику отражения против атак по целям в вашей досягаемости.\n\n**Защитный толчок**: Когда вы используете приём защиты в качестве реакции на атаку по существу в пределах 1 Клетки, совершите проверку атаки против физического спаса атакующего. **Провал спаса**: Атакующего отталкивает на 1 Клетку или спровоцирована вами до конца его следующего хода (на ваш выбор).\n\n**Не в мою смену**: Спровоцированные вами существа наносят на -1 урона меньше по существам в пределах 1 Клетки от вас."
-    }
+      "en": "Within your 1-Space aura, Deflect can protect any creature. Reacting to an attacker in the aura with Deflect or a Defense Maneuver forces its choice of MIG or AGI Save against your Attack Check. On failure, push it 1 Space, knock it prone or taunt it until its next turn ends. Chosen creatures in your aura, including you, take 1 less attack damage from enemies you taunted.",
+      "ru": "В ауре радиусом 1 клетка можно защитить отклонением любое существо. Если реакцией на атаку врага в ауре вы применяете отклонение или защитный приём, враг совершает спасбросок мощи или ловкости на свой выбор против вашей проверки атаки. При провале оттолкните его на клетку, сбейте с ног или спровоцируйте до конца его следующего хода. Выбранные существа в ауре, включая вас, получают на 1 меньше урона от атак спровоцированных вами врагов."
+    },
+    "origin_value": "sentinel",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
+    },
+    "exclude": [],
+    "modifiers": {}
   },
   {
     "id": "09e4d6e0-6b02-447a-aa12-abf326449094",
@@ -4756,6 +5121,12 @@
     "description": {
       "en": "During a Long Rest, if you spend both 4 hour periods doing Light Activity, you have ADV on the Might Save you make to avoid gaining Exhaustion. Additionally, the Save DC doesn't increase on a Failure.",
       "ru": "Если во время длинного отдыха вы проводите оба 4-часовых периода за лёгкой активностью и должны совершить спас мощи от истощения, вы получаете преимущество на этот спас. Также, СЛ спаса от истощения не увеличивается на провале."
+    },
+    "origin_value": "sentinel",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 3
     }
   },
   {
@@ -9397,5 +9768,438 @@
       "level": 10
     },
     "limit_refresh": "long_rest"
+  },
+  {
+    "slug": "master_bard",
+    "origin": "class",
+    "title": {
+      "en": "Master Bard",
+      "ru": "Бард-мастер"
+    },
+    "description": {
+      "en": "Your Help Die becomes a d12. Pay 1 extra MP to start two performances together. You may then change either or both at once.",
+      "ru": "Кость помощи увеличивается до к12. Доплатите 1 ОМ, чтобы начать два выступления одновременно. В дальнейшем можно менять одно или сразу оба."
+    },
+    "origin_value": "bard",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 9
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "expert_eloquence",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Eloquence",
+      "ru": "Оратор-эксперт"
+    },
+    "description": {
+      "en": "Learn Command. Once per round, when a creature fails a Save against your charm, cast Command as a Reaction.",
+      "ru": "Изучите «Приказ». Раз за раунд, когда существо проваливает спасбросок от вашего очарования, можно наложить «Приказ» реакцией."
+    },
+    "origin_value": "eloquence",
+    "kind": "static",
+    "info": {
+      "feats": [
+        "command"
+      ]
+    },
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {
+      "spells": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "master_eloquence",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Eloquence",
+      "ru": "Оратор-мастер"
+    },
+    "description": {
+      "en": "Ignore resistance to charm. Gain ADV on Spell Checks against creatures you charmed.",
+      "ru": "Игнорируйте сопротивление очарованию. Проверки заклинаний против очарованных вами существ получают преимущество."
+    },
+    "origin_value": "eloquence",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "expert_jester",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Jester",
+      "ru": "Шут-эксперт"
+    },
+    "description": {
+      "en": "An enemy who misses after your distraction loses 1 AP or, if out of AP, is stunned for 1 round. You may transfer the source of your taunt to a willing participant.",
+      "ru": "Промахнувшийся после отвлечения противник теряет 1 ОД. Если ОД не осталось, он ошеломлён на 1 раунд. Источником вашей провокации может стать согласный участник выступления."
+    },
+    "origin_value": "jester",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_jester",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Jester",
+      "ru": "Шут-мастер"
+    },
+    "description": {
+      "en": "Once per combat when a distracted enemy misses, choose Doomed 3, knock it prone and immobilize it for 1 round, or teleport it up to 3 Spaces into an empty Space.",
+      "ru": "Раз за бой при промахе отвлечённого противника наложите «Обречённость 3», сбейте его с ног и обездвижьте на раунд либо телепортируйте на свободное место в пределах 3 клеток."
+    },
+    "origin_value": "jester",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
+  },
+  {
+    "slug": "master_champion",
+    "origin": "class",
+    "title": {
+      "en": "Master Champion",
+      "ru": "Чемпион-мастер"
+    },
+    "description": {
+      "en": "Your Tactical Die becomes a d12. Increase both maximum SP and your Stamina Spend Limit by 1.",
+      "ru": "Кость тактики увеличивается до к12. Максимум ОВ и предел траты выносливости увеличиваются на 1."
+    },
+    "origin_value": "champion",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 9
+    },
+    "exclude": [],
+    "modifiers": {
+      "max_stamina_points": {
+        "type": "add",
+        "value": 1
+      },
+      "stamina_spend_limit": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "expert_hero",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Hero",
+      "ru": "Герой-эксперт"
+    },
+    "description": {
+      "en": "In combat ignore the effects of Exhaustion except death. Adrenaline Surge also restores 2 HP. Each hit you land in combat grants 2 temporary HP until combat ends.",
+      "ru": "В бою игнорируйте эффекты истощения, кроме смерти. Всплеск адреналина также восстанавливает 2 ОЗ. При попадании в бою получайте 2 временных ОЗ до конца боя."
+    },
+    "origin_value": "hero",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_hero",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Hero",
+      "ru": "Герой-мастер"
+    },
+    "description": {
+      "en": "Use Legendary Effort once each round. Temporary HP gained from hitting in combat now stack with each other, but not with other sources.",
+      "ru": "Используйте легендарное усилие раз за раунд. Временные ОЗ от попаданий в бою теперь складываются между собой. С другими источниками они не суммируются."
+    },
+    "origin_value": "hero",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "expert_sentinel",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Sentinel",
+      "ru": "Страж-эксперт"
+    },
+    "description": {
+      "en": "Your aura reaches 2 Spaces and Defense Maneuvers reach at least that far. A failed Defensive Bash Save also prevents Reactions for 1 round.",
+      "ru": "Радиус ауры увеличивается до 2 клеток. Дистанция защитных приёмов теперь не меньше радиуса ауры. При провале спасброска от защитного удара цель также лишается реакций на раунд."
+    },
+    "origin_value": "sentinel",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_sentinel",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Sentinel",
+      "ru": "Страж-мастер"
+    },
+    "description": {
+      "en": "Your aura now reduces damage from taunted attackers by 2. For 1 AP move up to your Speed to a creature under attack and use Deflect or a Defense Maneuver. You must be able to reach it.",
+      "ru": "Аура теперь снижает урон от спровоцированных атакующих на 2. За 1 ОД переместитесь в пределах скорости к атакованному существу и примените отклонение или защитный приём. Движения должно хватить, чтобы оказаться в пределах дистанции."
+    },
+    "origin_value": "sentinel",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_commander",
+    "origin": "class",
+    "title": {
+      "en": "Master Commander",
+      "ru": "Командир-мастер"
+    },
+    "description": {
+      "en": "Your Help Die in the aura becomes a d12. Once per combat at the end of another creature’s turn, give a free extra order ignoring the once-per-round restriction. You may still pay for enhancements.",
+      "ru": "Кость помощи в ауре увеличивается до к12. Раз за бой в конце чужого хода отдайте дополнительный бесплатный приказ вне ограничения на раунд. За усиления по-прежнему можно доплатить."
+    },
+    "origin_value": "commander",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 9
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
+  },
+  {
+    "slug": "expert_crusader",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Crusader",
+      "ru": "Крестоносец-эксперт"
+    },
+    "description": {
+      "en": "Your aura also resists charm and taunts. Help a Save in the aura as a Reaction. Orders restore 1 HP, or 1 temporary HP if healing is impossible. Bloodied creatures now regain 2 extra HP from Inspiring Presence.",
+      "ru": "Аура также даёт сопротивление очарованию и провокации. Реакцией помогайте спасброску в ауре. Приказы восстанавливают 1 ОЗ, а если лечение невозможно, дают 1 временное ОЗ. Вдохновляющее присутствие восстанавливает раненым на 2 ОЗ больше."
+    },
+    "origin_value": "crusader",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_crusader",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Crusader",
+      "ru": "Крестоносец-мастер"
+    },
+    "description": {
+      "en": "When a chosen creature in the aura succeeds on a Save forced by an enemy, it gains ADV on a check of its choice within 1 round.",
+      "ru": "Когда выбранное существо в ауре успешно проходит спасбросок от врага, оно получает преимущество на одну проверку по своему выбору в течение раунда."
+    },
+    "origin_value": "crusader",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "expert_warlord",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Warlord",
+      "ru": "Военачальник-эксперт"
+    },
+    "description": {
+      "en": "A creature that fails its Save against your free Intimidate cannot willingly approach you for the duration. The bonus against flanked targets rises to +2 damage. Attacks against a marked target gain a d6 instead of a d4.",
+      "ru": "При провале спасброска от бесплатного запугивания существо не может добровольно приближаться к вам до конца эффекта. Бонус урона по окружённым целям увеличивается до +2. Атаки по отмеченной цели получают к6 вместо к4."
+    },
+    "origin_value": "warlord",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_warlord",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Warlord",
+      "ru": "Военачальник-мастер"
+    },
+    "description": {
+      "en": "At the start of your turn in combat designate one creature in your aura. While it stays in the aura, it flanks every enemy within 1 Space of it. This lasts until combat ends or you designate another creature.",
+      "ru": "В начале своего хода в бою выберите одно существо в ауре. Пока оно в ауре, враги в пределах 1 клетки от него считаются окружёнными. Эффект длится до конца боя или до выбора другого существа."
+    },
+    "origin_value": "warlord",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_rogue",
+    "origin": "class",
+    "title": {
+      "en": "Master Rogue",
+      "ru": "Плут-мастер"
+    },
+    "description": {
+      "en": "Once per combat impose DisADV on an attack against you. Enhance a weapon attack for 4 SP to blind a target for 1 round on a failed MIG Save. Once per round give one target DisADV on its Debilitating Strike Save.",
+      "ru": "Раз за бой дайте помеху атаке против вас. За 4 ОВ усильте атаку оружием и ослепите цель на раунд при провале спасброска мощи. Раз за раунд дайте одной цели помеху на спасбросок от Изнуряющего удара."
+    },
+    "origin_value": "rogue",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 9
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
+  },
+  {
+    "slug": "expert_long_death",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Long Death",
+      "ru": "Долгая смерть — эксперт"
+    },
+    "description": {
+      "en": "Thousand Cuts inflicts Bleeding 2. Checks to stop bleeding you caused have DisADV.",
+      "ru": "Тысяча ран вызывает кровотечение 2. Проверки для остановки вызванного вами кровотечения совершаются с помехой."
+    },
+    "origin_value": "long_death",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_long_death",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Long Death",
+      "ru": "Долгая смерть — мастер"
+    },
+    "description": {
+      "en": "Once per combat when you hit a bleeding target, remove all its Bleeding and deal 2 True damage for every stack removed.",
+      "ru": "Раз за бой при попадании по истекающей кровью цели снимите с неё всё кровотечение и нанесите по 2 истинного урона за каждый снятый уровень."
+    },
+    "origin_value": "long_death",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
+  },
+  {
+    "slug": "expert_swashbuckler",
+    "origin": "subclass",
+    "title": {
+      "en": "Expert Swashbuckler",
+      "ru": "Дуэлянт-эксперт"
+    },
+    "description": {
+      "en": "Gain ADV on AGI Saves. An enemy in melee reach who misses another creature provokes an Opportunity Attack. All your Opportunity Attacks benefit from Cheap Shot. Once per round after you disarm a creature or an attack misses you, force a CHA Save against your DC within 5 Spaces. On failure taunt the target for 1 round.",
+      "ru": "Получите преимущество на спасброски ловкости. Промах существа в пределах вашей досягаемости по другому существу провоцирует атаку. Все ваши провоцированные атаки получают бонус Коварного удара. Раз за раунд после успешного обезоруживания или промаха по вам потребуйте спасбросок харизмы против вашей СЛ от существа в пределах 5 клеток. При провале спровоцируйте его на раунд."
+    },
+    "origin_value": "swashbuckler",
+    "kind": "static",
+    "info": {},
+    "conditions": {
+      "level": 7
+    },
+    "exclude": [],
+    "modifiers": {}
+  },
+  {
+    "slug": "master_swashbuckler",
+    "origin": "subclass",
+    "title": {
+      "en": "Master Swashbuckler",
+      "ru": "Дуэлянт-мастер"
+    },
+    "description": {
+      "en": "Gain ADV on Opportunity Attacks against creatures you taunted. Once per combat reduce the cost of martial enhancements for an Opportunity Attack by 2 SP. That target has DisADV on its next attack against you within 1 round.",
+      "ru": "Провоцированные атаки против спровоцированных вами существ получают преимущество. Раз за бой уменьшите стоимость боевых усилений провоцированной атаки на 2 ОВ. Цель получает помеху на следующую атаку против вас в течение раунда."
+    },
+    "origin_value": "swashbuckler",
+    "kind": "static",
+    "info": {
+      "limit": 1
+    },
+    "conditions": {
+      "level": 10
+    },
+    "exclude": [],
+    "modifiers": {},
+    "limit_refresh": "combat"
   }
 ]

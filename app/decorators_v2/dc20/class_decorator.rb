@@ -48,7 +48,7 @@ module Dc20
       @result['spell_class'] = main_class
       @result['spell_filter'] =
         case main_class
-        when 'bard' then spell_filter.slice('schools').merge('tags' => %w[embolden enfeeble healing illusion sound])
+        when 'bard' then { 'schools' => %w[enchantment], 'tags' => %w[embolden enfeeble healing illusion sound] }
         when 'spellblade' then spell_filter.slice('schools').merge('tags' => %w[weapon ward])
         when 'warlock' then spell_filter.slice('schools')
         when 'sorcerer' then sorcerer_filter

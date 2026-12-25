@@ -47,15 +47,16 @@ module CharactersContext
           end
 
           add_multiclass_flavor(input[:character], input[:feat]) if input[:feat].origin == 'class'
-          # если есть автовыбираемые навыки, то они тоже добавляются
-          input[:with_subfeats] && input[:feat].info['feats']&.each do |value|
-            Charkeeper::Container.resolve('commands.characters_context.dc20.feats.add').call({
-              character: input[:character],
-              feat: ::Dc20::Feat.find_by(slug: value)
-            })
-          end
+          add_subfeats(input[:character], input[:feat]) if input[:with_subfeats]
 
           { result: :ok }
+        end
+
+        def add_subfeats(character, feat)
+          feat.info['feats']&.each do |slug|
+            subfeat = ::Dc20::Feat.find_by(slug: slug, user_id: feat.user_id)
+            call(character: character, feat: subfeat) if subfeat
+          end
         end
 
         def add_multiclass_flavor(character, feat)

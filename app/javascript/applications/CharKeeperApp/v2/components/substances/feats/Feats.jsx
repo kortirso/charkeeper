@@ -54,6 +54,7 @@ const TRANSLATION = {
       stress: 'Stress'
     },
     refresh: {
+      turn: 'End of turn',
       combat: 'Between combats',
       combat_rest: 'After combat',
       field_rest: 'Field rest',
@@ -132,6 +133,7 @@ const TRANSLATION = {
       stress: 'Стресс'
     },
     refresh: {
+      turn: 'Конец хода',
       combat: 'Между боями',
       combat_rest: 'После сражения',
       field_rest: 'Полевой отдых',
@@ -210,6 +212,7 @@ const TRANSLATION = {
       stress: 'Estrés'
     },
     refresh: {
+      turn: 'Fin del turno',
       combat: 'Entre combates',
       combat_rest: 'Después del combate',
       field_rest: 'Descanso de campo',

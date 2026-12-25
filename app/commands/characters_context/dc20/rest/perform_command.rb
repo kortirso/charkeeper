@@ -4,7 +4,6 @@ module CharactersContext
   module Dc20
     module Rest
       class PerformCommand < BaseCommand
-        NO_FEAT_REFRESH = %w[turn quick].freeze
         RESTORE_REST_POINTS = %w[half_long complete_long full].freeze
         COMPLETE_RESTS = %w[complete_long full].freeze
 
@@ -94,22 +93,23 @@ module CharactersContext
         end
 
         def update_refresh(input)
-          return if input[:value].in?(NO_FEAT_REFRESH)
+          return if input[:value] == 'quick'
 
-          input[:character].feats.where(limit_refresh: limit_refresh(input)).update_all(used_count: 0)
+          feats = input[:character].feats
+          feats.where(feat: ::Dc20::Feat.where(limit_refresh: limit_refresh(input))).update_all(used_count: 0)
           return if input[:value] != 'short' && input[:value] != 'half_long'
 
-          input[:character].feats
-            .where(limit_refresh: 3)
+          feats.where(feat: ::Dc20::Feat.where(limit_refresh: :one_at_short_rest))
             .where.not(used_count: 0)
             .find_each { |item| item.decrement!(:used_count) }
         end
 
         def limit_refresh(input)
           case input[:value]
-          when 'combat' then 2
-          when 'short', 'half_long' then [0, 2]
-          when 'complete_long', 'full' then [0, 1, 2, 3]
+          when 'turn' then %w[turn]
+          when 'combat' then %w[turn combat]
+          when 'short', 'half_long' then %w[turn combat short_rest]
+          when 'complete_long', 'full' then ::Dc20::Feat.limit_refreshes.keys
           else []
           end
         end
