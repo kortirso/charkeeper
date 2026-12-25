@@ -5,7 +5,8 @@ module Frontend
     module Items
       class ConsumeController < Frontend::BaseController
         include Deps[
-          consume_command: 'commands.characters_context.items.consume'
+          consume_command: 'commands.characters_context.items.consume',
+          consume_potion: 'commands.characters_context.dc20.potions.consume'
         ]
         include SerializeResource
 
@@ -13,7 +14,8 @@ module Frontend
         before_action :find_character_item
 
         def create
-          case consume_command.call(command_params)
+          command = @character.is_a?(::Dc20::Character) ? consume_potion : consume_command
+          case command.call(command_params)
           in { errors: errors, errors_list: errors_list } then unprocessable_response(errors, errors_list)
           in { result: result } then render json: { result: result }, status: :ok
           end

@@ -69,7 +69,9 @@ export const Conditions = (props) => {
     if (!config) return {};
 
     const selectedSlugs = new Set(Object.keys(selectedConditions()));
+    const immune = props.character.condition_immunities || [];
     return Object.fromEntries(Object.entries(config)
+      .filter(([slug]) => !immune.includes(slug))
       .filter(([slug, values]) => values.selectable !== false && !selectedSlugs.has(slug))
       .sort(([, first], [, second]) => first.name.localeCompare(second.name))
       .map(([slug, values]) => [slug, { label: values.name, description: values.description }]));

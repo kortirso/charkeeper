@@ -52,6 +52,62 @@ describe Dc20::AncestrySelection do
     expect(Dc20::Character.count).to eq 0
   end
 
+  it 'grants trade points once and raises only the corresponding mastery limits', :aggregate_failures do
+    selection = { elf: %w[nimble peerless_sight speed_increase elf_trade_expertise] }
+    pc = create_command.call(**params, ancestry_feats: selection).fetch(:result)
+    expect(pc.data.trade_points).to eq 6
+    update_command.call(character: pc, ancestry_feats: selection, trade_knowledge: { 'Иллюстрация' => 'int', 'Mine' => 'mig' })
+    expect(pc.reload.data.trade_points).to eq 6
+    trained = pc.decorator.trades.select { |trade| trade[:class_expertise] }
+    expect(trained.pluck(:slug)).to contain_exactly('arcana', 'history', 'Иллюстрация')
+    update_command.call(character: pc, ancestry_feats: { elf: %w[nimble peerless_sight speed_increase] })
+    expect(pc.reload.data.trade_points).to eq 3
+  end
+
+  it 'allows paying off a negative trait but refuses to add one after creation', :aggregate_failures do
+    traits = %w[giant_resolve unstoppable giantborn_tough giant_willpower mighty_hurl]
+    selection = { giantborn: traits + ['clumsiness'] }
+    pc = create_command.call(**params, ancestry_feats: selection).fetch(:result)
+    expect(pc.decorator.save_advantages).to include('agi' => -1, 'cha' => 1)
+    expect(update_command.call(character: pc, ancestry_feats: selection)).to have_key(:result)
+    update_command.call(character: pc, level: 5)
+    update_command.call(character: pc, ancestry_feats: { giantborn: traits })
+    expect(pc.reload.data.ancestry_points).to eq 1
+    expect(update_command.call(character: pc, ancestry_feats: selection)).to have_key(:errors)
+    expect(pc.reload.decorator.save_advantages['agi']).to eq 0
+  end
+
+  it 'combines the fiendish origin choice with penalties to healing', :aggregate_failures do
+    traits = %w[intimidating_presence fiendborn_darkvision fiendish_resistance infernal_constitution
+                divine_dampening superior_darkvision fiendborn_mana_increase]
+    pc = create_command.call(**params, ancestry_feats: { fiendborn: traits }).fetch(:result)
+    expect(update_command.call(character: pc, selected_features: { fiendborn_origin: 'radiant' })).to have_key(:errors)
+    update_command.call(character: pc, selected_features: { fiendborn_origin: 'fire' })
+    expect(pc.reload.decorator.damages.dig('fire', :multi)).to eq 1
+    expect(pc.decorator.visions['dark']).to eq 20
+    update_command.call(character: pc, health: { current: 1, temp: 0 })
+    update_command.call(character: pc, healing: { amount: 2 })
+    expect(pc.reload.data.health).to eq('current' => 2, 'temp' => 0)
+  end
+
+  it 'grants Resilient at the bloodied threshold and excludes death saves', :aggregate_failures do
+    pc = create_command.call(**params, default_ancestry: 'human').fetch(:result)
+    threshold = pc.decorator.health.fetch('bloodied')
+    update_command.call(character: pc, health: { current: threshold, temp: 0 })
+    expect(pc.reload.decorator.save_advantages).to eq('mig' => 1, 'agi' => 1, 'int' => 1, 'cha' => 1)
+    update_command.call(character: pc, healing: { amount: 1 })
+    expect(pc.reload.decorator.save_advantages.values).to all(eq(0))
+  end
+
+  it 'preserves retired choices on old sheets without allowing new copies', :aggregate_failures do
+    pc = Dc20::Character.find(create(:dc20_character).id)
+    saved = { 'elf' => %w[frail plant_knowledge nimble] }
+    pc.update!(data: pc.data.attributes.merge('ancestry_feats' => saved))
+    expect(described_class.new(saved, character: pc)).to be_valid
+    expect(described_class.new({ elf: %w[frail frail nimble] }, character: pc)).not_to be_valid
+    expect(described_class.new({ elf: %w[frail nimble elf_climb_speed speed_increase] })).not_to be_valid
+  end
+
   it 'allows a compatible branch for an older Beastborn without losing a selection' do
     pc = Dc20::Character.find(create(:dc20_character).id)
     pc.data.ancestries = %w[beastborn]

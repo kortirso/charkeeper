@@ -120,13 +120,13 @@ module SheetsContext
         private
 
         def heritage(character)
-          character.data.ancestries.map do |ancestry|
-            translate(::Dc20::Character.ancestry_info(ancestry)['name'])
+          Array(character.data.ancestries).map do |ancestry|
+            translate(::Dc20::Character.ancestry_info(ancestry)&.dig('name')) || ancestry
           end.join(' / ')
         end
 
         def classes(character)
-          translate(::Dc20::Character.class_info(character.main_class)['name'])
+          translate(::Dc20::Character.class_info(character.main_class)&.dig('name')) || character.main_class.to_s
         end
       end
     end

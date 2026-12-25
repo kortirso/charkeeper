@@ -4,6 +4,42 @@ describe Frontend::CharactersController do
   let!(:user_session) { create :user_session }
   let(:access_token) { Authkeeper::GenerateTokenService.new.call(user_session: user_session)[:result] }
 
+  context 'with a DC20 character from a previous ruleset' do
+    let(:legacy) do
+      {
+        level: 4, main_class: 'barbarian', ancestries: ['beastborn'], conditions_v2: { invisible: 1 },
+        trade_knowledge: { 'Herbalism' => 'int' }, skill_levels: { animal: 2 }
+      }
+    end
+    let!(:character) { create(:dc20_character, user: user_session.user, data: legacy) }
+
+    it 'lists the parent without its wild forms or summons' do
+      create(:dc20_wild_form, parent: character, user: user_session.user)
+      create(:dc20_summon, parent: character, user: user_session.user)
+      get :index, params: { charkeeper_access_token: access_token }
+
+      expect(response.parsed_body['characters']).to contain_exactly(
+        include('provider' => 'dc20', 'id' => character.id, 'level' => 4, 'ancestries' => ['beastborn'])
+      )
+    end
+
+    it 'uses the current skill and condition catalogs on cold and warm reads', :aggregate_failures do
+      cache = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(cache)
+      sheets = Array.new(2) do
+        get :show, params: { id: character.id, charkeeper_access_token: access_token }
+        response.parsed_body.fetch('character')
+      end
+
+      expect(cache.exist?('dc20/skills/1.0.0')).to be true
+      expect(cache.exist?('dc20/conditions/1.0.0')).to be true
+      expect(sheets.first).to eq sheets.last
+      expect(sheets.first['skills'].pluck('slug')).to match_array(Dc20::Character.skills.keys)
+      expect(sheets.first['trades'].pluck('name')).to include('Herbalism')
+      expect(Character.where(id: character.id).pick(:data)).to eq legacy.deep_stringify_keys
+    end
+  end
+
   describe 'GET#index' do
     context 'for logged users' do
       before do

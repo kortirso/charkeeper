@@ -70,7 +70,7 @@
       "spell_attack": { "type": "add", "value": "-exhaustion" },
       "spell_check": { "type": "add", "value": "-exhaustion" },
       "martial_check": { "type": "add", "value": "-exhaustion" },
-      "speeds.ground": { "type": "add", "value": "-exhaustion" }
+      "speed_modifier": { "type": "add", "value": "-exhaustion" }
     }
   },
   "exposed": {

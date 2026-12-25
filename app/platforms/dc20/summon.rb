@@ -13,7 +13,7 @@ module Dc20
     attribute :data, Dc20::SummonData.to_type
 
     def self.config
-      ::Config.data('dc20', 'summons')
+      ::Config.data('dc20', 'summons', version: '1.0.0')
     end
 
     def self.traits(kind)

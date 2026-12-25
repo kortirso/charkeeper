@@ -78,7 +78,8 @@ module BotContextV2
 
     def character_provider(name)
       case name
-      when 'Dnd5::Character', 'Dnd2024::Character', 'Dc20::Character', 'Pathfinder2::Character', 'Cosmere::Character'
+      when 'Dc20::Character' then 'dc20'
+      when 'Dnd5::Character', 'Dnd2024::Character', 'Pathfinder2::Character', 'Cosmere::Character'
         'dnd'
       when 'Daggerheart::Character' then 'daggerheart'
       when 'Fate::Character' then 'fate'

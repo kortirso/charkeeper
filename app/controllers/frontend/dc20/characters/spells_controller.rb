@@ -58,7 +58,7 @@ module Frontend
         end
 
         def find_character_spell
-          @character_spell = @character.feats.find_by(feat_id: params[:id])
+          @character_spell = spells.find_by!(feat_id: params.expect(:id))
         end
 
         def spells

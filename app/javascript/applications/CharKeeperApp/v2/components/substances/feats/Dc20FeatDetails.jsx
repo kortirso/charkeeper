@@ -8,8 +8,10 @@ const TRANSLATION = {
     range: 'Range',
     spaces: 'sp.',
     self: 'Self',
-    enhancements: 'Enhancements',
+    martial: 'Martial enhancements',
+    magical: 'Magical enhancements',
     repeatable: 'Repeatable',
+    sustained: 'Sustained',
     ap: 'AP',
     mp: 'MP',
     sp: 'SP'
@@ -18,8 +20,10 @@ const TRANSLATION = {
     range: 'Дальность',
     spaces: 'кл.',
     self: 'На себя',
-    enhancements: 'Улучшения',
+    martial: 'Боевые улучшения',
+    magical: 'Магические улучшения',
     repeatable: 'Многократное',
+    sustained: 'Поддержание',
     ap: 'ОД',
     mp: 'ОМ',
     sp: 'ОВ'
@@ -28,8 +32,10 @@ const TRANSLATION = {
     range: 'Alcance',
     spaces: 'esp.',
     self: 'Personal',
-    enhancements: 'Mejoras',
+    martial: 'Mejoras marciales',
+    magical: 'Mejoras mágicas',
     repeatable: 'Repetible',
+    sustained: 'Mantenido',
     ap: 'PA',
     mp: 'PM',
     sp: 'PE'
@@ -70,7 +76,7 @@ export const Dc20Enhancements = (props) => {
   return (
     <Show when={props.items?.length > 0}>
       <div class="dc20-enhancements">
-        <h3>{i18n().enhancements}</h3>
+        <h3>{props.spell ? i18n().magical : i18n().martial}</h3>
         <ul>
           <For each={props.items}>
             {(enhancement) =>
@@ -80,6 +86,9 @@ export const Dc20Enhancements = (props) => {
                   <div class="combat-tags">
                     <Show when={dc20PriceText(enhancement.price, locale())}>
                       {(cost) => <span class="combat-modifier">{cost()}</span>}
+                    </Show>
+                    <Show when={enhancement.sustained}>
+                      <span class="combat-modifier">{i18n().sustained}</span>
                     </Show>
                     <Show when={enhancement.repeatable}>
                       <span class="combat-modifier">{i18n().repeatable}</span>

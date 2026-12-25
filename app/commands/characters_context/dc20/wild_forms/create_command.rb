@@ -13,6 +13,9 @@ module CharactersContext
             required(:parent).filled(type?: Character)
             required(:name).filled(:string, max_size?: 50)
             optional(:ancestry_features).hash
+            optional(:small).filled(:bool)
+            optional(:rebirth).filled(:bool)
+            optional(:skill_choices).array(:string)
             optional(:additional_mana).filled(:integer, gteq?: 0)
           end
         end
@@ -22,10 +25,7 @@ module CharactersContext
         def do_persist(input)
           wild_form = ::Dc20::WildForm.new(parent: input[:parent], user: input[:parent].user, name: input[:name])
 
-          update_wild_form.call(
-            wild_form: wild_form, ancestry_features: input.fetch(:ancestry_features, {}),
-            additional_mana: input.fetch(:additional_mana, 0)
-          )
+          update_wild_form.call(input.except(:parent, :name).reverse_merge(wild_form: wild_form, ancestry_features: {}))
         end
       end
     end

@@ -20,13 +20,20 @@ module CharactersContext
           required(:character).filled(type?: ::Dc20::Character)
           optional(:subclass).filled(:string)
           optional(:level).filled(:integer, gteq?: 1, lteq?: 20)
+          optional(:money).filled(:integer, gteq?: 0, lteq?: 100_000_000)
+          optional(:starting_rolls).value(:array, size?: 4).each(:integer, gteq?: -2, lteq?: 3)
           optional(:abilities).hash do
-            required(:mig).filled(:integer, gteq?: -2, lteq?: 7)
-            required(:agi).filled(:integer, gteq?: -2, lteq?: 7)
-            required(:int).filled(:integer, gteq?: -2, lteq?: 7)
-            required(:cha).filled(:integer, gteq?: -2, lteq?: 7)
+            required(:mig).filled(:integer, gteq?: -2, lteq?: 8)
+            required(:agi).filled(:integer, gteq?: -2, lteq?: 8)
+            required(:int).filled(:integer, gteq?: -2, lteq?: 8)
+            required(:cha).filled(:integer, gteq?: -2, lteq?: 8)
           end
           optional(:save_bonuses).hash
+          optional(:healing).hash do
+            required(:amount).filled(:integer, gt?: 0)
+            optional(:bleeding).filled(:integer, gteq?: 0)
+            optional(:survival_kit).filled(:bool)
+          end
           optional(:health).hash do
             required(:current).filled(:integer)
             required(:temp).filled(:integer)
@@ -51,8 +58,10 @@ module CharactersContext
           optional(:language_points).filled(:integer)
           optional(:conditions).maybe(:array).each(:string)
           optional(:conditions_v2).hash
-          optional(:paths).hash
-          optional(:path_points).filled(:integer)
+          optional(:paths).hash do
+            required(:martial).filled(:integer, gteq?: 0)
+            required(:spellcaster).filled(:integer, gteq?: 0)
+          end
           optional(:stamina_points).hash do
             required(:current).filled(:integer)
           end
@@ -65,7 +74,7 @@ module CharactersContext
           optional(:rest_points).hash do
             required(:current).filled(:integer)
           end
-          optional(:maneuvers).value(:array)
+          optional(:maneuvers).value(:array).each(:string)
           optional(:selected_features).hash
           optional(:ancestry_feats).hash
           optional(:resistances).value(:array)
@@ -77,11 +86,17 @@ module CharactersContext
           end
           optional(:wild_form).maybe(:string)
           optional(:reduced_cost).filled(:bool)
+          optional(:true_form_damage).filled(:integer, gt?: 0)
         end
 
         rule(:spell_filter) do
           tags = value&.dig(:origin_tags)
           key.failure(I18n.t('validation_error')) if tags && tags.uniq.size != 2
+        end
+
+        rule(:healing) do
+          conflicting = %i[health true_form_damage wild_form conditions_v2]
+          key.failure(I18n.t('validation_error')) if value && values.keys.intersect?(conflicting)
         end
 
         rule(:avatar_file, :avatar_url, :file).validate(:check_only_one_present)
@@ -94,9 +109,60 @@ module CharactersContext
 
       def validate_content(input)
         data = input[:character].reload.data
-        return [I18n.t('validation_error')] if input.fetch(:level, data.level) < data.level
-        return [I18n.t('validation_error')] unless valid_saves?(input) && valid_subclass?(input)
+        return [I18n.t('validation_error')] unless valid_saves?(input) && valid_subclass?(input) && valid_choices?(input)
 
+        return [I18n.t('validation_error')] unless ::Dc20::Allocation.new(input).valid?
+        return [I18n.t('validation_error')] unless valid_path?(input, data)
+        return [I18n.t('validation_error')] unless valid_maneuvers?(input)
+
+        validate_ancestry(input)
+      end
+
+      def valid_maneuvers?(input)
+        slugs = input[:maneuvers]
+        return true unless slugs
+        return false unless slugs.uniq == slugs
+
+        added = slugs - input[:character].data.maneuvers
+        added.empty? || ::Dc20::Feat.maneuvers.where(slug: added).distinct.count(:slug) == added.size
+      end
+
+      def valid_path?(input, data)
+        return false if input[:spell_class] && !valid_spell_class?(data, input[:spell_class])
+        return true unless input[:paths]
+
+        valid_path_balance?(input, data)
+      end
+
+      def valid_path_balance?(input, data)
+        paths = input[:paths].stringify_keys
+        return false if needs_spell_list?(data, paths) && !input[:spell_class]
+        return false if data.paths.any? { |key, count| paths.fetch(key) < count }
+
+        remaining = data.path_points - (paths.values.sum - data.paths.values.sum)
+        input[:path_points] = remaining
+        remaining >= 0
+      end
+
+      def needs_spell_list?(data, paths)
+        !data.spell_class && paths['spellcaster'] > data.paths['spellcaster'] &&
+          ::Dc20::ClassTable::MARTIAL_CLASSES.include?(data.main_class)
+      end
+
+      def valid_spell_class?(data, choice)
+        return false unless ::Dc20::Character.config.fetch('spell_classes').include?(choice)
+
+        data.spell_class.nil? || data.spell_class == choice
+      end
+
+      def valid_choices?(input)
+        return true unless input.key?(:selected_features)
+
+        input[:choices] = ::Dc20::FeatureChoices.new(input[:character], input[:selected_features])
+        input[:choices].valid?
+      end
+
+      def validate_ancestry(input)
         if input.key?(:ancestry_feats)
           selection = ::Dc20::AncestrySelection.new(input[:ancestry_feats], character: input[:character])
           return [I18n.t('validation_error')] unless selection.valid?
@@ -145,9 +211,10 @@ module CharactersContext
         prepare_mastery(input, data, :trade) if input.key?(:trade_levels)
 
         prepare_languages(input, data) if input.key?(:language_levels)
-        apply_doomed(input, data) if input.key?(:conditions_v2)
+        prepare_health(input, data)
 
         prepare_progression(input, data)
+        input.delete(:choices)&.apply_points(input)
       end
 
       def prepare_progression(input, data)
@@ -173,9 +240,9 @@ module CharactersContext
 
       def apply_subclass(input, data)
         return if data.subclass == input[:subclass]
-        return unless %w[chaos spellweaver].include?(input[:subclass])
+        return unless %w[chaos spellweaver paragon].include?(input[:subclass])
 
-        # Both beta subclasses use the Paragon flavor benefit until they have their own.
+        # The two Sorcerer subclasses share the Paragon trade benefit.
         input[:trade_points] = input.fetch(:trade_points, data.trade_points) + 1
       end
 
@@ -187,11 +254,9 @@ module CharactersContext
       end
 
       def apply_trait_points(input, data, counts)
-        { 'attribute' => 1, 'skill' => 2 }.each do |kind, amount|
-          slug = "#{kind}_increase"
-          points = :"#{kind}_points"
-          change = counts.fetch(slug, 0) - data.ancestry_features.fetch(slug, 0)
-          input[points] = input.fetch(points, data[points]) + (change * amount)
+        previous = ::Dc20::AncestrySelection.bonuses(data.ancestry_features)
+        ::Dc20::AncestrySelection.bonuses(counts).each do |points, amount|
+          input[points] = input.fetch(points, data[points]) + amount - previous.fetch(points)
         end
       end
 
@@ -202,11 +267,30 @@ module CharactersContext
         input[:language_points] = points_after_ranks(data.language_points, data.language_levels, levels)
       end
 
-      def apply_doomed(input, data)
-        return if data.wild_form || input.key?(:health)
+      def prepare_health(input, data)
+        if input[:healing]
+          input[:health] = ::Dc20::Health.heal(data, input[:character].decorator.health, **input.delete(:healing))
+        end
+        return unless input.key?(:conditions_v2)
 
-        loss = input[:conditions_v2].stringify_keys['doomed'].to_i - data.conditions_v2['doomed'].to_i
-        input[:health] = data.health.merge('current' => data.health.fetch('current') - loss) if loss.positive?
+        prepare_conditions(input, data)
+      end
+
+      def prepare_conditions(input, data)
+        conditions = input[:conditions_v2].stringify_keys
+        conditions.delete('bleeding') if data.wild_form && data.subclass == 'rampant_growth'
+        input[:wild_form] = nil if data.wild_form && conditions['unconscious'].to_i.positive?
+        input[:conditions_v2] = conditions
+        apply_doomed(input, data) unless input.key?(:health)
+      end
+
+      def apply_doomed(input, data)
+        loss = input[:conditions_v2]['doomed'].to_i - data.conditions_v2['doomed'].to_i
+        return unless loss.positive?
+
+        health = data.wild_form ? input[:character].decorator.health : data.health
+        data.conditions_v2 = input.delete(:conditions_v2) if data.wild_form
+        input[:health] = ::Dc20::Health.lose(health, loss)
       end
 
       def prepare_mastery(input, data, kind)
@@ -237,13 +321,14 @@ module CharactersContext
         first_assignment = data.guide_step == 1
         previous_int = first_assignment ? 0 : data.abilities.fetch('int')
         input[:skill_points] = input.fetch(:skill_points, data.skill_points) + input[:abilities][:int] - previous_int
-        input[:attribute_points] = points_after_ranks(data.attribute_points, data.abilities, input[:abilities])
+        input[:attribute_points] = ::Dc20::Allocation.new(input).remaining_attributes
+        input.delete(:starting_rolls)
         input[:guide_step] = nil if first_assignment
       end
 
       def do_persist(input) # rubocop: disable Metrics/AbcSize
-        if input[:wild_form] || (input[:health] && input[:character].data.wild_form)
-          return change_form.call(input.slice(:character, :wild_form, :reduced_cost, :health).compact)
+        if input[:wild_form] || input[:true_form_damage] || (input[:health] && input[:character].data.wild_form)
+          return change_form.call(input.slice(:character, :wild_form, :reduced_cost, :health, :true_form_damage).compact)
         end
 
         input.delete(:reduced_cost)
@@ -264,10 +349,11 @@ module CharactersContext
       end
 
       def assign_data(character, input)
-        initial = input.key?(:guide_step) && character.data.level == 1 && !character.data.wild_form
         fields = input.except(:character, :avatar_file, :avatar_url, :file, :name)
-        character.data = character.data.attributes.merge(fields.deep_stringify_keys)
-        initialize_health(character) if initial
+        previous = character.data
+        character.data = previous.attributes.merge(fields.deep_stringify_keys)
+        ::Dc20::Health.enter_deaths_door(character.data, previous.health.fetch('current')) if input[:health]
+        initialize_health(character) if input.key?(:guide_step) && character.data.level == 1 && !character.data.wild_form
       end
 
       def initialize_health(character)
@@ -291,15 +377,17 @@ module CharactersContext
       end
 
       def refresh_maneuver_feats(character)
-        character.feats.joins(:feat).where(feats: { origin: 3 }).delete_all
-        feats_for_adding = ::Dc20::Feat.where(origin: 3, slug: character.data.maneuvers).map do |feat|
-          {
-            feat_id: feat.id,
-            character_id: character.id,
-            ready_to_use: true
-          }
-        end
-        ::Character::Feat.upsert_all(feats_for_adding) if feats_for_adding.any?
+        slugs = character.data.maneuvers
+        catalog = ::Dc20::Feat.maneuvers
+        existing = character.feats.joins(:feat).merge(catalog)
+        existing.where(prepared_by: nil).where.not(feats: { slug: slugs }).delete_all
+        missing = catalog.where(slug: slugs).where.not(id: existing.select(:feat_id))
+        add_maneuver_feats(character, missing.pluck(:id))
+      end
+
+      def add_maneuver_feats(character, ids)
+        rows = ids.map { |id| { feat_id: id, character_id: character.id, ready_to_use: true } }
+        ::Character::Feat.upsert_all(rows) if rows.any?
       end
 
       def upload_avatar(input) # rubocop: disable Metrics/AbcSize

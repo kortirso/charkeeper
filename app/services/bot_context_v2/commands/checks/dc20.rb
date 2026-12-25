@@ -4,22 +4,16 @@ module BotContextV2
   module Commands
     module Checks
       class Dc20
+        TYPES = %w[attr save skill trade language attack].freeze
+
         include Deps[roll_command: 'services.bot_context_v2.commands.rolls.default']
 
         def call(arguments: [])
           type = arguments.shift
           target = arguments.shift
-          result =
-            case type
-            when 'attr', 'save', 'skill', 'trade', 'language', 'attack' then attr_check(arguments)
-            end
+          return { errors: ['Invalid command'] } unless TYPES.include?(type) && target.present?
 
-          {
-            type: type,
-            target: target,
-            result: result,
-            errors: nil
-          }
+          { type: type, target: target, result: attr_check(arguments), errors: nil }
         end
 
         private

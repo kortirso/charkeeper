@@ -30,6 +30,18 @@ describe Frontend::CampaignsController do
   end
 
   describe 'GET#show' do
+    it 'returns the DC20 character ID and name for the campaign sheet link', :aggregate_failures do
+      campaign = create(:campaign, provider: 'dc20', user: user_session.user)
+      character = create(:dc20_character)
+      member = create(:campaign_character, campaign: campaign, character: character)
+      get :show, params: { id: campaign.id, charkeeper_access_token: access_token }
+
+      expect(response.parsed_body.dig('campaign', 'provider')).to eq 'dc20'
+      expect(response.parsed_body.dig('campaign', 'characters')).to eq(
+        [{ 'id' => member.id, 'character_id' => character.id, 'name' => character.name }]
+      )
+    end
+
     context 'for logged users' do
       let!(:campaign) { create :campaign, :daggerheart }
 

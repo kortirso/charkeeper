@@ -9,6 +9,29 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Staff"
+      ],
+      "features": [
+        "Two-Handed",
+        "Guard",
+        "Reach"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": 2
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -21,19 +44,54 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Two-Handed",
+        "Impact",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "86625da3-4e49-4264-875a-c21b18326d52",
     "slug": "greatsword",
     "name": {
-      "en": "Greatsword",
+      "en": "Great Sword",
       "ru": "Двуручный меч"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 2,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Two-Handed",
+        "Heavy"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "f0816b39-1fe0-4bc1-929a-0fe0e64805a2",
@@ -45,7 +103,26 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Whip"
+      ],
+      "features": [
+        "Two-Handed",
+        "Impact",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "31d2b025-b431-42bb-8f24-1a01bf37a5ee",
@@ -57,7 +134,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 1,
+      "styles": [
+        "Sling"
+      ],
+      "features": [
+        "Ammo",
+        "Quick Draw"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "4f0d3550-8429-4e2c-9289-5f1b23bea1a6",
@@ -69,19 +163,57 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Crossbow"
+      ],
+      "features": [
+        "Ammo",
+        "Reload",
+        "Deft"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "126eb8da-e613-46da-9723-5a730f8ccda7",
     "slug": "hand_stonebow",
     "name": {
       "en": "Hand Stonebow",
-      "ru": "Ручной аркебуз"
+      "ru": "Ручной пулевой арбалет"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Crossbow",
+        "Sling"
+      ],
+      "features": [
+        "Ammo",
+        "Reload",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b",
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "16c50e3a-2361-42b5-af33-f0c54003171e",
@@ -93,7 +225,26 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 1,
+      "styles": [
+        "Bow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Pinpoint",
+        "Silent"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "21d2affa-fd76-43c2-bda9-461fd6780170",
@@ -105,7 +256,27 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 1,
+      "styles": [
+        "Bow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Impact",
+        "Long-Ranged",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "30/90"
+    },
+    "modifiers": {}
   },
   {
     "id": "618ff218-0fa2-4cbc-a274-503c1c7cfa87",
@@ -117,7 +288,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "a42b01f5-dcdb-482c-a739-26deb8eb391a",
@@ -129,7 +317,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "7000c5f2-151c-478b-9494-2ab10c17f7b9",
@@ -141,18 +346,56 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "d34aace7-eb6e-4a5a-9f9c-ee7095fe941f",
     "slug": "short_sword",
     "name": {
-      "en": "Short sword",
+      "en": "Short Sword",
       "ru": "Короткий меч"
     },
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Guard",
+        "Pinpoint"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -165,6 +408,20 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "light_armor",
+      "features": [
+        "Protective",
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -177,6 +434,34 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "agi_check": true,
+      "retired": true
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      },
+      "damages": {
+        "type": "concat",
+        "value": [
+          "physical",
+          "resist",
+          "half"
+        ]
+      },
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": -1
+      }
     }
   },
   {
@@ -189,19 +474,52 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Spear"
+      ],
+      "features": [
+        "Thrown"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "10/20"
+    },
+    "modifiers": {}
   },
   {
     "id": "febb415c-3d1e-4204-a2fb-aa2c75a27b4b",
     "slug": "light_hammer",
     "name": {
-      "en": "Light hammer",
-      "ru": "Лёгкий молот"
+      "en": "Throwing Hammer",
+      "ru": "Метательный молот"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "980f2f1a-5dab-4b5a-9cc8-bcfbaee62dfa",
@@ -213,7 +531,23 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Fist"
+      ],
+      "features": [
+        "Quick Draw",
+        "Pinpoint"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "0237b736-d05e-4fa0-a201-ce5065bf9f39",
@@ -225,7 +559,25 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "distance": "5/10",
+      "features": [
+        "Concealable",
+        "Toss"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "retired": true
+    },
+    "modifiers": {}
   },
   {
     "id": "1ee2744a-3f52-44f1-af8b-444ff4f3cf31",
@@ -237,7 +589,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Toss",
+        "Returning"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "8e51d76c-0d5d-4ad9-9366-501a5ab852ff",
@@ -249,7 +618,22 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Pick"
+      ],
+      "features": [
+        "Impact"
+      ],
+      "damage_types": [
+        "p"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "eed4c405-06ca-404e-a94a-cd808baa67dd",
@@ -261,7 +645,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Spear"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "b3acc9a6-c36e-4656-a63f-57ae7317f386",
@@ -273,7 +674,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Quick Draw",
+        "Toss"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "d61bc4cc-c5af-4ee7-86aa-daa85ef93642",
@@ -285,19 +703,58 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword",
+        "Spear"
+      ],
+      "features": [
+        "Guard",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "s",
+        "p"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
     "id": "d0b4dcb6-a9ef-42bb-8fd4-d16bc093d64b",
     "slug": "chain_whip",
     "name": {
-      "en": "Chain Whip",
-      "ru": "Цепной хлыст"
+      "en": "Whip",
+      "ru": "Хлыст"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Whip"
+      ],
+      "features": [
+        "Reach"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "347a0b40-78e3-44a6-a013-244479eecaec",
@@ -309,7 +766,22 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Impact"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "04621a6c-d9a1-43de-b7f3-ce921386bbde",
@@ -321,7 +793,23 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Spear"
+      ],
+      "features": [
+        "Reach"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "d9403899-af31-414d-864c-94003a6ef59a",
@@ -333,18 +821,60 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Staff"
+      ],
+      "features": [
+        "Versatile",
+        "Guard"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
     "id": "0a2a9a35-db4f-430d-9873-e2fe3a622336",
     "slug": "longsword",
     "name": {
-      "en": "Longsword",
+      "en": "Long Sword",
       "ru": "Длинный меч"
     },
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Versatile",
+        "Guard"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -357,7 +887,25 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer",
+        "Whip"
+      ],
+      "features": [
+        "Versatile",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b",
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "f1b4f3fa-a07e-4980-82a5-59c827e34975",
@@ -369,7 +917,25 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer",
+        "Pick"
+      ],
+      "features": [
+        "Versatile",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b",
+        "p"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "e2ad8a0c-969b-439c-a148-b80b6d8c8fca",
@@ -381,7 +947,25 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer",
+        "Pick"
+      ],
+      "features": [
+        "Versatile",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b",
+        "p"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "b16733db-2583-4d9a-ad03-d1b70e4761c5",
@@ -393,7 +977,23 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Pick"
+      ],
+      "features": [
+        "Versatile",
+        "Pinpoint"
+      ],
+      "damage_types": [
+        "p"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "9ab52ed8-a94a-4628-bc5f-72d3190559d1",
@@ -405,7 +1005,24 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Spear"
+      ],
+      "features": [
+        "Versatile",
+        "Toss"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
   },
   {
     "id": "0286c368-7a4d-4bc3-bb59-f579644ca926",
@@ -417,7 +1034,22 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Impact"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "9dc2b886-7db1-4ca0-9f2b-81d4b4188c65",
@@ -429,7 +1061,26 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Whip"
+      ],
+      "features": [
+        "Versatile",
+        "Pinpoint",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "042633a6-035a-4cda-a5dc-973479f23f24",
@@ -441,7 +1092,26 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer",
+        "Whip"
+      ],
+      "features": [
+        "Two-Handed",
+        "Impact",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b",
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "0fcec265-6ba3-4093-a092-18ce09f08e9a",
@@ -453,19 +1123,67 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Axe",
+        "Pick",
+        "Spear"
+      ],
+      "features": [
+        "Two-Handed",
+        "Guard",
+        "Multi-Faceted",
+        "Multi-Faceted",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "s",
+        "p"
+      ],
+      "distance": 2
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
     "id": "89abfc1b-d200-4841-84b8-6b2359dd8dbd",
     "slug": "scythe",
     "name": {
-      "en": "Scythe",
-      "ru": "Коса"
+      "en": "War Scythe",
+      "ru": "Боевая коса"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 2,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Two-Handed",
+        "Heavy",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "9c71b66a-e1bf-442c-88d0-2585ceaab4fa",
@@ -477,7 +1195,23 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 2,
+      "styles": [
+        "Axe"
+      ],
+      "features": [
+        "Two-Handed",
+        "Heavy"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "33d2b5b1-2128-4f83-956d-d335a30ee4e7",
@@ -489,19 +1223,57 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer",
+        "Whip"
+      ],
+      "features": [
+        "Two-Handed",
+        "Impact",
+        "Multi-Faceted",
+        "Reach",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "b",
+        "s"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "f8c19ac8-527a-4964-b373-9fa79f96b72d",
     "slug": "greatmaul",
     "name": {
-      "en": "Greatmaul",
-      "ru": "Большой молот"
+      "en": "Maul",
+      "ru": "Кувалда"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 2,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Two-Handed",
+        "Heavy"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "6be5b6e2-7644-4355-87f8-e223dcb67746",
@@ -513,7 +1285,27 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 2,
+      "styles": [
+        "Spear"
+      ],
+      "features": [
+        "Two-Handed",
+        "Heavy",
+        "Reach",
+        "Impact",
+        "Unwieldy"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": 2
+    },
+    "modifiers": {}
   },
   {
     "id": "108d309b-2c66-47d2-a953-1476df5b3aed",
@@ -525,19 +1317,57 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Bow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Heavy",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "b3f649c2-7bfa-42f3-a1b7-872525f22f9c",
     "slug": "blowgun",
     "name": {
-      "en": "Blowgun",
-      "ru": "Духовая трубка"
+      "en": "Blowgun (Needle)",
+      "ru": "Духовая трубка (игла)"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 1,
+      "styles": [
+        "Crossbow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Deft",
+        "Silent"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "e45860ca-33d8-4c40-86c0-fd81ba4dc401",
@@ -549,7 +1379,27 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Crossbow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Reload",
+        "Deft",
+        "Pinpoint"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "b8343d3a-dfe4-4e8e-ac98-66d0225f06e1",
@@ -561,19 +1411,63 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Crossbow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Reload",
+        "Deft",
+        "Impact",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "09eb77c6-606d-4add-8f09-3f7160453050",
     "slug": "stonebow",
     "name": {
       "en": "Stonebow",
-      "ru": "Аркебуз"
+      "ru": "Пулевой арбалет"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Crossbow",
+        "Sling"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Reload",
+        "Impact",
+        "Multi-Faceted",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "b",
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "9f31d160-f2c0-4d89-b412-f6c48b959fcb",
@@ -585,19 +1479,56 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 1,
+      "styles": [
+        "Sling"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Impact"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "c36ea312-5a66-42ab-8e36-57b872337854",
     "slug": "war_sling",
     "name": {
       "en": "War Sling",
-      "ru": "Воинская праща"
+      "ru": "Боевая праща"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 2,
+      "styles": [
+        "Sling"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Heavy",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
   },
   {
     "id": "025f6bd6-56ce-4ed9-9078-463d743373d2",
@@ -609,6 +1540,18 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -621,6 +1564,19 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Vicious"
+      ],
+      "retired": true
+    },
+    "modifiers": {
+      "spell_attack": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -633,6 +1589,18 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Channeling"
+      ]
+    },
+    "modifiers": {
+      "spell_check": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -645,7 +1613,14 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Close Quarters"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "793cffe7-d603-40f1-a90f-776f6025f9e1",
@@ -657,7 +1632,14 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Amplify"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "76254a04-c929-4a69-8af8-96a0c87ba9a7",
@@ -669,7 +1651,14 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Amplify"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "b08e63c0-2a35-4a79-a761-b52431ac6016",
@@ -681,6 +1670,18 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Vicious"
+      ]
+    },
+    "modifiers": {
+      "spell_attack": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -693,19 +1694,33 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Reach"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "3d3e50f9-e3cd-417b-b425-92a5a9808920",
     "slug": "poppet",
     "name": {
-      "en": "Poppet",
+      "en": "Doll",
       "ru": "Кукла"
     },
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Silent"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "93f6cd4b-6fbe-4c2f-95a2-c152dfcf408b",
@@ -717,7 +1732,14 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Reactive"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "400482d8-2b4f-4f92-9e43-70f72a1d35ea",
@@ -729,7 +1751,16 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Powerful",
+        "Provoking"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "c52cc534-1bdc-4577-84a2-cef5a9ad517c",
@@ -741,7 +1772,16 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Powerful",
+        "Provoking"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "6d8ab53f-d42f-458f-b1df-4707d486f6a8",
@@ -753,6 +1793,20 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Vicious",
+        "Vicious"
+      ]
+    },
+    "modifiers": {
+      "spell_attack": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -765,6 +1819,20 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Channeling",
+        "Channeling"
+      ]
+    },
+    "modifiers": {
+      "spell_check": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
@@ -777,7 +1845,16 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Amplify",
+        "Amplify"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "5b3d05a8-8da6-4207-a549-790d86605480",
@@ -789,7 +1866,16 @@
     "description": {
       "en": "",
       "ru": ""
-    }
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Long-Ranged",
+        "Reactive"
+      ]
+    },
+    "modifiers": {}
   },
   {
     "id": "6fd01694-c94f-45d8-afc6-fc9af44ae7c5",
@@ -801,6 +1887,24 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "light_armor",
+      "features": [
+        "Guard",
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      },
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
     }
   },
   {
@@ -813,30 +1917,90 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "light_armor",
+      "features": [
+        "Guard",
+        "Guard"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 2
+      }
     }
   },
   {
     "id": "ed6c2c43-5b9d-4b6e-ab98-c3e045c26944",
     "slug": "deflecting_heavy",
     "name": {
-      "en": "Deflecting heavy armor",
+      "en": "Defensive Deflecting Heavy Armor",
       "ru": "Укреплённая тяжёлая броня"
     },
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "features": [
+        "Guard",
+        "Guard",
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 2
+      },
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      },
+      "save_advantages.agi": {
+        "type": "add",
+        "value": -1
+      }
     }
   },
   {
     "id": "fa811f6b-7088-4d6a-a9d0-99427c8138d4",
     "slug": "fortified_heavy",
     "name": {
-      "en": "Fortified heavy armor",
-      "ru": "Полная тяжёлая броня"
+      "en": "Defensive Fortified Heavy Armor",
+      "ru": "Усиленная тяжёлая броня"
     },
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "features": [
+        "Guard",
+        "Protective",
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      },
+      "ad_base": {
+        "type": "add",
+        "value": 2
+      },
+      "save_advantages.agi": {
+        "type": "add",
+        "value": -1
+      }
     }
   },
   {
@@ -849,6 +2013,26 @@
     "description": {
       "en": "",
       "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "agi_check": true,
+      "retired": true
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 2
+      },
+      "pd_base": {
+        "type": "add",
+        "value": 2
+      },
+      "speeds.ground": {
+        "type": "add",
+        "value": -1
+      }
     }
   },
   {
@@ -997,5 +2181,610 @@
       "en": "",
       "ru": ""
     }
+  },
+  {
+    "slug": "insulated_light",
+    "name": {
+      "en": "Insulated Light Armor",
+      "ru": "Изолированная лёгкая броня"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "light_armor",
+      "features": [
+        "Insulated"
+      ]
+    },
+    "modifiers": {
+      "damages": {
+        "type": "concat",
+        "value": [
+          "elemental",
+          "limited"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "defensive_insulated",
+    "name": {
+      "en": "Defensive Insulated Heavy Armor",
+      "ru": "Защитная изолированная тяжёлая броня"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "features": [
+        "Guard",
+        "Insulated"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      },
+      "save_advantages.agi": {
+        "type": "add",
+        "value": -1
+      },
+      "damages": {
+        "type": "concat",
+        "value": [
+          "elemental",
+          "limited"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "fortified_insulated",
+    "name": {
+      "en": "Fortified Insulated Heavy Armor",
+      "ru": "Усиленная изолированная тяжёлая броня"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "features": [
+        "Protective",
+        "Insulated"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      },
+      "save_advantages.agi": {
+        "type": "add",
+        "value": -1
+      },
+      "damages": {
+        "type": "concat",
+        "value": [
+          "elemental",
+          "limited"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "tempered_heavy",
+    "name": {
+      "en": "Tempered Heavy Armor",
+      "ru": "Закалённая тяжёлая броня"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "armor",
+    "info": {
+      "type": "heavy_armor",
+      "features": [
+        "Tempered"
+      ]
+    },
+    "modifiers": {
+      "save_advantages.agi": {
+        "type": "add",
+        "value": -1
+      },
+      "damages": {
+        "type": "concat",
+        "value": [
+          "physical",
+          "limited"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "tuning_fork",
+    "name": {
+      "en": "Tuning Fork",
+      "ru": "Камертон"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Long-Ranged"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "inscribed_tablet",
+    "name": {
+      "en": "Inscribed Tablet",
+      "ru": "Табличка с рунами"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Amplify",
+        "Protective"
+      ]
+    },
+    "modifiers": {
+      "ad_base": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "runed_gloves",
+    "name": {
+      "en": "Runed Gloves",
+      "ru": "Рунические перчатки"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "focus",
+    "info": {
+      "features": [
+        "Two-Handed",
+        "Close Quarters",
+        "Reach"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "push_dagger",
+    "name": {
+      "en": "Push Dagger",
+      "ru": "Тычковый кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Fist"
+      ],
+      "features": [
+        "Pinpoint",
+        "Silent"
+      ],
+      "damage_types": [
+        "p"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "boulder_gauntlet",
+    "name": {
+      "en": "Boulder Gauntlet",
+      "ru": "Каменная рукавица"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Fist",
+        "Hammer"
+      ],
+      "features": [
+        "Guard",
+        "Multi-Faceted"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "mace",
+    "name": {
+      "en": "Mace",
+      "ru": "Булава"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Impact"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "baton",
+    "name": {
+      "en": "Baton",
+      "ru": "Дубинка"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Staff"
+      ],
+      "features": [
+        "Guard",
+        "Quick Draw"
+      ],
+      "damage_types": [
+        "b"
+      ]
+    },
+    "modifiers": {
+      "pd_base": {
+        "type": "add",
+        "value": 1
+      }
+    }
+  },
+  {
+    "slug": "dagger",
+    "name": {
+      "en": "Dagger",
+      "ru": "Кинжал"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Sword"
+      ],
+      "features": [
+        "Pinpoint",
+        "Silent"
+      ],
+      "damage_types": [
+        "s"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "ball_and_chain",
+    "name": {
+      "en": "Ball & Chain",
+      "ru": "Шар на цепи"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Two-Handed",
+        "Toss",
+        "Impact"
+      ],
+      "damage_types": [
+        "b",
+        "s"
+      ],
+      "distance": "5/10"
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "great_boomerang",
+    "name": {
+      "en": "Great Boomerang",
+      "ru": "Большой бумеранг"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Hammer"
+      ],
+      "features": [
+        "Two-Handed",
+        "Thrown",
+        "Returning"
+      ],
+      "damage_types": [
+        "b"
+      ],
+      "distance": "10/20"
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "warpick",
+    "name": {
+      "en": "Warpick",
+      "ru": "Боевой клевец"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "melee",
+      "damage": 1,
+      "styles": [
+        "Pick"
+      ],
+      "features": [
+        "Two-Handed",
+        "Impact",
+        "Pinpoint"
+      ],
+      "damage_types": [
+        "p"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "light_ballista",
+    "name": {
+      "en": "Light Ballista",
+      "ru": "Лёгкая баллиста"
+    },
+    "description": {
+      "en": "",
+      "ru": ""
+    },
+    "kind": "weapon",
+    "info": {
+      "range": "ranged",
+      "damage": 3,
+      "styles": [
+        "Crossbow"
+      ],
+      "features": [
+        "Two-Handed",
+        "Ammo",
+        "Reload",
+        "Heavy",
+        "Cumbersome"
+      ],
+      "damage_types": [
+        "p"
+      ],
+      "distance": "15/45"
+    },
+    "modifiers": {}
+  },
+  {
+    "slug": "healing_potion_1",
+    "name": {
+      "en": "Healing Potion · Tier 1",
+      "ru": "Зелье лечения · ступень 1"
+    },
+    "description": {
+      "en": "Spend 1 AP to drink the potion or give it to a willing creature within 1 Space. It restores 2 HP. One use.",
+      "ru": "За 1 ОД выпейте зелье или дайте его согласному существу в пределах 1 клетки. Зелье восстанавливает 2 ОЗ. Одно применение."
+    },
+    "kind": "potion",
+    "info": {
+      "consume": [
+        {
+          "attribute": "health",
+          "formula": "2"
+        }
+      ]
+    },
+    "modifiers": {},
+    "data": {
+      "price": 10
+    }
+  },
+  {
+    "slug": "healing_potion_2",
+    "name": {
+      "en": "Healing Potion · Tier 2",
+      "ru": "Зелье лечения · ступень 2"
+    },
+    "description": {
+      "en": "Spend 1 AP to drink the potion or give it to a willing creature within 1 Space. It restores 4 HP. One use.",
+      "ru": "За 1 ОД выпейте зелье или дайте его согласному существу в пределах 1 клетки. Зелье восстанавливает 4 ОЗ. Одно применение."
+    },
+    "kind": "potion",
+    "info": {
+      "consume": [
+        {
+          "attribute": "health",
+          "formula": "4"
+        }
+      ]
+    },
+    "modifiers": {},
+    "data": {
+      "price": 25
+    }
+  },
+  {
+    "slug": "healing_potion_3",
+    "name": {
+      "en": "Healing Potion · Tier 3",
+      "ru": "Зелье лечения · ступень 3"
+    },
+    "description": {
+      "en": "Spend 1 AP to drink the potion or give it to a willing creature within 1 Space. It restores 6 HP. One use.",
+      "ru": "За 1 ОД выпейте зелье или дайте его согласному существу в пределах 1 клетки. Зелье восстанавливает 6 ОЗ. Одно применение."
+    },
+    "kind": "potion",
+    "info": {
+      "consume": [
+        {
+          "attribute": "health",
+          "formula": "6"
+        }
+      ]
+    },
+    "modifiers": {},
+    "data": {
+      "price": 40
+    }
+  },
+  {
+    "slug": "healing_potion_4",
+    "name": {
+      "en": "Healing Potion · Tier 4",
+      "ru": "Зелье лечения · ступень 4"
+    },
+    "description": {
+      "en": "Spend 1 AP to drink the potion or give it to a willing creature within 1 Space. It restores 8 HP. One use.",
+      "ru": "За 1 ОД выпейте зелье или дайте его согласному существу в пределах 1 клетки. Зелье восстанавливает 8 ОЗ. Одно применение."
+    },
+    "kind": "potion",
+    "info": {
+      "consume": [
+        {
+          "attribute": "health",
+          "formula": "8"
+        }
+      ]
+    },
+    "modifiers": {},
+    "data": {
+      "price": 60
+    }
+  },
+  {
+    "slug": "healing_potion_5",
+    "name": {
+      "en": "Healing Potion · Tier 5",
+      "ru": "Зелье лечения · ступень 5"
+    },
+    "description": {
+      "en": "Spend 1 AP to drink the potion or give it to a willing creature within 1 Space. It restores 10 HP. One use.",
+      "ru": "За 1 ОД выпейте зелье или дайте его согласному существу в пределах 1 клетки. Зелье восстанавливает 10 ОЗ. Одно применение."
+    },
+    "kind": "potion",
+    "info": {
+      "consume": [
+        {
+          "attribute": "health",
+          "formula": "10"
+        }
+      ]
+    },
+    "modifiers": {},
+    "data": {
+      "price": 100
+    }
+  },
+  {
+    "slug": "survival_kit",
+    "name": {
+      "en": "Survival Kit",
+      "ru": "Набор для выживания"
+    },
+    "description": {
+      "en": "Spend 1 AP and 1 use on a creature within 1 Space. Healing cannot exceed Bloodied.\n\n- Wound — DC 10 Survival Check. Restore 1 HP on success and 1 more per 5 above the DC.\n- Basic poison or disease — Survival Check against the effect’s DC. Cure on success and restore 1 HP per 5 above the DC. Each attempt to treat an advanced poison also consumes its specific additive.\n- Refill — pay 5 gold per use or gather supplies with a DC 15 Survival Check. Regain 1 use on success and 1 more per 5 above the DC, up to 5 uses.",
+      "ru": "За 1 ОД и 1 заряд помогите существу в пределах 1 клетки. Лечение ограничено порогом ранения.\n\n- Рана — проверка выживания со СЛ 10. Успех восстанавливает 1 ОЗ и ещё 1 за каждые 5 сверх СЛ.\n- Обычный яд или болезнь — проверка выживания против СЛ эффекта. Успех снимает эффект и восстанавливает 1 ОЗ за каждые 5 сверх СЛ. Каждая попытка лечения сложного яда также расходует специальную добавку.\n- Пополнение — 5 золотых за заряд или проверка выживания со СЛ 15 при сборе припасов. Успех даёт 1 заряд и ещё 1 за каждые 5 сверх СЛ. Максимум 5 зарядов."
+    },
+    "kind": "item",
+    "info": {},
+    "modifiers": {},
+    "charges": 5
+  },
+  {
+    "slug": "net",
+    "name": {
+      "en": "Net",
+      "ru": "Сеть"
+    },
+    "description": {
+      "en": "Throw the net at a creature within 5 Spaces. It must have a form and be Small, Medium or Large. Make a Martial Check against its Might or Agility Save. On a failed save it is Immobilized, and on a failure by 5 or more also Restrained. A creature can spend 1 AP and succeed on a DC 10 Martial Check to free itself or a creature within reach.",
+      "ru": "Бросьте сеть в существо в пределах 5 клеток. Цель должна иметь форму и быть малого, среднего или большого размера. Совершите боевую проверку против спаса мощи или ловкости цели. При провале спаса цель остановлена, а при провале на 5 и более также обездвижена. За 1 ОД существо может успешной боевой проверкой со СЛ 10 освободить себя или существо в пределах досягаемости."
+    },
+    "kind": "item",
+    "info": {},
+    "modifiers": {}
   }
 ]

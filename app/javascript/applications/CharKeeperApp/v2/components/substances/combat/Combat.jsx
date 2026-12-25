@@ -221,9 +221,12 @@ export const Combat = (props) => {
       title: attack.name,
       command: `/check attack "${attack.name}"`,
       bonus: Number(attackBonus || 0),
+      initialAdvantage: attack.advantage,
       maxAdvantage: props.config?.maxAdvantage || 1,
       damage: damageScenario(attack)
     };
+
+    if (system === 'dc20') return { ...base, tags: attack.tags, dualWield: attack.dual_wield };
 
     if (system === 'cthulhu7') {
       return {
@@ -319,6 +322,9 @@ export const Combat = (props) => {
                     <span><small>{i18n().heavyHit}</small><strong>{attack.heavy_damage}</strong></span>
                     <span><small>{i18n().brutalHit}</small><strong>{attack.brutal_damage}</strong></span>
                     <span><small>{i18n().criticalHit}</small><strong>{signed(attack.critical_bonus)}</strong></span>
+                    <Show when={attack.critical_on_brutal}>
+                      <span><small>{i18n().brutalHit} + {i18n().criticalHit}</small><strong>{attack.brutal_damage + attack.critical_on_brutal}</strong></span>
+                    </Show>
                   </Show>
                   <Show when={attack.attacks}>
                     <span><small>{i18n().attacks}</small><strong>{attack.attacks}</strong></span>

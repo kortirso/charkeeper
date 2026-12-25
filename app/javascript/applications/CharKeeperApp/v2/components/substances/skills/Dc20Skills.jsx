@@ -78,9 +78,10 @@ export const Dc20Skills = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const baseMaxRank = createMemo(() => Math.min(Math.floor(Number(props.character.level || 1) / 5) + 1, 5));
+  const baseMaxRank = createMemo(() => props.character.tier);
   const maxRank = (item) => Math.min(baseMaxRank() + (item.class_expertise || item.expertise ? 1 : 0), 5);
-  const rankLabel = (item) => `${i18n().rank}: ${item.level}`;
+  const effectiveRank = (item) => item.level + (item.temporary_rank || 0);
+  const rankLabel = (item) => `${i18n().rank}: ${effectiveRank(item)}`;
 
   const reset = () => batch(() => {
     setSkills((props.character.skills || []).map((item) => ({ ...item })));
@@ -208,7 +209,8 @@ export const Dc20Skills = (props) => {
   };
 
   const openRoll = (item, type) => props.onOpenRoll({
-    provider: 'dc20', command: `/check ${type} "${item.slug}"`, title: item.name, bonus: item.modifier, maxAdvantage: 10
+    provider: 'dc20', command: `/check ${type} ${JSON.stringify(item.slug)}`, title: item.name, bonus: item.modifier,
+    initialAdvantage: item.advantage, maxAdvantage: 10
   });
 
   const renderGroup = (title, items, setter, type) => (
@@ -217,13 +219,13 @@ export const Dc20Skills = (props) => {
       <div class="character-skills-grid">
         <For each={sortByName(items(), locale())}>
           {(item) =>
-            <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
+            <article class="character-skill" classList={{ 'character-skill-trained': effectiveRank(item) > 0 }}>
               <Show
                 when={editing()}
                 fallback={
                   <button type="button" class="character-skill-roll" onClick={() => openRoll(item, type)}>
                     <span class="character-skill-rank" role="img" aria-label={rankLabel(item)} title={rankLabel(item)}>
-                      <LevelChevron size={item.level} />
+                      <LevelChevron size={effectiveRank(item)} />
                     </span>
                     <span class="character-skill-ability">{item.ability}</span>
                     <span class="character-skill-name">{item.name}</span><strong>{signed(item.modifier)}</strong>
@@ -264,9 +266,10 @@ export const Dc20Skills = (props) => {
 
     props.onOpenRoll({
       provider: 'dc20',
-      command: `/check language "${name}"`,
+      command: `/check language ${JSON.stringify(name)}`,
       title: name,
       bonus: languageBonus(),
+      initialAdvantage: -props.character.equipment_penalty,
       maxAdvantage: 10
     });
   };

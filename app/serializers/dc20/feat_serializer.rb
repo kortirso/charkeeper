@@ -11,7 +11,7 @@ module Dc20
     end
 
     def price
-      object.info['price']
+      object.origin == 'maneuver' ? object.price : object.info['price']
     end
 
     def description

@@ -19,6 +19,9 @@ const FORMATS = {
     { id: 'bags', multiplier: 100 },
     { id: 'chests', multiplier: 1000 }
   ],
+  gold: [
+    { id: 'gold', multiplier: 1 }
+  ],
   single: [
     { id: 'money', multiplier: 1 }
   ]

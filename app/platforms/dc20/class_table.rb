@@ -25,17 +25,19 @@ module Dc20
     MARTIAL_TRAINING = %w[weapon light_armor heavy_armor shield].freeze
 
     def self.gains(level)
+      return Prestige.gains(level) if level > 10
+
       points = {}
-      if [3, 5, 8, 10, 13, 15, 18, 20].include?(level)
+      if [3, 5, 8, 10].include?(level)
         points[:attribute_points] = 1
         points[:trade_points] = 1
       end
-      points[:skill_points] = 1 if [3, 6, 8, 11, 13, 16, 18].include?(level)
-      points[:skill_points] = 2 if [5, 10, 15, 20].include?(level)
+      points[:skill_points] = 1 if [3, 6, 8].include?(level)
+      points[:skill_points] = 2 if [5, 10].include?(level)
       points[:ancestry_points] = 2 if level == 5
-      if [2, 4, 6, 8].include?(level) || level > 10
+      if [2, 4, 6, 8].include?(level)
         points[:path_points] = 1
-        points[[15, 20].include?(level) ? :epic_boon_points : :talent_points] = 1
+        points[:talent_points] = 1
       end
       points
     end

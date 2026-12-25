@@ -41,6 +41,32 @@ describe CharactersContext::Dc20::Rest::PerformCommand do
     expect(features.map { |feature| feature.reload.used_count }).to eq [0, 0, 0, 0, 0]
   end
 
+  it 'uses each inactive four-hour period once and removes temporary HP on completion', :aggregate_failures do
+    character.data.health = { 'current' => 8, 'temp' => 3 }
+    character.data.conditions_v2 = { 'exhaustion' => 3 }
+    character.save!
+    command.call(character: character, value: 'half_long', options: { inactive_periods: 1 })
+    expect(character.reload.data.conditions_v2['exhaustion']).to eq 2
+    expect(character.data.health['temp']).to eq 3
+    expect(command.call(character: character, value: 'complete_long', options: { inactive_periods: 2 })).to have_key(:errors)
+    command.call(character: character, value: 'complete_long', options: { inactive_periods: 1 })
+    expect(character.reload.data.conditions_v2['exhaustion']).to eq 1
+    expect(character.data.health['temp']).to eq 0
+    expect(character.data.first_rest_inactive).to be_nil
+  end
+
+  it 'increases the Might save DC only on a failed active long rest and resets it on full rest', :aggregate_failures do
+    failed = { inactive_periods: 0, might_save_failed: true }
+    command.call(character: character, value: 'complete_long', options: failed)
+    expect(character.reload.data.conditions_v2['exhaustion']).to eq 1
+    expect(character.data.exhaustion_dc).to eq 15
+    command.call(character: character, value: 'complete_long', options: { inactive_periods: 2 })
+    expect(character.reload.data.conditions_v2).not_to have_key('exhaustion')
+    expect(character.data.exhaustion_dc).to eq 15
+    command.call(character: character, value: 'full')
+    expect(character.reload.data.exhaustion_dc).to eq 10
+  end
+
   it 'removes exhaustion on a full rest' do
     character.data.conditions_v2 = { 'exhaustion' => 2, 'doomed' => 1 }
     character.save!

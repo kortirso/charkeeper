@@ -1,0 +1,2 @@
+<b><%= ERB::Util.html_escape(character.name) %></b> · <%= ERB::Util.html_escape(dc20_check_label(type, target)) %>
+<%= I18n.t('services.bot_context.representers.check.result') %><%= result[:total] %><% if result[:status] != :success %> · <%= dnd_roll_result_message(result) %><% end %>

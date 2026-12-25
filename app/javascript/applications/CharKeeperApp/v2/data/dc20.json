@@ -122,6 +122,29 @@
       }
     }
   },
+  "wild_magic": [
+    {"en": "Become a Small sheep with 5 HP, PD and AD 8, melee attack +2 and damage 1.", "ru": "Превратитесь в маленькую овцу. ОЗ 5, ТЗ и ПЗ 8, рукопашная атака +2, урон 1.", "es": "Te conviertes en una oveja pequeña con 5 PV, DP y DA 8, ataque cuerpo a cuerpo +2 y daño 1."},
+    {"en": "Take {power} true damage. Creatures within 5 spaces take as much unless they pass a Might or Agility Save of their choice against your Save DC.", "ru": "Получите {power} истинного урона. Существа в пределах 5 клеток получают столько же, если провалят спас мощи или ловкости на выбор против вашей СЛ.", "es": "Recibes {power} de daño verdadero. Las criaturas a 5 casillas reciben lo mismo si fallan una salvación de Poder o Agilidad a su elección contra tu CD."},
+    {"en": "You are Stunned 3.", "ru": "Вы ошеломлены 3.", "es": "Quedas aturdido 3."},
+    {"en": "You have disadvantage on checks and saves.", "ru": "Делайте проверки и спасы с помехой.", "es": "Tienes desventaja en pruebas y salvaciones."},
+    {"en": "You are Stunned 1.", "ru": "Вы ошеломлены 1.", "es": "Quedas aturdido 1."},
+    {"en": "You are Blinded and Deafened.", "ru": "Вы ослеплены и оглушены.", "es": "Quedas ciego y sordo."},
+    {"en": "All living creatures are Unseen to you as if invisible.", "ru": "Вы не видите живых существ, словно они невидимы.", "es": "No ves a ninguna criatura viva, como si fuera invisible."},
+    {"en": "Subtract 1d4 from checks and saves.", "ru": "Вычитайте 1к4 из проверок и спасов.", "es": "Resta 1d4 a las pruebas y salvaciones."},
+    {"en": "Shrink one size, weigh two thirds as much and gain 2 Speed.", "ru": "Уменьшитесь на один размер. Ваш вес снижается до двух третей прежнего, скорость растёт на 2.", "es": "Disminuyes una talla, pesas dos tercios de lo normal y ganas 2 de velocidad."},
+    {"en": "Creatures within 5 spaces must pass a Might Save or be pulled 4 spaces toward you.", "ru": "Существ в пределах 5 клеток при провале спаса мощи притягивает к вам на 4 клетки.", "es": "Las criaturas a 5 casillas que fallen una salvación de Poder se ven atraídas 4 casillas hacia ti."},
+    {"en": "All other creatures within 5 spaces must pass a Might Save or be pushed 4 spaces away.", "ru": "Остальных существ в пределах 5 клеток при провале спаса мощи отбрасывает на 4 клетки от вас.", "es": "Las demás criaturas a 5 casillas que fallen una salvación de Poder son empujadas 4 casillas lejos de ti."},
+    {"en": "Grow one size, double your weight and lose 2 Speed.", "ru": "Увеличьтесь на один размер. Вес удваивается, скорость уменьшается на 2.", "es": "Aumentas una talla, duplicas tu peso y pierdes 2 de velocidad."},
+    {"en": "Add 1d4 to checks and saves.", "ru": "Прибавляйте 1к4 к проверкам и спасам.", "es": "Suma 1d4 a las pruebas y salvaciones."},
+    {"en": "Gain Truesight out to 10 spaces.", "ru": "Получите истинное зрение в пределах 10 клеток.", "es": "Obtienes visión verdadera a 10 casillas."},
+    {"en": "Gain the effects of Invisibility.", "ru": "На вас действует заклинание «Невидимость».", "es": "Recibes los efectos de Invisibilidad."},
+    {"en": "Increase maximum AP by 1 and gain 1 AP.", "ru": "Увеличьте максимум ОД на 1 и получите 1 ОД.", "es": "Aumenta el máximo de PA en 1 y ganas 1 PA."},
+    {"en": "You have advantage on checks and saves.", "ru": "Делайте проверки и спасы с преимуществом.", "es": "Tienes ventaja en pruebas y salvaciones."},
+    {"en": "Gain +5 to Spell Attacks and Spell Checks.", "ru": "Получите +5 к атакам и проверкам заклинаний.", "es": "Ganas +5 a los ataques y pruebas de conjuro."},
+    {"en": "You and creatures within 5 spaces regain {power} HP. Excess healing becomes temporary HP.", "ru": "Вы и существа в пределах 5 клеток восстанавливаете по {power} ОЗ. Излишек становится временными ОЗ.", "es": "Tú y las criaturas a 5 casillas recuperáis {power} PV. El exceso se convierte en PV temporales."},
+    {"en": "Become a Large young purple dragon without a breath weapon. HP 30, PD and AD 16, attack +10, damage 2, fly speed 6.", "ru": "Превратитесь в большого молодого пурпурного дракона без оружия дыхания. ОЗ 30, ТЗ и ПЗ 16, атака +10, урон 2, скорость полёта 6.", "es": "Te conviertes en un dragón púrpura joven de tamaño grande sin arma de aliento. PV 30, DP y DA 16, ataque +10, daño 2, vuelo 6."}
+  ],
+  "spell_classes": ["bard", "cleric", "druid", "sorcerer", "spellblade", "warlock", "wizard"],
   "spell_lists": {
     "arcane": { "name": { "en": "Arcane", "ru": "Арканный" } },
     "divine": { "name": { "en": "Divine", "ru": "Божественный" } },
@@ -184,12 +207,18 @@
     "Sword": { "name": { "en": "Sword", "ru": "Меч", "es": "Espada" } },
     "Whip": { "name": { "en": "Whip", "ru": "Хлыст", "es": "Látigo" } }
   },
+  "itemPropertyCosts": {
+    "armor": { "Guard": 1, "Protective": 1, "Insulated": 2, "Tempered": 3 },
+    "shields": { "Guard": 1, "Protective": 1, "Grasp": 1, "Mounted": 1, "Toss": 1 },
+    "focus": { "Amplify": 1, "Channeling": 1, "Close Quarters": 1, "Long-Ranged": 1, "Protective": 1, "Reach": 1, "Reactive": 1, "Silent": 1, "Vicious": 1, "Powerful": 3, "Two-Handed": -1, "Provoking": -1 },
+    "melee": { "Guard": 1, "Quick Draw": 1, "Multi-Faceted": 1, "Pinpoint": 1, "Silent": 1, "Toss": 1, "Thrown": 1, "Returning": 1, "Versatile": 1, "Impact": 2, "Reach": 2, "Heavy": 3, "Two-Handed": -1, "Unwieldy": -2 },
+    "ranged": { "Deft": 1, "Quick Draw": 1, "Long-Ranged": 1, "Multi-Faceted": 1, "Pinpoint": 1, "Silent": 1, "Impact": 2, "Heavy": 3, "Reload": 0, "Cumbersome": -1 }
+  },
   "itemTraits": {
     "Ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
-    "Concealable": { "name": { "en": "Concealable", "ru": "Скрытное", "es": "Ocultable" } },
     "Cumbersome": { "name": { "en": "Cumbersome", "ru": "Неудобное", "es": "Incómoda" } },
     "Deft": { "name": { "en": "Deft", "ru": "Ловкое", "es": "Ágil" } },
-    "Guard": { "name": { "en": "Guard", "ru": "Защитное", "es": "Defensiva" } },
+    "Guard": { "name": { "en": "Guard (+1 PD)", "ru": "Защита (+1 ТЗ)", "es": "Guardia (+1 DP)" } },
     "Heavy": { "name": { "en": "Heavy", "ru": "Тяжёлое", "es": "Pesada" } },
     "Impact": { "name": { "en": "Impact", "ru": "Пробивное", "es": "Impacto" } },
     "Multi-Faceted": { "name": { "en": "Multi-faceted", "ru": "Многостороннее", "es": "Polifacética" } },
@@ -207,11 +236,16 @@
     "Channeling": { "name": { "en": "Channeling", "ru": "Усиление проверки заклинания", "es": "Canalización" } },
     "Close Quarters": { "name": { "en": "Close quarters", "ru": "Бой вплотную", "es": "Combate cercano" } },
     "Long-Ranged": { "name": { "en": "Long range", "ru": "Увеличенная дальность", "es": "Largo alcance" } },
-    "Muffled": { "name": { "en": "Muffled", "ru": "Приглушённое произнесение", "es": "Conjuro amortiguado" } },
     "Powerful": { "name": { "en": "Powerful", "ru": "Усиление урона заклинаний", "es": "Potente" } },
-    "Protective": { "name": { "en": "Protective", "ru": "Площадная защита", "es": "Protección de área" } },
+    "Protective": { "name": { "en": "Protective (+1 AD)", "ru": "Защита (+1 ПЗ)", "es": "Protección (+1 DA)" } },
     "Reactive": { "name": { "en": "Reactive", "ru": "Реактивное", "es": "Reactivo" } },
     "Vicious": { "name": { "en": "Vicious", "ru": "Усиление атаки заклинанием", "es": "Ataque de conjuro mejorado" } },
-    "Warded": { "name": { "en": "Warded", "ru": "Магическая защита", "es": "Protección mágica" } }
+    "Quick Draw": { "name": { "en": "Quick Draw", "ru": "Быстрое извлечение", "es": "Desenfundado rápido" } },
+    "Pinpoint": { "name": { "en": "Pinpoint", "ru": "Точность", "es": "Precisión" } },
+    "Amplify": { "name": { "en": "Amplify", "ru": "Усиление магического эффекта", "es": "Amplificar" } },
+    "Provoking": { "name": { "en": "Provoking", "ru": "Провоцирующее", "es": "Provocador" } },
+    "Insulated": { "name": { "en": "Limited elemental resistance", "ru": "Ограниченное сопротивление стихиям", "es": "Resistencia elemental limitada" } },
+    "Tempered": { "name": { "en": "Limited physical resistance", "ru": "Ограниченное физическое сопротивление", "es": "Resistencia física limitada" } },
+    "Rigid": { "name": { "en": "Disadvantage on Agility saves", "ru": "Помеха на спасы ловкости", "es": "Desventaja en salvaciones de Agilidad" } }
   }
 }

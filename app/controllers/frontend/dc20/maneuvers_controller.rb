@@ -7,11 +7,10 @@ module Frontend
 
       def index
         serialize_relation_v2(
-          ::Dc20::Feat.where(origin: 3),
+          ::Dc20::Feat.maneuvers,
           ::Dc20::FeatSerializer,
           :maneuvers,
-          cache_options: { key: "dc20_maneuvers/#{I18n.locale}/v4", expires_in: 24.hours },
-          serialized_fields: { except: %i[price] }
+          cache_options: { key: "dc20_maneuvers/#{I18n.locale}/1.0.0", expires_in: 24.hours }
         )
       end
     end

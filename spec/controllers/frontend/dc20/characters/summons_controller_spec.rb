@@ -88,6 +88,19 @@ describe Frontend::Dc20::Characters::SummonsController do
       }, as: :json
     end
 
+    it 'uses half the current speed for an earth elemental’s burrow speed', :aggregate_failures do
+      creature = Dc20::Summon.find(summon.id)
+      creature.data.kind = 'earth_elemental'
+      creature.data.ancestry_features = { 'summon_speed_increase' => 1 }
+      creature.save!
+      update_summon(operation: 'summon')
+      get :index, params: { character_id: user_character.id, charkeeper_access_token: access_token }
+
+      expect(response).to have_http_status :ok
+      stats = response.parsed_body.dig('summons', 0, 'instances', 0, 'stats')
+      expect(stats).to include('speed' => 7, 'burrow_speed' => 3)
+    end
+
     it 'saves common and type-specific traits and calculates the starting health', :aggregate_failures do
       traits = { 'summon_health' => 2, 'summon_undead_darkvision' => 1 }
       post :create, params: {

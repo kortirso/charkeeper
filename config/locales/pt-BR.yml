@@ -294,6 +294,18 @@ pt-BR:
           blank: Blank
         check:
           result: "Roll result - "
+          dc20:
+            attr: Atributo · %{name}
+            save: Salvaguarda · %{name}
+            skill: Perícia · %{name}
+            trade: Ofício · %{name}
+            language: Idioma · %{name}
+            attack: Ataque · %{name}
+            death: Salvaguarda contra a morte
+            self: Teste de ataque
+            spell: Ataque mágico
+            spell_check: Teste de magia
+            martial: Teste marcial
           dnd:
             crit_success: Critical success
             crit_failure: Critical failure
@@ -731,8 +743,8 @@ pt-BR:
         dazed: Dazed
         deafened: Deafened
         death: Death
-        disoriented: Disoriented
         doomed: Doomed
+        dragon: Dragão
         earth: Earth
         elemental: Elemental
         embolden: Embolden
@@ -744,23 +756,20 @@ pt-BR:
         fey: Fey
         fiend: Fiend
         fire: Fire
-        frightened: Frightened
         gravity: Gravity
         healing: Healing
         hindered: Hindered
         illusion: Illusion
         immobilized: Immobilized
         impaired: Impaired
-        incapacitated: Incapacitated
         intimidated: Intimidated
-        invisible: Invisible
         knowledge: Knowledge
         light: Light
         lightning: Lightning
         madness: Madness
         metamorphosis: Metamorphosis
         motion: Motion
-        paralyzed: Paralyzed
+        ooze: Gosma
         piercing: Piercing
         planes: Planes
         plant: Plant
@@ -784,7 +793,6 @@ pt-BR:
         surprised: Surprised
         taunted: Taunted
         teleportation: Teleportation
-        terrified: Terrified
         tethered: Tethered
         thoughts: Thoughts
         time: Time
@@ -795,49 +803,51 @@ pt-BR:
         undead: Undead
         ward: Ward
         water: Water
-        weakened: Weakened
         weapon: Weapon
       focus:
-        Long-Ranged: Spells you cast with a Range greater than 1 have their range increase by 5 Spaces.
+        Long-Ranged: Adicione 10 espaços a alcances mágicos maiores que 1. Pode escolher duas vezes.
         Channeling: You gain a +1 bonus to Spell Checks.
         Close Quarters: Your Ranged Spell Attacks don’t have DisADV if you’re within the Melee Range of enemies.
-        Muffled: Your Verbal Components can only be heard within 5 Spaces of you.
+        Silent: Você continua sem ser ouvido ao produzir efeitos mágicos.
         Powerful: Your Spell Attacks deal +1 damage to all targets.
         Protective: Your AD increases by 1.
         Reach: Spells you cast with a Range of 1 have their range increase by 1 Space.
         Reactive: When you are the Challenger or a Participant helping the Challenger in a Spell Duel, they gain ADV on their Check to stop the Spell.
         Two-Handed: The Spell Focus requires 2 hands to benefit from its properties.
         Vicious: You gain a +1 bonus to hit with Spell Attacks.
-        Warded: You have MDR.
+        Amplify: −1 na primeira salvaguarda contra seu efeito mágico. Pode escolher duas vezes.
+        Provoking: Conjurar provoca ataques de oportunidade. Exige um foco de duas mãos.
       weapon:
-        Axe: "The target makes a Repeated Physical Save. Failure: The target begins Bleeding."
-        Bow: "The target makes an Agility Save. Failure: The target is Slowed until the end of its next turn."
-        Crossbow: You add a d4 to your Attack Check.
-        Fist: "Fist Weapons are considered to be a free hand for the purposes of Grappling. Grapple: The target makes a Physical Save. Failure: The target becomes Grappled by you."
-        Hammer: "The target makes a Might Save. Failure: The target is pushed 1 Space away. Each time you use this Enhancement, the target is pushed 1 additional Space."
-        Pick: "The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn."
-        Sling: "The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn."
-        Spear: "The target makes an Agility Save. Failure: The target becomes Slowed until the end of their next turn."
-        Staff: "The target makes a Physical Save. Failure: The target falls Prone."
-        Sword: You add a d4 to your Attack Check.
-        Whip: "The target makes a Might Save. Failure: The target is moved horizontally 1 Space toward you or to your left or right. Each time you use this Enhancement, the target is moved 1 additional Space."
+        Axe: X PA. Se falhar na salvaguarda de Poder, o alvo sofre Sangramento X.
+        Bow: X PA. Se falhar na salvaguarda de Agilidade, o alvo fica lento X até o fim do próximo turno dele.
+        Crossbow: X PA. Some Xd6 ao teste de ataque.
+        Fist: A mão fica livre para agarrar. Por 1 PA, agarre o alvo ao alcance se ele falhar na salvaguarda de Poder ou Agilidade à escolha dele.
+        Hammer: X PA. Se o alvo falhar na salvaguarda de Poder, empurre-o X espaços.
+        Pick: X PA. Se falhar na salvaguarda de Agilidade, o alvo fica impedido X por uma rodada ou até atacar.
+        Sling: X PA. Se falhar na salvaguarda de Agilidade, o alvo fica impedido X por uma rodada ou até atacar.
+        Spear: X PA. Se falhar na salvaguarda de Agilidade, o alvo fica lento X até o fim do próximo turno dele.
+        Staff: 1 PA. O alvo cai se falhar na salvaguarda de Poder ou Agilidade à escolha dele.
+        Sword: X PA. Some Xd6 ao teste de ataque.
+        Whip: X PA. Se o alvo falhar na salvaguarda de Poder, mova-o X espaços até você, à esquerda ou à direita.
         Ammo: You can load a weapon as part of an Attack made with it.
-        Concealable: Drawing the weapon doesn't provoke Opportunity Attacks. If you draw the weapon as part of an Attack, you have ADV on the Attack. You can only gain this benefit once against each creature per Combat.
+        Quick Draw: Sacar não provoca ataques de oportunidade. Uma vez por combate, ganhe vantagem ao sacar como parte do ataque.
         Cumbersome: It takes 1 AP to draw, stow, or pick up this Weapon.
         Deft: Ranged Attacks with this Weapon don't have DisADV as a result of you being Prone.
         Guard: You gain +1 PD while wielding the weapon.
         Heavy: The Weapon's damage increases by 1.
-        Impact: You deal +1 situational damage on Heavy Hits.
-        Multi-Faceted: You must choose which weapon Style to use. The chosen weapon Style determines the Attack's damage type.
+        Impact: +1 de dano em um golpe forte.
+        Pinpoint: +2 nos testes de ataque contra alvos flanqueados.
+        Long-Ranged: Alcance normal de 30 espaços e longo de 90.
+        Multi-Faceted: Cada cópia adiciona um estilo. Escolha o tipo de dano e use melhorias de qualquer estilo da arma. O alvo recebe −1 na primeira salvaguarda contra um efeito marcial da arma.
         Reach: This weapon adds 1 Space to your Melee Range when you Attack with it.
-        Reload: You must spend 1 AP or 1 SP and use a free hand to reload the Weapon. If the Weapon stops being held, it must be loaded again.
-        Silent: When you make a Ranged Attack with the weapon while Hidden, you remain Unheard by creatures you're Hidden from.
-        Toss: You can throw the weapon to make a Ranged Martial Attack.
-        Thrown: You can throw the weapon to make a Ranged Martial Attack.
+        Reload: +1 de dano. Recarregue com uma mão livre por 1 PA ou 1 PE. Ao soltar a arma, será preciso recarregá-la.
+        Silent: Você continua sem ser ouvido ao atacar.
+        Toss: Ataque marcial à distância de 5/10 espaços. Além disso conta como arma improvisada.
+        Thrown: Ataque marcial à distância de 10/20 espaços. Além disso conta como arma improvisada.
         Two-Handed: The weapon requires 2 hands when you Attack with it.
         Unwieldy: You have DisADV on Attacks made with the weapon against targets within 1 Space of you.
         Versatile: This weapon can be wielded with 1 or 2 hands. When you wield the weapon with 2 hands, you gain a +2  situational bonus to Hit using it.
-        Returning: When you Miss a Ranged Attack with the Weapon, it returns to your hand.
+        Returning: Ataques à distância ignoram meia cobertura e cobertura de três quartos. A arma volta à mão se errar.
         Grasp: A mão do escudo conta como livre para agarrar ou recarregar uma arma.
         Mounted: The Shield's Bonus also applies to your Mount's Defense.
         b: Things that bludgeon you, like a hammer or fist.
@@ -856,8 +866,9 @@ pt-BR:
           Sword: Sword
           Whip: Whip
           Ammo: Ammo
-          quick_draw: Saque rápido
-          Concealable: Concealable
+          Quick Draw: Saque rápido
+          Pinpoint: Precisão
+          Long-Ranged: Longo alcance
           Cumbersome: Cumbersome
           Deft: Deft
           Guard: Guard

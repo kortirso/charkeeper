@@ -54,7 +54,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.reload.data.level).to eq 1
     expect(change(level: 3, subclass: 'paragon')).to have_key(:result)
     expect(change(subclass: 'spellweaver')).to have_key(:errors)
-    expect(pc.reload.data.trade_points).to eq 4
+    expect(pc.reload.data.trade_points).to eq 5
   end
 
   it 'keeps old choices until explicitly replaced and catches up without repeating trade points', :aggregate_failures do
@@ -110,7 +110,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.decorator.spell_check).to eq(base + 5)
     expect(pc.decorator.save_advantages.values).to all(eq(-1))
     change(level: 3, subclass: 'spellweaver')
-    expect(pc.reload.decorator.save_advantages).to eq('mig' => -1, 'agi' => -1, 'int' => 0, 'cha' => 0)
+    expect(pc.reload.decorator.save_advantages).to eq('mig' => -1, 'agi' => -1, 'int' => 0, 'cha' => 0, 'death' => -1)
     change(level: 7)
     expect(pc.reload.decorator.save_advantages.values).to all(eq(0))
   end
@@ -165,7 +165,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     it 'grants Charm and Command exactly once, including a spell learned before subclass selection', :aggregate_failures do
       Dc20::Feat.create!(slug: 'command', origin: 'spell', kind: 'static', user: create(:user))
       charm, command = %w[charm command].map do |slug|
-        Dc20::Feat.create!(slug: slug, origin: 'spell', kind: 'static', origin_value: 'arcane')
+        Dc20::Feat.find_by!(slug: slug, origin: 'spell', user_id: nil)
       end
       pc.feats.create!(feat: charm)
       change(level: 3, subclass: 'eloquence')
@@ -209,7 +209,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     it 'raises the skill cap without spending expertise and gains Agility advantage from Swashbuckler', :aggregate_failures do
       expect(pc.data.skill_points).to eq 9
       expect(pc.decorator.skills).to all(include(class_expertise: true, expertise: false))
-      expect(pc.decorator.trades.pluck(:class_expertise).compact).to be_empty
+      expect(pc.decorator.trades).to all(include(class_expertise: false))
       change(level: 6, subclass: 'swashbuckler')
       expect(pc.reload.data.skill_points).to eq 14
       expect(pc.decorator.save_advantages['agi']).to eq 0
@@ -242,6 +242,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(sheet.health['max']).to eq 17
       expect(sheet.speeds['ground']).to eq 7
       expect(sheet.jump).to eq 3
+      change(healing: { amount: pc.decorator.health.fetch('max') })
       pc.feats.joins(:feat).find_by!(feats: { slug: 'rage' }).update!(active: true)
       raging = pc.reload.decorator
       expect(raging.attacks.first[:damage]).to eq 1
@@ -258,8 +259,9 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(slugs).to include('expert_ancestral_guardian', 'master_ancestral_guardian')
       expect(slugs).not_to include('raging_elements')
       expect(pc.decorator.maneuver_points).to eq 9
+      change(healing: { amount: pc.decorator.health.fetch('max') })
       pc.feats.joins(:feat).find_by!(feats: { slug: 'rage' }).update!(active: true)
-      expect(pc.reload.decorator.save_advantages.values).to all(eq(1))
+      expect(pc.reload.decorator.save_advantages).to include('mig' => 1, 'agi' => 1, 'int' => 1, 'cha' => 1, 'death' => 1)
     end
   end
 end

@@ -17,7 +17,7 @@ module Dc20Catalog
       Dc20::Feat.create!(row.slice('id', 'slug', 'origin', 'origin_value').merge('kind' => 'static'))
     end
     rows('items').each do |row|
-      Dc20::Item.create!(row.slice('id', 'slug', 'kind')) if row.key?('id') && row['kind'] == 'shield'
+      Dc20::Item.create!(row.slice('id', 'slug', 'kind')) if row.key?('id')
     end
   end
 

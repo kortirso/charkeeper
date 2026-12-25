@@ -3,11 +3,13 @@
 module Dc20Character
   class BaseBuilder
     def call(result:)
+      bonuses = ::Dc20::AncestrySelection.bonuses(result[:ancestry_features])
       result.merge({
         classes: {},
         ancestries: result[:ancestry_feats].keys,
-        attribute_points: 12 + result[:ancestry_features].fetch('attribute_increase', 0),
-        skill_points: 4 + (2 * result[:ancestry_features].fetch('skill_increase', 0)),
+        attribute_points: 12 + bonuses[:attribute_points],
+        skill_points: 4 + bonuses[:skill_points],
+        trade_points: 3 + bonuses[:trade_points],
         language_levels: { 'common' => 2 },
         skill_expertise_points: 0,
         trade_expertise_points: 0,

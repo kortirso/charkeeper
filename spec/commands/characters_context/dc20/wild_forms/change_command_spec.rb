@@ -39,6 +39,119 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
     expect(create_form.call(parent: pc, name: 'Valid', ancestry_features: { multi_attack: 1 })).to have_key(:result)
   end
 
+  it 'keeps Skillful ranks temporary and respects both mastery limits', :aggregate_failures do
+    options = { parent: pc, name: 'Cat', ancestry_features: { skillful: 2 } }
+    expect(create_form.call(**options, skill_choices: %w[stealth expertise insight awareness])).to have_key(:errors)
+    expect(create_form.call(**options, skill_choices: %w[stealth expertise])).to have_key(:errors)
+    form = create_form.call(**options, skill_choices: %w[stealth expertise stealth athletics]).fetch(:result)
+    pc.data.skill_levels = { 'stealth' => 1, 'athletics' => 2 }
+    pc.save!
+    update.call(character: pc, wild_form: form.id)
+    skills = pc.reload.decorator.skills.index_by { |item| item[:slug] }
+    expect(skills['stealth']).to include(level: 1, temporary_rank: 2)
+    expect(skills['athletics']).to include(level: 2, temporary_rank: 0)
+    command = CharactersContext::Dc20::WildForms::UpdateCommand.new
+    expect(command.call(wild_form: form, skill_choices: %w[stealth expertise stealth survival])).to have_key(:errors)
+    update.call(character: pc, wild_form: nil)
+    expect(pc.reload.decorator.skills.pluck(:temporary_rank)).to all(eq(0))
+  end
+
+  it 'keeps poison separate from piercing and saves the weapon style for each form', :aggregate_failures do
+    update.call(character: pc, wild_form: owl.id)
+    weapon = owl.feats.joins(:feat).find_by!(feats: { slug: 'natural_weapon' })
+    change = CharactersContext::ChangeFeatCommand.new
+    expect(change.call(character_feat: weapon, value: 'axe_fire')).to have_key(:errors)
+    expect(change.call(character_feat: weapon, value: 'axe_poison')).to have_key(:result)
+    attack = pc.reload.decorator.attacks.first
+    expect(attack[:damage_types]).to eq %w[poison]
+    expect(attack[:tags].keys).to contain_exactly('poison', 'Axe', 'Impact')
+    update.call(character: pc, wild_form: bear.id)
+    expect(pc.reload.decorator.attacks.first[:damage_types]).to eq %w[p]
+  end
+
+  it 'reverts on unconsciousness without losing the available form', :aggregate_failures do
+    update.call(character: pc, wild_form: owl.id)
+    update.call(character: pc, conditions_v2: { unconscious: 1 })
+    expect(pc.reload.data.wild_form).to be_nil
+    expect(owl.reload.data.available).to be true
+    expect(update.call(character: pc, wild_form: owl.id)).to have_key(:errors)
+  end
+
+  it 'uses Phoenix Rebirth once per long rest without spending MP or a discount', :aggregate_failures do
+    params = { parent: pc, name: 'Fire', small: true, rebirth: true, ancestry_features: { healthy: 6 } }
+    expect(create_form.call(**params)).to have_key(:errors)
+    update.call(character: pc, level: 10, subclass: 'phoenix')
+    expect(create_form.call(**params, ancestry_features: { healthy: 7 })).to have_key(:errors)
+    fire = create_form.call(**params).fetch(:result)
+    expect(update.call(character: pc, wild_form: fire.id, reduced_cost: true)).to have_key(:result)
+    expect(pc.reload.decorator.size).to eq 'small'
+    expect(pc.decorator.health['current']).to eq 9
+    expect(pc.data.mana_points['current']).to eq 6
+    expect(pc.data.wild_form_discount_used).to be false
+    weapon = fire.feats.joins(:feat).find_by!(feats: { slug: 'natural_weapon' })
+    CharactersContext::ChangeFeatCommand.new.call(character_feat: weapon, value: 'axe_fire')
+    expect(pc.reload.decorator.attacks.first[:damage_types]).to eq %w[fire]
+    update.call(character: pc, health: { current: 0, temp: 0 })
+    expect(update.call(character: pc, wild_form: fire.id)).to have_key(:errors)
+    CharactersContext::Dc20::Rest::PerformCommand.new.call(character: pc, value: 'complete_long')
+    expect(update.call(character: pc, wild_form: fire.id)).to have_key(:result)
+  end
+
+  it 'keeps retired traits on existing forms without offering them to new ones', :aggregate_failures do
+    retired = Dc20::Feat.find_by!(slug: 'natural_projectile', origin: 'ancestry')
+    expect(Dc20::Feat.wild_form_traits).not_to include(retired)
+    expect(create_form.call(parent: pc, name: 'New', ancestry_features: { retired.slug => 1 })).to have_key(:errors)
+    owl.feats.create!(feat: retired)
+    owl.data.ancestry_features = owl.data.ancestry_features.merge(retired.slug => 1)
+    owl.save!
+    command = CharactersContext::Dc20::WildForms::UpdateCommand.new
+    expect(command.call(wild_form: owl, ancestry_features: { healthy: 1 })).to have_key(:result)
+    expect(owl.reload.data.ancestry_features).to include(retired.slug => 1, 'healthy' => 1)
+    expect(owl.feats.exists?(feat: retired)).to be true
+  end
+
+  it 'applies the selected swim benefit and limits Keen Sense to the purchased ranks', :aggregate_failures do
+    traits = { swim_speed: 1, keen_sense: 1 }
+    form = create_form.call(parent: pc, name: 'Otter', ancestry_features: traits).fetch(:result)
+    update.call(character: pc, wild_form: form.id)
+    links = form.feats.joins(:feat)
+    swim = links.find_by!(feats: { slug: 'swim_speed' })
+    keen = links.find_by!(feats: { slug: 'keen_sense' })
+    change = CharactersContext::ChangeFeatCommand.new
+    expect(change.call(character_feat: keen, value: %w[sight hearing])).to have_key(:errors)
+    expect(change.call(character_feat: keen, value: %w[sight])).to have_key(:result)
+    before = pc.reload.decorator.breath
+    change.call(character_feat: swim, value: 'duration')
+    expect(pc.reload.decorator.breath).to eq before + 3
+    change.call(character_feat: swim, value: 'underwater')
+    expect(pc.reload.decorator.breath).to eq before
+  end
+
+  it 'applies exhaustion only if overflow takes the true form to zero', :aggregate_failures do
+    update.call(character: pc, wild_form: bear.id)
+    update.call(character: pc, health: { current: 0, temp: 0 })
+    expect(pc.reload.data.conditions_v2).to be_empty
+    update.call(character: pc, wild_form: owl.id)
+    update.call(character: pc, health: { current: -6, temp: 0 })
+    expect(pc.reload.data.health['current']).to eq 0
+    expect(pc.data.conditions_v2['exhaustion']).to eq 1
+  end
+
+  it 'uses the Doomed limit for healing in a wild form without rewriting its base HP', :aggregate_failures do
+    update.call(character: pc, wild_form: bear.id)
+    2.times { update.call(character: pc, conditions_v2: { doomed: 1, bleeding: 1 }) }
+    expect(pc.reload.decorator.health).to include('current' => 3, 'max' => 3, 'bloodied' => 2)
+    update.call(character: pc, healing: { amount: 3, bleeding: 1 })
+    expect(pc.reload.data.health['current']).to eq 7
+    expect(pc.data.conditions_v2).to eq('doomed' => 1)
+    expect(bear.reload.data.health).to include('current' => 3, 'max' => 4)
+    update.call(character: pc, wild_form: owl.id)
+    expect(pc.reload.decorator.health).to include('current' => 2, 'max' => 2)
+    update.call(character: pc, wild_form: bear.id)
+    update.call(character: pc, conditions_v2: {})
+    expect(pc.reload.decorator.health).to include('current' => 3, 'max' => 4)
+  end
+
   it 'charges once, keeps separate HP and transfers excess healing and damage', :aggregate_failures do
     update.call(character: pc, wild_form: bear.id)
     expect(pc.reload.decorator.health.fetch('max')).to eq 4
@@ -55,6 +168,42 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
     expect(pc.reload.data.wild_form).to be_nil
     expect(pc.data.health.fetch('current')).to eq 5
     expect(bear.reload.data.available).to be false
+  end
+
+  it 'allows a ninth-level extra trait only when paying the reduced cost', :aggregate_failures do
+    params = { parent: pc, name: 'Hawk', ancestry_features: { healthy: 3 } }
+    expect(create_form.call(params)).to have_key(:errors)
+    update.call(character: pc, level: 9)
+    hawk = create_form.call(params).fetch(:result)
+    expect(hawk.data.requires_discount).to be true
+    expect(update.call(character: pc, wild_form: hawk.id)).to have_key(:errors)
+    update.call(character: pc, wild_form: hawk.id, reduced_cost: true)
+    expect(pc.reload.decorator.health['current']).to eq 6
+    expect(pc.data.wild_form_discount_used).to be true
+    update.call(character: pc, wild_form: nil)
+    expect(update.call(character: pc, wild_form: hawk.id)).to have_key(:result)
+  end
+
+  it 'lets a master druid take damage on the natural form without spending wild HP', :aggregate_failures do
+    update.call(character: pc, wild_form: bear.id)
+    expect(update.call(character: pc, true_form_damage: 2)).to have_key(:errors)
+    update.call(character: pc, level: 9)
+    expect(update.call(character: pc, true_form_damage: 2)).to have_key(:result)
+    expect(pc.reload.data.health['current']).to eq 4
+    expect(pc.data.wild_form).to eq bear.id
+    expect(pc.decorator.health['true_form_current']).to eq 4
+    expect(bear.reload.data.health['current']).to eq 4
+  end
+
+  it 'clears bleeding for plant forms and blocks it only while transformed', :aggregate_failures do
+    update.call(character: pc, subclass: 'rampant_growth', conditions_v2: { bleeding: 1, doomed: 1 })
+    update.call(character: pc, wild_form: bear.id)
+    expect(pc.reload.data.conditions_v2).to eq('doomed' => 1)
+    update.call(character: pc, conditions_v2: { bleeding: 2 })
+    expect(pc.reload.data.conditions_v2).to be_empty
+    update.call(character: pc, wild_form: nil)
+    update.call(character: pc, conditions_v2: { bleeding: 1 })
+    expect(pc.reload.data.conditions_v2).to eq('bleeding' => 1)
   end
 
   it 'uses the level five discount once and expires available forms on rest', :aggregate_failures do

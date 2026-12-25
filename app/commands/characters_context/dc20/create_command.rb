@@ -58,12 +58,16 @@ module CharactersContext
 
         attach_ancestry_feats(character, input[:ancestry_feats].values.flatten)
         refresh_feats.call(character: character)
-        if character.data.main_class == 'sorcerer'
-          character.data.mana_points = { 'current' => character.decorator.mana_points.fetch('max') }
-          character.save!
-        end
+        initialize_resources(character)
 
         { result: character }
+      end
+
+      def initialize_resources(character)
+        sheet = character.decorator
+        character.data.mana_points = { 'current' => sheet.mana_points.fetch('max') }
+        character.data.stamina_points = { 'current' => sheet.stamina_points.fetch('max') }
+        character.save! if character.changed?
       end
 
       def build_fresh_character(data)

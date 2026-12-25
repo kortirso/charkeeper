@@ -25,6 +25,8 @@ export const deleteSummon = (token, id, summonId) => request(token, 'DELETE', `c
 export const fetchAncestries = (token) => request(token, 'GET', 'ancestries');
 export const fetchCharacterAncestries = (token, id) => request(token, 'GET', `characters/${id}/ancestries`);
 export const fetchManeuvers = (token) => request(token, 'GET', 'maneuvers');
+export const fetchEpicBoons = (token, id) => request(token, 'GET', `characters/${id}/epic_boons`);
+export const learnEpicBoon = (token, id, payload) => request(token, 'POST', `characters/${id}/epic_boons`, payload);
 export const fetchTalents = (token, id) => request(token, 'GET', `characters/${id}/talents`);
-export const fetchMulticlassFeatures = (token, id) => request(token, 'GET', `characters/${id}/talents/features`, undefined, '?multiclass_level=1');
+export const fetchMulticlassFeatures = (token, id) => request(token, 'GET', `characters/${id}/talents/features`);
 export const learnTalent = (token, id, payload) => request(token, 'POST', `characters/${id}/talents`, payload);

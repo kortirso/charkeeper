@@ -78,8 +78,10 @@ module Charkeeper
     register('commands.characters_context.dc20.summons.update') { CharactersContext::Dc20::Summons::UpdateCommand.new }
 
     register('commands.characters_context.dc20.create') { CharactersContext::Dc20::CreateCommand.new }
+    register('commands.characters_context.dc20.potions.consume') { CharactersContext::Dc20::Potions::ConsumeCommand.new }
     register('commands.characters_context.dc20.update') { CharactersContext::Dc20::UpdateCommand.new }
 
+    register('commands.characters_context.dc20.epic_boons.add') { CharactersContext::Dc20::EpicBoons::AddCommand.new }
     register('commands.characters_context.dc20.talents.add') { CharactersContext::Dc20::Talents::AddCommand.new }
     register('commands.characters_context.dc20.feats.add') { CharactersContext::Dc20::Feats::AddCommand.new }
     register('commands.characters_context.dc20.rest.perform') { CharactersContext::Dc20::Rest::PerformCommand.new }

@@ -15,7 +15,7 @@ class SyncDc20Catalog
 
   def records
     feats = rows('feats').filter_map { |row| feat(row) if row.key?('info') }
-    items = rows('items').filter_map { |row| shield(row) if row['kind'] == 'shield' }
+    items = rows('items').filter_map { |row| item(row) }
     feats + items
   end
 
@@ -33,14 +33,18 @@ class SyncDc20Catalog
     JSON.parse(Rails.root.join("db/data_prod/#{I18n.default_locale}/dc20/#{filename}.json").read)
   end
 
-  def shield(row)
-    scope = ::Dc20::Item.kept.where(kind: 'shield', user_id: nil, itemable: nil, external_source: nil)
-    item = lookup(scope, row)
-    return unless item
+  def item(row)
+    scope = ::Dc20::Item.kept.where(kind: row.fetch('kind'), user_id: nil, itemable: nil, external_source: nil)
+    record = lookup(scope, row)
+    return unless record
 
-    item.assign_attributes(row.slice('info', 'modifiers'))
-    item.name = row.fetch('name') if item.new_record?
-    item
+    if row.dig('info', 'retired')
+      record.info = record.info.merge('retired' => true)
+    else
+      record.assign_attributes(row.slice('name', 'info', 'modifiers', 'charges', 'data'))
+      record.description = row.fetch('description') if row.fetch('description').values.any?(&:present?)
+    end
+    record
   end
 
   def feat(row)
@@ -48,13 +52,21 @@ class SyncDc20Catalog
     return unless record
 
     attributes = row.slice(
-      'title', 'description', 'origin_value', 'kind', 'modifiers', 'limit_refresh', 'conditions',
+      'title', 'description', 'origin_value', 'origin_values', 'kind', 'price', 'modifiers', 'limit_refresh', 'conditions',
       'continious', 'options', 'exclude', 'description_eval_variables'
     )
     record.assign_attributes(attributes)
-    record.info = record.info.merge(row.fetch('info'))
-    record.info = record.info.except('increase') if %w[attribute_increase skill_increase].include?(record.slug)
+    update_info(record, row)
     record
+  end
+
+  def update_info(record, row)
+    if record.origin == 'talent' && !row.dig('info', 'retired')
+      record.info = record.info.except('increase', 'rewrite', 'required_features', 'max', 'limit', 'feats')
+    end
+    record.info = record.info.merge(row.fetch('info'))
+    points = Dc20::AncestrySelection::TRADE_TRAITS + %w[attribute_increase skill_increase]
+    record.info = record.info.except('increase') if record.origin == 'ancestry' && points.include?(record.slug)
   end
 
   def lookup(scope, row)

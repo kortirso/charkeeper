@@ -235,6 +235,7 @@ Rails.application.routes.draw do
       resources :characters, only: %i[create update] do
         scope module: :characters do
           resources :ancestries, only: %i[index]
+          resources :epic_boons, only: %i[index create]
           resources :wild_forms, only: %i[index create update destroy]
           resources :summons, only: %i[index create update destroy]
           resources :spells, only: %i[index create update destroy] do

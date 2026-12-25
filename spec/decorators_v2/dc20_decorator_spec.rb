@@ -109,6 +109,32 @@ describe Dc20Decorator do
     expect(decorator.damages).not_to have_key('true')
   end
 
+  it 'keeps legacy fixed changes separate from grouped and limited resistance', :aggregate_failures do
+    character_record.data.resistances = [
+      %w[fire resist 2], %w[fire vulner 1], %w[elemental resist half], %w[fire resist],
+      %w[psychic limited], %w[psychic vulner double], %w[psychic limited]
+    ]
+    expect(decorator.damages['fire']).to eq(abs: 1, multi: 1)
+    expect(decorator.damages['psychic']).to eq(abs: 0, multi: -1, limited: true)
+  end
+
+  it 'uses each Tier for a brutal critical hit', :aggregate_failures do
+    [1, 5, 10, 15, 20].each.with_index(1) do |level, tier|
+      character_record.data.level = level
+      hit = character_record.decorator.attacks.first
+      expect(hit[:brutal_damage] + hit[:critical_bonus] - hit[:damage]).to eq(3 * tier)
+    end
+  end
+
+  it 'never turns an exhausted speed negative and retains independent speeds', :aggregate_failures do
+    character_record.data.level = 1
+    character_record.data.speeds = { 'ground' => 5, 'climb' => 3, 'flight' => 8 }
+    character_record.data.conditions_v2 = { 'exhaustion' => 5 }
+    expect(decorator.speeds).to include('ground' => 0, 'swim' => 0, 'climb' => 0, 'flight' => 3)
+    expect(decorator.martial_check).to eq(-1)
+    expect(decorator.spell_check).to eq(-1)
+  end
+
   it 'adds Tier to heavy, brutal and critical hits', :aggregate_failures do
     character_record.data.level = 5
     attack = decorator.attacks.first

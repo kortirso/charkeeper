@@ -8,6 +8,12 @@ import { createWildForm, deleteWildForm, fetchWildForms, fetchWildTraits, update
 
 const TRANSLATION = {
   en: {
+    small: 'Small instead of Medium',
+    rebirth: 'Phoenix Rebirth · Fire Elemental (+4 trait points)',
+    confirmRebirth: 'Negate the incoming lethal damage and spend Phoenix Rebirth? Use this before deducting HP.',
+    skill: 'Skill',
+    expertise: 'Raise the first skill’s mastery limit',
+    requiresDiscount: 'The extra trait point requires reduced cost.',
     form: 'Current form',
     natural: 'Natural form',
     name: 'Form name',
@@ -33,6 +39,12 @@ const TRANSLATION = {
     }
   },
   ru: {
+    small: 'Маленький размер вместо среднего',
+    rebirth: 'Возрождение феникса · огненный элементаль (+4 очка черт)',
+    confirmRebirth: 'Отменить смертельный урон и потратить возрождение феникса? Выберите этот вариант до списания ОЗ.',
+    skill: 'Навык',
+    expertise: 'Повысить предел мастерства первого навыка',
+    requiresDiscount: 'Дополнительное очко черт требует применения скидки.',
     form: 'Текущая форма',
     natural: 'Естественная форма',
     name: 'Название формы',
@@ -58,6 +70,12 @@ const TRANSLATION = {
     }
   },
   es: {
+    small: 'Tamaño pequeño en vez de mediano',
+    rebirth: 'Renacimiento del fénix · elemental de fuego (+4 puntos de rasgo)',
+    confirmRebirth: '¿Anular el daño letal y gastar Renacimiento del fénix? Elige esta opción antes de descontar PG.',
+    skill: 'Habilidad',
+    expertise: 'Aumentar el límite de la primera habilidad',
+    requiresDiscount: 'El punto de rasgo adicional requiere el coste reducido.',
     form: 'Forma actual',
     natural: 'Forma natural',
     name: 'Nombre de la forma',
@@ -88,15 +106,25 @@ const WildFormEditor = (props) => {
   const [name, setName] = createSignal(props.form.name || ''); // eslint-disable-line solid/reactivity
   const [counts, setCounts] = createSignal(props.form.data?.ancestry_features || {}); // eslint-disable-line solid/reactivity
 
+  const [small, setSmall] = createSignal(Boolean(props.form.data?.small)); // eslint-disable-line solid/reactivity
+  const [rebirth, setRebirth] = createSignal(Boolean(props.form.data?.rebirth)); // eslint-disable-line solid/reactivity
   const [mana, setMana] = createSignal(props.form.data?.additional_mana || 0); // eslint-disable-line solid/reactivity
+  const [skills, setSkills] = createSignal(props.form.data?.skill_choices || []); // eslint-disable-line solid/reactivity
+  const skillOptions = createMemo(() => Object.fromEntries(props.skills
+    .filter((item) => ['acrobatics', 'athletics', 'awareness', 'intimidation', 'stealth', 'survival'].includes(item.slug))
+    .map((item) => [item.slug, item.name])
+  ));
+  const skillSlots = createMemo(() => Array.from({ length: (counts().skillful || 0) * 2 }, (_, index) => index));
+  const skillChoices = () => skillSlots().map((index) => skills()[index] || 'acrobatics');
   const locked = () => props.form.data?.available;
   const traits = () => Object.values(props.groups).flat();
   const count = (trait) => counts()[trait.slug] || 0;
   const remaining = createMemo(() => {
     const values = counts();
-    return 2 + mana() - traits().reduce((sum, item) => sum + (values[item.slug] || 0) * item.price, 0);
+    const budget = rebirth() ? 6 : 2 + mana() + props.extraTraits;
+    return budget - traits().reduce((sum, item) => sum + (values[item.slug] || 0) * item.price, 0);
   });
-  const maxHealth = () => 3 + mana() + (counts().healthy || 0);
+  const maxHealth = () => 3 + (rebirth() ? 0 : mana()) + (counts().healthy || 0);
   const spent = (keys) => {
     const values = counts();
     return keys.reduce((sum, key) => sum + (values[key] || 0), 0);
@@ -125,14 +153,23 @@ const WildFormEditor = (props) => {
     event.preventDefault();
     if (props.pending || !name().trim() || !valid()) return;
 
-    const changes = locked() ? {} : { ancestry_features: counts(), additional_mana: mana() };
+    const changes = locked() ? {} : {
+      ancestry_features: counts(), additional_mana: rebirth() ? 0 : mana(), skill_choices: skillChoices(),
+      small: small(), rebirth: rebirth()
+    };
     props.onSave({ name: name().trim(), ...changes });
   };
 
   return (
     <form class="form-panel" onSubmit={save}>
       <Input label={props.i18n.name} value={name()} maxLength={50} onInput={setName} required />
-      <Show when={locked()} fallback={
+      <Show when={!counts().tiny_size && !counts().large_size}>
+        <Checkbox checked={small()} disabled={locked()} label={props.i18n.small} onChange={setSmall} />
+      </Show>
+      <Show when={props.phoenix || rebirth()}>
+        <Checkbox checked={rebirth()} disabled={locked()} label={props.i18n.rebirth} onChange={setRebirth} />
+      </Show>
+      <Show when={locked()} fallback={!rebirth() &&
         <div class="dc20-ancestry-stepper">
           <span>{props.i18n.mana}</span>
           <Button size="small" variant="secondary" disabled={!mana()} aria-label={props.i18n.decrease} onClick={() => setMana(mana() - 1)}>−</Button>
@@ -143,6 +180,9 @@ const WildFormEditor = (props) => {
         <p class="dc20-detail">{props.i18n.locked}</p>
       </Show>
       <p class="dc20-detail">{props.i18n.points}: {remaining()} · {props.i18n.hp}: {maxHealth()}</p>
+      <Show when={!rebirth() && remaining() < props.extraTraits}>
+        <p class="dc20-detail">{props.i18n.requiresDiscount}</p>
+      </Show>
       <For each={Object.entries(props.groups)}>
         {([group, traits]) =>
           <details class="dc20-option-group">
@@ -178,6 +218,17 @@ const WildFormEditor = (props) => {
               </For>
             </div>
           </details>
+        }
+      </For>
+      <For each={skillSlots()}>
+        {(index) =>
+          <Select
+            label={`${props.i18n.skill} ${index + 1}`}
+            options={index % 2 ? { ...skillOptions(), expertise: props.i18n.expertise } : skillOptions()}
+            value={skillChoices()[index]}
+            disabled={locked()}
+            onSelect={(value) => setSkills(skillChoices().map((key, slot) => slot === index ? value : key))}
+          />
         }
       </For>
       <div class="form-actions">
@@ -235,16 +286,19 @@ export const Dc20WildForms = (props) => {
     return grouped;
   });
 
+  const phoenix = () => props.character.features.find((item) => item.slug === 'master_phoenix');
   const cost = (form) => {
-    if (form.data.available) return 0;
+    if (form.data.available || form.data.rebirth) return 0;
     const reduction = props.character.main_class === 'druid' && props.character.level >= 5 ? 2 : 1;
     return Math.max(0, 1 + (form.data.additional_mana || 0) - (discount() ? reduction : 0));
   };
 
   const choices = createMemo(() => ({ natural: i18n().natural, ...Object.fromEntries(
     (forms() || []).map((form) => [form.id, {
-      label: `${form.name} · ${form.data.health.current}/${form.data.health.max} ${i18n().hp} · ${cost(form)} ${i18n().mp}`,
-      disabled: cost(form) > props.character.mana_points.current
+      label: `${form.name}${form.data.rebirth ? ` · ${i18n().rebirth}` : ''} · ${form.data.health.current}/${form.data.health.max} ${i18n().hp} · ${cost(form)} ${i18n().mp}`,
+      disabled: Boolean(props.character.conditions_v2?.unconscious) || cost(form) > props.character.mana_points.current
+        || (!form.data.available && form.data.rebirth && phoenix()?.used_count !== 0)
+        || (!form.data.available && form.data.requires_discount && !discount())
     }])
   ) }));
 
@@ -256,6 +310,9 @@ export const Dc20WildForms = (props) => {
     : [...current, id]);
 
   const switchForm = async (value) => {
+    const form = forms().find((item) => item.id === value);
+    if (form?.data.rebirth && !form.data.available && !window.confirm(i18n().confirmRebirth)) return;
+
     setPending(true);
     const result = await updateCharacterAttributesRequest(appState.accessToken, 'dc20', props.character.id, {
       wild_form: value === 'natural' ? null : value, reduced_cost: discount()
@@ -320,7 +377,10 @@ export const Dc20WildForms = (props) => {
             <WildFormEditor
               form={editing()}
               groups={groups()}
-              maxMana={props.character.mana_spend_limit}
+              skills={props.character.skills}
+              phoenix={phoenix()}
+              maxMana={props.character.wild_form_limits.mana}
+              extraTraits={props.character.wild_form_limits.extra_traits}
               i18n={i18n()}
               pending={pending()}
               onSave={saveForm}
@@ -328,8 +388,11 @@ export const Dc20WildForms = (props) => {
             />
           }
         >
-          <Show when={!props.character.wild_form_discount_used && forms()?.some((form) => !form.data.available)}>
+          <Show when={!props.character.wild_form_discount_used && forms()?.some((form) => !form.data.available && !form.data.rebirth)}>
             <Checkbox checked={discount()} label={i18n().discount} onChange={setDiscount} />
+          </Show>
+          <Show when={!discount() && forms()?.some((form) => !form.data.available && form.data.requires_discount)}>
+            <p class="dc20-detail">{i18n().requiresDiscount}</p>
           </Show>
           <Select
             label={i18n().form}

@@ -7,6 +7,7 @@ module Dc20
     BASE_SAVES = { 'mig' => 0, 'agi' => 0, 'int' => 0, 'cha' => 0 }.freeze
 
     attribute :level, :integer, default: 1
+    attribute :money, :integer, default: 0
     attribute :speeds, array: true, default: { 'ground' => 5 } # ground/swim/climb/flight/glide
     attribute :main_class, :string
     attribute :subclass, :string
@@ -19,6 +20,8 @@ module Dc20
     attribute :health, array: true, default: { 'current' => 1, 'temp' => 0 }
     attribute :stamina_points, array: true, default: { 'current' => 0, 'max' => 0 }
     attribute :mana_points, array: true, default: { 'current' => 0, 'max' => 0 }
+    attribute :first_rest_inactive, :boolean
+    attribute :exhaustion_dc, :integer, default: 10
     attribute :rest_points, array: true, default: { 'current' => 0, 'max' => 0 }
     attribute :grit_points, array: true, default: { 'current' => 0, 'max' => 0 }
     attribute :combat_expertise, array: true, default: [] # weapon, light_armor, heavy_armor, shield, focuses
@@ -32,6 +35,7 @@ module Dc20
     attribute :conditions_v2, array: true, default: {}
     attribute :paths, array: true, default: { 'martial' => 0, 'spellcaster' => 0 }
     attribute :maneuvers, array: true, default: []
+    attribute :talent_choices, array: true, default: []
     attribute :selected_talents, array: true, default: {}
     attribute :selected_additional_talents, array: true, default: 0
     attribute :selected_features, array: true, default: {} # { 'fighting_style' => ['fighting_style_defense'] }
@@ -50,14 +54,69 @@ module Dc20
     attribute :trade_expertise_points, :integer, default: 0
     attribute :language_points, :integer, default: 2
     attribute :path_points, :integer, default: 0
+    attribute :attribute_limit_bonus, :integer, default: 0
+    attribute :epic_boons, array: true, default: []
     attribute :epic_boon_points, :integer, default: 0
     attribute :talent_points, :integer, default: 0
     attribute :class_feature_points, :integer, default: 0
+
+    def attribute_limit(at_level=level)
+      3 + (at_level / 5) + attribute_limit_bonus
+    end
+
+    def remaining_paragon
+      return 0 unless subclass == 'paragon'
+
+      [3, 7, 10].count { |minimum| level >= minimum } - spent_paragon
+    end
+
+    def remaining_talents
+      talent_points + selected_additional_talents + spent_paragon - selected_talents.values.sum
+    end
+
+    def spent_paragon
+      talent_choices.count { |entry| entry['paragon'] }
+    end
+
+    def talent_picks(slug)
+      talent_choices.select { |entry| entry['slug'] == slug }.flat_map { |entry| entry['picks'] }
+    end
+
+    def sorcerous_origins
+      Array(selected_features['innate_power']) | (talent_picks('sorcerous_origin_expansion') & %w[
+        ancestral_bloodline awakening_event unstable_soul
+      ])
+    end
+
+    def improved_origin?(slug)
+      (selected_features['innate_power'] == slug && main_class == 'sorcerer' && level >= 5) ||
+        talent_picks('sorcerous_origin_expansion').include?("improve_#{slug}")
+    end
+
+    def pact_boons
+      Array(selected_features['pact_boon']) | talent_picks('expanded_boon').grep(/\Apact_\w+\z/)
+    end
+
+    def improved_pacts
+      talent_picks('expanded_boon').flat_map do |choice|
+        next choice.split('+') if choice.include?('+')
+
+        choice.delete_prefix('improve_') if choice.start_with?('improve_')
+      end.compact
+    end
+
+    def signature_schools
+      Array(selected_features['spell_school_initiate']) | talent_picks('expanded_spell_school')
+    end
+
+    def choice_bonus(slug)
+      talent_choices.sum { |entry| entry.fetch('choice_bonus', {}).fetch(slug, 0) }
+    end
   end
 
   class Character < Character
     def self.config
-      PlatformConfig.data('dc20', version: '1.0.0')
+      PlatformConfig.data('dc20', version: '1.0.1')
     end
 
     def self.ancestries
@@ -78,6 +137,10 @@ module Dc20
 
     def self.combat_expertise
       config['combatExpertise']
+    end
+
+    def self.skills
+      Config.data('dc20', 'skills', version: '1.0.0')
     end
 
     def self.abilities

@@ -23,14 +23,22 @@ class Dc20Decorator < ApplicationDecoratorV2
     calculate_primary_modifiers
     calculate_primary_abilities
 
-    @result = Dc20::ClassDecorator.new.call(result: @result)
+    @result = Dc20::ClassDecorator.new.call(result: @result, data: @character.data)
 
     calculate_wild_form
+    initialize_defenses
     calculate_modifiers
     apply_modifiers
     calculate_secondary_abilities
 
     self
+  end
+
+  def wild_form_limits
+    {
+      'mana' => (mana_spend_limit || combat_mastery) + wild_mana_bonus.to_i,
+      'extra_traits' => wild_discount_bonus.to_i + (Dc20::WildForm.perfected?(@character.data) ? 1 : 0)
+    }
   end
 
   private
@@ -72,10 +80,10 @@ class Dc20Decorator < ApplicationDecoratorV2
 
   def calculate_primary_abilities # rubocop: disable Metrics/AbcSize, Metrics/MethodLength
     @result['modified_abilities'] = find_modified_abilities
-    @result['skills'] = generate_skills_payload
-    @result['trades'] = generate_trades_payload
     @result['mana_spend_limit'] = combat_mastery
     @result['stamina_spend_limit'] = combat_mastery
+    @result['death_save_bonus'] = 0
+    @result['condition_immunities'] = []
     @result['save_dc'] = 10 + modified_abilities['prime'] + combat_mastery
     @result['starting_movement'] = 2 + modified_abilities['agi']
     @result['tier'] = 1 + (level / 5)
@@ -92,7 +100,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['pd_base'] = find_pd_base
     @result['ad_base'] = find_ad_base
     @result['visions'] = { 'dark' => 0, 'blind' => 0, 'true' => 0, 'tremor' => 0 }
-    @result['size'] = 'medium'
+    @result['size'] = wild_form && current_wild_form.data.small ? 'small' : 'medium'
     @result['max_grit_points'] = 0
     @result['damages'] = []
   end
@@ -109,9 +117,19 @@ class Dc20Decorator < ApplicationDecoratorV2
 
     @result['max_mana_points'] = 0
     @result['max_stamina_points'] = 0
-    @result['max_health'] = current_wild_form.data.health.fetch('max', 3)
+    form_health = current_wild_form.data.health.dup
+    @result['max_health'] = form_health.fetch('max', 3)
     @result['speeds'] = { 'ground' => 5 }
-    @result['health'] = current_wild_form.data.health
+    form_health['true_form_current'] = health['current'] if Dc20::WildForm.perfected?(@character.data)
+    @result['health'] = form_health
+  end
+
+  def initialize_defenses
+    @result['health'] = health.merge(
+      'death_threshold' => -modified_abilities['prime'] - combat_mastery,
+      'death_ap_loss' => 3, 'healing_penalty' => conditions_v2['doomed'].to_i
+    )
+    @result['save_advantages'] = BASE_MODIFIERS.index_with(0)
   end
 
   def calculate_modifiers # rubocop: disable Metrics/AbcSize, Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity, Metrics/MethodLength
@@ -148,17 +166,10 @@ class Dc20Decorator < ApplicationDecoratorV2
             @bonuses[key] += formula_result
           end
         elsif value['type'] == 'concat'
-          @result[key] ||= []
-          if value['value'][0].is_a?(Array)
-            @result[key].push(*value['value'])
-          else
-            @result[key] << value['value']
-          end
-          @result[key] = @result[key].uniq
+          values = value['value']
+          @result[key] = Array(@result[key]) | (values.first.is_a?(Array) ? values : [values])
         elsif value['type'] == 'flat_concat'
-          @result[key] ||= []
-          @result[key] << value['value']
-          @result[key] = @result[key].flatten.uniq
+          @result[key] = Array(@result[key]) | Array(value['value']).flatten
         end
       end
     end
@@ -177,46 +188,84 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['rest_points'] = rest_points.merge('max' => max_health)
     @result['stamina_points'] = stamina_points.merge('max' => max_stamina_points)
     @result['mana_points'] = mana_points.merge('max' => max_mana_points + (paths['spellcaster'] * 3))
-    @result['maneuver_points'] = maneuver_points
+    apply_spell_talents
     @result['spells'] = spells + paths['spellcaster']
     @result['spells'] += 1 if paths['spellcaster'].positive? && Dc20::ClassTable::MARTIAL_CLASSES.include?(main_class)
     @result['health'] = health.merge(
-      'death_threshold' => 0 - modified_abilities['prime'] - combat_mastery,
       'max' => max_health,
       'bloodied' => (threshold_health / 2.0).ceil,
       'well_bloodied' => (threshold_health / 4.0).ceil
     )
-    @result['damages'] = calc_resistances
+    apply_ancestry_effects
     @result['combat_expertise'] = training
-    @result['attacks'] = calc_attacks.each { |item| add_hit_damage(item) }
     @result['untrained_equipment'] = calc_untrained_equipment
+    @result['equipment_penalty'] = untrained_equipment.excluding('focuses').size
+    @result['focus_properties'] = focus_properties_in_use
+    @result['skills'] = generate_skills_payload
+    @result['trades'] = generate_trades_payload
+    @result['damages'] = calc_resistances
+    @result['attacks'] = calc_attacks.each do |item|
+      item[:advantage] = attack_advantage.to_i - equipment_penalty
+      add_hit_damage(item)
+    end
     @result['features'] = apply_features
-    @result['save_advantages'] = class_save_advantages
     @result['cantrips'] = 0
     @result['precision_defense'] = { default: pd_base, heavy: pd_base + 5, brutal: pd_base + 10 }
     @result['area_defense'] = { default: ad_base, heavy: ad_base + 5, brutal: ad_base + 10 }
-    @result['speeds'] = speeds.transform_values { |item| item&.zero? ? speeds['ground'] : item }.compact
+    @result['speeds'] = movement_speeds
     @result['wild_form_available'] = available_features_slugs.include?('wild_form')
     @result['wild_forms'] = find_wild_forms
   end
 
-  def class_save_advantages
-    active = features.select { |feat| feat[:active] }.pluck(:slug)
-    bonuses = BASE_MODIFIERS.index_with(0)
-    bonuses['agi'] += 1 if available_features_slugs.include?('expert_swashbuckler')
-    rage_advantages.each { |slug| bonuses[slug] += 1 } if active.include?('rage')
-    overload_penalties.each { |slug| bonuses[slug] -= 1 } if active.include?('overload_magic')
-    bonuses
+  def apply_spell_talents
+    picks = @character.data.talent_picks('spell_scholar')
+    sources = picks & ::Dc20::Character.config.fetch('spell_lists').keys
+    schools = picks - sources
+    schools |= @character.data.talent_picks('expanded_spell_school')
+    return if picks.empty? && schools.empty? && !extra_spell_tags
+
+    @result['spell_list'] |= sources
+    merge_spell_filter(sources, schools)
   end
 
-  def rage_advantages
-    available_features_slugs.include?('ancestral_guardian') ? BASE_MODIFIERS : %w[mig agi]
+  def merge_spell_filter(sources, schools)
+    filter = spell_filter.dup
+    filter['extra_sources'] = sources
+    filter['bonus_schools'] = Array(filter['bonus_schools']) | schools
+    filter['tags'] = Array(filter['tags']) | Array(extra_spell_tags)
+    @result['spell_filter'] = filter
   end
 
-  def overload_penalties
-    return [] if available_features_slugs.include?('expert_spellweaver')
+  def apply_ancestry_effects
+    apply_bloodied_effects(health['current'])
+    return unless size_increase
 
-    available_features_slugs.include?('exacting_hand') ? %w[mig agi] : BASE_MODIFIERS
+    sizes = ::Dc20::Character.config.fetch('sizes').keys
+    @result['size'] = sizes.fetch(sizes.index(size) + size_increase, sizes.last)
+  end
+
+  def apply_bloodied_effects(current)
+    if current <= health['bloodied'] && bloodied_save_advantage
+      BASE_MODIFIERS.each { |key| save_advantages[key] += bloodied_save_advantage }
+    end
+    return if current > health['well_bloodied']
+
+    Array(well_bloodied_resistances).each { |type| damages << [type, 'resist'] }
+    @result['attack_advantage'] = well_bloodied_attack_advantage
+  end
+
+  def movement_speeds
+    result = speeds.compact.transform_values do |value|
+      base = value.zero? ? speeds.fetch('ground') : value
+      [base + speed_modifier.to_i, 0].max
+    end
+    apply_double_speeds(result)
+    Array(half_speeds).each { |mode| result[mode] ||= (result.fetch('ground') / 2.0).ceil }
+    result
+  end
+
+  def apply_double_speeds(result)
+    Array(double_speeds).each { |mode| result[mode] = [result[mode].to_i, 2 * result.fetch('ground')].max }
   end
 
   def threshold_health
@@ -231,43 +280,57 @@ class Dc20Decorator < ApplicationDecoratorV2
         case item[:items_kind]
         when 'armor' then item.dig(:items_info, 'type')
         when 'shield' then 'shield'
-        when 'focus' then 'focuses' if item.dig(:states, 'hands').to_i.positive?
+        when 'focus' then 'focuses'
         end
       type if combat_expertise.exclude?(type)
     end.uniq
   end
 
+  def focus_properties_in_use
+    return [] if wild_form || combat_expertise.exclude?('focuses')
+
+    active_items.filter_map { |item| item.dig(:items_info, 'features') if item[:items_kind] == 'focus' }.flatten
+  end
+
   def add_hit_damage(item)
     impact = item[:tags].key?('Impact') ? 1 : 0
-    base = item[:damage].to_i
-    item[:heavy_damage] = base + tier + impact
-    item[:brutal_damage] = base + (2 * tier) + impact
-    item[:critical_bonus] = tier + (item[:natural_weapon] ? impact : 0)
+    item[:heavy_damage] = item[:damage].to_i + tier + impact
+    item[:brutal_damage] = item[:heavy_damage] + tier + brutal_or_critical_damage.to_i
+    add_critical_damage(item, item[:natural_weapon] ? impact : 0)
+  end
+
+  def add_critical_damage(item, impact)
+    shared = impact + brutal_or_critical_damage.to_i
+    item[:critical_bonus] = tier + shared
+    item[:critical_on_brutal] = tier if shared.positive?
   end
 
   def calc_attacks
     return [natural_weapon_attack].compact if wild_form
 
-    [unarmed_attack, shield_attack, class_attacks].flatten.compact + character_weapons.map { |item| calculate_attack(item) }
+    weapons = character_weapons
+    dual = weapons.sum { |item| wielded_count(item) } >= 2 || natural_dual_wield?
+    [unarmed_attack, shield_attack, class_attacks].flatten.compact + weapons.map { |item| calculate_attack(item, dual) }
+  end
+
+  def natural_dual_wield?
+    !wild_form && available_features_slugs.intersect?(%w[monk_training multi_attack])
   end
 
   def find_modified_abilities
-    values = abilities.merge(@bonuses.slice(*BASE_MODIFIERS)) { |_key, oldval, newval| [newval + oldval, ability_limit].min }
+    values = abilities.merge(@bonuses.slice(*BASE_MODIFIERS)) do |_key, oldval, newval|
+      (newval + oldval).clamp(-2, ability_limit)
+    end
     values['prime'] = values.values.max
     return values unless wild_form
 
     values.merge(@wild_bonuses.slice(*BASE_MODIFIERS)) do |_key, oldval, newval|
-      [newval + oldval, ability_limit].min
+      (newval + oldval).clamp(-2, ability_limit)
     end
   end
 
   def ability_limit
-    return 7 if level >= 20
-    return 6 if level >= 15
-    return 5 if level >= 10
-    return 4 if level >= 5
-
-    3
+    @character.data.attribute_limit
   end
 
   def find_wild_forms
@@ -277,20 +340,42 @@ class Dc20Decorator < ApplicationDecoratorV2
   end
 
   def generate_skills_payload
-    Config.data('dc20', 'skills', version: '1.0.0').map { |slug, values| skill_payload(slug, values) }
+    ::Dc20::Character.skills.map { |slug, values| skill_payload(slug, values) }
   end
 
   def skill_payload(slug, values)
-    level = skill_levels[slug].to_i
+    rank = skill_levels[slug].to_i
+    bonus = temporary_skill_ranks(slug, rank)
+    ability = values['ability']
     {
       slug: slug,
       name: translate(values['name']),
-      ability: values['ability'],
-      modifier: modified_abilities[values['ability']] + (level * 2) - conditions_v2['exhaustion'].to_i,
-      level: level,
+      ability: ability,
+      modifier: proficiency_modifier(ability, rank + bonus),
+      level: rank,
+      temporary_rank: bonus,
+      advantage: skill_advantages&.fetch(slug, 0).to_i - equipment_penalty,
       class_expertise: available_features_slugs.include?('roguish_finesse'),
       expertise: skill_expertise.include?(slug)
     }
+  end
+
+  def proficiency_modifier(ability, rank)
+    modified_abilities[ability] + (rank * 2) - conditions_v2['exhaustion'].to_i
+  end
+
+  def temporary_skill_ranks(slug, rank)
+    form = current_wild_form.data if wild_form
+    bonus = form ? form.skill_choices.count(slug) : 0
+    bonus += 1 if slug == selected_features['meditation'] && available_features_slugs.include?('meditation')
+    return 0 if bonus.zero?
+
+    bonus.clamp(0, [skill_limit(slug, form) - rank, 0].max)
+  end
+
+  def skill_limit(slug, form)
+    expertise = skill_expertise.include?(slug) || available_features_slugs.include?('roguish_finesse')
+    [tier + (expertise || form&.skill_limit_bonus?(slug) ? 1 : 0), 5].min
   end
 
   def generate_trades_payload
@@ -304,10 +389,19 @@ class Dc20Decorator < ApplicationDecoratorV2
       slug: slug,
       name: name.is_a?(String) ? name : translate(name),
       ability: ability,
-      modifier: modified_abilities[ability] + (level * 2) - conditions_v2['exhaustion'].to_i,
+      modifier: proficiency_modifier(ability, level),
       level: level,
+      advantage: (Array(trade_advantage_names).include?(slug.strip.downcase) ? 1 : 0) - equipment_penalty,
+      class_expertise: knowledge_trade?(slug),
       expertise: trade_expertise.include?(slug)
     }
+  end
+
+  def knowledge_trade?(slug)
+    return true if Array(trade_expertise_names).include?(slug.strip.downcase)
+
+    available_features_slugs.include?('knowledge_domain') &&
+      (Config.data('dc20', 'trades').key?(slug) || %w[engineering инженерия ingeniería].include?(slug.downcase))
   end
 
   def find_pd_base
@@ -326,7 +420,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     {
       name: translate({ en: 'Unarmed', ru: 'Безоружная' }),
       attack_bonus: attack,
-      damage: melee_damage,
+      damage: melee_damage + unarmed_damage.to_i,
       damage_types: ['b'],
       features: [],
       features_text: [],
@@ -341,12 +435,13 @@ class Dc20Decorator < ApplicationDecoratorV2
     return if combat_expertise.exclude?('shield')
 
     tags =
-      equiped_shield_info['features']
+      Array(equiped_shield_info['features'])
         .index_with { |type| I18n.t("tags.dc20.weapon.title.#{type}") }
         .merge({ 'b' => I18n.t('tags.dc20.weapon.title.b') })
 
     {
       name: translate({ en: 'Shield attack', ru: 'Удар щитом' }),
+      distance: tags.key?('Toss') ? '5/10' : nil,
       attack_bonus: attack,
       damage: 1,
       damage_types: ['b'],
@@ -358,28 +453,38 @@ class Dc20Decorator < ApplicationDecoratorV2
     }
   end
 
-  def calculate_attack(item) # rubocop: disable Metrics/AbcSize
-    result = {
+  def calculate_attack(item, dual)
+    wielded = wielded_count(item).positive?
+    info = item.fetch(:items_info)
+    {
       name: item[:name] || translate(item[:items_name]),
       attack_bonus: attack,
-      distance: item.dig(:items_info, 'distance'),
-      damage: item.dig(:items_info, 'damage').to_i + (item.dig(:items_info, 'range') == 'melee' ? melee_damage : 0),
-      damage_types: item.dig(:items_info, 'damage_types'),
-      features: item.dig(:items_info, 'features'),
+      distance: info['distance'],
+      damage: info['damage'].to_i + (info['range'] == 'melee' ? melee_damage : 0),
+      damage_types: info['damage_types'],
+      features: [],
+      dual_wield: wielded && dual,
       features_text: [],
       notes: item[:notes] || [],
-      ready_to_use: item.dig(:states, 'hands').to_i.positive?,
+      ready_to_use: wielded,
       weapon_untrained: combat_expertise.exclude?('weapon'),
-      tags: item.dig(:items_info, 'damage_types').index_with { |type| I18n.t("tags.dc20.weapon.title.#{type}") },
-      modifiers: transform_modifiers(item[:items_modifiers]).merge(transform_modifiers(item[:modifiers]))
+      tags: weapon_tags(info),
+      modifiers: weapon_modifiers(item)
     }
+  end
 
-    result[:features] += item.dig(:items_info, 'styles') if combat_expertise.include?('weapon')
-    result[:tags] =
-      result[:tags].merge(result[:features].index_with { |feature| I18n.t("tags.dc20.weapon.title.#{feature}") })
-    result[:features] = []
+  def weapon_modifiers(item)
+    transform_modifiers(item[:items_modifiers]).merge(transform_modifiers(item[:modifiers]))
+  end
 
-    result
+  def weapon_tags(info)
+    keys = Array(info['damage_types']) + Array(info['features'])
+    keys += Array(info['styles']) if combat_expertise.include?('weapon')
+    keys = keys.map { |key| key == 'Concealable' ? 'Quick Draw' : key }
+    keys.tally.to_h do |key, count|
+      label = I18n.t("tags.dc20.weapon.title.#{key}")
+      [key, count > 1 ? "#{label} ×#{count}" : label]
+    end
   end
 
   def character_weapons
@@ -405,29 +510,41 @@ class Dc20Decorator < ApplicationDecoratorV2
       if wild_form
         character_modifiers + druid_feature_modifiers + condition_modifiers
       else
-        character_modifiers + feature_modifiers + condition_modifiers +
-          active_items_and_weapon_in_hands.pluck(:items_modifiers).compact_blank +
-          active_items_and_weapon_in_hands.pluck(:modifiers).compact_blank
+        effects = character_modifiers + feature_modifiers + condition_modifiers
+        effects + equipment_modifiers(effects)
       end
   end
 
   def wild_modifiers
-    @wild_modifiers ||=
-      current_wild_form.feats.includes(:feat).order('feats.origin ASC, feats.created_at ASC')
-        .hashable_pluck(:active, 'feats.continious', 'feats.modifiers', 'feats.slug')
-        .select { |feat| !feat[:feats_continious] || feat[:active] }
-        .flat_map { |item| repeated_modifiers(item) }
+    @wild_modifiers ||= available_features.flat_map do |link|
+      next [] if link.character_id != wild_form || link.feat.slug == 'healthy'
+
+      values = enabled_modifiers(link)
+      next [] if values.blank?
+
+      count = current_wild_form.data.ancestry_features.fetch(link.feat.slug, 1)
+      Array.new(count, values)
+    end
   end
 
-  def repeated_modifiers(item)
-    return [] if item[:feats_slug] == 'healthy'
-
-    count = current_wild_form.data.ancestry_features.fetch(item[:feats_slug], 1)
-    Array.new(count, item[:feats_modifiers])
+  def equipment_modifiers(effects)
+    trained = training.include?('focuses') || effects.any? do |effect|
+      Array(effect.dig('combat_expertise', 'value')).include?('focuses')
+    end
+    items = trained ? active_items : active_items.reject { |item| item[:items_kind] == 'focus' }
+    items.pluck(:items_modifiers).compact_blank + items.pluck(:modifiers).compact_blank
   end
 
-  def active_items_and_weapon_in_hands
-    active_items.select { |item| item[:items_kind] != 'weapon' || item[:states]['hands'].positive? }
+  def wielded_count(item)
+    item.dig(:states, 'hands').to_i
+  end
+
+  def equipped?(item)
+    case item[:items_kind]
+    when 'armor' then item.dig(:states, 'equipment').to_i.positive?
+    when 'weapon', 'shield', 'focus' then wielded_count(item).positive?
+    else true
+    end
   end
 
   def active_items
@@ -437,6 +554,7 @@ class Dc20Decorator < ApplicationDecoratorV2
         .where("states->>'hands' != ? OR states->>'equipment' != ?", '0', '0')
         .joins(:item)
         .hashable_pluck('items.kind', 'items.info', 'items.modifiers', :modifiers, :states)
+        .select { |item| equipped?(item) }
   end
 
   def character_modifiers
@@ -444,19 +562,57 @@ class Dc20Decorator < ApplicationDecoratorV2
   end
 
   def feature_modifiers
-    available_features
-      .hashable_pluck(:active, 'feats.continious', 'feats.modifiers')
-      .select { |feat| !feat[:feats_continious] || feat[:active] }
-      .pluck(:feats_modifiers)
-      .compact_blank
+    available_features.flat_map do |link|
+      modifiers = enabled_modifiers(link)
+      next [] if modifiers.blank?
+
+      repeated_modifiers(link.feat, modifiers)
+    end
+  end
+
+  def repeated_modifiers(feat, modifiers)
+    return pact_modifiers(feat, modifiers) if feat.slug.to_s.start_with?('improved_pact_')
+    return [modifiers] unless feat.origin == 'talent'
+
+    picks = talent_choices.select { |entry| entry['talent_id'] == feat.id }
+    Array.new(selected_talents.fetch(feat.id, 1)) do |index|
+      values = Array(picks.dig(index, 'picks'))
+      modifiers.select { |_, effect| matches_pick?(effect['requires_pick'], values) }
+    end
+  end
+
+  def matches_pick?(key, values)
+    !key || values.include?(key) || (key == 'improve' && values.any? { |value| value.start_with?('improve_') })
+  end
+
+  def pact_modifiers(feat, modifiers)
+    boon = feat.conditions['selected_feature']
+    free = main_class == 'warlock' && level >= 5 && selected_features['pact_boon'] == boon
+    copies = @character.data.improved_pacts.count(boon) + (free ? 1 : 0)
+    Array.new([copies, 1].max, modifiers)
+  end
+
+  def enabled_modifiers(link)
+    return if link.feat.continious && !link.active
+
+    link.feat.modifiers&.select do |_, modifier|
+      next false if modifier['requires_active'] && active_feature_keys.exclude?(modifier['requires_active'])
+
+      !modifier['requires_value'] || feature_value(link) == modifier['requires_value']
+    end
+  end
+
+  def active_feature_keys
+    @active_feature_keys ||= available_features.select(&:active).flat_map do |link|
+      [link.feat.slug, link.feat.info['activation_group']]
+    end.compact
   end
 
   def druid_feature_modifiers
-    druid_available_features
-      .hashable_pluck(:active, 'feats.continious', 'feats.modifiers')
-      .select { |feat| !feat[:feats_continious] || feat[:active] }
-      .pluck(:feats_modifiers)
-      .compact_blank
+    druid_available_features.flat_map do |link|
+      modifiers = enabled_modifiers(link)
+      modifiers.present? ? repeated_modifiers(link.feat, modifiers) : []
+    end
   end
 
   def druid_available_features
@@ -468,7 +624,7 @@ class Dc20Decorator < ApplicationDecoratorV2
   end
 
   def condition_modifiers
-    Config.data('dc20', 'conditions', version: '0.11')
+    Config.data('dc20', 'conditions', version: '1.0.0')
       .slice(*conditions_v2.keys)
       .values.filter_map { |value| value['modifiers'] }
       .map do |value|
@@ -513,8 +669,20 @@ class Dc20Decorator < ApplicationDecoratorV2
     @final_formula_variables ||= formula_variables.merge({ max_stamina_points: max_stamina_points })
   end
 
+  def class_resistances
+    return [%w[fire resist]] if wild_form && available_features_slugs.include?('flames_of_rebirth')
+
+    types = {
+      'draconic_resistance' => 'draconic_origin', 'fiendish_resistance' => 'fiendborn_origin',
+      'divine_damage_expansion_domain' => 'divine_damage'
+    }.slice(*available_features_slugs).values.map { |key| selected_features[key] }
+    types << selected_features['spell_warder'] if active_feature_keys.include?('spell_warder')
+    types &= DAMAGE_GROUPS['elemental'] + DAMAGE_GROUPS['mystical']
+    types.map { |type| [type, 'resist'] }
+  end
+
   def calc_resistances
-    effects = (resistances + damages).flat_map do |type, kind, value|
+    effects = (resistances + damages + class_resistances).flat_map do |type, kind, value|
       DAMAGE_GROUPS.fetch(type, [type]).map { |slug| [slug, kind, value] }
     end
     effects.group_by(&:first).except('true').transform_values { |entries| damage_effect(entries) }
@@ -541,9 +709,9 @@ class Dc20Decorator < ApplicationDecoratorV2
 
   def feature_payload(feature) # rubocop: disable Metrics/AbcSize, Metrics/MethodLength
     form_feature = feature.character_id == wild_form
+    choice_level = feature.feat.choice_level(@character.data)
     feature_counts = form_feature ? current_wild_form.data.ancestry_features : ancestry_features
-    limit =
-      feature.feat.info['limit'] ? formula.call(formula: feature.feat.info['limit'], variables: final_formula_variables) : nil
+    limit = feature_limit(feature.feat)
     {
       id: feature.id,
       slug: feature.feat.slug || feature.id,
@@ -558,16 +726,37 @@ class Dc20Decorator < ApplicationDecoratorV2
       info: feature.feat.info,
       continious: feature.feat.continious,
       active: feature.active,
+      activation_limit: feature.feat.activation_limit(@character.data),
       limit: limit,
       limit_refresh: feature.feat.limit_refresh,
-      value: feature.value,
+      value: feature_value(feature),
       selected_count: feature.selected_count,
       tokens: feature.tokens,
       tokens_max: feature.tokens ? feature.feat.tokens['limit'] : nil,
-      options: feature.feat.options,
+      options: feature.feat.options_at(
+        choice_level, data: @character.data, fire: form_feature && subclass == 'phoenix' && level >= 3
+      ),
+      max_selected: feature.feat.choice_limit(
+        choice_level, ranks: feature_counts.fetch(feature.feat.slug, 1), bonus: @character.data.choice_bonus(feature.feat.slug)
+      ),
       amount: feature_counts[feature.feat.slug].to_i,
-      modifiers: feature.feat.continious && !feature.active ? nil : transform_modifiers(feature.feat.modifiers)
+      modifiers: transform_modifiers(enabled_modifiers(feature))
     }.compact
+  end
+
+  def feature_limit(feat)
+    return unless feat.info['limit']
+
+    limit = formula.call(formula: feat.info['limit'], variables: final_formula_variables)
+    return limit unless limit && feat.slug == 'spell_school_initiate'
+
+    limit + @character.data.talent_picks('expanded_spell_school').size
+  end
+
+  def feature_value(feature)
+    return feature.value if feature.character_id == wild_form
+
+    selected_features.fetch(feature.feat.slug, feature.value)
   end
 
   def transform_modifiers(value)
@@ -604,20 +793,26 @@ class Dc20Decorator < ApplicationDecoratorV2
     values
   end
 
+  def iron_palm_tags
+    styles = Array(selected_features['monk_training']).grep(String).map(&:capitalize)
+    styles &= ::Dc20::Character.config.fetch('weaponStyles').keys
+    tags = ['b', unarmed_damage ? 'Multi-Faceted' : 'Impact'] + styles + Array(iron_palm_properties)
+    tags.index_with { |key| I18n.t("tags.dc20.weapon.title.#{key}") }
+  end
+
   def iron_palm_attack
-    tags = { 'b' => I18n.t('tags.dc20.weapon.title.b'), 'Fist' => I18n.t('tags.dc20.weapon.title.Fist') }
-    keys = selected_features['monk_training']
-    keys&.each { |key| tags[key.capitalize] = I18n.t("tags.dc20.weapon.title.#{key.capitalize}") }
     {
       name: translate({ en: 'Iron Palm', ru: 'Железная ладонь' }),
       attack_bonus: attack,
-      damage: 2 + melee_damage,
+      damage: 1 + melee_damage + unarmed_damage.to_i,
+      natural_weapon: true,
+      dual_wield: natural_dual_wield?,
       damage_types: ['b'],
       features: [],
       features_text: [],
       notes: [],
       ready_to_use: true,
-      tags: tags
+      tags: iron_palm_tags
     }
   end
 
@@ -625,22 +820,16 @@ class Dc20Decorator < ApplicationDecoratorV2
     current_selected_features = wild_form ? wild_form_selected_features : selected_features
     current_feature_slugs = wild_form ? wild_form_selected_features.keys : available_features_slugs
 
-    type =
-      if current_selected_features['natural_weapon']
-        current_selected_features['natural_weapon'].split('_')[-1][0]
-      else
-        'p'
-      end
-    tags = { type => I18n.t("tags.dc20.weapon.title.#{type}"), 'Impact' => I18n.t('tags.dc20.weapon.title.Impact') }
+    style, type = natural_weapon_choices(current_selected_features)
+    label = ::Dc20::Character.config.dig('damages', type, 'name')
+    tags = { type => label ? translate(label) : I18n.t("tags.dc20.weapon.title.#{type}"),
+             'Impact' => I18n.t('tags.dc20.weapon.title.Impact') }
+    tags[style] = I18n.t("tags.dc20.weapon.title.#{style}") if style
     tags['Reach'] = I18n.t('tags.dc20.weapon.title.Reach') if current_feature_slugs.include?('extended_natural_weapon')
     if current_feature_slugs.include?('retractable_natural_weapon')
-      tags['Quick Draw'] = I18n.t('tags.dc20.weapon.title.quick_draw')
+      tags['Quick Draw'] = I18n.t('tags.dc20.weapon.title.Quick Draw')
     end
     distance = current_feature_slugs.include?('natural_projectile') ? 10 : nil
-    if current_selected_features['natural_weapon_style']
-      style = current_selected_features['natural_weapon_style'].split('_')[-1].capitalize
-      tags[style] = I18n.t("tags.dc20.weapon.title.#{style}")
-    end
 
     features_text = ::Dc20::Feat.where(slug: (%w[rend venomous_natural_weapon] & current_feature_slugs)).map do |feat|
       markdown.call(value: translate(feat.description), version: @version)
@@ -649,6 +838,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     {
       name: translate({ en: 'Natural Weapon', ru: 'Природное оружие' }),
       natural_weapon: true,
+      dual_wield: natural_dual_wield?,
       attack_bonus: attack,
       damage: 1 + melee_damage,
       damage_types: [type],
@@ -659,6 +849,20 @@ class Dc20Decorator < ApplicationDecoratorV2
       ready_to_use: true,
       tags: tags
     }.compact
+  end
+
+  def natural_weapon_choices(choices)
+    pieces = choices['natural_weapon'].to_s.split('_')
+    style = [pieces.first, choices['natural_weapon_style'].to_s.split('_').last]
+      .compact.map(&:capitalize).find { |key| ::Dc20::Character.config['weaponStyles'].key?(key) }
+    [style, natural_weapon_damage(pieces.last)]
+  end
+
+  def natural_weapon_damage(key)
+    return 'fire' if key == 'fire' && wild_form && subclass == 'phoenix' && level >= 3
+    return 'poison' if key == 'poison'
+
+    key&.first.presence_in(%w[b p s]) || 'p'
   end
 
   def wild_form_selected_features

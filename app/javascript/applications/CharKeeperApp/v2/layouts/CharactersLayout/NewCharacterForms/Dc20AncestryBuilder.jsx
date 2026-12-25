@@ -67,7 +67,8 @@ export const Dc20AncestryBuilder = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const features = () => props.features || [];
+  const saved = () => Object.values(props.saved || {}).flat();
+  const features = createMemo(() => (props.features || []).filter((trait) => !trait.info?.retired || saved().includes(trait.slug)));
   const selectedFeats = () => props.value?.ancestry_feats || {};
 
   const standardAncestries = createMemo(() => Object.fromEntries(
@@ -99,7 +100,8 @@ export const Dc20AncestryBuilder = (props) => {
   const selectedAncestryCount = (ancestry) => selectedFeats()[ancestry]?.length || 0;
 
   const canAdd = (feature, ancestry) => {
-    if (ancestry === 'beastborn') return false;
+    if (ancestry === 'beastborn' || feature.info?.retired) return false;
+    if (props.editing && feature.price < 0 && !saved().includes(feature.slug)) return false;
     if (!selectedFeats()[ancestry] && Object.keys(selectedFeats()).length >= ancestryLimit()) return false;
     if (!dependenciesMet(feature.info)) return false;
     if (feature.info?.per_trait && count(feature.slug) >= count(feature.info.per_trait)) return false;

@@ -2,7 +2,7 @@ import { createMemo, createSignal, For, Show } from 'solid-js';
 
 import { Button, Checkbox, DisclosureCard, Input, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
-import { localize, performResponse, translate } from '../../../helpers';
+import { localize, performResponse, signed, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
 import { updateCharacterAttributesRequest } from '../../../components/substances/character/api';
 
@@ -106,10 +106,18 @@ export const Dc20DamageCalculator = (props) => {
     if (values.immune) return i18n().immune;
 
     return [
-      values.abs && `${-values.abs > 0 ? '+' : ''}${-values.abs}`,
+      values.abs && signed(-values.abs),
       values.limited && i18n().limited,
       values.multi && (values.multi > 0 ? i18n().resist : i18n().vulner)
     ].filter(Boolean).join(' / ');
+  };
+
+  const effectValue = (kind, value) => {
+    if (value === 'half') return '×½';
+    if (value === 'double') return '×2';
+    if (Number(value) > 0) return signed(kind === 'vulner' ? Number(value) : -Number(value));
+
+    return '';
   };
 
   const addEffect = () => setDraft((current) => [...current, [effectType(), effect()]]);
@@ -162,7 +170,7 @@ export const Dc20DamageCalculator = (props) => {
           <For each={draft()}>
             {([slug, kind, value], index) =>
               <div class="damage-effect-row">
-                <span>{effectTypes()[slug] || slug} · {effectOptions()[kind]} {Number(value) > 0 && `(${value})`}</span>
+                <span>{effectTypes()[slug] || slug} · {effectOptions()[kind] || kind} {effectValue(kind, value)}</span>
                 <Button
                   size="small"
                   variant="secondary"

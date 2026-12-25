@@ -29,6 +29,17 @@ describe CharactersContext::Dc20::UpdateCommand do
     let(:pc) { Dc20::Character.find(character.id) }
     let(:abilities) { { mig: 3, agi: 1, int: 2, cha: -2 } }
 
+    it 'stores gold in whole units and rejects balances outside the wallet limits', :aggregate_failures do
+      expect(pc.data.money).to eq 0
+      instance.call(character: pc, money: 25)
+      expect(pc.reload.data.money).to eq 25
+      expect(instance.call(character: pc, money: -1)).to have_key(:errors)
+      expect(instance.call(character: pc, money: 100_000_001)).to have_key(:errors)
+      expect(pc.reload.data.money).to eq 25
+      instance.call(character: pc, money: 0)
+      expect(pc.reload.data.money).to eq 0
+    end
+
     it 'loads the v2 catalog' do
       expect(Dc20::Character.config).to include('weaponStyles', 'itemTraits')
     end
@@ -69,6 +80,33 @@ describe CharactersContext::Dc20::UpdateCommand do
       pc.update!(data: { main_class: 'bard', health: { current: 7, temp: 2 } })
       [1, 3, 3, 1, 0].each { |value| instance.call(character: pc, conditions_v2: { doomed: value }) }
       expect(pc.reload.data.health).to eq('current' => 4, 'temp' => 2)
+    end
+
+    it 'adds exhaustion only when crossing into Death’s Door', :aggregate_failures do
+      pc.update!(data: { main_class: 'bard', health: { current: 2, temp: 0 }, conditions_v2: { bleeding: 1 } })
+      [0, 0, -1].each { |hp| instance.call(character: pc, health: { current: hp, temp: 0 }) }
+      expect(pc.reload.data.conditions_v2).to eq('bleeding' => 1, 'exhaustion' => 1)
+      instance.call(character: pc, healing: { amount: 3 })
+      instance.call(character: pc, conditions_v2: pc.reload.data.conditions_v2.merge('doomed' => 2))
+      expect(pc.reload.data.health['current']).to eq 0
+      expect(pc.data.conditions_v2['exhaustion']).to eq 2
+    end
+
+    it 'deducts Doomed once before spending healing on Bleeding and caps kit healing', :aggregate_failures do
+      pc.update!(data: {
+        main_class: 'bard', abilities: abilities, health: { current: 1, temp: 2 },
+        conditions_v2: { bleeding: 3, doomed: 1, invisible: 1 }
+      })
+      instance.call(character: pc, healing: { amount: 3, bleeding: 3 })
+      expect(pc.reload.data.health).to eq('current' => 1, 'temp' => 2)
+      expect(pc.data.conditions_v2['bleeding']).to eq 1
+      instance.call(character: pc, healing: { amount: 12, bleeding: 2, survival_kit: true })
+      expect(pc.reload.data.health['current']).to eq 5
+      expect(pc.data.conditions_v2).to eq('doomed' => 1, 'invisible' => 1)
+      instance.call(character: pc, healing: { amount: 4 })
+      instance.call(character: pc, healing: { amount: 7, survival_kit: true })
+      expect(pc.reload.data.health['current']).to eq 8
+      expect(instance.call(character: pc, healing: { amount: -1 })).to have_key(:errors)
     end
 
     it 'retains unspent attribute points across partial updates', :aggregate_failures do
@@ -120,6 +158,14 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.path_points).to eq 14
       expect(pc.data.talent_points).to eq 12
       expect(pc.data.epic_boon_points).to eq 2
+    end
+
+    it 'preserves overspent ancestry choices on a legacy level eight sheet', :aggregate_failures do
+      legacy = { 'human' => %w[attribute_increase skill_increase] }
+      pc.update!(data: { main_class: 'bard', level: 8, ancestry_feats: legacy, ancestry_points: -2 })
+      [8, 9, 10].each { |level| instance.call(character: pc, level: level).fetch(:result) }
+      expect(pc.reload.data.ancestry_feats).to eq legacy
+      expect(pc.data.ancestry_points).to eq(-2)
     end
 
     it 'checks the persisted level before accepting an update', :aggregate_failures do

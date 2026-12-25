@@ -82,11 +82,15 @@ export const CharacterAttributes = (props) => {
         <SectionEditActions
           editing={editing()}
           pending={pending()}
-          onEdit={() => setEditing(true)}
+          onEdit={() => { props.onStartEdit?.(); setEditing(true); }}
+          saveDisabled={props.canSave && !props.canSave(draft())}
           onCancel={cancelEditing}
           onSave={saveChanges}
         />
       </SectionHeading>
+      <Show when={editing() && props.editorTools}>
+        {props.editorTools(draft, setDraft)}
+      </Show>
       <Show when={editing() && props.editorNotice}>
         <div class="character-stat-editor-notice">{props.editorNotice(draft())}</div>
       </Show>

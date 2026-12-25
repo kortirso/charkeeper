@@ -12,7 +12,7 @@ module Frontend
       private
 
       def cache_options
-        { key: "dc20_ancestries/#{I18n.locale}/v4", expires_in: 24.hours }
+        { key: "dc20_ancestries/#{I18n.locale}/v5", expires_in: 24.hours }
       end
     end
   end

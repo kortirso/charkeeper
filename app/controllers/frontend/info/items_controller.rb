@@ -20,8 +20,22 @@ module Frontend
 
       def data
         result = { value: render_markdown(@item.description) }
-        result[:features] = Array(@item.info['features']).map { |feature| render_markdown(feature) } if params[:details]
+        result[:features] = item_features if params[:details]
         result
+      end
+
+      def item_features
+        features = Array(@item.info['features'])
+        return features.map { |feature| render_markdown(feature) } unless @item.is_a?(::Dc20::Item)
+
+        group = @item.kind == 'focus' ? 'focus' : 'weapon'
+        features.uniq.filter_map do |feature|
+          next render_markdown(feature) if feature.is_a?(Hash)
+          next if @item.kind == 'armor'
+
+          text = I18n.t("tags.dc20.#{group}.#{feature}", default: nil)
+          helpers.sanitize(text) if text
+        end
       end
 
       def render_markdown(description)

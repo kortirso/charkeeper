@@ -16,7 +16,9 @@ module CharactersContext
             required(:character).filled(type?: ::Dc20::Character)
             required(:value).filled(Rests)
             optional(:options).hash do
-              required(:spend_rest_points).filled(:integer, gteq?: 0)
+              optional(:spend_rest_points).filled(:integer, gteq?: 0)
+              optional(:inactive_periods).filled(:integer, gteq?: 0, lteq?: 2)
+              optional(:might_save_failed).filled(:bool)
             end
           end
         end
@@ -26,9 +28,19 @@ module CharactersContext
         def lock_key(input) = "character_update_#{input[:character].id}"
         def lock_time = 0
 
+        def validate_content(input)
+          data = input[:character].reload.data
+          periods = input.dig(:options, :inactive_periods)
+          return unless periods
+
+          maximum = input[:value] == 'complete_long' && data.first_rest_inactive.nil? ? 2 : 1
+          [I18n.t('validation_error')] if periods > maximum
+        end
+
         def do_prepare(input)
-          character = input[:character].reload
+          character = input[:character]
           rest = input[:value]
+          handle_exhaustion(character.data, rest, input.fetch(:options, {})) if RESTORE_REST_POINTS.include?(rest)
           complete_rest(character, rest) if COMPLETE_RESTS.include?(rest)
           character.data.wild_form_discount_used = false if rest == 'combat'
           sheet = character.decorator
@@ -38,7 +50,21 @@ module CharactersContext
           restore_health(character.data, sheet, rest, input.dig(:options, :spend_rest_points).to_i)
         end
 
+        def handle_exhaustion(data, rest, options)
+          periods = options.fetch(:inactive_periods, 0)
+          if rest == 'full'
+            data.exhaustion_dc = 10
+          elsif periods.positive?
+            ::Dc20::Health.change_condition(data, 'exhaustion', -periods)
+          elsif rest == 'complete_long' && !data.first_rest_inactive && options[:might_save_failed]
+            ::Dc20::Health.change_condition(data, 'exhaustion', 1)
+            data.exhaustion_dc += 5
+          end
+          data.first_rest_inactive = rest == 'half_long' ? periods.positive? : nil
+        end
+
         def complete_rest(character, rest)
+          character.data.health = character.data.health.merge('temp' => 0)
           character.data.wild_form = nil
           character.data.wild_form_discount_used = false
           removed = rest == 'full' ? %w[doomed exhaustion] : %w[doomed]
@@ -61,15 +87,8 @@ module CharactersContext
           refresh = RESTORE_REST_POINTS.include?(rest)
           remaining = data.rest_points.fetch('current')
           spent = refresh ? remaining : [requested, remaining].min
-          apply_healing(data, spent, sheet.health.fetch('max'))
+          data.health = ::Dc20::Health.heal(data, sheet.health, amount: spent)
           data.rest_points = { 'current' => refresh ? sheet.rest_points['max'] : remaining - spent }
-        end
-
-        def apply_healing(data, spent, maximum)
-          healing = [spent - data.conditions_v2['doomed'].to_i, 0].max
-          return if healing.zero?
-
-          data.health = data.health.merge('current' => [data.health['current'] + healing, maximum].min)
         end
 
         def restore_resources(data, sheet, rest)
@@ -96,12 +115,27 @@ module CharactersContext
           return if input[:value] == 'quick'
 
           feats = input[:character].feats
+          expire_features(input[:character], input[:value])
           feats.where(feat: ::Dc20::Feat.where(limit_refresh: limit_refresh(input))).update_all(used_count: 0)
           return if input[:value] != 'short' && input[:value] != 'half_long'
 
           feats.where(feat: ::Dc20::Feat.where(limit_refresh: :one_at_short_rest))
             .where.not(used_count: 0)
             .find_each { |item| item.decrement!(:used_count) }
+        end
+
+        def expire_features(character, rest)
+          return if rest == 'turn'
+
+          feats = character.feats
+          feats.where(active: true, feat: ::Dc20::Feat.activation_group('stance')).update_all(active: false)
+          return if rest == 'combat'
+
+          feats.where(active: true, feat: ::Dc20::Feat.where(slug: 'spell_warder')).update_all(active: false)
+          if character.data.selected_features.key?('meditation')
+            character.data.selected_features = character.data.selected_features.except('meditation')
+            feats.where(feat: ::Dc20::Feat.where(slug: 'meditation')).update_all(value: nil)
+          end
         end
 
         def limit_refresh(input)

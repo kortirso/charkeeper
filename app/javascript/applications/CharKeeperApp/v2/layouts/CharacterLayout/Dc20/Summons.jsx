@@ -85,6 +85,8 @@ const TRANSLATION = {
 };
 
 const specificTraits = (config, kind) => Object.entries(config.traits[kind] || {});
+const chosenTraits = (config, kind, counts) => [...Object.entries(config.traits.general), ...specificTraits(config, kind)]
+  .filter(([slug]) => counts?.[slug] > 0);
 const traitCost = (traits, counts) => traits.reduce((total, [slug, trait]) => total + trait.price * (counts[slug] || 0), 0);
 
 const SummonEditor = (props) => {
@@ -309,7 +311,12 @@ export const Dc20Summons = (props) => {
                                   <Button class="dc20-summon-dismiss" size="small" variant="ghost" disabled={pending()} onClick={() => adjust(id, 'dismiss', instanceId)}>{i18n().dismiss}</Button>
                                 </div>
                                 <Show when={instance().stats}>
-                                  <SummonStats name={summon().name} instance={instance()} onOpenRoll={props.onOpenRoll} />
+                                  <SummonStats
+                                    name={summon().name}
+                                    instance={instance()}
+                                    traits={chosenTraits(config(), summon().data.kind, instance().ancestry_features)}
+                                    onOpenRoll={props.onOpenRoll}
+                                  />
                                 </Show>
                               </div>
                             );
@@ -329,8 +336,7 @@ export const Dc20Summons = (props) => {
                   <For each={summons()}>
                     {(summon) => {
                       const counts = summon.data.ancestry_features || {};
-                      const traits = [...Object.entries(config().traits.general), ...specificTraits(config(), summon.data.kind)]
-                        .filter(([slug]) => counts[slug] > 0);
+                      const traits = chosenTraits(config(), summon.data.kind, counts);
 
                       return (
                         <DisclosureCard
