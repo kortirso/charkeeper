@@ -21,7 +21,6 @@ module CharactersContext
           optional(:subclass).filled(:string)
           optional(:level).filled(:integer, gteq?: 1, lteq?: 20)
           optional(:money).filled(:integer, gteq?: 0, lteq?: 100_000_000)
-          optional(:starting_rolls).value(:array, size?: 4).each(:integer, gteq?: -2, lteq?: 3)
           optional(:abilities).hash do
             required(:mig).filled(:integer, gteq?: -2, lteq?: 8)
             required(:agi).filled(:integer, gteq?: -2, lteq?: 8)
@@ -108,7 +107,8 @@ module CharactersContext
 
       def validate_content(input)
         data = input[:character].reload.data
-        return [I18n.t('validation_error')] unless valid_saves?(input) && valid_subclass?(input) && valid_choices?(input)
+        return [I18n.t('validation_error')] unless valid_save_bonuses?(input[:save_bonuses])
+        return [I18n.t('validation_error')] unless valid_subclass?(input) && valid_choices?(input)
 
         return [I18n.t('validation_error')] unless ::Dc20::Allocation.new(input).valid?
         return [I18n.t('validation_error')] unless valid_path?(input, data)
@@ -185,19 +185,11 @@ module CharactersContext
         data.subclass.blank? || data.subclass == choice || info.dig('legacy_subclasses', data.subclass).present?
       end
 
-      def valid_saves?(input)
-        return true unless input.key?(:save_bonuses) || input.key?(:abilities)
-
-        data = input[:character].data
-        bonuses = input.fetch(:save_bonuses, data.save_bonuses)
-        charisma = input.dig(:abilities, :cha) || data.abilities.fetch('cha')
-        valid_save_bonuses?(bonuses) && bonuses.values.sum <= charisma + 2
-      end
-
       def valid_save_bonuses?(bonuses)
+        return true unless bonuses
         return false unless (bonuses.keys.map(&:to_s) - ::Dc20::CharacterData::BASE_SAVES.keys).empty?
 
-        bonuses.values.all? { |points| points.is_a?(Integer) && points.between?(0, 3) }
+        bonuses.values.all? { |points| points.is_a?(Integer) && points >= 0 }
       end
 
       def do_prepare(input)
@@ -315,12 +307,15 @@ module CharactersContext
       end
 
       def prepare_abilities(input, data)
-        first_assignment = data.guide_step == 1
-        previous_int = first_assignment ? 0 : data.abilities.fetch('int')
-        input[:skill_points] = input.fetch(:skill_points, data.skill_points) + input[:abilities][:int] - previous_int
-        input[:attribute_points] = ::Dc20::Allocation.new(input).remaining_attributes
-        input.delete(:starting_rolls)
-        input[:guide_step] = nil if first_assignment
+        abilities = input[:abilities]
+        input[:skill_points] = input.fetch(:skill_points, data.skill_points) + intelligence_change(data, abilities)
+        input[:attribute_points] = data.attribute_points + data.abilities.values.sum - abilities.values.sum
+        input[:guide_step] = nil if data.guide_step == 1
+      end
+
+      def intelligence_change(data, abilities)
+        previous = data.guide_step == 1 ? 0 : data.abilities.fetch('int')
+        abilities.fetch(:int) - previous
       end
 
       def do_persist(input) # rubocop: disable Metrics/AbcSize

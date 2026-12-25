@@ -47,6 +47,11 @@ describe Dc20Decorator do
     expect(result.combat_expertise).to eq %w[heavy_armor shield]
   end
 
+  it 'applies bonuses to attributes outside the recommended range' do
+    character_record.data.abilities = { 'mig' => 5, 'agi' => 1, 'int' => -2, 'cha' => 0 }
+    expect(decorator.modified_abilities).to include('mig' => 6, 'int' => 0, 'prime' => 6)
+  end
+
   it 'derives available Save Points from permanent Charisma even for the simple sheet' do
     character_record.data.save_bonuses = { 'mig' => 1 }
     expect(character_record.decorator(simple: true).save_points).to eq 2

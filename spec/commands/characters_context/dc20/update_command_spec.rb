@@ -48,7 +48,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       pc.update!(data: { main_class: 'bard', guide_step: 1 })
       expect(pc.data.skill_points).to eq 4
       instance.call(character: pc, skill_points: 3, trade_points: 5)
-      instance.call(character: pc, abilities: abilities.merge(agi: -3))
+      expect(instance.call(character: pc, abilities: abilities.except(:agi))).to have_key(:errors)
       expect(pc.reload.data.guide_step).to eq 1
       2.times { instance.call(character: pc, abilities: abilities) }
       expect(pc.reload.data.guide_step).to be_nil
@@ -125,7 +125,6 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.decorator.starting_movement).to eq 0
       expect(pc.decorator.save_points).to eq 0
       expect(pc.decorator.attribute_saves).to eq('mig' => 6, 'agi' => 0, 'int' => 3, 'cha' => 3)
-      expect(instance.call(character: pc, save_bonuses: { mig: 4 })).to have_key(:errors)
       expect(pc.reload.data.save_bonuses).to eq('mig' => 3, 'agi' => 1, 'int' => 0, 'cha' => 0)
     end
 
@@ -165,14 +164,20 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.reload.data).to have_attributes(level: 5, ancestry_points: 2, skill_points: 6)
     end
 
-    it 'checks Save Point limits against the new Charisma and keeps choices on errors', :aggregate_failures do
-      instance.call(character: pc, save_bonuses: { agi: 3 })
-      [{ agi: 4 }, { agi: -1 }, { int: 1, mig: 3 }, { prime: 1 }, { cha: 0.5 }].each do |bonuses|
+    it 'allows save bonuses above both recommendations and tracks overspending', :aggregate_failures do
+      instance.call(character: pc, abilities: abilities, save_bonuses: { agi: 4, mig: 1 }).fetch(:result)
+      expect(pc.reload.data.save_bonuses).to include('agi' => 4, 'mig' => 1)
+      expect(pc.decorator.save_points).to eq(-5)
+      instance.call(character: pc, save_bonuses: { agi: 5 }).fetch(:result)
+      expect(pc.reload.data.save_bonuses['agi']).to eq 5
+      instance.call(character: pc, save_bonuses: {}).fetch(:result)
+      expect(pc.reload.decorator.save_points).to eq 0
+    end
+
+    it 'rejects unknown saves and negative or fractional bonuses', :aggregate_failures do
+      [{ agi: -1 }, { prime: 1 }, { cha: 0.5 }].each do |bonuses|
         expect(instance.call(character: pc, save_bonuses: bonuses)).to have_key(:errors)
       end
-      expect(instance.call(character: pc, abilities: abilities)).to have_key(:errors)
-      expect(pc.reload.data.save_bonuses['agi']).to eq 3
-      expect(instance.call(character: pc, abilities: abilities, save_bonuses: {})).to have_key(:result)
       expect(pc.reload.data.save_bonuses.values.sum).to eq 0
     end
 

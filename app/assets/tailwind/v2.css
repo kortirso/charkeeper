@@ -3048,10 +3048,6 @@
   @apply text-xs text-muted;
 }
 
-.dc20-attribute-methods {
-  @apply flex flex-wrap gap-2;
-}
-
 .dc20-option-groups {
   @apply stack-2;
 }

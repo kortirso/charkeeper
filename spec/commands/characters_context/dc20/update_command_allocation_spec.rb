@@ -23,27 +23,21 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(result.data.guide_step).to eq 1
   end
 
-  it 'checks the initial point buy and accepts a rolled total only once', :aggregate_failures do
-    stats = { mig: 3, agi: 3, int: 2, cha: 1 }
-    expect(change(abilities: stats)).to have_key(:errors)
-    expect(change(abilities: stats, starting_rolls: [4, 3, 0, 0])).to have_key(:errors)
-    expect(change(abilities: stats, starting_rolls: [3, 3, 3, 3])).to have_key(:errors)
-    expect(change(abilities: stats, starting_rolls: [2, 2, 1, 0])).to have_key(:errors)
-    expect(change(abilities: stats, starting_rolls: [3, 2, 2, 1])).to have_key(:result)
+  it 'keeps the real point balance when scores exceed the recommendations', :aggregate_failures do
+    stats = { mig: 8, agi: -2, int: 1, cha: -2 }
+    expect(change(abilities: stats.merge(mig: 9))).to have_key(:errors)
+    expect(change(abilities: stats.merge(agi: -3))).to have_key(:errors)
+    expect(change(abilities: stats)).to have_key(:result)
+    expect(pc.reload.data.abilities).to eq stats.stringify_keys
+    expect(pc.data.attribute_points).to eq(-1)
+    expect(pc.data.guide_step).to be_nil
+    expect(pc.data.skill_points).to eq 5
+    expect(pc.data.health['current']).to eq 17
+    expect(pc.data.rest_points['current']).to eq 17
+    change(abilities: stats).fetch(:result)
+    expect(pc.reload.data.attribute_points).to eq(-1)
+    change(abilities: stats.merge(mig: 6)).fetch(:result)
     expect(pc.reload.data.attribute_points).to eq 1
-    expect(pc.data.health['current']).to eq 12
-    expect(pc.data.rest_points['current']).to eq 12
-    expect(pc.data.skill_points).to eq 6
-    expect(change(abilities: stats, starting_rolls: [3, 2, 2, 1])).to have_key(:errors)
-    expect(pc.reload.data.attribute_points).to eq 1
-  end
-
-  it 'allows a transfer to Prime after spending the rolled points', :aggregate_failures do
-    rolls = [1, 0, 0, -1]
-    stats = { mig: 3, agi: 1, int: 0, cha: -2 }
-    expect(change(abilities: stats.merge(agi: 0), starting_rolls: rolls)).to have_key(:errors)
-    expect(change(abilities: stats, starting_rolls: rolls)).to have_key(:result)
-    expect(pc.reload.data.attribute_points).to eq 0
   end
 
   it 'checks skill and trade caps without stacking expertise', :aggregate_failures do

@@ -11,48 +11,10 @@ module Dc20
     def valid?
       return false unless @level.between?(@data.level, @data.level.next)
 
-      valid_attributes? && valid_mastery?(:skill) && valid_mastery?(:trade) && valid_conditions?
-    end
-
-    def remaining_attributes
-      [starting_total - @input.fetch(:abilities).values.sum, 0].max
+      valid_mastery?(:skill) && valid_mastery?(:trade) && valid_conditions?
     end
 
     private
-
-    def valid_attributes?
-      abilities = @input[:abilities]
-      rolls = @input[:starting_rolls]
-      return false if rolls && !initial_roll?
-      return true unless abilities
-
-      limit = @data.attribute_limit(@level)
-      return false if abilities.any? { |key, value| value > [limit, @data.abilities.fetch(key.to_s)].max }
-
-      @data.guide_step != 1 || valid_starting_total?(abilities.values)
-    end
-
-    def valid_starting_total?(scores)
-      total = starting_total
-      return false if scores.sum > total
-
-      rolls = @input[:starting_rolls]
-      return true unless rolls
-      return true if scores.sort.zip(rolls.sort).all? { |score, roll| score >= roll }
-
-      # Prime Modifier Insurance allows a transfer after the starting points are spent.
-      scores.sum == total && rolls.max < 3 && scores.max > rolls.max
-    end
-
-    def initial_roll?
-      @input.key?(:abilities) && @data.guide_step == 1 && @data.level == 1
-    end
-
-    # Four rolls plus two points replace the point-buy total of four.
-    def starting_total
-      rolls = @input[:starting_rolls]
-      @data.abilities.values.sum + @data.attribute_points + (rolls ? rolls.sum - 2 : 0)
-    end
 
     def valid_mastery?(kind)
       key = :"#{kind}_levels"

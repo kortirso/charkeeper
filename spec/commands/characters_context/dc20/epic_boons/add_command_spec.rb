@@ -70,11 +70,12 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     expect(pc.feats.count).to eq 1
   end
 
-  it 'raises the attribute cap with Epic Potential and applies Might twice', :aggregate_failures do
+  it 'raises the recommended maximum with Epic Potential and applies Might twice', :aggregate_failures do
     prepare_bard(15, epic_boon_points: 1)
     stats = pc.data.abilities.merge('mig' => 7)
-    expect(update.call(character: pc, abilities: stats)).to have_key(:errors)
+    expect(pc.data.attribute_limit).to eq 6
     take(:epic_potential).fetch(:result)
+    expect(pc.data.attribute_limit).to eq 7
     expect(pc.data.attribute_points).to eq 13
     expect(update.call(character: pc, abilities: stats)).to have_key(:result)
     expect(pc.decorator.max_health).to eq 36

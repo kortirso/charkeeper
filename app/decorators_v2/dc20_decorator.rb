@@ -319,18 +319,14 @@ class Dc20Decorator < ApplicationDecoratorV2
 
   def find_modified_abilities
     values = abilities.merge(@bonuses.slice(*BASE_MODIFIERS)) do |_key, oldval, newval|
-      (newval + oldval).clamp(-2, ability_limit)
+      oldval + newval
     end
     values['prime'] = values.values.max
     return values unless wild_form
 
     values.merge(@wild_bonuses.slice(*BASE_MODIFIERS)) do |_key, oldval, newval|
-      (newval + oldval).clamp(-2, ability_limit)
+      oldval + newval
     end
-  end
-
-  def ability_limit
-    @character.data.attribute_limit
   end
 
   def find_wild_forms

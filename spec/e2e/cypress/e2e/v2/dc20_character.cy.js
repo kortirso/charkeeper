@@ -34,7 +34,7 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  it('assigns the starting array, shows passive scores and initializes resources once', () => {
+  it('buys attributes freely, shows passive scores and initializes resources once', () => {
     prepareV2Dc20CharacterTest('First steps', {
       main_class: 'champion', guide_step: 1, skill_points: 4, attribute_points: 12,
       abilities: { mig: -2, agi: -2, int: -2, cha: -2 }, health: { current: 9, temp: 0 }
@@ -44,30 +44,42 @@ describe('DC20 character skills in v2', () => {
     cy.contains('.character-tab', /^General$/).click();
     cy.contains('.character-stat-section', 'Attributes').within(() => {
       cy.contains('button', /^Edit$/).click();
-      cy.contains('button', 'Standard array').click();
-      cy.contains('Attribute points left: 2').should('exist');
-      cy.contains('button', 'Agility 1').click();
-      cy.contains('button', 'Intelligence 0').click();
-      cy.get('button[aria-label="Increase: Charisma"]').click().click();
+      cy.contains('Attribute points left: 12').should('exist');
+      cy.contains('Attributes: −2…+3').should('exist');
+      const increase = (name, count) => Cypress._.times(count, () => cy.get(`button[aria-label="Increase: ${name}"]`).click());
+      cy.get('button[aria-label="Decrease: Might"]').should('be.disabled');
+      increase('Might', 5);
+      increase('Agility', 2);
+      increase('Intelligence', 3);
+      increase('Charisma', 2);
       cy.contains('Attribute points left: 0').should('exist');
+      increase('Might', 1);
+      cy.contains('Attribute points left: -1').should('exist');
       cy.contains('button', /^Save$/).click();
     });
     cy.wait('@assign').its('response.body.character').then((pc) => {
-      expect(pc.abilities).to.deep.equal({ mig: 3, agi: 0, int: 1, cha: 0 });
+      expect(pc.abilities).to.deep.equal({ mig: 4, agi: 0, int: 1, cha: 0 });
+      expect(pc.attribute_points).to.eq(-1);
+      expect(pc.guide_step).to.eq(null);
       expect(pc.skill_points).to.eq(5);
-      expect(pc.health.current).to.eq(12);
-      expect(pc.rest_points.current).to.eq(12);
+      expect(pc.health.current).to.eq(13);
+      expect(pc.rest_points.current).to.eq(13);
     });
     cy.get('.character-attribute-check .character-stat-title svg').should('have.length', 1)
       .parent().should('contain.text', 'Might');
     cy.contains('.character-stat-section', 'Passive scores').within(() => {
       cy.get('.character-stat').should('have.length', 8);
       cy.get('button').should('not.exist');
-      cy.contains('.character-stat', 'Awareness').find('strong').should('have.text', '13');
+      cy.contains('.character-stat', 'Awareness').find('strong').should('have.text', '14');
       ['Combat mastery', 'Tier', 'Size', 'Breath'].forEach((stat) => cy.contains('.character-stat', stat).should('exist'));
     });
-    cy.contains('summary', 'Starting points left').click();
-    cy.contains('details', 'Starting points left').should('contain.text', 'Skills5');
+    cy.contains('summary', 'Starting points left').should('not.exist');
+    cy.contains('.character-stat-section', 'Attributes').within(() => {
+      cy.contains('Attribute points left: -1').should('exist');
+      cy.contains('button', /^Edit$/).click();
+      Cypress._.times(4, () => cy.get('button[aria-label="Increase: Might"]').click());
+      cy.get('button[aria-label="Increase: Might"]').should('be.disabled');
+    });
     assertNoErrors();
   });
 
@@ -99,32 +111,6 @@ describe('DC20 character skills in v2', () => {
     cy.contains('.character-health-resources .character-stat', 'Combat mastery').should('not.exist');
     cy.get('.character-health-resources .character-stat').first().should('have.css', 'border-top-width', '1px');
     cy.contains('.combat-attack-stats span', 'Critical').find('strong').should('have.text', '+2');
-    assertNoErrors();
-  });
-
-  it('saves the rolled budget once and keeps point buy available before saving', () => {
-    prepareV2Dc20CharacterTest('Roller', {
-      guide_step: 1, attribute_points: 12, abilities: { mig: -2, agi: -2, int: -2, cha: -2 }
-    });
-    const assertNoErrors = watchFrontendErrors();
-    cy.intercept('PATCH', '/frontend/dc20/characters/*.json*').as('roll');
-    cy.contains('.character-tab', /^General$/).click();
-    cy.contains('.character-stat-section', 'Attributes').within(() => {
-      cy.contains('button', /^Edit$/).click();
-      cy.contains('button', 'Roll 4').click();
-      cy.contains('button', 'Point buy').click();
-      cy.contains('Attribute points left: 12').should('exist');
-      cy.contains('button', 'Roll 4').click();
-      cy.contains('Attribute points left: 2').should('exist');
-      cy.contains('button', /^Save$/).click();
-    });
-    cy.wait('@roll').then(({ request, response }) => {
-      expect(request.body.character.starting_rolls).to.have.length(4);
-      expect(response.body.character.attribute_points).to.eq(2);
-      expect(response.body.character.guide_step).to.eq(null);
-    });
-    cy.contains('.character-stat-section', 'Attributes').contains('button', /^Edit$/).click();
-    cy.contains('button', 'Roll 4').should('not.exist');
     assertNoErrors();
   });
 
@@ -510,7 +496,7 @@ describe('DC20 character skills in v2', () => {
   it('allows extra maneuvers and shows Feint with its martial enhancements', () => {
     const assertNoErrors = openRulesCharacter('Extra maneuvers', {
       main_class: 'barbarian', maneuvers: ['heroic_pass_through', 'throw_creature'],
-      abilities: { mig: 1, agi: 3, int: 0, cha: 0 }
+      abilities: { mig: 1, agi: 4, int: 0, cha: 0 }
     }, [
       ['create', 'dc20_maneuver', { slug: 'heroic_pass_through' }],
       ['create', 'dc20_maneuver', { slug: 'throw_creature' }],
@@ -662,7 +648,7 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  it('edits attributes and saves together and tracks the draft Charisma and per-save limits', () => {
+  it('edits attributes and saves together beyond the recommended save bonuses and budget', () => {
     prepareV2Dc20CharacterTest('DC20 saves');
     const assertNoErrors = watchFrontendErrors();
     cy.intercept('PATCH', '/frontend/dc20/characters/*.json*').as('saveStats');
@@ -675,23 +661,23 @@ describe('DC20 character skills in v2', () => {
       cy.get('.character-attribute-save').should('have.length', 4);
       cy.contains('Save points left: 3').should('exist');
       cy.contains('button', /^Edit$/).click();
-      Cypress._.times(3, () => cy.get('button[aria-label="+ Save bonus · Agility"]').click());
-      cy.contains('Save points left: 0').should('exist');
-      cy.get('button[aria-label="Decrease: Charisma"]').should('be.disabled');
+      cy.contains('Save bonus: 0…+3').should('exist');
+      cy.get('button[aria-label="− Save bonus · Might"]').should('be.disabled');
+      Cypress._.times(4, () => cy.get('button[aria-label="+ Save bonus · Agility"]').click());
+      cy.contains('Save points left: -1').should('exist');
       cy.get('button[aria-label="Increase: Charisma"]').click();
-      cy.contains('Save points left: 1').should('exist');
-      cy.get('button[aria-label="+ Save bonus · Agility"]').should('be.disabled');
+      cy.contains('Save points left: 0').should('exist');
       cy.get('button[aria-label="+ Save bonus · Might"]').click();
-      cy.get('.dc20-save-editor button[aria-label^="+"]').should('be.disabled');
+      cy.contains('Save points left: -1').should('exist');
       cy.contains('button', /^Save$/).click();
     });
     cy.wait('@saveStats').then(({ request, response }) => {
       expect(request.body.character.abilities.cha).to.eq(2);
-      expect(request.body.character.save_bonuses).to.deep.equal({ mig: 1, agi: 3, int: 0, cha: 0 });
-      expect(response.body.character.save_points).to.eq(0);
+      expect(request.body.character.save_bonuses).to.deep.equal({ mig: 1, agi: 4, int: 0, cha: 0 });
+      expect(response.body.character.save_points).to.eq(-1);
     });
-    cy.contains('.character-attribute-card', 'Agility').find('.character-attribute-save').should('contain.text', '+5');
-    rollFrom('.character-attribute-card:contains("Agility") .character-attribute-save', 5);
+    cy.contains('.character-attribute-card', 'Agility').find('.character-attribute-save').should('contain.text', '+6');
+    rollFrom('.character-attribute-card:contains("Agility") .character-attribute-save', 6);
     cy.contains('.character-stat-section', 'Attributes').within(() => {
       cy.contains('button', /^Edit$/).click();
       cy.get('button[aria-label="− Save bonus · Might"]').click();
@@ -700,7 +686,13 @@ describe('DC20 character skills in v2', () => {
       cy.contains('button', /^Edit$/).click();
       cy.contains('.character-attribute-card', 'Might').find('.dc20-save-editor strong').should('have.text', '+1');
       cy.contains('.character-attribute-card', 'Charisma').find('.character-attribute-edit-value').should('have.text', '2');
+      cy.contains('.character-attribute-card', 'Agility').find('.dc20-save-editor strong').should('have.text', '+4');
+      cy.contains('Save points left: -1').should('exist');
+      cy.get('button[aria-label="Decrease: Charisma"]').click();
+      cy.contains('Save points left: -2').should('exist');
+      cy.contains('button', /^Save$/).click();
     });
+    cy.wait('@saveStats').its('response.body.character').should('include', { save_points: -2 });
     assertNoErrors();
   });
 

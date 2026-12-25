@@ -60,8 +60,8 @@ module Dc20
     attribute :talent_points, :integer, default: 0
     attribute :class_feature_points, :integer, default: 0
 
-    def attribute_limit(at_level=level)
-      3 + (at_level / 5) + attribute_limit_bonus
+    def attribute_limit
+      3 + (level / 5) + attribute_limit_bonus
     end
 
     def remaining_paragon
