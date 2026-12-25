@@ -9,10 +9,6 @@ describe CharactersContext::Dc20::UpdateCommand do
     ).fetch(:result)
   end
 
-  def advance(level, subclass=nil)
-    described_class.new.call({ character: pc, level: level, subclass: subclass }.compact).fetch(:result)
-  end
-
   def change(slug, **params)
     link = pc.reload.feats.joins(:feat).find_by!(feats: { slug: slug })
     CharactersContext::ChangeFeatCommand.new.call(character_feat: link, **params)
@@ -39,7 +35,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(skill.call).to include(level: 0, temporary_rank: 1, modifier: base + 2)
       described_class.new.call(character: pc, skill_levels: { 'insight' => 1 })
       expect(skill.call).to include(level: 1, temporary_rank: 0, modifier: base + 2)
-      advance(5)
+      advance_to(pc, 5)
       expect(skill.call).to include(level: 1, temporary_rank: 1, modifier: base + 4)
       CharactersContext::Dc20::Rest::PerformCommand.new.call(character: pc, value: 'short')
       expect(skill.call).to include(level: 1, temporary_rank: 0, modifier: base + 2)
@@ -91,13 +87,13 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'combines two stances at level nine and clears both after combat', :aggregate_failures do
       create_astral_self_features
-      advance(5, 'astral_self')
+      advance_to(pc, 5, subclass: 'astral_self')
       change('monk_stance', value: %w[gazelle_stance turtle_stance])
       change('gazelle_stance', active: true)
       change('monk_training', value: %w[axe sword])
       expect(sheet.attacks.find { |item| item[:name] == 'Iron Palm' }[:tags].keys).to include('Sword', 'Reach')
       expect(sheet.damages.dig('psychic', :multi)).to eq 1
-      advance(9)
+      advance_to(pc, 9)
       described_class.new.call(character: pc, healing: { amount: sheet.health.fetch('max') })
       expect(change('turtle_stance', active: true)).to have_key(:result)
       expect(sheet.speeds['ground']).to eq 12
@@ -107,7 +103,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(sheet.save_advantages.values).to all(eq(0))
       expect(sheet.damages).to be_empty
       expect(sheet.speeds['ground']).to eq 7
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_mystic_soul', 'master_monk')
     end
 
@@ -117,12 +113,12 @@ describe CharactersContext::Dc20::UpdateCommand do
       stances.each { |slug| create(:dc20_option, :stance, slug: slug) }
       subclass_feature('shifting_tide', 'ebb_and_flow')
       subclass_ranks('shifting_tide')
-      advance(3, 'shifting_tide')
+      advance_to(pc, 3, subclass: 'shifting_tide')
       choices = %w[bear_stance eagle_stance wolf_stance]
       expect(change('monk_stance', value: choices)).to have_key(:errors)
-      advance(5)
+      advance_to(pc, 5)
       expect(change('monk_stance', value: choices)).to have_key(:result)
-      advance(10)
+      advance_to(pc, 10)
       change('monk_stance', value: choices + ['bull_stance'])
       expect(slugs).to include(*choices, 'bull_stance', 'ebb_and_flow', 'expert_shifting_tide', 'master_shifting_tide')
     end
@@ -207,14 +203,14 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(sheet.health['max']).to eq 7
       expect(sheet.mana_points['max']).to eq 4
       expect(change('spellblade_disciplines', value: %w[warrior vitality])).to have_key(:errors)
-      2.times { advance(7, 'paladin') }
+      2.times { advance_to(pc, 7, subclass: 'paladin') }
       change('spellblade_disciplines', value: %w[warrior magus vitality])
       expect(sheet.spell_filter).to include('schools' => %w[nullification elemental])
       expect(sheet.spell_filter['bonus_schools']).to contain_exactly('invocation', 'divination')
       expect(sheet.spells).to eq 7
       expect(sheet.mana_points['max']).to eq 11
       expect(pc.feats.joins(:feat).where(feats: { origin: 7 }).pluck('feats.slug')).to contain_exactly('heal', 'cleanse')
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_paladin', 'master_spellblade')
     end
 
@@ -230,7 +226,7 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'limits equipped runes separately and grants Endure only with Spellblock', :aggregate_failures do
       create_rune_knight_features
-      advance(3, 'rune_knight')
+      advance_to(pc, 3, subclass: 'rune_knight')
       change('spellblade_disciplines', value: %w[spellblock blink_blade])
       described_class.new.call(character: pc, maneuvers: [])
       expect(slugs).to include('endure')
@@ -239,12 +235,12 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(sheet.starting_movement).to eq 2
       expect(sheet.speeds['ground']).to eq 7
       expect(change('wind_rune', active: true)).to have_key(:errors)
-      advance(7)
+      advance_to(pc, 7)
       expect(change('wind_rune', active: true)).to have_key(:result)
       expect(sheet.jump).to eq 5
       change('spellblade_disciplines', value: ['blink_blade'])
       expect(slugs).not_to include('endure')
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_rune_knight')
     end
   end
@@ -271,7 +267,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(sheet.health['max']).to eq 6
       change('pact_boon', value: 'pact_weapon')
       expect(sheet.maneuver_points).to eq 2
-      advance(5, 'eldritch')
+      advance_to(pc, 5, subclass: 'eldritch')
       expect(sheet.maneuver_points).to eq 3
       expect(sheet.health['max']).to eq 11
       expect(sheet.save_advantages['int']).to eq 1
@@ -279,7 +275,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       change('pact_boon', value: 'pact_spell')
       expect(sheet.maneuver_points).to eq 0
       expect(sheet.spells).to eq 8
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_eldritch', 'master_warlock')
       expect(slugs).not_to include('pact_weapon')
     end
@@ -295,7 +291,7 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'limits pact armor benefits to the time it is worn', :aggregate_failures do
       create_pact_armor
-      advance(5)
+      advance_to(pc, 5)
       defense = sheet.area_defense[:default]
       change('pact_boon', value: 'pact_armor')
       expect(sheet.maneuver_points).to eq 0
@@ -328,7 +324,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       change('pact_boon', value: 'pact_familiar')
       change('pact_boon', value: 'pact_armor')
       expect(pc.feats.where(feat: familiar).count).to eq 1
-      advance(10, 'fey')
+      advance_to(pc, 10, subclass: 'fey')
       expect(slugs).to include('aspect_of_the_trickster', 'expert_trickster', 'master_trickster')
     end
   end
@@ -350,13 +346,13 @@ describe CharactersContext::Dc20::UpdateCommand do
       change('spell_school_initiate', value: 'elemental')
       expect(sheet.spell_filter['signature_school']).to eq 'elemental'
       expect(change('arcane_sigil', value: %w[tag_fire school_elemental])).to have_key(:errors)
-      advance(7, 'portal_mage')
+      advance_to(pc, 7, subclass: 'portal_mage')
       expect(change('arcane_sigil', value: %w[tag_fire school_elemental])).to have_key(:result)
       expect(sheet.spells).to eq 11
       expect(sheet.spell_filter['tags']).to eq ['teleportation']
       expect(sheet.spell_filter['teleportation_bonus']).to eq 1
       expect(sheet.mana_spend_limit).to eq 4
-      advance(10)
+      advance_to(pc, 10)
       expect(sheet.mana_points['max']).to eq 23
       expect(sheet.mana_spend_limit).to eq 6
       expect(slugs).to include('portal_magic', 'master_gateweaver', 'master_wizard')
@@ -365,7 +361,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     it 'includes the Witch curse tag and poison resistance only for the Witch', :aggregate_failures do
       subclass_feature('witch', "coven's_gift", resistances: %w[poison])
       subclass_ranks('witch')
-      advance(10, 'witch')
+      advance_to(pc, 10, subclass: 'witch')
       expect(sheet.damages.dig('poison', :multi)).to eq 1
       expect(sheet.spell_filter['tags']).to eq ['curse']
       expect(slugs).to include("coven's_gift", 'expert_witch', 'master_witch')

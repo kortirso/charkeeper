@@ -32,6 +32,7 @@ module CharactersContext
 
         def do_persist(input)
           character = input[:character]
+
           ActiveRecord::Base.transaction do
             record_choice(character.data, input)
             attach_talent(character, input[:talent])

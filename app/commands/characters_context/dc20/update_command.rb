@@ -32,7 +32,6 @@ module CharactersContext
           optional(:healing).hash do
             required(:amount).filled(:integer, gt?: 0)
             optional(:bleeding).filled(:integer, gteq?: 0)
-            optional(:survival_kit).filled(:bool)
           end
           optional(:health).hash do
             required(:current).filled(:integer)
@@ -220,7 +219,7 @@ module CharactersContext
       def prepare_progression(input, data)
         prepare_abilities(input, data) if input.key?(:abilities)
         apply_ancestry(input, data) if input.key?(:ancestry_feats)
-        apply_level_gains(input, data) if input.key?(:level)
+        apply_level_gains(input, data) if input[:level] == data.level.next
         apply_subclass(input, data) if input.key?(:subclass)
         apply_bloodline(input, data) if data.main_class == 'sorcerer' && %i[level selected_features].intersect?(input.keys)
       end
@@ -310,10 +309,8 @@ module CharactersContext
       end
 
       def apply_level_gains(input, data)
-        (data.level.next..input[:level]).each do |level|
-          ::Dc20::ClassTable.gains(level).each do |key, amount|
-            input[key] = input.fetch(key, data[key.to_s]) + amount
-          end
+        ::Dc20::ClassTable.gains(input[:level]).each do |key, amount|
+          input[key] = input.fetch(key, data[key]) + amount
         end
       end
 

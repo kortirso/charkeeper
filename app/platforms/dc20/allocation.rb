@@ -9,7 +9,9 @@ module Dc20
     end
 
     def valid?
-      @level >= @data.level && valid_attributes? && valid_mastery?(:skill) && valid_mastery?(:trade) && valid_conditions?
+      return false unless @level.between?(@data.level, @data.level.next)
+
+      valid_attributes? && valid_mastery?(:skill) && valid_mastery?(:trade) && valid_conditions?
     end
 
     def remaining_attributes

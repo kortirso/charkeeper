@@ -20,9 +20,10 @@ module CharactersContext
         def lock_time = 0
 
         def validate_content(input)
-          data = input[:character].reload.data
           boon = ::Dc20::Feat.epic_boons.find_by(id: input[:boon_id])
-          return [I18n.t('validation_error')] unless boon&.available_boon?(data) && valid_option?(boon, input[:option])
+          unless boon&.available_boon?(input[:character].reload.data) && valid_option?(boon, input[:option])
+            return [I18n.t('validation_error')]
+          end
 
           input[:boon] = boon
           nil
@@ -35,6 +36,7 @@ module CharactersContext
         def do_persist(input)
           character = input[:character]
           boon = input[:boon]
+
           data = character.data
           ::Dc20::Character.transaction do
             data.epic_boon_points -= 1
@@ -43,6 +45,7 @@ module CharactersContext
             add_feat.call(character: character, feat: boon).fetch(:result)
             character.save!
           end
+
           { result: character }
         end
 

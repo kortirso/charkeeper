@@ -93,10 +93,12 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'uses Phoenix Rebirth once per long rest without spending MP or a discount', :aggregate_failures do
+    pc.data.level = 9
+    pc.save!
     create_rebirth_features
     params = { parent: pc, name: 'Fire', small: true, rebirth: true, ancestry_features: { healthy: 6 } }
     expect(create_form.call(**params)).to have_key(:errors)
-    update.call(character: pc, level: 10, subclass: 'phoenix')
+    update.call(character: pc, level: 10, subclass: 'phoenix').fetch(:result)
     expect(create_form.call(**params, ancestry_features: { healthy: 7 })).to have_key(:errors)
     fire = create_form.call(**params).fetch(:result)
     expect(update.call(character: pc, wild_form: fire.id, reduced_cost: true)).to have_key(:result)
@@ -192,10 +194,12 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'allows a ninth-level extra trait only when paying the reduced cost', :aggregate_failures do
+    pc.data.level = 8
+    pc.save!
     create(:dc20_wild_trait, slug: 'healthy')
     params = { parent: pc, name: 'Hawk', ancestry_features: { healthy: 3 } }
     expect(create_form.call(params)).to have_key(:errors)
-    update.call(character: pc, level: 9)
+    update.call(character: pc, level: 9).fetch(:result)
     hawk = create_form.call(params).fetch(:result)
     expect(hawk.data.requires_discount).to be true
     expect(update.call(character: pc, wild_form: hawk.id)).to have_key(:errors)
@@ -207,9 +211,11 @@ describe CharactersContext::Dc20::WildForms::ChangeCommand do
   end
 
   it 'lets a master druid take damage on the natural form without spending wild HP', :aggregate_failures do
+    pc.data.level = 8
+    pc.save!
     update.call(character: pc, wild_form: bear.id)
     expect(update.call(character: pc, true_form_damage: 2)).to have_key(:errors)
-    update.call(character: pc, level: 9)
+    update.call(character: pc, level: 9).fetch(:result)
     expect(update.call(character: pc, true_form_damage: 2)).to have_key(:result)
     expect(pc.reload.data.health['current']).to eq 4
     expect(pc.data.wild_form).to eq bear.id

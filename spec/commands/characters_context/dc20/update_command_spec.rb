@@ -92,7 +92,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.conditions_v2['exhaustion']).to eq 2
     end
 
-    it 'deducts Doomed once before spending healing on Bleeding and caps kit healing', :aggregate_failures do
+    it 'deducts Doomed once before spending healing on Bleeding and restoring HP', :aggregate_failures do
       pc.update!(data: {
         main_class: 'bard', abilities: abilities, health: { current: 1, temp: 2 },
         conditions_v2: { bleeding: 3, doomed: 1, invisible: 1 }
@@ -100,12 +100,11 @@ describe CharactersContext::Dc20::UpdateCommand do
       instance.call(character: pc, healing: { amount: 3, bleeding: 3 })
       expect(pc.reload.data.health).to eq('current' => 1, 'temp' => 2)
       expect(pc.data.conditions_v2['bleeding']).to eq 1
-      instance.call(character: pc, healing: { amount: 12, bleeding: 2, survival_kit: true })
-      expect(pc.reload.data.health['current']).to eq 5
+      instance.call(character: pc, healing: { amount: 8, bleeding: 2 })
+      expect(pc.reload.data.health['current']).to eq 7
       expect(pc.data.conditions_v2).to eq('doomed' => 1, 'invisible' => 1)
       instance.call(character: pc, healing: { amount: 4 })
-      instance.call(character: pc, healing: { amount: 7, survival_kit: true })
-      expect(pc.reload.data.health['current']).to eq 8
+      expect(pc.reload.data.health['current']).to eq 9
       expect(instance.call(character: pc, healing: { amount: -1 })).to have_key(:errors)
     end
 
@@ -145,19 +144,9 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.guide_step).to be_nil
     end
 
-    it 'grants only the new levels, including Prestige rewards', :aggregate_failures do
-      pc.update!(data: { main_class: 'bard', level: 1 })
-      instance.call(character: pc, level: 4)
-      expect(pc.reload.data.ancestry_points).to eq 0
-      2.times { instance.call(character: pc, level: 5) }
-      expect(pc.reload.data.ancestry_points).to eq 2
-      expect(pc.data.path_points).to eq 2
-      expect(pc.data.skill_points).to eq 7
-      instance.call(character: pc, level: 20)
-      expect(pc.reload.data.ancestry_points).to eq 2
-      expect(pc.data.path_points).to eq 14
-      expect(pc.data.talent_points).to eq 12
-      expect(pc.data.epic_boon_points).to eq 2
+    it 'rejects skipping a level without changing the character', :aggregate_failures do
+      expect(instance.call(character: pc, level: 6)).to have_key(:errors)
+      expect(pc.reload.data).to have_attributes(level: 4, ancestry_points: 0, skill_points: 4)
     end
 
     it 'preserves overspent ancestry choices on a legacy level eight sheet', :aggregate_failures do
@@ -170,12 +159,10 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'checks the persisted level before accepting an update', :aggregate_failures do
       stale = Dc20::Character.find(pc.id)
-      instance.call(character: pc, level: 6)
-      expect(instance.call(character: stale, level: 5)).to have_key(:errors)
-      expect(pc.reload.data.level).to eq 6
-      points = pc.data.skill_points
-      expect(instance.call(character: stale, level: 6)).to have_key(:result)
-      expect(pc.reload.data.skill_points).to eq points
+      instance.call(character: pc, level: 5).fetch(:result)
+      expect(instance.call(character: stale, level: 4)).to have_key(:errors)
+      expect(instance.call(character: stale, level: 5)).to have_key(:result)
+      expect(pc.reload.data).to have_attributes(level: 5, ancestry_points: 2, skill_points: 6)
     end
 
     it 'checks Save Point limits against the new Charisma and keeps choices on errors', :aggregate_failures do

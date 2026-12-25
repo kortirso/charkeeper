@@ -43,7 +43,9 @@ describe Dc20::AncestrySelection do
     expect(pc.reload.data.ancestries).to eq %w[finborn]
     expect(described_class.saved(pc)).to eq feats.stringify_keys
     expect(pc.decorator.attacks.last[:natural_weapon]).to be true
-    update_command.call(character: pc, level: 5)
+    pc.data.level = 4
+    pc.save!
+    update_command.call(character: pc, level: 5).fetch(:result)
     result = update_command.call(character: pc, ancestry_feats: feats.merge(elf: %w[peerless_sight]), ancestry_points: 99)
     expect(result).to have_key(:result)
     expect(pc.reload.data.ancestry_points).to eq 1
@@ -108,7 +110,9 @@ describe Dc20::AncestrySelection do
     pc = create_command.call(**params, ancestry_feats: selection).fetch(:result)
     expect(pc.decorator.save_advantages).to include('agi' => -1, 'cha' => 1)
     expect(update_command.call(character: pc, ancestry_feats: selection)).to have_key(:result)
-    update_command.call(character: pc, level: 5)
+    pc.data.level = 4
+    pc.save!
+    update_command.call(character: pc, level: 5).fetch(:result)
     update_command.call(character: pc, ancestry_feats: { giantborn: traits })
     expect(pc.reload.data.ancestry_points).to eq 1
     expect(update_command.call(character: pc, ancestry_feats: selection)).to have_key(:errors)

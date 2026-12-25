@@ -19,23 +19,16 @@ module Dc20
       health.slice('temp').merge('current' => health.fetch('current') - amount)
     end
 
-    def heal(data, health, amount:, bleeding: 0, survival_kit: false)
+    def heal(data, health, amount:, bleeding: 0)
       available = [amount - health.fetch('healing_penalty'), 0].max
       spent = [available, bleeding, data.conditions_v2['bleeding'].to_i].min
       change_condition(data, 'bleeding', -spent)
 
       current = health.fetch('current')
       restored = current + available - spent
-      cap = healing_limit(data, health, survival_kit)
-      restored = restored.clamp(current, [current, cap].max) if cap
+      # Excess healing in a wild form transfers to the natural form.
+      restored = restored.clamp(current, [current, health.fetch('max')].max) unless data.wild_form
       health.slice('temp').merge('current' => restored)
-    end
-
-    def healing_limit(data, health, survival_kit)
-      return [health.fetch('max'), health.fetch('bloodied')].min if survival_kit
-      return if data.wild_form # Excess healing transfers to the natural form.
-
-      health.fetch('max')
     end
   end
 end

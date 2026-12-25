@@ -135,18 +135,18 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     expect(multiclass('monk_stance')).to have_key(:result)
     expect(multiclass('astral_awakening')).to have_key(:errors)
     expect(multiclass('monk_stance')).to have_key(:errors)
-    advance(level: 6)
+    advance_to(character, 6)
     expect(multiclass('expert_monk')).to have_key(:result)
     expect(multiclass('astral_awakening')).to have_key(:result)
     expect(multiclass('expert_mystic_soul')).to have_key(:errors)
-    advance(level: 8)
+    advance_to(character, 8)
     expect(multiclass('expert_mystic_soul')).to have_key(:result)
     expect(multiclass('expert_shifting_tide')).to have_key(:errors)
     expect(multiclass('master_monk')).to have_key(:errors)
-    advance(level: 11)
+    advance_to(character, 11)
     expect(multiclass('master_monk')).to have_key(:result)
     expect(multiclass('master_mystic_soul')).to have_key(:result)
-    advance(level: 12)
+    advance_to(character, 12)
     expect(character.reload.decorator.features.pluck(:slug)).to include('astral_awakening', 'master_mystic_soul')
   end
 
@@ -166,7 +166,7 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     expect(learn(grit, paragon: true)).to have_key(:result)
     expect(learn(expansion, paragon: true)).to have_key(:errors)
     expect(character.reload.data.remaining_talents).to eq 2
-    advance(level: 10)
+    advance_to(character, 10)
     expect(character.reload.data.remaining_paragon).to eq 2
     expect(character.decorator.features.pluck(:slug)).to include('adept_paragon', 'expert_paragon', 'master_paragon')
   end
@@ -215,7 +215,7 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     advance(selected_features: { pact_boon: 'pact_spell' })
     expect(learn(expanded_boon, picks: ['pact_armor'])).to have_key(:result)
     expect(learn(expanded_boon, picks: ['improve_pact_spell'])).to have_key(:errors)
-    advance(level: 6)
+    advance_to(character, 6)
     before = character.reload.decorator.health['max']
     2.times { expect(learn(expanded_boon, picks: ['improve_pact_spell'], additional: true)).to have_key(:result) }
     expect(character.reload.data.pact_boons).to match_array(%w[pact_spell pact_armor])

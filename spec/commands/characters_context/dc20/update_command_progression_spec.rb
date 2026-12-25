@@ -27,7 +27,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     subclass_feature('chaos', 'shattering_force')
     add = CharactersContext::Dc20::Feats::AddCommand.new
     feats.each { |feat| add.call(character: pc, feat: feat) }
-    change(level: 5, subclass: 'chaos')
+    advance_to(pc, 5, subclass: 'chaos')
     expect(slugs).to include('rage', 'berserker', 'shattering_force', 'expert_sorcerer')
     expect(slugs).not_to include('expert_rage')
   end
@@ -38,7 +38,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       class_feature(slug, conditions: conditions)
     end
     expect(slugs & %w[conditional retired]).to be_empty
-    change(level: 10)
+    change(level: 2).fetch(:result)
     expect(slugs & %w[conditional retired]).to be_empty
   end
 
@@ -46,15 +46,16 @@ describe CharactersContext::Dc20::UpdateCommand do
     legacy = class_feature('meta_magic', info: { retired: true })
     expect(slugs).not_to include('meta_magic')
     pc.feats.create!(feat: legacy, ready_to_use: true)
-    change(level: 5)
+    change(level: 2).fetch(:result)
     expect(slugs.count('meta_magic')).to eq 1
   end
 
   it 'checks class and level on advancement and prevents replacing a current subclass', :aggregate_failures do
     expect(change(level: 2, subclass: 'chaos')).to have_key(:errors)
+    change(level: 2).fetch(:result)
     expect(change(level: 3, subclass: 'spirit_guardian')).to have_key(:errors)
     expect(change(level: 3, subclass: 'draconic')).to have_key(:errors)
-    expect(pc.reload.data.level).to eq 1
+    expect(pc.reload.data.level).to eq 2
     expect(change(level: 3, subclass: 'paragon')).to have_key(:result)
     expect(change(subclass: 'spellweaver')).to have_key(:errors)
     expect(pc.reload.data.trade_points).to eq 5
@@ -90,16 +91,16 @@ describe CharactersContext::Dc20::UpdateCommand do
     create_chaos_features
     expect(slugs).to include('overload_magic', 'innate_power', 'sorcerer_sorcery')
     expect(pc.decorator.mana_points).to include('current' => 7, 'max' => 7)
-    2.times { change(level: 3, subclass: 'chaos') }
+    2.times { advance_to(pc, 3, subclass: 'chaos') }
     expect(slugs).to include('surge_of_chaos')
     expect(slugs & %w[expert_sorcerer expert_chaos]).to be_empty
     expect(pc.data.trade_points).to eq 5
     expect(pc.decorator.spells).to eq 6
     expect(pc.decorator.spell_filter['tags']).to eq %w[chaos]
     { 5 => 'expert_sorcerer', 7 => 'expert_chaos', 9 => 'master_sorcerer', 10 => 'master_chaos' }.each do |level, slug|
-      change(level: level - 1)
+      change(level: level - 1).fetch(:result)
       expect(slugs).not_to include(slug)
-      2.times { change(level: level) }
+      2.times { change(level: level).fetch(:result) }
       expect(slugs.count(slug)).to eq 1
     end
     expect(pc.data.ancestry_points).to eq 2
@@ -111,7 +112,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     2.times { change(selected_features: { innate_power: 'ancestral_bloodline' }) }
     expect(pc.reload.data.ancestry_points).to eq 2
     expect(Dc20::AncestrySelection.limit(pc.data)).to eq 3
-    2.times { change(level: 5) }
+    2.times { advance_to(pc, 5) }
     expect(pc.reload.data.ancestry_points).to eq 6
     change(selected_features: { innate_power: 'awakening_event' }, subclass: 'chaos')
     expect(pc.reload.data.ancestry_points).to eq 2
@@ -136,9 +137,9 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(pc.reload.decorator.spell_attack).to eq(base + 5)
     expect(pc.decorator.spell_check).to eq(base + 5)
     expect(pc.decorator.save_advantages.values).to all(eq(-1))
-    change(level: 3, subclass: 'spellweaver')
+    advance_to(pc, 3, subclass: 'spellweaver')
     expect(pc.reload.decorator.save_advantages).to eq('mig' => -1, 'agi' => -1, 'int' => 0, 'cha' => 0, 'death' => -1)
-    change(level: 7)
+    advance_to(pc, 7)
     expect(pc.reload.decorator.save_advantages.values).to all(eq(0))
   end
 
@@ -163,13 +164,13 @@ describe CharactersContext::Dc20::UpdateCommand do
       it 'unlocks subclass features at levels 3, 7 and 10', :aggregate_failures do
         subclass_feature(subclass, first_feature)
         subclass_ranks(subclass)
-        change(level: 3, subclass: subclass)
+        advance_to(pc, 3, subclass: subclass)
         expect(slugs).to include(first_feature)
         expect(slugs).not_to include("expert_#{subclass}")
-        change(level: 7)
+        advance_to(pc, 7)
         expect(slugs).to include("expert_#{subclass}")
         expect(slugs).not_to include("master_#{subclass}")
-        change(level: 10)
+        advance_to(pc, 10)
         expect(slugs).to include("master_#{subclass}")
       end
     end
@@ -192,10 +193,10 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.decorator.spell_filter['schools']).to eq %w[enchantment]
       expect(slugs).to include('remarkable_repertoire', 'bardic_performance', 'crowd_pleaser')
       expect(slugs & %w[font_of_inspiration bard_stamina_regen]).to be_empty
-      2.times { change(level: 5) }
+      2.times { advance_to(pc, 5) }
       expect(pc.reload.data.skill_points).to eq 13
       expect(pc.decorator.spells).to eq 9
-      change(level: 10, subclass: 'jester')
+      advance_to(pc, 10, subclass: 'jester')
       expect(slugs).to include('antagonizing_act', 'expert_jester', 'master_bard', 'master_jester')
     end
 
@@ -206,10 +207,10 @@ describe CharactersContext::Dc20::UpdateCommand do
       subclass_feature('eloquence', 'adept_eloquence', info: { feats: ['charm'] }, bonuses: { spells: 1 })
       subclass_feature('eloquence', 'expert_eloquence', 7, info: { feats: ['command'] }, bonuses: { spells: 1 })
       pc.feats.create!(feat: charm)
-      change(level: 3, subclass: 'eloquence')
+      advance_to(pc, 3, subclass: 'eloquence')
       expect(slugs.count(charm.slug)).to eq 1
       expect(slugs).not_to include(command.slug)
-      2.times { change(level: 7) }
+      2.times { advance_to(pc, 7) }
       expect(pc.feats.where(feat: command).count).to eq 1
       expect(slugs.count(command.slug)).to eq 1
       expect(pc.decorator.spells).to eq 12
@@ -229,7 +230,7 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'refreshes only the tactical die at turn end and grants the mastery limits at nine', :aggregate_failures do
       create_hero_features
-      change(level: 3, subclass: 'hero')
+      advance_to(pc, 3, subclass: 'hero')
       expect(pc.decorator.maneuver_points).to eq 4
       die = pc.feats.joins(:feat).find_by!(feats: { slug: 'adaptive_tactics' })
       surge = pc.feats.joins(:feat).find_by!(feats: { slug: 'hero resolve' })
@@ -240,9 +241,9 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(surge.reload.used_count).to eq 1
       rest.call(character: pc, value: 'combat')
       expect(surge.reload.used_count).to eq 0
-      change(level: 8)
+      advance_to(pc, 8)
       expect(pc.decorator.stamina_spend_limit).to eq 4
-      change(level: 9)
+      advance_to(pc, 9)
       expect(pc.decorator.stamina_spend_limit).to eq 6
       expect(pc.decorator.stamina_points['max']).to eq 7
       expect(pc.decorator.mana_spend_limit).to eq 5
@@ -262,12 +263,12 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.skill_points).to eq 9
       expect(pc.decorator.skills).to all(include(class_expertise: true, expertise: false))
       expect(pc.decorator.trades).to all(include(class_expertise: false))
-      change(level: 6, subclass: 'swashbuckler')
+      advance_to(pc, 6, subclass: 'swashbuckler')
       expect(pc.reload.data.skill_points).to eq 14
       expect(pc.decorator.save_advantages['agi']).to eq 0
-      change(level: 7)
+      advance_to(pc, 7)
       expect(pc.decorator.save_advantages['agi']).to eq 1
-      change(level: 10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_rogue', 'master_swashbuckler')
     end
   end
@@ -285,7 +286,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       subclass_feature('warlord', 'offensive_tactics')
       subclass_feature('crusader', 'virtuous_vanguard')
       %w[crusader warlord].each { |owner| subclass_ranks(owner) }
-      2.times { change(level: 10, subclass: 'warlord') }
+      2.times { advance_to(pc, 10, subclass: 'warlord') }
       expect(slugs).to include('commander_call', 'commanding_aura', 'expert_commander_call', 'expert_commanding_aura')
       expect(slugs).to include('master_commander', 'offensive_tactics', 'expert_warlord', 'master_warlord')
       expect(slugs & %w[inspiring_presence virtuous_vanguard expert_crusader master_crusader]).to be_empty
@@ -313,7 +314,7 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'keeps Rage on advancement and applies expert bonuses once', :aggregate_failures do
       create_elemental_fury_features
-      change(level: 5, subclass: 'elemental_fury')
+      advance_to(pc, 5, subclass: 'elemental_fury')
       expect(slugs).to include('rage', 'expert_rage', 'berserker', 'raging_elements', 'elemental_affinity')
       sheet = pc.decorator
       expect(sheet.health['max']).to eq 17
@@ -326,7 +327,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(raging.save_advantages).to eq('mig' => 1, 'agi' => 1, 'int' => 0, 'cha' => 0)
       expect(raging.area_defense[:default]).to eq(sheet.area_defense[:default] - 5)
       expect(raging.damages.dig('fire', :multi)).to eq 1
-      change(level: 10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_berserker', 'expert_elemental_fury', 'master_elemental_fury')
     end
 
@@ -337,7 +338,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       subclass_feature('spirit_guardian', 'ancestral_guardian', modifiers: saves)
       subclass_feature('spirit_guardian', 'ancestral_knowledge', bonuses: { maneuver_points: 2 })
       subclass_ranks('spirit_guardian', 'ancestral_guardian')
-      change(level: 10, subclass: 'spirit_guardian')
+      advance_to(pc, 10, subclass: 'spirit_guardian')
       expect(slugs).to include('ancestral_guardian', 'ancestral_knowledge')
       expect(slugs).to include('expert_ancestral_guardian', 'master_ancestral_guardian')
       expect(slugs).not_to include('raging_elements')

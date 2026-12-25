@@ -51,10 +51,12 @@ describe CharactersContext::Dc20::UpdateCommand do
     expect(change(skill_levels: { stealth: 2 }, skill_expertise: ['stealth'])).to have_key(:result)
     expect(change(skill_levels: { stealth: 2 }, skill_expertise: [])).to have_key(:errors)
     expect(change(trade_levels: { arcana: 2 })).to have_key(:errors)
-    change(level: 15)
+    pc.data.level = 15
+    pc.save!
     expect(change(trade_levels: { arcana: 4 })).to have_key(:result)
     expect(change(trade_levels: { arcana: 5 })).to have_key(:errors)
-    change(level: 20)
+    pc.data.level = 20
+    pc.save!
     expect(change(trade_levels: { arcana: 5 })).to have_key(:result)
     expect(change(skill_levels: { stealth: 6 })).to have_key(:errors)
   end

@@ -9,10 +9,6 @@ describe CharactersContext::Dc20::UpdateCommand do
     ).fetch(:result)
   end
 
-  def advance(level, subclass=nil)
-    described_class.new.call({ character: pc, level: level, subclass: subclass }.compact).fetch(:result)
-  end
-
   def choose(slug, value)
     link = pc.reload.feats.joins(:feat).find_by!(feats: { slug: slug })
     CharactersContext::ChangeFeatCommand.new.call(character_feat: link, value: value)
@@ -74,7 +70,7 @@ describe CharactersContext::Dc20::UpdateCommand do
 
     it 'allows a third domain or extra mana at five and applies damage resistance only while selected', :aggregate_failures do
       create_magic_domains
-      advance(5, 'priest')
+      advance_to(pc, 5, subclass: 'priest')
       choose('divine_domain', %w[magic_domain divine_damage_expansion_domain extra_mana])
       choose('divine_damage', 'fire')
       choose('magic_domain', 'school_elemental')
@@ -86,17 +82,17 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.reload.decorator.mana_points['max']).to eq 15
       expect(pc.decorator.spells).to eq 10
       expect(pc.decorator.damages).not_to have_key('fire')
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('sanctification', 'expert_priest', 'master_priest', 'master_cleric')
     end
 
     it 'grants the inquisitor features only at their levels', :aggregate_failures do
       %w[vanquish_heresy divine_interrogator].each { |slug| subclass_feature('inquisitor', slug) }
       subclass_ranks('inquisitor')
-      advance(3, 'inquisitor')
+      advance_to(pc, 3, subclass: 'inquisitor')
       expect(slugs).to include('vanquish_heresy', 'divine_interrogator')
       expect(slugs).not_to include('expert_inquisitor')
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('expert_inquisitor', 'master_inquisitor')
     end
   end
@@ -123,7 +119,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.reload.decorator.speeds).to include('ground' => 7, 'swim' => 7)
       expect(pc.decorator.breath).to eq 4
       expect(choose('favored terrain', %w[urban forest swamp])).to have_key(:errors)
-      advance(5, 'trapper')
+      advance_to(pc, 5, subclass: 'trapper')
       choose('favored terrain', %w[urban forest swamp])
       expect(pc.reload.data.skill_points).to eq 15
       expect(pc.data.trade_points).to eq 8
@@ -133,7 +129,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       expect(pc.data.trade_points).to eq 5
       expect(pc.decorator.damages.keys).to include('cold', 'fire')
       expect(pc.decorator.speeds['climb']).to eq 5
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('dynamic_traps', 'expert_trapper', 'master_trapper', 'master_hunter')
     end
 
@@ -144,16 +140,16 @@ describe CharactersContext::Dc20::UpdateCommand do
                                                                   info: { choice_limits: { 3 => 2, 7 => 4 } })
       mixtures.each { |slug| option('monstrous_concoctions', slug, continious: true, resistances: %w[fire]) }
       subclass_ranks('monster_slayer')
-      advance(3, 'monster_slayer')
+      advance_to(pc, 3, subclass: 'monster_slayer')
       choices = %w[aberrant_tumor ooze_gel]
       choose('monstrous_concoctions', choices)
       expect(slugs).to include(*choices)
       expect(choose('monstrous_concoctions', choices + %w[deathweed])).to have_key(:errors)
-      advance(7)
+      advance_to(pc, 7)
       choose('monstrous_concoctions', choices + %w[deathweed divine_water])
       expect(slugs).to include('expert_monster_slayer', 'deathweed', 'divine_water')
       expect(pc.decorator.damages).to be_empty
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('master_monster_slayer')
     end
   end
@@ -174,7 +170,7 @@ describe CharactersContext::Dc20::UpdateCommand do
       speech.each { |slug| option('wild_speech', slug) }
       subclass_ranks('phoenix')
       choose('wild_speech', 'wild_speech_animals')
-      2.times { advance(3, 'phoenix') }
+      2.times { advance_to(pc, 3, subclass: 'phoenix') }
       expect(slugs).to include('druid_domain', 'wild_form', 'wild_speech_animals', 'flames_of_rebirth')
       expect(slugs & %w[nature_torrent wild_speech_weather wild_speech_plants]).to be_empty
       expect(slugs.count('revivify')).to eq 1
@@ -182,14 +178,14 @@ describe CharactersContext::Dc20::UpdateCommand do
       form = CharactersContext::Dc20::WildForms::CreateCommand.new.call(parent: pc, name: 'Firebird').fetch(:result)
       described_class.new.call(character: pc, wild_form: form.id)
       expect(pc.reload.decorator.damages.dig('fire', :multi)).to eq 1
-      advance(10)
+      advance_to(pc, 10)
       expect(slugs).to include('expert_phoenix', 'master_phoenix', 'master_druid')
     end
 
     it 'grants Rampant Growth without Phoenix features', :aggregate_failures do
       %w[overgrowth seed_vault].each { |slug| subclass_feature('rampant_growth', slug) }
       subclass_ranks('rampant_growth')
-      advance(10, 'rampant_growth')
+      advance_to(pc, 10, subclass: 'rampant_growth')
       expect(slugs).to include('overgrowth', 'seed_vault', 'expert_rampant_growth', 'master_rampant_growth')
       expect(slugs).not_to include('flames_of_rebirth')
     end
