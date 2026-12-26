@@ -48,8 +48,9 @@ const TRANSLATION = {
 };
 
 export const Dc20General = (props) => {
-  const [locale] = useAppLocale();
   const [saveBonuses, setSaveBonuses] = createSignal({});
+
+  const [locale] = useAppLocale();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 

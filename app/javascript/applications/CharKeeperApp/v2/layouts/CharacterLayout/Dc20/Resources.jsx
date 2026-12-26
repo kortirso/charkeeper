@@ -128,14 +128,15 @@ const TRANSLATION = {
 };
 
 export const Dc20Resources = (props) => {
+  const [damageTarget, setDamageTarget] = createSignal();
+  const [bleedSpend, setBleedSpend] = createSignal('0');
+
   const [locale] = useAppLocale();
   const [appState] = useAppState();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const health = () => props.character.health || {};
-  const [damageTarget, setDamageTarget] = createSignal();
-  const [bleedSpend, setBleedSpend] = createSignal('0');
   const bleeding = () => Number(props.character.conditions_v2?.bleeding || 0);
   const exhaustion = () => Number(props.character.conditions_v2?.exhaustion || 0);
   const healingPenalty = () => health().healing_penalty || 0;
@@ -183,8 +184,8 @@ export const Dc20Resources = (props) => {
   const healthStatus = createMemo(() => {
     const { current, bloodied, well_bloodied } = health();
     if (current == null) return;
-
     if (dead()) return i18n().dead;
+
     const total = Number(current);
     if (total > bloodied) return i18n().healthy;
     if (total > well_bloodied) return i18n().bloodied;

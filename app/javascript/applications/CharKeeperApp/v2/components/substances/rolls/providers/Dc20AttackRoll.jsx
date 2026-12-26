@@ -33,8 +33,6 @@ const TRANSLATION = {
 };
 
 export const Dc20AttackRoll = (props) => {
-  const [locale] = useAppLocale();
-  const i18n = createMemo(() => localize(TRANSLATION, locale()));
   const [previous, setPrevious] = createSignal(0);
   const [dual, setDual] = createSignal(false);
   const [grip, setGrip] = createSignal(false);
@@ -42,10 +40,15 @@ export const Dc20AttackRoll = (props) => {
   const [draw, setDraw] = createSignal(false);
   const [close, setClose] = createSignal(false);
 
+  const [locale] = useAppLocale();
+
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const tags = () => props.scenario.tags || {};
+
   const scenario = createMemo(() => {
-    const advantage = (props.scenario.initialAdvantage || 0) - previous()
-      + Number(dual() && previous() > 0) + Number(draw()) - Number(close());
+    const advantage = (props.scenario.initialAdvantage || 0) - previous() + Number(dual() && previous() > 0) + Number(draw()) - Number(close());
+
     return {
       ...props.scenario,
       bonus: props.scenario.bonus + (grip() ? 2 : 0) + (flank() ? 2 : 0),
@@ -57,7 +60,10 @@ export const Dc20AttackRoll = (props) => {
     <>
       <div class="dc20-attack-options">
         <Input
-          type="number" min="0" max="10" inputmode="numeric"
+          type="number"
+          min="0"
+          max="10"
+          inputmode="numeric"
           label={i18n().previous}
           value={previous()}
           onInput={(value) => setPrevious(Math.max(0, Math.min(10, Number.parseInt(value, 10) || 0)))}

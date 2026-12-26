@@ -273,7 +273,9 @@ export const Dc20Spells = (props) => {
       <Show when={focusProperties().length}>
         <div class="combat-tags">
           <For each={focusProperties()}>
-            {(slug) => <span class="combat-modifier">{localize(config.itemTraits[slug]?.name || {}, locale()) || slug}</span>}
+            {(slug) =>
+              <span class="combat-modifier">{localize(config.itemTraits[slug]?.name || {}, locale()) || slug}</span>
+            }
           </For>
         </div>
       </Show>

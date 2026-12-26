@@ -48,12 +48,15 @@ export const CharacterAttributes = (props) => {
 
   const selectQuickValue = (slug, value) => setDraft({ ...draft(), [slug]: value });
 
-  const cancelEditing = () => {
-    batch(() => {
-      setDraft({ ...props.values });
-      setEditing(false);
-    });
-  };
+  const startEditing = () => batch(() => {
+    props.onStartEdit?.();
+    setEditing(true);
+  });
+
+  const cancelEditing = () => batch(() => {
+    setDraft({ ...props.values });
+    setEditing(false);
+  });
 
   const saveChanges = async () => {
     setPending(true);
@@ -82,7 +85,7 @@ export const CharacterAttributes = (props) => {
         <SectionEditActions
           editing={editing()}
           pending={pending()}
-          onEdit={() => { props.onStartEdit?.(); setEditing(true); }}
+          onEdit={startEditing}
           onCancel={cancelEditing}
           onSave={saveChanges}
         />

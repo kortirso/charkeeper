@@ -185,13 +185,6 @@
     "Sword": { "name": { "en": "Sword", "ru": "Меч", "es": "Espada" } },
     "Whip": { "name": { "en": "Whip", "ru": "Хлыст", "es": "Látigo" } }
   },
-  "itemPropertyCosts": {
-    "armor": { "Guard": 1, "Protective": 1, "Insulated": 2, "Tempered": 3 },
-    "shields": { "Guard": 1, "Protective": 1, "Grasp": 1, "Mounted": 1, "Toss": 1 },
-    "focus": { "Amplify": 1, "Channeling": 1, "Close Quarters": 1, "Long-Ranged": 1, "Protective": 1, "Reach": 1, "Reactive": 1, "Silent": 1, "Vicious": 1, "Powerful": 3, "Two-Handed": -1, "Provoking": -1 },
-    "melee": { "Guard": 1, "Quick Draw": 1, "Multi-Faceted": 1, "Pinpoint": 1, "Silent": 1, "Toss": 1, "Thrown": 1, "Returning": 1, "Versatile": 1, "Impact": 2, "Reach": 2, "Heavy": 3, "Two-Handed": -1, "Unwieldy": -2 },
-    "ranged": { "Deft": 1, "Quick Draw": 1, "Long-Ranged": 1, "Multi-Faceted": 1, "Pinpoint": 1, "Silent": 1, "Impact": 2, "Heavy": 3, "Reload": 0, "Cumbersome": -1 }
-  },
   "itemTraits": {
     "Ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
     "Cumbersome": { "name": { "en": "Cumbersome", "ru": "Неудобное", "es": "Incómoda" } },

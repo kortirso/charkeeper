@@ -31,6 +31,7 @@ const TRANSLATION = {
 
 export const Dc20CombatSummary = (props) => {
   const [locale] = useAppLocale();
+
   const i18n = () => localize(TRANSLATION, locale());
 
   return (
@@ -39,8 +40,8 @@ export const Dc20CombatSummary = (props) => {
       <Dc20TrainingWarning character={props.character} />
       <Dc20DamageCalculator {...props} />
       <DisclosureCard title={i18n().title}>
-        <p><strong>{i18n().weapon}</strong> · {i18n().weaponText}</p>
-        <p><strong>{i18n().nonlethal}</strong> · {i18n().nonlethalText}</p>
+        <p class="markdown-content"><strong>{i18n().weapon}</strong> · {i18n().weaponText}</p>
+        <p class="markdown-content"><strong>{i18n().nonlethal}</strong> · {i18n().nonlethalText}</p>
       </DisclosureCard>
     </>
   );

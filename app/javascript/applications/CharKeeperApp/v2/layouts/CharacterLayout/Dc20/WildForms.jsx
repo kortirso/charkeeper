@@ -263,17 +263,17 @@ export const Dc20WildForms = (props) => {
   const [expandedIds, setExpandedIds] = createSignal([]);
   const [editing, setEditing] = createSignal();
   const [pending, setPending] = createSignal(false);
+  const [discount, setDiscount] = createSignal(false);
 
   const [appState] = useAppState();
   const [locale] = useAppLocale();
 
-  const [discount, setDiscount] = createSignal(false);
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const [forms, { mutate: setForms, refetch: refreshForms }] = createResource(() => props.character.id, async (id) => (
     (await fetchWildForms(appState.accessToken, id)).wild_forms
   ));
   const [traits] = createResource(async () => (await fetchWildTraits(appState.accessToken)).features);
-
-  const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const groups = createMemo(() => {
     const available = (traits() || []).filter((trait) => trait.price >= 0 && trait.slug !== 'natural_weapon');

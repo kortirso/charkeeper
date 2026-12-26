@@ -174,6 +174,7 @@ const TRANSLATION = {
 
 const AncestryEditor = (props) => {
   const [draft, setDraft] = createSignal();
+  const [valid, setValid] = createSignal(false);
 
   const [appState] = useAppState();
 
@@ -181,7 +182,6 @@ const AncestryEditor = (props) => {
   const [saved, { mutate: setSaved }] = createResource(() => props.character.id, (id) => fetchCharacterAncestries(appState.accessToken, id));
 
   const value = () => draft() || { ancestry_feats: saved() || {} };
-  const [valid, setValid] = createSignal(false);
   const budget = () => props.character.ancestry_points + ancestryCost(saved() || {}, features() || []);
 
   const save = () => {
