@@ -8,8 +8,10 @@ const TRANSLATION = {
     range: 'Range',
     spaces: 'sp.',
     self: 'Self',
-    enhancements: 'Enhancements',
+    martial: 'Martial enhancements',
+    magical: 'Magical enhancements',
     repeatable: 'Repeatable',
+    sustained: 'Sustained',
     ap: 'AP',
     mp: 'MP',
     sp: 'SP'
@@ -18,8 +20,10 @@ const TRANSLATION = {
     range: 'Дальность',
     spaces: 'кл.',
     self: 'На себя',
-    enhancements: 'Улучшения',
+    martial: 'Боевые улучшения',
+    magical: 'Магические улучшения',
     repeatable: 'Многократное',
+    sustained: 'Поддержание',
     ap: 'ОД',
     mp: 'ОМ',
     sp: 'ОВ'
@@ -28,8 +32,10 @@ const TRANSLATION = {
     range: 'Alcance',
     spaces: 'esp.',
     self: 'Personal',
-    enhancements: 'Mejoras',
+    martial: 'Mejoras marciales',
+    magical: 'Mejoras mágicas',
     repeatable: 'Repetible',
+    sustained: 'Mantenido',
     ap: 'PA',
     mp: 'PM',
     sp: 'PE'
@@ -43,21 +49,23 @@ export const dc20PriceText = (price, locale) => {
   return Object.entries(price || {}).map(([slug, value]) => `${value ?? 'X'} ${labels[slug] || slug}`).join(', ');
 };
 
+export const dc20RangeText = (range, locale) => {
+  const value = String(localizedText(range, locale) ?? '').trim();
+  if (!value) return '';
+
+  const labels = localize(TRANSLATION, locale);
+  const spaces = value.match(/^(\d+(?:\.\d+)?)(?:\s+spaces?)?$/i);
+  if (/^(self|0)$/i.test(value)) return `${labels.range} · ${labels.self}`;
+
+  return `${labels.range} · ${spaces ? `${spaces[1]} ${labels.spaces}` : value}`;
+};
+
 export const Dc20Range = (props) => {
   const [locale] = useAppLocale();
 
-  const i18n = () => localize(TRANSLATION, locale());
-  const range = () => {
-    const value = String(localizedText(props.value, locale()) ?? '').trim();
-    if (/^(self|0)$/i.test(value)) return i18n().self;
-
-    const spaces = value.match(/^(\d+(?:\.\d+)?)(?:\s+spaces?)?$/i);
-    return spaces ? `${spaces[1]} ${i18n().spaces}` : value;
-  };
-
   return (
-    <Show when={range()}>
-      {(value) => <span class="dc20-detail">{i18n().range} · {value()}</span>}
+    <Show when={dc20RangeText(props.value, locale())}>
+      {(text) => <span class="dc20-detail">{text()}</span>}
     </Show>
   );
 };
@@ -70,7 +78,7 @@ export const Dc20Enhancements = (props) => {
   return (
     <Show when={props.items?.length > 0}>
       <div class="dc20-enhancements">
-        <h3>{i18n().enhancements}</h3>
+        <h3>{props.spell ? i18n().magical : i18n().martial}</h3>
         <ul>
           <For each={props.items}>
             {(enhancement) =>
@@ -80,6 +88,9 @@ export const Dc20Enhancements = (props) => {
                   <div class="combat-tags">
                     <Show when={dc20PriceText(enhancement.price, locale())}>
                       {(cost) => <span class="combat-modifier">{cost()}</span>}
+                    </Show>
+                    <Show when={enhancement.sustained}>
+                      <span class="combat-modifier">{i18n().sustained}</span>
                     </Show>
                     <Show when={enhancement.repeatable}>
                       <span class="combat-modifier">{i18n().repeatable}</span>

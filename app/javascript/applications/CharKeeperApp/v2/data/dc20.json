@@ -18,11 +18,16 @@
     "giantborn": { "name": { "en": "Giantborn", "ru": "Великанорожденный" } },
     "angelborn": { "name": { "en": "Angelborn", "ru": "Ангелорожденный" } },
     "fiendborn": { "name": { "en": "Fiendborn", "ru": "Демонорожденный" } },
-    "beastborn": { "name": { "en": "Beastborn", "ru": "Зверорожденный" }, "default": false }
+    "beastborn": { "name": { "en": "Beastborn", "ru": "Зверорождённый", "es": "Bestial" }, "default": false, "legacy": true },
+    "furborn": { "name": { "en": "Furborn", "ru": "Мехорождённый", "es": "Pelífero" }, "default": false },
+    "featherborn": { "name": { "en": "Featherborn", "ru": "Перорождённый", "es": "Emplumado" }, "default": false },
+    "finborn": { "name": { "en": "Finborn", "ru": "Плавникорождённый", "es": "Aletado" }, "default": false },
+    "scaleborn": { "name": { "en": "Scaleborn", "ru": "Чешуерождённый", "es": "Escamoso" }, "default": false },
+    "chitinborn": { "name": { "en": "Chitinborn", "ru": "Хитинорождённый", "es": "Quitinoso" }, "default": false }
   },
   "classes": {
     "barbarian": {
-      "name": { "en": "Barbarian", "ru": "Варвар" },
+      "name": { "en": "Berserker", "ru": "Берсерк", "es": "Bersérker" },
       "subclasses": {
         "spirit_guardian": { "name": { "en": "Spirit Guardian", "ru": "Духовный защитник" } },
         "elemental_fury": { "name": { "en": "Elemental Fury", "ru": "Стихийная ярость" } }
@@ -73,7 +78,7 @@
     "monk": {
       "name": { "en": "Monk", "ru": "Монах" },
       "subclasses": {
-        "astral_self": { "name": { "en": "Astral Self", "ru": "Астральная сущность" } },
+        "astral_self": { "name": { "en": "Mystic Soul", "ru": "Мистическая душа", "es": "Alma mística" } },
         "shifting_tide": { "name": { "en": "Shifting Tide", "ru": "Изменчивый поток" } }
       }
     },
@@ -87,8 +92,12 @@
     "sorcerer": {
       "name": { "en": "Sorcerer", "ru": "Чародей" },
       "subclasses": {
-        "angelic": { "name": { "en": "Angelic", "ru": "Ангельский" } },
-        "draconic": { "name": { "en": "Draconic", "ru": "Драконий" } }
+        "spellweaver": { "name": { "en": "Spellweaver", "ru": "Ткач заклинаний", "es": "Tejedor de hechizos" } },
+        "chaos": { "name": { "en": "Chaos", "ru": "Хаос", "es": "Caos" } }
+      },
+      "legacy_subclasses": {
+        "angelic": { "name": { "en": "Angelic", "ru": "Ангельский", "es": "Angélico" } },
+        "draconic": { "name": { "en": "Draconic", "ru": "Драконий", "es": "Dracónico" } }
       }
     },
     "spellblade": {
@@ -102,17 +111,18 @@
       "name": { "en": "Warlock", "ru": "Колдун" },
       "subclasses": {
         "eldritch": { "name": { "en": "Eldritch", "ru": "Искажённый" } },
-        "fey": { "name": { "en": "Fey", "ru": "Фея" } }
+        "fey": { "name": { "en": "Trickster", "ru": "Трикстер", "es": "Embaucador" } }
       }
     },
     "wizard": {
       "name": { "en": "Wizard", "ru": "Волшебник" },
       "subclasses": {
-        "portal_mage": { "name": { "en": "Portal Mage", "ru": "Порталист" } },
+        "portal_mage": { "name": { "en": "Gateweaver", "ru": "Ткач врат", "es": "Tejedor de portales" } },
         "witch": { "name": { "en": "Witch", "ru": "Ведьма" } }
       }
     }
   },
+  "spell_classes": ["bard", "cleric", "druid", "sorcerer", "spellblade", "warlock", "wizard"],
   "spell_lists": {
     "arcane": { "name": { "en": "Arcane", "ru": "Арканный" } },
     "divine": { "name": { "en": "Divine", "ru": "Божественный" } },
@@ -138,8 +148,7 @@
     "weapon": { "name": { "en": "Weapon", "ru": "Оружие" } },
     "light_armor": { "name": { "en": "Light Armor", "ru": "Лёгкая броня", "es": "Armadura ligera" } },
     "heavy_armor": { "name": { "en": "Heavy Armor", "ru": "Тяжёлая броня", "es": "Armadura pesada" } },
-    "light_shield": { "name": { "en": "Light Shield", "ru": "Лёгкие щиты", "es": "Escudo ligero" } },
-    "heavy_shield": { "name": { "en": "Heavy Shield", "ru": "Тяжёлые щиты", "es": "Escudo pesado" } },
+    "shield": { "name": { "en": "Shields", "ru": "Щиты", "es": "Escudos" } },
     "focuses": { "name": { "en": "Spell Focuses", "ru": "Фокусировка" } }
   },
   "damages": {
@@ -178,10 +187,9 @@
   },
   "itemTraits": {
     "Ammo": { "name": { "en": "Ammunition", "ru": "Боеприпасы", "es": "Munición" } },
-    "Concealable": { "name": { "en": "Concealable", "ru": "Скрытное", "es": "Ocultable" } },
     "Cumbersome": { "name": { "en": "Cumbersome", "ru": "Неудобное", "es": "Incómoda" } },
     "Deft": { "name": { "en": "Deft", "ru": "Ловкое", "es": "Ágil" } },
-    "Guard": { "name": { "en": "Guard", "ru": "Защитное", "es": "Defensiva" } },
+    "Guard": { "name": { "en": "Guard (+1 PD)", "ru": "Защита (+1 ТЗ)", "es": "Guardia (+1 DP)" } },
     "Heavy": { "name": { "en": "Heavy", "ru": "Тяжёлое", "es": "Pesada" } },
     "Impact": { "name": { "en": "Impact", "ru": "Пробивное", "es": "Impacto" } },
     "Multi-Faceted": { "name": { "en": "Multi-faceted", "ru": "Многостороннее", "es": "Polifacética" } },
@@ -199,11 +207,16 @@
     "Channeling": { "name": { "en": "Channeling", "ru": "Усиление проверки заклинания", "es": "Canalización" } },
     "Close Quarters": { "name": { "en": "Close quarters", "ru": "Бой вплотную", "es": "Combate cercano" } },
     "Long-Ranged": { "name": { "en": "Long range", "ru": "Увеличенная дальность", "es": "Largo alcance" } },
-    "Muffled": { "name": { "en": "Muffled", "ru": "Приглушённое произнесение", "es": "Conjuro amortiguado" } },
     "Powerful": { "name": { "en": "Powerful", "ru": "Усиление урона заклинаний", "es": "Potente" } },
-    "Protective": { "name": { "en": "Protective", "ru": "Площадная защита", "es": "Protección de área" } },
+    "Protective": { "name": { "en": "Protective (+1 AD)", "ru": "Защита (+1 ПЗ)", "es": "Protección (+1 DA)" } },
     "Reactive": { "name": { "en": "Reactive", "ru": "Реактивное", "es": "Reactivo" } },
     "Vicious": { "name": { "en": "Vicious", "ru": "Усиление атаки заклинанием", "es": "Ataque de conjuro mejorado" } },
-    "Warded": { "name": { "en": "Warded", "ru": "Магическая защита", "es": "Protección mágica" } }
+    "Quick Draw": { "name": { "en": "Quick Draw", "ru": "Быстрое извлечение", "es": "Desenfundado rápido" } },
+    "Pinpoint": { "name": { "en": "Pinpoint", "ru": "Точность", "es": "Precisión" } },
+    "Amplify": { "name": { "en": "Amplify", "ru": "Усиление магического эффекта", "es": "Amplificar" } },
+    "Provoking": { "name": { "en": "Provoking", "ru": "Провоцирующее", "es": "Provocador" } },
+    "Insulated": { "name": { "en": "Limited elemental resistance", "ru": "Ограниченное сопротивление стихиям", "es": "Resistencia elemental limitada" } },
+    "Tempered": { "name": { "en": "Limited physical resistance", "ru": "Ограниченное физическое сопротивление", "es": "Resistencia física limitada" } },
+    "Rigid": { "name": { "en": "Disadvantage on Agility saves", "ru": "Помеха на спасы ловкости", "es": "Desventaja en salvaciones de Agilidad" } }
   }
 }

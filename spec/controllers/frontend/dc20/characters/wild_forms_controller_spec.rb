@@ -83,7 +83,7 @@ describe Frontend::Dc20::Characters::WildFormsController do
     let(:trait) do
       Dc20::Feat.create!(
         slug: 'keen_senses', title: { en: 'Keen Senses' }, description: { en: 'Keen senses.' },
-        origin: 'ancestry', origin_value: 'beastborn', kind: 'static'
+        origin: 'ancestry', origin_value: 'beastborn', kind: 'static', info: { multiple: true }
       )
     end
     let(:wild_form) { create :dc20_wild_form, parent: user_character, user: user_session.user }

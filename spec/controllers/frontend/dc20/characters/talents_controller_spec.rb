@@ -5,10 +5,46 @@ describe Frontend::Dc20::Characters::TalentsController do
   let(:access_token) { Authkeeper::GenerateTokenService.new.call(user_session: user_session)[:result] }
   let!(:user_character) do
     CharactersContext::Dc20::CreateCommand.new.call(
-      user: user_session.user, name: 'name', main_class: 'commander', ancestry_feats: {}
+      user: user_session.user, name: 'name', main_class: 'commander', default_ancestry: 'human'
     )[:result]
   end
-  let!(:feat) { create :feat, :rally, type: 'Dc20::Feat', origin: 4, origin_value: 'general', info: { multiple: false } }
+
+  describe 'POST#create' do
+    let(:credentials) { { character_id: user_character.id, charkeeper_access_token: access_token } }
+
+    before do
+      user_character.data.talent_points = 2
+      user_character.save!
+    end
+
+    it 'keeps the two Spell Scholar selections visible and rejects another purchase', :aggregate_failures do
+      scholar = create(:dc20_talent, :spell_scholar)
+      params = credentials.merge(talent_id: scholar.id)
+      post :create, params: params.merge(picks: %w[arcane elemental])
+      expect(response).to have_http_status :unprocessable_content
+      [%w[arcane], %w[elemental invocation]].each do |picks|
+        post :create, params: params.merge(picks: picks)
+        expect(response).to have_http_status :ok
+      end
+
+      get :index, params: credentials
+      row = response.parsed_body['talents'].find { |item| item['id'] == scholar.id }
+      expect(row).to include('available' => false, 'selected' => true)
+      expect(row['history'].size).to eq 2
+      post :create, params: params.merge(picks: %w[primal], additional: true)
+      expect(response).to have_http_status :unprocessable_content
+      expect(user_character.reload.decorator(simple: true).remaining_talents).to eq 0
+    end
+
+    it 'rejects a class master feature sent directly at level one', :aggregate_failures do
+      talent = create(:dc20_talent, :novice_multiclass)
+      master = create(:dc20_feat, slug: 'master_monk', origin_value: 'monk', level: 9)
+      post :create, params: credentials.merge(talent_id: talent.id, talent_feature_id: master.id)
+      expect(response).to have_http_status :unprocessable_content
+      expect(user_character.reload.decorator(simple: true).remaining_talents).to eq 2
+      expect(user_character.feats.exists?(feat: master)).to be false
+    end
+  end
 
   describe 'GET#index' do
     context 'for logged users' do
@@ -21,6 +57,8 @@ describe Frontend::Dc20::Characters::TalentsController do
       end
 
       context 'for user character' do
+        let!(:feat) { create(:dc20_talent) }
+
         context 'without feats' do
           it 'returns data', :aggregate_failures do
             get :index, params: { character_id: user_character.id, charkeeper_access_token: access_token }

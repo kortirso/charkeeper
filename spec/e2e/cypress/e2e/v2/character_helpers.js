@@ -84,7 +84,7 @@ export const prepareV2CharacterTest = (provider, extraFactories = [], setup = un
   cy.get('input[data-test-id="signin-button"]').click();
 
   cy.visit('/dashboard_v2');
-  cy.contains('.empty-character-state button', exactText('Create character')).should('be.visible').click();
+  cy.contains('.collection-empty-state button', exactText('Create character')).should('be.visible').click();
   cy.get('[role="dialog"][aria-label="Create character"]').should('be.visible');
 };
 
@@ -303,7 +303,7 @@ export const addFateSkillAndStunt = (skillName, stuntTitle, stuntDescription) =>
 export const addInventoryItem = (name) => {
   cy.contains('.character-tab', exactText('Equipment')).click();
   cy.get('.equipment').should('have.attr', 'aria-busy', 'false');
-  cy.contains('.equipment-add', exactText('Add items')).click();
+  cy.contains('.equipment button', exactText('Add items')).click();
   cy.get('.equipment-category[aria-label="Items"]').click();
   cy.intercept('POST', '/frontend/*/characters/*/items.json*').as('addInventoryItem');
   cy.contains('.equipment-catalog-item strong', exactText(name))

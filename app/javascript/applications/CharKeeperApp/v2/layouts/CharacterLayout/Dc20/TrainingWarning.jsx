@@ -7,20 +7,17 @@ import config from '../../../data/dc20.json';
 const TRANSLATION = {
   en: {
     equipment: 'Equipped without training',
-    attack: 'Disadvantage on attack checks.',
-    spell: 'Disadvantage on spell checks.',
+    checks: 'Each untrained armor or shield gives disadvantage on all checks.',
     focus: 'Spell focus properties require focus training.'
   },
   ru: {
     equipment: 'Экипировка без владения',
-    attack: 'Помеха на проверки атаки.',
-    spell: 'Помеха на проверки заклинания.',
+    checks: 'За каждый доспех или щит без владения вы получаете помеху на все проверки.',
     focus: 'Для использования свойств фокуса требуется владение фокусировкой.'
   },
   es: {
     equipment: 'Equipo sin entrenamiento',
-    attack: 'Desventaja en las pruebas de ataque.',
-    spell: 'Desventaja en las pruebas de conjuro.',
+    checks: 'Cada armadura o escudo sin entrenamiento da desventaja en todas las pruebas.',
     focus: 'Las propiedades del foco requieren entrenamiento.'
   }
 };
@@ -39,7 +36,7 @@ export const Dc20TrainingWarning = (props) => {
   return (
     <>
       <Show when={equipment()}>
-        <p class="leveling-warning">{i18n().equipment} ({equipment()}). {props.spell ? i18n().spell : i18n().attack}</p>
+        <p class="leveling-warning">{i18n().equipment} ({equipment()}). {i18n().checks}</p>
       </Show>
       <Show when={props.spell && untrained().includes('focuses')}>
         <p class="leveling-warning">{i18n().focus}</p>

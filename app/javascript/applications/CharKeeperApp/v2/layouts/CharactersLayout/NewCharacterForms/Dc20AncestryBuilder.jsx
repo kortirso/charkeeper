@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 
 import { Button, Checkbox, Select } from '../../../components';
 import config from '../../../data/dc20.json';
@@ -16,15 +16,9 @@ const TRANSLATION = {
     loading: 'Loading ancestry traits…',
     showDescription: 'Show trait descriptions',
     standardAncestry: 'Use a standard ancestry',
-    groups: {
-      'Senses': 'Senses',
-      'Mobility': 'Mobility',
-      'Jumping': 'Jumping',
-      'Flying': 'Flying',
-      'Body': 'Body',
-      'Natural Weapon': 'Natural Weapon',
-      'Miscellaneous': 'Miscellaneous'
-    }
+    rules: 'Choose up to two ancestries. Spend exactly 5 points, gaining up to 2 from negative traits.',
+    legacy: 'Choose a Beastborn ancestry',
+    common: 'General Beast Traits'
   },
   ru: {
     ancestry: 'Родословная',
@@ -36,15 +30,9 @@ const TRANSLATION = {
     loading: 'Загрузка расовых черт…',
     showDescription: 'Показывать описания черт',
     standardAncestry: 'Использовать готовую родословную',
-    groups: {
-      'Senses': 'Чувства',
-      'Mobility': 'Подвижность',
-      'Jumping': 'Прыгучесть',
-      'Flying': 'Полёт',
-      'Body': 'Тело',
-      'Natural Weapon': 'Оружие',
-      'Miscellaneous': 'Разное'
-    }
+    rules: 'Выберите до двух родословных. Потратьте ровно 5 очков. Отрицательные черты дают суммарно до 2 очков.',
+    legacy: 'Выберите ветвь зверорождённых',
+    common: 'Общие звериные черты'
   },
   es: {
     ancestry: 'Ancestría',
@@ -56,17 +44,19 @@ const TRANSLATION = {
     loading: 'Cargando rasgos de ancestría…',
     showDescription: 'Mostrar descripciones de rasgos',
     standardAncestry: 'Usar una ancestría estándar',
-    groups: {
-      'Senses': 'Sentidos',
-      'Mobility': 'Movilidad',
-      'Jumping': 'Salto',
-      'Flying': 'Vuelo',
-      'Body': 'Cuerpo',
-      'Natural Weapon': 'Arma natural',
-      'Miscellaneous': 'Varios'
-    }
+    rules: 'Elige hasta dos ancestrías. Gasta exactamente 5 puntos y gana hasta 2 por rasgos negativos.',
+    legacy: 'Elige una ancestría bestial',
+    common: 'Rasgos bestiales comunes'
   }
 };
+
+export const ancestryCost = (selection, features) => Object.values(selection).flat().reduce(
+  (total, slug) => total + (features.find((item) => item.slug === slug)?.price || 0), 0
+);
+
+const ancestryEntries = Object.entries(config.ancestries);
+const belongsTo = (trait, ancestry) => trait.origin_value === ancestry || trait.info?.ancestries?.includes(ancestry);
+const isCommon = (trait) => trait.info?.ancestries?.length === 5;
 
 export const Dc20AncestryBuilder = (props) => {
   const [useStandard, setUseStandard] = createSignal(!props.editing); // eslint-disable-line solid/reactivity
@@ -77,45 +67,68 @@ export const Dc20AncestryBuilder = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const features = () => props.features || [];
+  const saved = () => Object.values(props.saved || {}).flat();
+  const features = createMemo(() => (props.features || []).filter((trait) => !trait.info?.retired || saved().includes(trait.slug)));
   const selectedFeats = () => props.value?.ancestry_feats || {};
 
   const standardAncestries = createMemo(() => Object.fromEntries(
-    Object.entries(config.ancestries).filter(([, ancestry]) => ancestry.default !== false)
+    ancestryEntries.filter(([, ancestry]) => ancestry.default !== false)
   ));
 
-  const availableAncestries = createMemo(() => Object.entries(config.ancestries).filter(
-    ([slug]) => features().some((feature) => feature.origin_value === slug)
+  const availableAncestries = createMemo(() => ancestryEntries.filter(
+    ([slug, ancestry]) => ancestry.legacy ? selectedFeats()[slug] : features().some((trait) => belongsTo(trait, slug))
   ));
 
-  const selectedFeatures = createMemo(() => Object.entries(selectedFeats()).flatMap(([ancestry, slugs]) => (
-    slugs.map((slug) => features().find((feature) => feature.origin_value === ancestry && feature.slug === slug))
-  )).filter(Boolean));
+  const selected = createMemo(() => Object.values(selectedFeats()).flat());
+  const selectedFeatures = createMemo(() => selected().map((slug) => features().find((item) => item.slug === slug)).filter(Boolean));
+  const pointsLeft = createMemo(() => (props.pointBudget ?? 5) - ancestryCost(selectedFeats(), features()));
+  const negativePoints = () => selectedFeatures().reduce((sum, item) => sum - Math.min(0, item.price), 0);
+  const count = (slug) => selected().filter((value) => value === slug).length;
+  const dependenciesMet = (info) => (!info?.requires || count(info.requires) > 0);
+  const ancestryLimit = () => props.ancestryLimit ?? 2;
+  const valid = () => Object.keys(selectedFeats()).length > 0 && Object.keys(selectedFeats()).length <= ancestryLimit()
+    && negativePoints() <= 2 && (props.editing ? pointsLeft() >= 0 : pointsLeft() === 0)
+    && selectedFeatures().every(({ slug, info }) => dependenciesMet(info) && (!info?.per_trait || count(slug) <= count(info.per_trait)));
 
-  const pointsLeft = createMemo(() => (props.pointBudget ?? 5) - selectedFeatures().reduce((sum, feature) => sum + feature.price, 0));
-  const minorTraits = createMemo(() => selectedFeatures().filter((feature) => feature.price === 0).length);
-  const negativeTraits = createMemo(() => selectedFeatures().filter((feature) => feature.price < 0).length);
+  createEffect(() => props.onValidityChange?.(useStandard() ? Boolean(standardAncestry()) : valid()));
 
-  const featuresFor = (ancestry, group) => features()
-    .filter((feature) => feature.origin_value === ancestry && (!group || feature.info?.group === group))
+  const featuresFor = (ancestry) => features()
+    .filter((trait) => belongsTo(trait, ancestry) && (ancestry !== 'beastborn' || count(trait.slug)))
     .sort((left, right) => left.price - right.price || left.title.localeCompare(right.title));
 
-  const selectedCount = (feature) => selectedFeats()[feature.origin_value]?.filter((slug) => slug === feature.slug).length || 0;
+  const selectedCount = (feature, ancestry) => selectedFeats()[ancestry]?.filter((slug) => slug === feature.slug).length || 0;
   const selectedAncestryCount = (ancestry) => selectedFeats()[ancestry]?.length || 0;
 
-  const canAdd = (feature) => {
-    if (feature.price === 0) return minorTraits() < 1;
-    if (feature.price < 0) return negativeTraits() < 2;
+  const canAdd = (feature, ancestry) => {
+    if (ancestry === 'beastborn' || feature.info?.retired) return false;
+    if (props.editing && feature.price < 0 && !saved().includes(feature.slug)) return false;
+    if (!selectedFeats()[ancestry] && Object.keys(selectedFeats()).length >= ancestryLimit()) return false;
+    if (!dependenciesMet(feature.info)) return false;
+    if (feature.info?.per_trait && count(feature.slug) >= count(feature.info.per_trait)) return false;
+    if (feature.info?.max && count(feature.slug) >= feature.info.max) return false;
+    if (!feature.info?.multiple && selectedFeatures().some((item) => item.title === feature.title)) return false;
+    if (feature.price === 0) return !selectedFeatures().some((item) => item.price === 0);
+    if (feature.price < 0) return negativePoints() - feature.price <= 2;
 
-    return true;
+    return pointsLeft() >= feature.price;
   };
 
-  const updateFeature = (feature, amount) => {
-    const ancestry = feature.origin_value;
+  const branches = createMemo(() => Object.fromEntries(availableAncestries().filter(([slug, ancestry]) => (
+    !ancestry.legacy && ancestry.default === false && (selectedFeats().beastborn || []).every((key) =>
+      features().some((trait) => trait.slug === key && belongsTo(trait, slug))
+    )
+  ))));
+
+  const chooseBranch = (ancestry) => {
+    const { beastborn, ...others } = selectedFeats();
+    props.onChange({ ancestry_feats: { ...others, [ancestry]: [...(others[ancestry] || []), ...beastborn] } });
+  };
+
+  const updateFeature = (feature, ancestry, amount) => {
     const current = [...(selectedFeats()[ancestry] || [])];
 
     if (amount > 0) {
-      if (!canAdd(feature)) return;
+      if (!canAdd(feature, ancestry)) return;
 
       current.push(feature.slug);
     } else {
@@ -130,7 +143,7 @@ export const Dc20AncestryBuilder = (props) => {
     props.onChange({ ancestry_feats: ancestryFeats, default_ancestry: undefined });
   };
 
-  const toggleFeature = (feature) => updateFeature(feature, selectedCount(feature) > 0 ? -1 : 1);
+  const toggleFeature = (feature, ancestry) => updateFeature(feature, ancestry, selectedCount(feature, ancestry) > 0 ? -1 : 1);
 
   const toggleStandard = (checked) => {
     setUseStandard(checked);
@@ -145,36 +158,36 @@ export const Dc20AncestryBuilder = (props) => {
     props.onChange({ ancestry_feats: {}, default_ancestry: value });
   };
 
-  const renderFeature = (feature) => (
+  const renderFeature = (feature, ancestry) => (
     <div class="dc20-ancestry-feature">
       <Show
         when={feature.info?.multiple}
         fallback={
           <Checkbox
-            checked={selectedCount(feature) > 0}
-            disabled={selectedCount(feature) === 0 && !canAdd(feature)}
+            checked={selectedCount(feature, ancestry) > 0}
+            disabled={selectedCount(feature, ancestry) === 0 && !canAdd(feature, ancestry)}
             label={`${feature.title} (${feature.price})`}
-            onChange={() => toggleFeature(feature)}
+            onChange={() => toggleFeature(feature, ancestry)}
           />
         }
       >
         <div class="dc20-ancestry-stepper">
           <Button
             aria-label={`${i18n().decrease} ${feature.title}`}
-            disabled={selectedCount(feature) === 0}
+            disabled={selectedCount(feature, ancestry) === 0}
             size="small"
             variant="secondary"
-            onClick={() => updateFeature(feature, -1)}
+            onClick={() => updateFeature(feature, ancestry, -1)}
           >
             −
           </Button>
-          <span>{selectedCount(feature)}</span>
+          <span>{selectedCount(feature, ancestry)}</span>
           <Button
             aria-label={`${i18n().increase} ${feature.title}`}
-            disabled={!canAdd(feature)}
+            disabled={!canAdd(feature, ancestry)}
             size="small"
             variant="secondary"
-            onClick={() => updateFeature(feature, 1)}
+            onClick={() => updateFeature(feature, ancestry, 1)}
           >
             +
           </Button>
@@ -211,6 +224,7 @@ export const Dc20AncestryBuilder = (props) => {
           <Show when={!props.editing}><h3>{i18n().customAncestry}</h3></Show>
           <span>{i18n().ancestryPoints}: {pointsLeft()}</span>
         </div>
+        <Show when={!props.editing}><p class="dc20-ancestry-builder-state">{i18n().rules}</p></Show>
         <Checkbox checked={showDescription()} label={i18n().showDescription} onChange={setShowDescription} />
         <Show
           when={props.features !== undefined}
@@ -231,20 +245,19 @@ export const Dc20AncestryBuilder = (props) => {
                       </Show>
                     </summary>
                     <div class="dc20-option-group-content">
-                      <Show
-                        when={values.default === false}
-                        fallback={<For each={featuresFor(ancestry)}>{renderFeature}</For>}
-                      >
-                        <For each={Object.entries(i18n().groups)}>
-                          {([group, label]) =>
-                            <Show when={featuresFor(ancestry, group).length > 0}>
-                              <section class="dc20-ancestry-subgroup">
-                                <h4>{label}</h4>
-                                <For each={featuresFor(ancestry, group)}>{renderFeature}</For>
-                              </section>
-                            </Show>
-                          }
-                        </For>
+                      <Show when={values.legacy}>
+                        <Select label={i18n().legacy} options={translate(branches(), locale(), true)} onSelect={chooseBranch} />
+                      </Show>
+                      <For each={featuresFor(ancestry).filter((item) => !isCommon(item))}>
+                        {(feature) => renderFeature(feature, ancestry)}
+                      </For>
+                      <Show when={featuresFor(ancestry).some(isCommon)}>
+                        <section class="dc20-ancestry-subgroup">
+                          <h4>{i18n().common}</h4>
+                          <For each={featuresFor(ancestry).filter(isCommon)}>
+                            {(feature) => renderFeature(feature, ancestry)}
+                          </For>
+                        </section>
                       </Show>
                     </div>
                   </details>

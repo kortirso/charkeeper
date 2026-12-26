@@ -3,38 +3,38 @@
     "name": { "en": "Bleeding", "ru": "Кровотечение" },
     "value": true,
     "description": {
-      "en": "You take X True damage at the start of each of your turns.",
-      "ru": "Вы получаете Х истинного урона в начале каждого вашего хода."
+      "en": "Take X True damage at the start of your turn. Spend 1 AP and make a DC 10 Survival Check to remove 1 stack on failure, 2 on success and 1 more per 5 above the DC. You may exchange healing for removing stacks one for one.",
+      "ru": "В начале хода получите X истинного урона. За 1 ОД можно пройти проверку выживания со СЛ 10. Снимите 1 уровень при провале, 2 при успехе и ещё 1 за каждые 5 сверх СЛ. Вместо восстановления ОЗ можно снять столько же уровней кровотечения."
     }
   },
   "blinded": {
     "name": { "en": "Blinded", "ru": "Ослеплён" },
     "description": {
-      "en": "- You can't see.\n- All terrain is considered Difficult Terrain for you unless you're guided by another creature.\n- Attack rolls against you have ADV, and your attack rolls have DisADV.",
-      "ru": "- Вы не видите.\n- Вся местность считается для вас труднопроходимой, если вас не ведёт другое существо.\n- Броски атаки против вас совершаются с преимуществом, а ваши броски атаки — с помехой."
+      "en": "You can't see. Without a guide, all terrain is Difficult Terrain. Unseen attackers have ADV against you. You have DisADV against unseen targets.",
+      "ru": "Вы не видите. Без проводника вся местность труднопроходима. Существа, которых вы не видите, атакуют вас с преимуществом, а вы их — с помехой."
     }
   },
   "burning": {
     "name": { "en": "Burning", "ru": "Подожжён" },
     "value": true,
     "description": {
-      "en": "You take X Fire damage at the start of each of your turns.",
-      "ru": "Вы получаете Х огненного урона в начале каждого вашего хода."
+      "en": "Take X Fire damage at the start of your turn. Spend 1 AP and make a DC 10 Survival Check to remove 1 stack on failure, 2 on success and 1 more per 5 above the DC. Immersion or at least 4 liters of water ends all stacks.",
+      "ru": "В начале хода получите X урона огнём. За 1 ОД можно пройти проверку выживания со СЛ 10. Снимите 1 уровень при провале, 2 при успехе и ещё 1 за каждые 5 сверх СЛ. Погружение в воду или обливание минимум 4 литрами воды снимает все уровни."
     }
   },
   "charmed": {
     "name": { "en": "Charmed", "ru": "Очарован" },
     "description": {
-      "en": "- Your Charmer has ADV on Charisma Checks made against you.\n- You can't target your Charmer with harmful Attacks or effects.",
-      "ru": "- Существо, очаровавшее вас, совершает проверки харизмы против вас с преимуществом.\n- Вы не можете направлять на это существо вредоносные атаки или эффекты."
+      "en": "Your charmer has ADV on Checks against you, except attacks and Checks that force a Save. You can't target them with harmful attacks or effects.",
+      "ru": "Очаровавшее вас существо получает преимущество на проверки против вас, кроме атак и проверок, требующих спаса. Вы не можете выбирать его целью вредоносных атак или эффектов."
     }
   },
   "dazed": {
     "name": { "en": "Dazed", "ru": "Потрясён" },
     "value": true,
     "description": {
-      "en": "You have DisADV X on Mental Checks.",
-      "ru": "Вы получаете помеху Х на ментальные проверки."
+      "en": "You have DisADV X on Charisma, Intelligence and Spell Checks. You can't Sustain effects and any you were Sustaining end.",
+      "ru": "Вы получаете помеху X на проверки харизмы, интеллекта и заклинаний. Вы не можете поддерживать эффекты. Уже поддерживаемые эффекты заканчиваются."
     }
   },
   "deafened": {
@@ -44,29 +44,21 @@
       "ru": "Вы не слышите."
     }
   },
-  "disoriented": {
-    "name": { "en": "Disoriented", "ru": "Дезориентирован" },
-    "value": true,
-    "description": {
-      "en": "You have DisADV X on Mental Saves.",
-      "ru": "Вы получаете помеху Х на ментальные спасы."
-    }
-  },
   "doomed": {
     "name": { "en": "Doomed", "ru": "Обречён" },
     "value": true,
     "description": {
-      "en": "- Your current and maximum HP is reduced by the value of X.\n- When an effect restores your HP, you regain X less HP than normal.",
-      "ru": "- Ваши текущие и максимальные ОЗ снижаются на Х.\n- Когда эффект восстанавливает вам ОЗ, вы восстанавливаете на Х ОЗ меньше обычного."
+      "en": "Current and maximum HP drop by X. Healing restores X fewer HP. Completing a Long Rest removes all stacks.",
+      "ru": "Текущие и максимальные ОЗ снижаются на X. Лечение восстанавливает на X ОЗ меньше. Завершение продолжительного отдыха снимает все уровни."
     },
     "modifiers": { "max_health": { "type": "add", "value": "-doomed" } }
   },
   "exhaustion": {
-    "name": { "en": "Exhaustion", "ru": "Истощён" },
+    "name": { "en": "Exhausted", "ru": "Истощён" },
     "value": true,
     "description": {
-      "en": "- You gain a penalty equal to X on all Checks and Saves you make.\n- Your Speed and Save DC is reduced by X.",
-      "ru": "- Вы получаете штраф, равный X, на все проверки и спасы.\n- Ваша скорость и СЛ спаса уменьшаются на X."
+      "en": "Subtract X from all Checks, Saves, Speed and Save DC. At 6 stacks you die.",
+      "ru": "Вычтите X из всех проверок, спасов, скорости и СЛ спаса. При 6 уровнях истощения вы умираете."
     },
     "modifiers": {
       "save_dc": { "type": "add", "value": "-exhaustion" },
@@ -78,7 +70,7 @@
       "spell_attack": { "type": "add", "value": "-exhaustion" },
       "spell_check": { "type": "add", "value": "-exhaustion" },
       "martial_check": { "type": "add", "value": "-exhaustion" },
-      "speeds.ground": { "type": "add", "value": "-exhaustion" }
+      "speed_modifier": { "type": "add", "value": "-exhaustion" }
     }
   },
   "exposed": {
@@ -87,13 +79,6 @@
     "description": {
       "en": "Attacks against you have ADV X.",
       "ru": "Атаки по вам получают преимущество Х."
-    }
-  },
-  "frightened": {
-    "name": { "en": "Frightened", "ru": "Устрашён" },
-    "description": {
-      "en": "- You can't willingly move closer to the source.\n- You have DisADV on all Checks made against the source.",
-      "ru": "- Вы не можете добровольно приближаться к источнику состояния.\n- Вы получаете помеху на все проверки против источника состояния."
     }
   },
   "hindered": {
@@ -107,23 +92,16 @@
   "immobilized": {
     "name": { "en": "Immobilized", "ru": "Остановлен" },
     "description": {
-      "en": "You can't move and you have DisADV on Agility Saves.",
-      "ru": "Вы не можете передвигаться и получаете помеху на спасы ловкости."
+      "en": "You can't move.",
+      "ru": "Вы не можете передвигаться."
     }
   },
   "impaired": {
     "name": { "en": "Impaired", "ru": "Ослаблен" },
     "value": true,
     "description": {
-      "en": "You have DisADV X on Physical Checks.",
-      "ru": "Вы получаете помеху Х на физические проверки."
-    }
-  },
-  "incapacitated": {
-    "name": { "en": "Incapacitated", "ru": "Шокирован" },
-    "description": {
-      "en": "- You can't move or speak.\n- You can't spend Actions Points or use Minor Actions.",
-      "ru": "- Вы не можете передвигаться и говорить.\n- Вы не можете тратить ОД или совершать малые действия."
+      "en": "You have DisADV X on Agility, Might and Martial Checks.",
+      "ru": "Вы получаете помеху X на проверки ловкости, мощи и боевые проверки."
     }
   },
   "intimidated": {
@@ -131,27 +109,6 @@
     "description": {
       "en": "You have DisADV on all Checks made against the source.",
       "ru": "Вы получаете помеху на все проверки против источника состояния."
-    }
-  },
-  "invisible": {
-    "name": { "en": "Invisible", "ru": "Невидим" },
-    "description": {
-      "en": "Creatures can't see you unless they have the ability to see the Invisible. Attack rolls against you have DisADV, and your attack rolls have ADV.",
-      "ru": "Существа не видят вас, если не умеют видеть невидимых. Броски атаки против вас совершаются с помехой, а ваши броски атаки — с преимуществом."
-    }
-  },
-  "paralyzed": {
-    "name": { "en": "Paralyzed", "ru": "Парализован" },
-    "description": {
-      "en": "- You're Incapacitated.\n- You automatically fail Physical Saves (except against Poisons and Diseases).\n- Attacks against you have ADV.\n- Attacks made within 1 Space are considered Critical Hits.",
-      "ru": "- Вы шокированы.\n- Вы автоматически проваливаете физические спасы, кроме спасов против ядов и болезней.\n- Атаки против вас совершаются с преимуществом.\n- Атаки против вас с расстояния до 1 клетки считаются критическими ударами."
-    }
-  },
-  "petrified": {
-    "name": { "en": "Petrified", "ru": "Окаменевший" },
-    "description": {
-      "en": "You and your mundane belongings are turned into a inanimate substance (often stone). While Petrified, you count as both an object and a creature, and you're subjected to the following effects:\n\n- You're not aware of your surroundings.\n- You're 10 times heavier than normal.\n- You're Incapacitated.\n- You automatically fail Physical Saves.\n- Attacks against you have ADV.\n- You gain Bludgeoning Vulnerability (Double) and Resistance (Half) to all other damage.\n- Curses, Diseases, Poisons, or Conditions afflicting you are suspended (unless it imposed the Petrified Condition), and you're immune to gaining new ones.",
-      "ru": "Вы и ваши немагические вещи превращаетесь в неодушевлённую материю, чаще всего в камень. В состоянии «Окаменевший» вы считаетесь одновременно существом и предметом. На вас действуют следующие эффекты:\n\n- Вы не воспринимаете окружающее.\n- Вы весите в 10 раз больше обычного.\n- Вы шокированы.\n- Вы автоматически проваливаете физические спасы.\n- Атаки против вас совершаются с преимуществом.\n- Вы получаете уязвимость (двойной урон) к дробящему урону и сопротивление (половина) ко всему остальному урону.\n- Действующие на вас проклятия, болезни, яды и состояния приостанавливаются, кроме эффекта, который вызвал окаменение. Вы получаете иммунитет к новым проклятиям, болезням, ядам и состояниям."
     }
   },
   "restrained": {
@@ -173,8 +130,8 @@
     "name": { "en": "Stunned", "ru": "Ошеломлён" },
     "value": true,
     "description": {
-      "en": "Your current and maximum AP is reduced by X. While you're Stunned 4 or higher, you are subjected to the following effects:\n\n- You're Incapacitated.\n- Attacks against you have ADV.\n- You automatically fail Physical Saves (except against Poisons and Diseases).",
-      "ru": "Ваши текущие и максимальные ОД снижаются на Х. Если значение состояния «Ошеломлён» равно 4 или больше, на вас действуют следующие эффекты:\n\n- Вы шокированы.\n- Атаки против вас совершаются с преимуществом.\n- Вы автоматически проваливаете физические спасы, кроме спасов против ядов и болезней."
+      "en": "Reduce your current and maximum AP by X.",
+      "ru": "Ваши текущие и максимальные ОД уменьшаются на X."
     }
   },
   "surprised": {
@@ -187,15 +144,8 @@
   "taunted": {
     "name": { "en": "Taunted", "ru": "Спровоцирован" },
     "description": {
-      "en": "You have DisADV on Attacks against targets other than the source.",
-      "ru": "Вы совершаете атаки с помехой по всем целям, кроме источника состояния."
-    }
-  },
-  "terrified": {
-    "name": { "en": "Terrified", "ru": "В ужасе" },
-    "description": {
-      "en": "- You must spend your turns trying to move as far away as you can from the source as possible.\n- The only Action you can take is the Move Action to try to run away, or the Dodge Action if you are prevented from moving or there's nowhere farther to move.",
-      "ru": "- Каждый ход вы должны стараться уйти как можно дальше от источника состояния.\n- Вы можете совершать только действие «Перемещение», чтобы убежать. Если вы не можете двигаться или некуда отступать, вам доступно только действие «Уклонение»."
+      "en": "Against targets other than the source, you have DisADV on attacks and Checks that force a Save.",
+      "ru": "Против всех целей, кроме источника состояния, вы совершаете атаки и проверки, требующие спаса, с помехой."
     }
   },
   "tethered": {
@@ -208,16 +158,8 @@
   "unconscious": {
     "name": { "en": "Unconscious", "ru": "Вырублен" },
     "description": {
-      "en": "When you become Unconscious, you immediately drop whatever you are holding and fall Prone. While Unconscious, you're subjected to the following effects:\n\n- You're Incapacitated.\n- You're not aware of your surroundings.\n- You automatically fail Physical Saves (except against Poisons and Diseases).\n- Attacks against you have ADV.\n- Attacks made within 1 Space are considered Critical Hits.",
-      "ru": "Когда вы получаете состояние «Вырублен», вы немедленно роняете всё, что держите, падаете и получаете состояние «Повален». Пока вы вырублены, на вас действуют следующие эффекты:\n\n- Вы шокированы.\n- Вы не воспринимаете окружающее.\n- Вы автоматически проваливаете физические спасы, кроме спасов против ядов и болезней.\n- Атаки против вас совершаются с преимуществом.\n- Атаки против вас с расстояния до 1 клетки считаются критическими ударами."
-    }
-  },
-  "weakened": {
-    "name": { "en": "Weakened", "ru": "Обессилен" },
-    "value": true,
-    "description": {
-      "en": "You have DisADV X on Physical Saves.",
-      "ru": "Вы получаете помеху Х на физические спасы."
+      "en": "You drop what you hold and fall Prone. You are unaware of your surroundings and can't move, speak, spend AP or take Minor Actions. Attacks within 1 Space automatically score Critical Hits. You fail Might and Agility Saves except against poisons and diseases.",
+      "ru": "Вы роняете всё из рук и падаете ничком. Вы не воспринимаете окружающее, не можете двигаться, говорить, тратить ОД или выполнять малые действия. Атаки в пределах 1 клетки автоматически наносят критические удары. Вы проваливаете спасы мощи и ловкости, кроме спасов против ядов и болезней."
     }
   }
 }

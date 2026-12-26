@@ -13,6 +13,7 @@ const TRANSLATION = {
     expertise: 'Mastery',
     fluent: 'Fluent',
     languages: 'Languages',
+    common: 'Common',
     languagePoints: 'Language points',
     irreversible: 'Point conversion cannot be reversed.',
     rank: 'Rank',
@@ -29,6 +30,7 @@ const TRANSLATION = {
     expertise: 'Мастерство',
     fluent: 'Свободно',
     languages: 'Языки',
+    common: 'Общий',
     languagePoints: 'Очки языков',
     irreversible: 'Конвертацию очков нельзя отменить.',
     rank: 'Ранг',
@@ -45,6 +47,7 @@ const TRANSLATION = {
     expertise: 'Maestría',
     fluent: 'Fluido',
     languages: 'Idiomas',
+    common: 'Común',
     languagePoints: 'Puntos de idioma',
     irreversible: 'La conversión de puntos no se puede deshacer.',
     rank: 'Rango',
@@ -75,9 +78,10 @@ export const Dc20Skills = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
-  const baseMaxRank = createMemo(() => Math.min(Math.floor(Number(props.character.level || 1) / 5) + 1, 5));
-  const maxRank = (item) => Math.min(baseMaxRank() + (item.expertise ? 1 : 0), 5);
-  const rankLabel = (item) => `${i18n().rank}: ${item.level}`;
+  const baseMaxRank = createMemo(() => props.character.tier);
+  const maxRank = (item) => Math.min(baseMaxRank() + (item.class_expertise || item.expertise ? 1 : 0), 5);
+  const effectiveRank = (item) => item.level + (item.temporary_rank || 0);
+  const rankLabel = (item) => `${i18n().rank}: ${effectiveRank(item)}`;
 
   const reset = () => batch(() => {
     setSkills((props.character.skills || []).map((item) => ({ ...item })));
@@ -111,7 +115,7 @@ export const Dc20Skills = (props) => {
 
   const addTrade = () => {
     const name = newTrade().trim();
-    if (!name) return;
+    if (!name || trades().some((item) => item.slug === name)) return;
 
     batch(() => {
       setTrades([{ slug: name, name, ability: newTradeAbility(), level: 0, expertise: false, modifier: 0 }, ...trades()]);
@@ -122,7 +126,7 @@ export const Dc20Skills = (props) => {
 
   const addLanguage = () => {
     const name = newLanguage().trim();
-    if (!name) return;
+    if (!name || Object.hasOwn(languages(), name)) return;
 
     batch(() => {
       setLanguages({ ...languages(), [name]: 0 });
@@ -204,23 +208,24 @@ export const Dc20Skills = (props) => {
     setPending(false);
   };
 
-  const openRoll = (item) => props.onOpenRoll({
-    provider: 'dc20', command: `/check skill "${item.slug}"`, title: item.name, bonus: item.modifier, maxAdvantage: 10
+  const openRoll = (item, type) => props.onOpenRoll({
+    provider: 'dc20', command: `/check ${type} ${JSON.stringify(item.slug)}`, title: item.name, bonus: item.modifier,
+    initialAdvantage: item.advantage, maxAdvantage: 10
   });
 
-  const renderGroup = (title, items, setter, removable = false) => (
+  const renderGroup = (items, setter, type) => (
     <div class="character-skill-group">
-      <h3>{title}</h3>
+      <Show when={type === 'trade'}><h3>{i18n().trades}</h3></Show>
       <div class="character-skills-grid">
         <For each={sortByName(items(), locale())}>
           {(item) =>
-            <article class="character-skill" classList={{ 'character-skill-trained': item.level > 0 }}>
+            <article class="character-skill" classList={{ 'character-skill-trained': effectiveRank(item) > 0 }}>
               <Show
                 when={editing()}
                 fallback={
-                  <button type="button" class="character-skill-roll" onClick={() => openRoll(item)}>
+                  <button type="button" class="character-skill-roll" onClick={() => openRoll(item, type)}>
                     <span class="character-skill-rank" role="img" aria-label={rankLabel(item)} title={rankLabel(item)}>
-                      <LevelChevron size={item.level} />
+                      <LevelChevron size={effectiveRank(item)} />
                     </span>
                     <span class="character-skill-ability">{item.ability}</span>
                     <span class="character-skill-name">{item.name}</span><strong>{signed(item.modifier)}</strong>
@@ -233,9 +238,14 @@ export const Dc20Skills = (props) => {
                     <button type="button" disabled={item.level === 0} onClick={() => updateRank(setter, items, item.slug, -1)}>−</button>
                     <strong>{item.level}</strong>
                     <button type="button" disabled={item.level >= maxRank(item)} onClick={() => updateRank(setter, items, item.slug, 1)}>+</button>
-                    <Checkbox label={i18n().expertise} checked={item.expertise} onChange={() => toggleExpertise(setter, items, item.slug)} />
+                    <Checkbox
+                      label={i18n().expertise}
+                      checked={item.class_expertise || item.expertise}
+                      disabled={item.class_expertise && !item.expertise}
+                      onChange={() => toggleExpertise(setter, items, item.slug)}
+                    />
                   </div>
-                  <Show when={removable && Object.prototype.hasOwnProperty.call(tradeKnowledge(), item.slug)}>
+                  <Show when={type === 'trade' && Object.prototype.hasOwnProperty.call(tradeKnowledge(), item.slug)}>
                     <Button size="small" variant="danger" onClick={() => removeTrade(item.slug)}>{i18n().remove}</Button>
                   </Show>
                 </div>
@@ -247,16 +257,19 @@ export const Dc20Skills = (props) => {
     </div>
   );
 
-  const languageBonus = () => Math.max(props.character.modified_abilities?.int || 0, props.character.modified_abilities?.cha || 0);
+  const languageBonus = () => Math.max(
+    props.character.modified_abilities?.int || 0, props.character.modified_abilities?.cha || 0
+  ) - (props.character.conditions_v2?.exhaustion || 0);
 
   const openLanguageRoll = (name, level) => {
     if (level !== 1) return;
 
     props.onOpenRoll({
       provider: 'dc20',
-      command: `/check language "${name}"`,
+      command: `/check language ${JSON.stringify(name)}`,
       title: name,
       bonus: languageBonus(),
+      initialAdvantage: -props.character.equipment_penalty,
       maxAdvantage: 10
     });
   };
@@ -294,8 +307,8 @@ export const Dc20Skills = (props) => {
           <p class="character-skill-converter-warning">{i18n().irreversible}</p>
         </div>
       </Show>
-      {renderGroup(i18n().skills, skills, setSkills)}
-      {renderGroup(i18n().trades, trades, setTrades, true)}
+      {renderGroup(skills, setSkills, 'skill')}
+      {renderGroup(trades, setTrades, 'trade')}
       <Show when={editing()}>
         <div class="character-skill-add">
           <Input value={newTrade()} onInput={setNewTrade} />
@@ -310,10 +323,10 @@ export const Dc20Skills = (props) => {
             {([name, level]) =>
               <article class="character-skill" classList={{ 'character-skill-trained': level > 0 }}>
                 <Show
-                  when={editing()}
+                  when={editing() && !(name === 'common' && level === 2)}
                   fallback={
                     <button type="button" class="character-skill-roll" disabled={level !== 1} onClick={() => openLanguageRoll(name, level)}>
-                      <span class="character-skill-rank">{level}</span><span class="character-skill-name">{name}</span><strong>{level === 2 ? i18n().fluent : level === 1 ? signed(languageBonus()) : '—'}</strong>
+                      <span class="character-skill-rank">{level}</span><span class="character-skill-name">{name === 'common' ? i18n().common : name}</span><strong>{level === 2 ? i18n().fluent : level === 1 ? signed(languageBonus()) : '—'}</strong>
                     </button>
                   }
                 >

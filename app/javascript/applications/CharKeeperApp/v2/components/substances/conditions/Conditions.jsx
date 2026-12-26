@@ -57,12 +57,21 @@ export const Conditions = (props) => {
     ? Object.fromEntries((rawSelected() || []).map((slug) => [slug, 1]))
     : (rawSelected() || {}));
 
+  const visibleConditions = createMemo(() => {
+    const entries = Object.entries(selectedConditions());
+    if (props.character.provider !== 'dc20') return entries;
+
+    return entries.filter(([slug]) => conditions()?.[slug]);
+  });
+
   const availableConditions = createMemo(() => {
     const config = conditions();
     if (!config) return {};
 
     const selectedSlugs = new Set(Object.keys(selectedConditions()));
+    const immune = props.character.condition_immunities || [];
     return Object.fromEntries(Object.entries(config)
+      .filter(([slug]) => !immune.includes(slug))
       .filter(([slug, values]) => values.selectable !== false && !selectedSlugs.has(slug))
       .sort(([, first], [, second]) => first.name.localeCompare(second.name))
       .map(([slug, values]) => [slug, { label: values.name, description: values.description }]));
@@ -162,9 +171,9 @@ export const Conditions = (props) => {
       </Show>
 
       <Show when={conditions()} fallback={<div class="loading">…</div>}>
-        <Show when={Object.keys(selectedConditions()).length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
+        <Show when={visibleConditions().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
           <div class="conditions-list">
-            <For each={Object.entries(selectedConditions())}>
+            <For each={visibleConditions()}>
               {([slug, value]) =>
                 <ConditionCard
                   title={conditionName(slug)}

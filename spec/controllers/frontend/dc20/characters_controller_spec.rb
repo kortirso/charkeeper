@@ -9,7 +9,7 @@ describe Frontend::Dc20::CharactersController do
       let(:request) {
         post :create, params: {
           character: {
-            name: 'Грундар', main_class: 'cleric', ancestry_feats: { human: ['feat'] }
+            name: 'Грундар', main_class: 'cleric', default_ancestry: 'elf'
           }, charkeeper_access_token: access_token
         }
       }
@@ -17,13 +17,16 @@ describe Frontend::Dc20::CharactersController do
       it 'creates character', :aggregate_failures do
         expect { request }.to change(user_session.user.characters, :count).by(1)
         expect(response).to have_http_status :created
+        data = user_session.user.characters.last.data
+        expect(data.guide_step).to eq 1
+        expect(data.skill_points).to eq 4
       end
 
       context 'for invalid request' do
         let(:request) {
           post :create, params: {
             character: {
-              name: 'Грундар', main_class: 'zephyr', ancestry_feats: { human: ['feat'] }
+              name: 'Грундар', main_class: 'zephyr', default_ancestry: 'elf'
             }, charkeeper_access_token: access_token
           }
         }
@@ -41,6 +44,21 @@ describe Frontend::Dc20::CharactersController do
     let(:character) { Dc20::Character.find(create(:dc20_character, user: user_session.user).id) }
     let(:wild_form) { create :dc20_wild_form, parent: character, user: user_session.user }
 
+    it 'spends Save Points on individual saves and returns combat values', :aggregate_failures do
+      patch :update, params: {
+        id: character.id, character: { save_bonuses: { agi: 2, mig: 1, int: 0, cha: 0 } },
+        charkeeper_access_token: access_token
+      }, as: :json
+
+      expect(response).to have_http_status :ok
+      sheet = response.parsed_body.fetch('character')
+      expect(sheet).to include('save_points' => 0, 'starting_movement' => 3, 'stamina_spend_limit' => 2, 'tier' => 1)
+      expect(sheet.fetch('attribute_saves')).to eq('mig' => 4, 'agi' => 5, 'int' => 3, 'cha' => 3)
+      expect(sheet.dig('grit_points', 'max')).to eq 0
+      expect(sheet.keys & %w[physical_save mental_save initiative]).to be_empty
+      expect(character.reload.data.save_bonuses['agi']).to eq 2
+    end
+
     it 'marks active wild form traits and returns their selected counts', :aggregate_failures do
       trait = Dc20::Feat.create!(
         slug: 'keen_senses', title: { en: 'Keen Senses' }, description: { en: 'Keen senses.' },
@@ -49,7 +67,8 @@ describe Frontend::Dc20::CharactersController do
       wild_form.feats.create!(feat: trait)
 
       patch :update, params: {
-        id: character.id, character: { wild_form: wild_form.id }, charkeeper_access_token: access_token, version: '0.5.19'
+        id: character.id, character: { wild_form: wild_form.id, reduced_cost: true },
+        charkeeper_access_token: access_token, version: '0.5.19'
       }, as: :json
 
       expect(response).to have_http_status :ok

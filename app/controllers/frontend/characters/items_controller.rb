@@ -98,7 +98,7 @@ module Frontend
         when 'dnd5', 'dnd2024' then ::Item.dnd
         when 'pathfinder2' then ::Item.pathfinder2
         when 'daggerheart' then ::Item.daggerheart
-        when 'dc20' then ::Item.dc20
+        when 'dc20' then ::Dc20::Item.current
         when 'fallout' then ::Item.fallout
         when 'cosmere' then ::Item.cosmere
         when 'nimble' then ::Item.nimble

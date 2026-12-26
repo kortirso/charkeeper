@@ -63,6 +63,7 @@ export const CharacterResourceBar = (props) => (
         <Show when={present(props.maximum)}> / {props.maximum}</Show>
       </strong>
     </div>
+    <Show when={props.hint}><small>{props.hint}</small></Show>
     <Show when={present(props.maximum) && props.track !== false}>
       <div class="character-resource-track" aria-hidden="true">
         <span
@@ -285,7 +286,7 @@ export const CharacterHealth = (props) => {
               onInput={(nextValue) => setAmount(nextValue)}
             />
             <Button size="small" disabled={!props.onHeal} onClick={() => props.onHeal?.(value())}>
-              {props.healLabel || i18n().heal}
+              {i18n().heal}
             </Button>
           </div>
         </Show>

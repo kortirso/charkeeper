@@ -11,9 +11,11 @@ import { Dc20TrainingWarning } from './TrainingWarning';
 
 const TRANSLATION = {
   en: {
+    sustained: 'Sustained',
     limit: 'Mana spend limit',
     spells: 'Spells known',
     check: 'Spell check',
+    attack: 'Spell attack',
     add: 'Choose spells',
     back: 'Back to learned spells',
     empty: 'No spells found.',
@@ -28,16 +30,21 @@ const TRANSLATION = {
     search: 'Search spells',
     spellClass: 'Spellcasting class',
     chooseSchools: 'Choose schools',
+    originTags: 'Awakening Event · choose two spell tags',
     save: 'Save',
     duration: 'Duration',
     instant: 'Instantaneous',
+    round: '1 round',
+    endTurn: 'End of turn',
     hours: 'h',
     minutes: 'min'
   },
   ru: {
+    sustained: 'Поддержание',
     limit: 'Предел траты маны',
     spells: 'Известные заклинания',
     check: 'Проверка заклинания',
+    attack: 'Атака заклинанием',
     add: 'Выбрать заклинания',
     back: 'К изученным заклинаниям',
     empty: 'Заклинания не найдены.',
@@ -52,16 +59,21 @@ const TRANSLATION = {
     search: 'Поиск заклинаний',
     spellClass: 'Заклинательный класс',
     chooseSchools: 'Выберите школы',
+    originTags: 'Пробуждение · выберите две метки заклинаний',
     save: 'Сохранить',
     duration: 'Длительность',
     instant: 'Мгновенно',
+    round: '1 раунд',
+    endTurn: 'До конца хода',
     hours: 'ч',
     minutes: 'мин'
   },
   es: {
+    sustained: 'Mantenido',
     limit: 'Límite de gasto de maná',
     spells: 'Conjuros conocidos',
     check: 'Prueba de conjuro',
+    attack: 'Ataque de conjuro',
     add: 'Elegir conjuros',
     back: 'Volver a conjuros aprendidos',
     empty: 'No se encontraron conjuros.',
@@ -76,21 +88,23 @@ const TRANSLATION = {
     search: 'Buscar conjuros',
     spellClass: 'Clase lanzadora',
     chooseSchools: 'Elige escuelas',
+    originTags: 'Despertar · elige dos etiquetas de conjuro',
     save: 'Guardar',
     duration: 'Duración',
     instant: 'Instantánea',
+    round: '1 ronda',
+    endTurn: 'Fin del turno',
     hours: 'h',
     minutes: 'min'
   }
 };
 
-const SCHOOL_COUNTS = { bard: 1, spellblade: 2, warlock: 3 };
+const SCHOOL_COUNTS = { spellblade: 2, warlock: 3 };
 const CLASS_SOURCES = { cleric: 'divine', druid: 'primal', wizard: 'arcane' };
 const CLASS_TAGS = {
   bard: ['embolden', 'enfeeble', 'healing', 'illusion', 'sound'],
   spellblade: ['weapon', 'ward']
 };
-const SPELLCASTERS = ['bard', 'cleric', 'druid', 'sorcerer', 'spellblade', 'warlock', 'wizard'];
 
 export const Dc20Spells = (props) => {
   const character = () => props.character;
@@ -102,6 +116,7 @@ export const Dc20Spells = (props) => {
   const [learnedSchool, setLearnedSchool] = createSignal('');
   const [query, setQuery] = createSignal('');
   const [choice, setChoice] = createSignal();
+  const [originTags, setOriginTags] = createSignal();
   const [pending, setPending] = createSignal(false);
 
   const [appState] = useAppState();
@@ -117,17 +132,23 @@ export const Dc20Spells = (props) => {
 
   const sources = createMemo(() => translate(config.spell_lists, locale()));
   const schools = createMemo(() => translate(config.schools, locale()));
-  const classOptions = createMemo(() => Object.fromEntries(SPELLCASTERS.map((slug) => [
+  const classOptions = createMemo(() => Object.fromEntries(config.spell_classes.map((slug) => [
     slug, localize(config.classes[slug].name, locale())
   ])));
   const spellClass = () => character().spell_class;
   const filter = () => character().spell_filter || {};
+  const currentSpells = createMemo(() => (catalog() || []).filter((spell) => !spell.info?.retired));
+  const tagChoices = createMemo(() => Object.fromEntries(currentSpells().flatMap((spell) => (
+    (spell.base_origin_values || []).map((tag, index) => [tag, spell.origin_values?.[index] || tag])
+  ))));
   const schoolCount = () => SCHOOL_COUNTS[spellClass()];
   const requiresSchools = () => schoolCount() && filter().schools?.length !== schoolCount();
   const requiresSource = () => spellClass() === 'sorcerer' && !filter().source;
-  const ready = () => spellClass() && !requiresSchools() && !requiresSource();
+  const hasExtras = () => filter().extra_sources?.length || filter().bonus_schools?.length;
+  const ready = () => (spellClass() || (hasExtras() && !character().paths.spellcaster)) && !requiresSchools() && !requiresSource();
   const allowedSource = () => filter().source || CLASS_SOURCES[spellClass()];
-  const source = () => catalogOpen() ? catalogSource() ?? allowedSource() ?? '' : learnedSource();
+  const defaultSource = () => hasExtras() || filter().tags?.length || filter().schools?.length ? '' : allowedSource() ?? '';
+  const source = () => catalogOpen() ? catalogSource() ?? defaultSource() : learnedSource();
   const school = () => catalogOpen() ? catalogSchool() : learnedSchool();
   const setSource = (slug) => (catalogOpen() ? setCatalogSource : setLearnedSource)(slug);
   const setSchool = (slug) => (catalogOpen() ? setCatalogSchool : setLearnedSchool)(slug);
@@ -137,25 +158,26 @@ export const Dc20Spells = (props) => {
   const availableSpells = createMemo(() => {
     const allowedTags = filter().tags || CLASS_TAGS[spellClass()] || [];
 
-    return (catalog() || []).filter((spell) => (
-      spell.origin_value.includes(allowedSource())
+    return currentSpells().filter((spell) => (
+      (allowedSource() && spell.origin_value.includes(allowedSource()))
+      || filter().extra_sources?.some((key) => spell.origin_value.includes(key))
       || filter().schools?.includes(spell.school)
+      || filter().bonus_schools?.includes(spell.school)
       || spell.base_origin_values?.some((tag) => allowedTags.includes(tag))
     ));
   });
 
-  const availableSources = createMemo(() => new Set(allowedSource()
-    ? [allowedSource()]
+  const availableSources = createMemo(() => new Set(defaultSource()
+    ? [defaultSource()]
     : availableSpells().flatMap((spell) => spell.origin_value)));
 
-  const availableSchools = createMemo(() => new Set(filter().schools?.length
-    ? filter().schools
-    : availableSpells().map((spell) => spell.school)));
+  const availableSchools = createMemo(() => new Set(availableSpells().map((spell) => spell.school)));
 
   const visibleSpells = createMemo(() => {
     const browsing = catalogOpen();
     const pattern = browsing ? query().trim().toLocaleLowerCase() : '';
-    return (catalog() || []).filter((spell) => (
+    const spells = browsing ? currentSpells() : catalog() || [];
+    return spells.filter((spell) => (
       (browsing || learnedIds().has(spell.id))
       && (!source() || spell.origin_value.includes(source()))
       && (!school() || spell.school === school())
@@ -163,20 +185,35 @@ export const Dc20Spells = (props) => {
     ));
   });
 
-  const spellAttack = () => character().spell_attack;
-  const rollSpellCheck = () => props.onOpenRoll({
+  const spellRolls = createMemo(() => [
+    { title: i18n().check, bonus: character().spell_check, command: '/check attack spell_check' },
+    { title: i18n().attack, bonus: character().spell_attack, command: '/check attack spell' }
+  ]);
+
+  const rollSpell = (roll) => props.onOpenRoll({
     provider: 'dc20',
-    command: '/check attack spell',
-    title: i18n().check,
-    bonus: spellAttack(),
+    ...roll,
+    initialAdvantage: -character().equipment_penalty,
     maxAdvantage: 10
   });
+
+  const focusProperties = () => character().focus_properties || [];
+  const spellRange = (value) => {
+    if (value === 1 && focusProperties().includes('Reach')) return 2;
+    if (typeof value !== 'number' || value <= 1) return value;
+
+    return value + 10 * focusProperties().filter((key) => key === 'Long-Ranged').length;
+  };
 
   const saveSetup = async () => {
     const payload = !spellClass()
       ? { spell_class: choice(), spell_filter: { schools: [] } }
       : { spell_filter: requiresSchools() ? { schools: choice() } : { source: choice() } };
 
+    await saveFilter(payload);
+  };
+
+  const saveFilter = async (payload) => {
     setPending(true);
     const result = await updateCharacterAttributesRequest(appState.accessToken, 'dc20', character().id, payload);
 
@@ -184,6 +221,7 @@ export const Dc20Spells = (props) => {
       result,
       function() { // eslint-disable-line solid/reactivity
         setChoice(undefined);
+        setOriginTags(undefined);
         props.onReplaceCharacter(result.character);
       }
     );
@@ -206,26 +244,41 @@ export const Dc20Spells = (props) => {
 
   const duration = (value) => {
     if (value === 'instant') return i18n().instant;
+    if (value === '1,r') return i18n().round;
+    if (value === 'end_turn') return i18n().endTurn;
     const [amount, unit] = String(value).split(',');
     return unit ? `${amount} ${unit === 'h' ? i18n().hours : i18n().minutes}` : amount;
   };
 
   return (
     <section class="domain-cards-v2" aria-busy={loading()}>
-      <div class="domain-card-summary">
+      <div class="domain-card-summary dc20-spell-stats">
         <div><span>{i18n().limit}</span><strong>{character().mana_spend_limit}</strong></div>
         <div><span>{i18n().spells}</span><strong>{learnedIds().size} / {character().spells}</strong></div>
-        <div class="domain-spellcast-stat">
-          <span>{i18n().check}</span>
-          <div class="domain-spellcast-actions">
-            <button type="button" aria-label={i18n().check} title={i18n().check} onClick={rollSpellCheck}>
-              <DiceIcon type="D20" size={20} />
-              <strong>{spellAttack() >= 0 ? `+${spellAttack()}` : spellAttack()}</strong>
-            </button>
-          </div>
-        </div>
+        <For each={spellRolls()}>
+          {(roll) =>
+            <div class="domain-spellcast-stat">
+              <span>{roll.title}</span>
+              <div class="domain-spellcast-actions">
+                <button type="button" aria-label={roll.title} title={roll.title} onClick={() => rollSpell(roll)}>
+                  <DiceIcon type="D20" size={20} />
+                  <strong>{roll.bonus >= 0 ? '+' : ''}{roll.bonus}</strong>
+                </button>
+              </div>
+            </div>
+          }
+        </For>
       </div>
       <Dc20TrainingWarning character={character()} spell />
+      <Show when={focusProperties().length}>
+        <div class="combat-tags">
+          <For each={focusProperties()}>
+            {(slug) =>
+              <span class="combat-modifier">{localize(config.itemTraits[slug]?.name || {}, locale()) || slug}</span>
+            }
+          </For>
+        </div>
+      </Show>
       <Show when={!ready()}>
         <div class="inset-panel dc20-panel">
           <Select
@@ -243,9 +296,29 @@ export const Dc20Spells = (props) => {
         </div>
       </Show>
       <Show when={!loading()} fallback={<div class="loading">…</div>}>
+        <Show when={ready() && filter().origin_tags}>
+          <div class="inset-panel dc20-panel">
+            <Select
+              searchable
+              multiple
+              maxSelected={2}
+              label={i18n().originTags}
+              options={tagChoices()}
+              value={originTags() ?? filter().origin_tags}
+              onSelect={setOriginTags}
+            />
+            <Button
+              disabled={pending() || originTags()?.length !== 2}
+              onClick={() => saveFilter({ spell_filter: { source: filter().source, origin_tags: originTags() } })}
+            >
+              {i18n().save}
+            </Button>
+          </div>
+        </Show>
         <Show when={ready()}>
           <div class="domain-card-toolbar">
-            <Show when={spellClass() !== character().main_class}><span>{classOptions()[spellClass()]}</span></Show>
+            <Show when={spellClass() && spellClass() !== character().main_class}><span>{classOptions()[spellClass()]}</span></Show>
+            <Show when={filter().signature_school}><span>{i18n().school} · {schools()[filter().signature_school]}</span></Show>
             <Button class="domain-card-add" onClick={() => setCatalogOpen(!catalogOpen())}>
               {catalogOpen() ? i18n().back : i18n().add}
             </Button>
@@ -282,7 +355,7 @@ export const Dc20Spells = (props) => {
                   <summary class="dc20-spell-summary">
                     <span>{spell.title}</span>
                     <span class="dc20-spell-summary-meta">
-                      <Dc20Range value={spell.info?.range} />
+                      <Dc20Range value={spellRange(spell.info?.range)} />
                       <span class="dc20-option-group-count">{schools()[spell.school]}</span>
                     </span>
                   </summary>
@@ -302,10 +375,15 @@ export const Dc20Spells = (props) => {
                       </div>
                       <p class="dc20-detail">{[
                         dc20PriceText(spell.price, locale()),
-                        spell.info?.duration && `${i18n().duration} · ${duration(spell.info.duration)}`
+                        spell.base_origin_values?.includes('teleportation') && filter().teleportation_bonus &&
+                          `${i18n().limit} · ${character().mana_spend_limit + filter().teleportation_bonus}`,
+                        spell.info?.duration && `${i18n().duration} · ${duration(spell.info.duration)}`,
+                        spell.info?.sustained && i18n().sustained
                       ].filter(Boolean).join(' / ')}</p>
                       <div class="markdown-content" innerHTML={spell.description} /> {/* eslint-disable-line solid/no-innerhtml */}
-                      <Dc20Enhancements items={spell.info?.enhancements} />
+                      <Show when={!catalogOpen()}>
+                        <Dc20Enhancements spell items={spell.info?.enhancements} />
+                      </Show>
                       <Show when={learnedIds().has(spell.id) || catalogOpen()}>
                         <div class="dc20-panel-actions">
                           <Show when={catalogOpen() && learnedIds().has(spell.id)}><span>{i18n().learned}</span></Show>

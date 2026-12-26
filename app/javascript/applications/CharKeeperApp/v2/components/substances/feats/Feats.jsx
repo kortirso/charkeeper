@@ -54,6 +54,7 @@ const TRANSLATION = {
       stress: 'Stress'
     },
     refresh: {
+      turn: 'End of turn',
       combat: 'Between combats',
       combat_rest: 'After combat',
       field_rest: 'Field rest',
@@ -66,6 +67,7 @@ const TRANSLATION = {
     },
     groups: {
       ancestry: 'Ancestry',
+      epicBoons: 'Epic Boons',
       archetype: 'Archetype',
       beastform: 'Beastform',
       class: 'Class',
@@ -132,6 +134,7 @@ const TRANSLATION = {
       stress: 'Стресс'
     },
     refresh: {
+      turn: 'Конец хода',
       combat: 'Между боями',
       combat_rest: 'После сражения',
       field_rest: 'Полевой отдых',
@@ -144,6 +147,7 @@ const TRANSLATION = {
     },
     groups: {
       ancestry: 'Происхождение',
+      epicBoons: 'Эпические дары',
       archetype: 'Архетип',
       beastform: 'Звероформа',
       class: 'Класс',
@@ -210,6 +214,7 @@ const TRANSLATION = {
       stress: 'Estrés'
     },
     refresh: {
+      turn: 'Fin del turno',
       combat: 'Entre combates',
       combat_rest: 'Después del combate',
       field_rest: 'Descanso de campo',
@@ -222,6 +227,7 @@ const TRANSLATION = {
     },
     groups: {
       ancestry: 'Linaje',
+      epicBoons: 'Dones épicos',
       archetype: 'Arquetipo',
       beastform: 'Forma bestial',
       class: 'Clase',
@@ -285,7 +291,7 @@ const GROUPS = {
   ],
   dc20: [
     ['personal', ['character']], ['ancestry', ['ancestry', 'base_ancestry']],
-    ['class', ['class', 'class_additional', 'class_flavor', 'talent']], ['subclass', ['subclass', 'subclass_flavor']],
+    ['class', ['class', 'class_additional', 'class_flavor', 'talent']], ['epicBoons', ['epic_boon']], ['subclass', ['subclass', 'subclass_flavor']],
     ['maneuver', ['maneuver']], ['wildForm', ['wild_form']]
   ],
   nimble: [
@@ -324,6 +330,11 @@ export const Feats = (props) => {
 
   const character = () => props.character;
   const feats = () => character()?.features || [];
+  const activationBlocked = (feat) => {
+    if (feat.active || !feat.activation_limit) return false;
+
+    return feats().filter((item) => item.active && item.info?.activation_group === feat.info.activation_group).length >= feat.activation_limit;
+  };
   const featOrigin = (feat) => feat.wild_form ? 'wild_form' : feat.origin;
   const knownOrigins = () => (GROUPS[character()?.provider] || []).flatMap(([, origins]) => origins);
   const modifierMapping = createMemo(() => props.mapping ? localize(props.mapping, locale()) : {});
@@ -754,6 +765,7 @@ export const Feats = (props) => {
                           <Select
                             multiple
                             options={Object.fromEntries(Object.entries(feat.options).map(([key, value]) => [key, localize(value, locale())]))}
+                            maxSelected={feat.max_selected ?? undefined}
                             value={feat.value || []}
                             onChange={(_, option) => updateManyValues(feat, option.value)}
                           />
@@ -806,7 +818,12 @@ export const Feats = (props) => {
                         </div>
                       </Show>
                       <Show when={feat.continious}>
-                        <Checkbox label={i18n().active} checked={feat.active} disabled={saving()} onChange={(active) => updateState(feat, { active })} />
+                        <Checkbox
+                          label={i18n().active}
+                          checked={feat.active}
+                          disabled={saving() || activationBlocked(feat)}
+                          onChange={(active) => updateState(feat, { active })}
+                        />
                       </Show>
                       <Show when={dc20Maneuver()}>
                         <Dc20Enhancements items={feat.info?.enhancements} />

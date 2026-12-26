@@ -9,6 +9,7 @@ import { DamageRoll } from './DamageRoll';
 import { CosmereRoll } from './providers/CosmereRoll';
 import { CthulhuRoll } from './providers/CthulhuRoll';
 import { D20Roll } from './providers/D20Roll';
+import { Dc20AttackRoll } from './providers/Dc20AttackRoll';
 import { DaggerheartRoll } from './providers/DaggerheartRoll';
 import { FalloutRoll } from './providers/FalloutRoll';
 import { NimbleRoll } from './providers/NimbleRoll';
@@ -38,6 +39,7 @@ const COMPONENTS = {
   cosmere: CosmereRoll,
   cthulhu7: CthulhuRoll,
   daggerheart: DaggerheartRoll,
+  dc20: Dc20AttackRoll,
   fallout: FalloutRoll,
   nimble: NimbleRoll
 };

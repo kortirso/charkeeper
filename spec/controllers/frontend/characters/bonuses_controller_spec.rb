@@ -110,6 +110,38 @@ describe Frontend::Characters::BonusesController do
             expect(response).to have_http_status :created
           end
 
+          context 'for DC20' do
+            let(:user_character) { create(:dc20_character, user: user_session.user) }
+            let(:modifiers) do
+              %w[
+                save_advantages.mig save_advantages.agi save_advantages.int save_advantages.cha save_advantages.death
+                health.death_threshold speed_modifier melee_damage jump spell_attack spell_check mana_spend_limit
+                stamina_spend_limit death_save_bonus
+              ].index_with { { 'type' => 'add', 'value' => '1' } }
+            end
+
+            it 'persists and applies the modifiers offered in the bonus editor', :aggregate_failures do
+              post :create, params: {
+                character_id: user_character.id, provider: 'dc20', version: '0.5.1',
+                bonus: { comment: 'DC20', value: modifiers }, charkeeper_access_token: access_token
+              }
+
+              expect(response).to have_http_status :created
+              expect(user_character.bonuses.sole.value).to eq modifiers
+              sheet = Dc20::Character.find(user_character.id).decorator
+              expect(sheet.save_advantages).to eq(%w[mig agi int cha death].index_with(1))
+              expect(sheet.health['death_threshold']).to eq(-2)
+              expect(sheet.speeds['ground']).to eq 6
+              expect(sheet.spell_attack).to eq 4
+              expect(sheet.spell_check).to eq 4
+              expect(sheet.mana_spend_limit).to eq 3
+              expect(sheet.stamina_spend_limit).to eq 3
+              expect(sheet.jump).to eq 2
+              expect(sheet.melee_damage).to eq 1
+              expect(sheet.death_save_bonus).to eq 1
+            end
+          end
+
           context 'for pathfinder 2' do
             let(:request) {
               post :create, params: {

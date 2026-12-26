@@ -127,6 +127,10 @@ const NIMBLE_TRANSLATION = {
 
 const DC20_TRANSLATION = {
   en: {
+    turn: 'End turn',
+    inactivePeriods: '4-hour periods without activity',
+    failedSave: 'Failed the Might save against DC',
+    exhaustionHint: 'Each inactive period removes one level of Exhaustion. Count only the remaining period if you already took a half long rest.',
     combat: 'After combat',
     completeLong: 'Complete long rest',
     description: 'Choose the rest duration. Quick and short rests can spend Rest Points to recover health.',
@@ -138,6 +142,10 @@ const DC20_TRANSLATION = {
     type: 'Rest type'
   },
   ru: {
+    turn: 'Завершить ход',
+    inactivePeriods: 'Периоды по 4 часа без активности',
+    failedSave: 'Провален спасбросок мощи против СЛ',
+    exhaustionHint: 'Каждый такой период снимает один уровень истощения. Если первая половина отдыха уже учтена, укажите только вторую.',
     combat: 'После сражения',
     completeLong: 'Длинный отдых',
     description: 'Выберите длительность отдыха. При быстром и коротком отдыхе можно потратить очки отдыха на лечение.',
@@ -149,6 +157,10 @@ const DC20_TRANSLATION = {
     type: 'Тип отдыха'
   },
   es: {
+    turn: 'Fin del turno',
+    inactivePeriods: 'Periodos de 4 horas sin actividad',
+    failedSave: 'Fallaste la salvación de Poder contra CD',
+    exhaustionHint: 'Cada periodo sin actividad elimina un nivel de agotamiento. Si ya completaste medio descanso, cuenta solo la segunda mitad.',
     combat: 'Después del combate',
     completeLong: 'Descanso largo completo',
     description: 'Elige la duración. Los descansos rápidos y cortos pueden gastar Puntos de Descanso para curar.',
@@ -440,6 +452,9 @@ export const NimbleRest = (props) => {
 
 export const Dc20Rest = (props) => {
   const [value, setValue] = createSignal();
+  const [inactive, setInactive] = createSignal('0');
+  const [failedSave, setFailedSave] = createSignal(false);
+  const [pending, setPending] = createSignal(false);
   const [spendRestPoints, setSpendRestPoints] = createSignal('0');
   const [feedback, setFeedback] = createSignal();
   const [error, setError] = createSignal(false);
@@ -451,6 +466,7 @@ export const Dc20Rest = (props) => {
   const i18n = createMemo(() => localize(DC20_TRANSLATION, locale()));
 
   const types = createMemo(() => ({
+    turn: i18n().turn,
     combat: i18n().combat,
     quick: i18n().quick,
     short: i18n().short,
@@ -459,19 +475,30 @@ export const Dc20Rest = (props) => {
     full: i18n().full
   }));
 
+  const periods = () => value() === 'complete_long' && props.character.first_rest_inactive == null ? 2 : 1;
+  const needsSave = () => value() === 'complete_long' && !props.character.first_rest_inactive && Number(inactive()) === 0;
+  const onPeriods = (count) => {
+    setInactive(count);
+    setFailedSave(false);
+  };
+
   const selectType = (nextValue) => {
     setValue(nextValue);
+    onPeriods(nextValue === 'complete_long' && !props.character.first_rest_inactive ? '1' : '0');
+    setFeedback();
     setSpendRestPoints('0');
   };
 
   const performRest = async () => {
-    if (!value()) return;
+    if (!value() || pending()) return;
+    setPending(true);
     const result = await performRestRequest(appState.accessToken, props.character.provider, props.character.id, {
       character: {
         value: value(),
         options: {
           spend_rest_points: Number(spendRestPoints()),
-          max_health: props.character.health?.max
+          inactive_periods: Number(inactive()),
+          might_save_failed: needsSave() && failedSave()
         }
       }
     });
@@ -488,6 +515,7 @@ export const Dc20Rest = (props) => {
       setError(true);
       setFeedback(result.errors_list?.join(', ') || common().error);
     }
+    setPending(false);
   };
 
   return (
@@ -502,8 +530,19 @@ export const Dc20Rest = (props) => {
           onChange={setSpendRestPoints}
         />
       </Show>
+      <Show when={['half_long', 'complete_long'].includes(value())}>
+        <Select label={i18n().inactivePeriods} options={numericOptions(periods())} value={inactive()} onChange={onPeriods} />
+        <p class="rest-description">{i18n().exhaustionHint}</p>
+        <Show when={needsSave()}>
+          <Checkbox
+            label={`${i18n().failedSave} ${props.character.exhaustion_dc}`}
+            checked={failedSave()}
+            onChange={setFailedSave}
+          />
+        </Show>
+      </Show>
       <RestFeedback message={feedback()} error={error()} />
-      <Button disabled={!value()} onClick={performRest}>{common().perform}</Button>
+      <Button disabled={!value() || pending()} onClick={performRest}>{common().perform}</Button>
     </div>
   );
 };

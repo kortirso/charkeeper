@@ -3,7 +3,8 @@
 module Dc20
   module Characters
     class TalentSerializer < ApplicationSerializer
-      ATTRIBUTES = %i[id slug title description origin_value level multiple selected].freeze
+      ATTRIBUTES = %i[id slug title description origin_value level multiple selected available paragon selection options
+                      history].freeze
 
       attributes(*ATTRIBUTES)
 
@@ -28,7 +29,38 @@ module Dc20
       end
 
       def selected # rubocop: disable Naming/PredicateMethod
-        context && context[:selected_talents] ? context[:selected_talents].include?(object.id) : false
+        context[:rules]&.selected?(object) || false
+      end
+
+      def available # rubocop: disable Naming/PredicateMethod
+        context[:rules]&.eligible?(object)
+      end
+
+      def paragon # rubocop: disable Naming/PredicateMethod
+        context[:rules]&.paragon?(object)
+      end
+
+      def selection
+        object.info['selection']
+      end
+
+      def history
+        return [] unless selected
+
+        context[:rules].choices_for(object).filter_map { |choice| choice_label(choice) }
+      end
+
+      def choice_label(choice)
+        labels = choice['picks'].map { |key| translate(object.options[key]) }
+        labels << translate(context[:rules].feature_title(choice['feature_id'])) if choice['feature_id']
+        labels.compact.join(' · ').presence
+      end
+
+      def options
+        return unless selection
+
+        choices = context[:rules] ? context[:rules].options_for(object).available : object.options
+        choices.transform_values { |label| translate(label) }
       end
     end
   end

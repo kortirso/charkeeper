@@ -17,7 +17,8 @@ const TRANSLATION = {
     climbSpeed: 'Climb speed',
     flySpeed: 'Fly speed',
     swimSpeed: 'Swim speed',
-    baseTraits: 'Base traits'
+    baseTraits: 'Base traits',
+    extraTraits: 'Additional traits'
   },
   ru: {
     title: 'Характеристики',
@@ -31,7 +32,8 @@ const TRANSLATION = {
     climbSpeed: 'Скорость лазания',
     flySpeed: 'Скорость полёта',
     swimSpeed: 'Скорость плавания',
-    baseTraits: 'Базовые способности'
+    baseTraits: 'Базовые способности',
+    extraTraits: 'Дополнительные способности'
   },
   es: {
     title: 'Bloque de estadísticas',
@@ -45,7 +47,8 @@ const TRANSLATION = {
     climbSpeed: 'Velocidad de trepar',
     flySpeed: 'Velocidad de vuelo',
     swimSpeed: 'Velocidad de nado',
-    baseTraits: 'Rasgos básicos'
+    baseTraits: 'Rasgos básicos',
+    extraTraits: 'Rasgos adicionales'
   }
 };
 
@@ -126,6 +129,22 @@ export const SummonStats = (props) => {
             }
           </For>
         </dl>
+        <Show when={props.traits.length}>
+          <h5>{i18n().extraTraits}</h5>
+          <dl>
+            <For each={props.traits}>
+              {([slug, trait]) =>
+                <div>
+                  <dt>
+                    {localize(trait.title, locale())}
+                    <Show when={props.instance.ancestry_features[slug] > 1}> ×{props.instance.ancestry_features[slug]}</Show>
+                  </dt>
+                  <dd>{localize(trait.description, locale())}</dd>
+                </div>
+              }
+            </For>
+          </dl>
+        </Show>
       </div>
     </details>
   );

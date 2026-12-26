@@ -9,19 +9,22 @@ const TRANSLATION = {
     weapons: 'Weapons',
     armor: 'Armor',
     shields: 'Shields',
-    focus: 'Focuses'
+    focus: 'Focuses',
+    supplies: 'Adventuring supplies'
   },
   ru: {
     weapons: 'Оружие',
     armor: 'Броня',
     shields: 'Щиты',
-    focus: 'Фокусы'
+    focus: 'Фокусы',
+    supplies: 'Припасы'
   },
   es: {
     weapons: 'Armas',
     armor: 'Armadura',
     shields: 'Escudos',
-    focus: 'Focos'
+    focus: 'Focos',
+    supplies: 'Suministros'
   }
 };
 
@@ -34,8 +37,9 @@ export const Dc20Equipment = (props) => {
     { id: 'weapons', icon: 'melee', title: i18n().weapons, callback: (item) => item.kind?.includes('weapon') },
     { id: 'armor', icon: 'armor', title: i18n().armor, callback: (item) => item.kind?.includes('armor') },
     { id: 'shields', icon: 'shield', title: i18n().shields, callback: (item) => item.kind?.includes('shield') },
-    { id: 'focuses', icon: 'magic', title: i18n().focus, callback: (item) => item.kind?.includes('focus') }
+    { id: 'focuses', icon: 'magic', title: i18n().focus, callback: (item) => item.kind === 'focus' },
+    { id: 'supplies', icon: 'consumable', title: i18n().supplies, callback: (item) => ['item', 'potion'].includes(item.kind) }
   ]);
 
-  return <Equipment {...props} withPrice withWeight upgradable itemFilters={filters()} />;
+  return <Equipment {...props} currency="gold" withPrice upgradable itemFilters={filters()} />;
 };

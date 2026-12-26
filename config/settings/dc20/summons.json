@@ -41,7 +41,7 @@
     "undead": { "mig": "prime", "agi": 1, "int": -2, "cha": -1 }
   },
   "movement": {
-    "earth_elemental": { "burrow_speed": "speed" },
+    "earth_elemental": { "burrow_speed": "speed / 2" },
     "water_elemental": { "swim_speed": "speed" }
   },
   "base_traits": {
@@ -72,8 +72,8 @@
       {
         "title": { "en": "Aberration", "ru": "Аберрация" },
         "description": {
-          "en": "Half resistance to psychic damage, telepathy to 10 spaces, and advantage on Intelligence saves.",
-          "ru": "Половинное сопротивление психическому урону, телепатия на 10 клеток и преимущество на спасброски Интеллекта."
+          "en": "Resistance to psychic damage, telepathy to 10 spaces, and advantage on Intelligence saves.",
+          "ru": "Сопротивление психическому урону, телепатия на 10 клеток и преимущество на спасброски Интеллекта."
         }
       }
     ],
@@ -118,8 +118,8 @@
       {
         "title": { "en": "Celestial", "ru": "Небожитель" },
         "description": {
-          "en": "Half resistance to radiant damage, blindsight to 10 spaces, and advantage on Charisma saves.",
-          "ru": "Половинное сопротивление сияющему урону, слепое зрение на 10 клеток и преимущество на спасброски Харизмы."
+          "en": "Resistance to radiant damage, blindsight to 10 spaces, and advantage on Charisma saves.",
+          "ru": "Сопротивление сияющему урону, слепое зрение на 10 клеток и преимущество на спасброски Харизмы."
         }
       }
     ],
@@ -164,8 +164,8 @@
       {
         "title": { "en": "Dragon", "ru": "Дракон" },
         "description": {
-          "en": "Choose one damage type other than true damage. The dragon gains half resistance and a Dragonborn Breath Weapon for that damage type. It can spend the summoner’s MP to enhance the breath weapon.",
-          "ru": "Выберите тип урона, кроме истинного. Дракон получает половинное сопротивление этому урону и оружие дыхания драконорождённого с тем же типом урона. На усиление дыхания можно тратить ману призывателя."
+          "en": "Choose one damage type other than true damage. The dragon gains resistance and a Dragonborn Breath Weapon for that damage type. It can spend the summoner’s MP to enhance the breath weapon.",
+          "ru": "Выберите тип урона, кроме истинного. Дракон получает сопротивление этому урону и оружие дыхания драконорождённого с тем же типом урона. На усиление дыхания можно тратить ману призывателя."
         }
       }
     ],
@@ -187,8 +187,8 @@
       {
         "title": { "en": "Air", "ru": "Воздух" },
         "description": {
-          "en": "Half resistance to lightning damage, +5 jump distance, and can hold its breath indefinitely.",
-          "ru": "Половинное сопротивление электрическому урону, +5 к дальности прыжка и возможность не дышать неограниченно долго."
+          "en": "Resistance to lightning damage, +5 jump distance, and can hold its breath indefinitely.",
+          "ru": "Сопротивление электрическому урону, +5 к дальности прыжка и возможность не дышать неограниченно долго."
         }
       }
     ],
@@ -210,8 +210,8 @@
       {
         "title": { "en": "Earth", "ru": "Земля" },
         "description": {
-          "en": "Physical damage reduction, burrow speed equal to its speed, and tremorsense to 3 spaces.",
-          "ru": "Снижение физического урона, скорость рытья, равная обычной скорости, и чувство вибрации на 3 клетки."
+          "en": "Limited physical resistance, burrow speed equal to half its speed, and tremorsense to 3 spaces.",
+          "ru": "Ограниченное сопротивление физическому урону, скорость рытья, равная половине обычной скорости, и чувство вибрации на 3 клетки."
         }
       }
     ],
@@ -233,8 +233,8 @@
       {
         "title": { "en": "Fire", "ru": "Огонь" },
         "description": {
-          "en": "Half resistance to fire damage. Deals 1 fire damage to a creature within 1 space when hit by its melee attack. Can emit bright light to 5 spaces at will.",
-          "ru": "Половинное сопротивление огненному урону. Наносит 1 огненный урон существу в пределах 1 клетки, если оно попадает атакой ближнего боя. Может по желанию излучать яркий свет на 5 клеток."
+          "en": "Resistance to fire damage. Deals 1 fire damage to a creature within 1 space when hit by its melee attack. Can emit bright light to 5 spaces at will.",
+          "ru": "Сопротивление огненному урону. Наносит 1 огненный урон существу в пределах 1 клетки, если оно попадает атакой ближнего боя. Может по желанию излучать яркий свет на 5 клеток."
         }
       }
     ],
@@ -256,8 +256,8 @@
       {
         "title": { "en": "Water", "ru": "Вода" },
         "description": {
-          "en": "Half resistance to cold and corrosion damage. Can breathe underwater and has a swim speed equal to its speed.",
-          "ru": "Половинное сопротивление холоду и кислотному урону. Дышит под водой и плавает с обычной скоростью."
+          "en": "Resistance to cold and corrosion damage. Can breathe underwater and has a swim speed equal to its speed.",
+          "ru": "Сопротивление холоду и кислотному урону. Дышит под водой и плавает с обычной скоростью."
         }
       }
     ],
@@ -279,8 +279,8 @@
       {
         "title": { "en": "Fey", "ru": "Фея" },
         "description": {
-          "en": "Advantage on Trickery and Intimidation checks and on saves against MP effects.",
-          "ru": "Преимущество на проверки Уловок и Запугивания, а также на спасброски против эффектов маны."
+          "en": "Advantage on Stealth and Intimidation checks and on saves against MP effects.",
+          "ru": "Преимущество на проверки скрытности и запугивания, а также на спасброски против эффектов маны."
         }
       }
     ],
@@ -302,8 +302,8 @@
       {
         "title": { "en": "Fiend", "ru": "Исчадие" },
         "description": {
-          "en": "Half resistance to fire and corrosion damage, and darkvision to 10 spaces.",
-          "ru": "Половинное сопротивление огненному и кислотному урону и тёмное зрение на 10 клеток."
+          "en": "Resistance to fire and corrosion damage, and darkvision to 10 spaces.",
+          "ru": "Сопротивление огненному и кислотному урону и тёмное зрение на 10 клеток."
         }
       }
     ],
@@ -348,8 +348,8 @@
       {
         "title": { "en": "Plant", "ru": "Растение" },
         "description": {
-          "en": "Half resistance to poison damage, immunity to bleeding, and ignores difficult terrain.",
-          "ru": "Половинное сопротивление ядовитому урону, иммунитет к кровотечению. Игнорирует труднопроходимую местность."
+          "en": "Resistance to poison damage, immunity to bleeding, and ignores difficult terrain.",
+          "ru": "Сопротивление ядовитому урону, иммунитет к кровотечению. Игнорирует труднопроходимую местность."
         }
       }
     ],
@@ -371,8 +371,8 @@
       {
         "title": { "en": "Undead", "ru": "Нежить" },
         "description": {
-          "en": "Half resistance to umbral damage, immunity to poison and disease, and needs no air or sleep.",
-          "ru": "Половинное сопротивление урону тьмой, иммунитет к яду и болезням. Не нуждается в воздухе и сне."
+          "en": "Resistance to umbral damage, immunity to poison and disease, and needs no air or sleep.",
+          "ru": "Сопротивление урону тьмой, иммунитет к яду и болезням. Не нуждается в воздухе и сне."
         }
       }
     ]
@@ -605,7 +605,7 @@
         "title": { "en": "Blindsight", "ru": "Слепое зрение" },
         "description": {
           "en": "The creature gains Blindsight 5 Spaces.",
-          "ru": "Существо получает Слепое зрениее на 5 клеток."
+          "ru": "Существо получает слепое зрение в пределах 5 клеток."
         },
         "price": 1
       },
@@ -613,7 +613,7 @@
         "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
         "description": {
           "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
-          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. Если существо сбивают с ног, оно падает с такой поверхности на землю."
         },
         "price": 2
       },
@@ -661,7 +661,7 @@
         "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
         "description": {
           "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
-          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. Если существо сбивают с ног, оно падает с такой поверхности на землю."
         },
         "price": 2
       },
@@ -741,7 +741,7 @@
         "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
         "description": {
           "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
-          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. Если существо сбивают с ног, оно падает с такой поверхности на землю."
         },
         "price": 2
       }
@@ -812,7 +812,7 @@
         "title": { "en": "Wallwalk", "ru": "Ходьба по стене" },
         "description": {
           "en": "The creature can walk normally on solid surfaces regardless of their orientation (such as upside down on the ceiling) without falling or needing to Climb. When knocked Prone, they fall off such surfaces to the ground.",
-          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. В стостоянии Лежащий ничком оно падает с таких поверхностей на землю."
+          "ru": "Существо может нормально ходить по твердым поверхностям независимо от их ориентации (например, вверх ногами на потолке), не падая и не нуждаясь в лазании. Если существо сбивают с ног, оно падает с такой поверхности на землю."
         },
         "price": 2
       },
@@ -851,7 +851,7 @@
         "title": { "en": "Blindsight", "ru": "Слепое зрение" },
         "description": {
           "en": "The creature gains Blindsight 5 Spaces.",
-          "ru": "Существо получает Слепое зрениее на 5 клеток."
+          "ru": "Существо получает слепое зрение в пределах 5 клеток."
         },
         "price": 1
       },
@@ -917,7 +917,7 @@
         "title": { "en": "Blindsight", "ru": "Слепое зрение" },
         "description": {
           "en": "The creature gains Blindsight 5 Spaces.",
-          "ru": "Существо получает Слепое зрениее на 5 клеток."
+          "ru": "Существо получает слепое зрение в пределах 5 клеток."
         },
         "price": 1
       },
@@ -961,8 +961,8 @@
       "summon_ooze_amorphous": {
         "title": { "en": "Amorphous", "ru": "Аморфный" },
         "description": {
-          "en": "The creature gains Resistance (Half) to Bludgeoning and Piercing damage.",
-          "ru": "Существо получает сопротивление (половину) к дробящему и колющему урону."
+          "en": "The creature gains Resistance to Bludgeoning and Piercing damage.",
+          "ru": "Существо получает сопротивление дробящему и колющему урону."
         },
         "price": 2
       }
@@ -1011,8 +1011,8 @@
       "summon_undead_ghostlike": {
         "title": { "en": "Ghostlike", "ru": "Призрачный" },
         "description": {
-          "en": "The creature gains Resistance (Half) to Physical Damage and Vulnerability to Radiant Damage.",
-          "ru": "Существо получает сопротивление (половину) к физическому урону и уязвимость к сияющему урону."
+          "en": "The creature gains Resistance to Physical Damage and Vulnerability to Radiant Damage.",
+          "ru": "Существо получает сопротивление физическому урону и уязвимость к сияющему урону."
         },
         "price": 2
       },
@@ -1027,8 +1027,8 @@
       "summon_undead_umbral_immunity": {
         "title": { "en": "Umbral Immunity", "ru": "Теневой иммунитет" },
         "description": {
-          "en": "The creature can move through solid objects and creatures. If the creature ends its turn inside an object or creature, it takes True damage equal to 25% of its maximum HP.",
-          "ru": "Существо может перемещаться сквозь твердые объекты и других существ. Если существо заканчивает свой ход внутри объекта или существа, оно получает чистый урон, равный 25% от его максимального запаса здоровья."
+          "en": "The creature is immune to umbral damage.",
+          "ru": "Существо получает иммунитет к сумрачному урону."
         },
         "price": 2
       }

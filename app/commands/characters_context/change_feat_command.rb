@@ -33,6 +33,34 @@ module CharactersContext
 
     private
 
+    def lock_key(input)
+      link = input[:character_feat]
+      return unless input.key?(:active) && link.is_a?(::Character::Feat) && link.character.is_a?(::Dc20::Character)
+
+      link.character.update_lock_key
+    end
+
+    def validate_content(input)
+      link = input[:character_feat]
+      return validate_wild_choice(link, input[:value]) if input[:value] && link.character.is_a?(::Dc20::WildForm)
+      return unless input[:active] && link.character.is_a?(::Dc20::Character)
+
+      return if link.feat.activation_available?(link.character, link.id)
+
+      [I18n.t('validation_error')]
+    end
+
+    def validate_wild_choice(link, value)
+      return unless %w[natural_weapon swim_speed keen_sense].include?(link.feat.slug)
+
+      data = link.character.parent.data
+      fire = data.subclass == 'phoenix' && data.level >= 3
+      ranks = link.character.data.ancestry_features.fetch(link.feat.slug, 1)
+      return if ::Dc20Context::FeatureChoices.valid_option?(link.feat, value, level: data.level, ranks: ranks, fire: fire)
+
+      [I18n.t('validation_error')]
+    end
+
     def do_prepare(input)
       return unless input.key?(:value)
 
@@ -48,6 +76,8 @@ module CharactersContext
     end
 
     def do_persist(input) # rubocop: disable Metrics/AbcSize
+      return change_dc20_value(input) if input[:key] && input[:character_feat].character.is_a?(::Dc20::Character)
+
       input[:character_feat].update!(input.except(:character_feat, :selected_feats, :selected_features, :key, :old_value))
 
       if input[:key]
@@ -66,12 +96,23 @@ module CharactersContext
       { result: input[:character_feat] }
     end
 
+    def change_dc20_value(input)
+      link = input[:character_feat]
+      ::Character::Feat.transaction do
+        choices = link.character.data.selected_features.merge(input[:selected_features])
+        result = character_dc20_update.call(character: link.character, selected_features: choices)
+        next result if result[:errors]
+
+        link.update!(input.slice(:value, :active, :used_count, :tokens, :dices))
+        { result: link }
+      end
+    end
+
     def refresh_character(input)
       case input[:character_feat].character.type
       when 'Dnd5::Character' then character_dnd5_update
       when 'Dnd2024::Character' then character_dnd2024_update
       when 'Daggerheart::Character' then character_daggerheart_update
-      when 'Dc20::Character' then character_dc20_update
       when 'Pathfinder2::Character' then character_pathfinder2_update
       when 'Nimble::Character' then character_nimble_update
       when 'Cosmere::Character' then character_cosmere_update

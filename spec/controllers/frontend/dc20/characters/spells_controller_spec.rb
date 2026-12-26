@@ -5,7 +5,7 @@ describe Frontend::Dc20::Characters::SpellsController do
   let(:access_token) { Authkeeper::GenerateTokenService.new.call(user_session: user_session)[:result] }
   let!(:user_character) do
     CharactersContext::Dc20::CreateCommand.new.call(
-      user: user_session.user, name: 'name', main_class: 'wizard', ancestry_feats: {}
+      user: user_session.user, name: 'name', main_class: 'wizard', default_ancestry: 'human'
     )[:result]
   end
   let!(:spell) { create :feat, :rally, type: 'Dc20::Feat', origin: 7, origin_value: 'arcane', info: {} }
@@ -43,6 +43,16 @@ describe Frontend::Dc20::Characters::SpellsController do
           end
         end
       end
+    end
+  end
+
+  describe 'DELETE#destroy' do
+    it 'cannot forget a maneuver through the spell endpoint', :aggregate_failures do
+      feat = Dc20::Feat.create!(slug: 'feint', kind: 'static', origin: 'maneuver')
+      link = user_character.feats.create!(feat: feat)
+      delete :destroy, params: { character_id: user_character.id, id: feat.id, charkeeper_access_token: access_token }
+      expect(response).to have_http_status :not_found
+      expect(user_character.feats.exists?(link.id)).to be true
     end
   end
 

@@ -48,6 +48,8 @@ export const itemPrice = (item, provider, locale) => {
     return range ? `≈ ${localize(range, locale)}` : labels.gmPrice;
   }
 
+  if (provider === 'dc20') return `${price} ${labels.gold}`;
+
   if (['dnd5', 'dnd2024', 'pathfinder2'].includes(provider)) {
     if (price >= 100) return `${price / 100} ${labels.gold}`;
     if (price >= 10) return `${price / 10} ${labels.silver}`;
@@ -160,10 +162,16 @@ export const itemProperties = (item, provider, locale, labels, skills = []) => {
     }
     case 'dc20': {
       const attack = name(equipment.attackTypes, info.range === 'ranged' ? 'range' : info.range);
-      properties.type = name(system.combatExpertise, info.type) || attack || properties.type;
+      properties.type = name(system.combatExpertise, kind === 'shield' ? 'shield' : info.type) || attack || properties.type;
       properties.range = localized(info.distance);
       properties.style = join((info.styles || []).map((key) => name(system.weaponStyles, key)), ', ');
-      properties.tags = formatTraits(info.features?.filter((feature) => typeof feature === 'string')) || properties.tags;
+      const features = (info.features || []).filter((feature) => typeof feature === 'string');
+      const counts = Object.fromEntries([...new Set(features)].map((key) => {
+        const count = features.filter((feature) => feature === key).length;
+        return [key, count > 1 ? '×' + count : true];
+      }));
+      if (modifier('save_advantages.agi') < 0) counts.Rigid = true;
+      properties.tags = formatTraits(counts) || properties.tags;
       properties.precisionDefense = signed(modifier('pd_base'));
       properties.areaDefense = signed(modifier('ad_base'));
       properties.speed = signed(modifier('speeds.ground'));

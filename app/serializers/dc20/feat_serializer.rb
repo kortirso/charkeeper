@@ -2,7 +2,7 @@
 
 module Dc20
   class FeatSerializer < ApplicationSerializer
-    ATTRIBUTES = %i[id slug title description origin_value price info].freeze
+    ATTRIBUTES = %i[id slug title description origin origin_value price info].freeze
 
     attributes(*ATTRIBUTES)
 
@@ -11,7 +11,7 @@ module Dc20
     end
 
     def price
-      object.info['price']
+      object.origin == 'maneuver' ? object.price : object.info['price']
     end
 
     def description

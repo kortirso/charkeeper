@@ -24,7 +24,7 @@ module SheetsContext
 
           text_box I18n.t('services.sheets_context.dc20.speed'), at: [311, 475], width: 36, align: :center
           text_box I18n.t('services.sheets_context.dc20.save'), at: [353, 475], width: 36, align: :center
-          text_box I18n.t('services.sheets_context.dc20.initiative'), at: [395, 475], width: 36, align: :center
+          text_box I18n.t('services.sheets_context.dc20.starting_movement'), at: [395, 475], width: 36, align: :center
           text_box I18n.t('services.sheets_context.dc20.attack'), at: [437, 475], width: 36, align: :center
           text_box I18n.t('services.sheets_context.dc20.spell'), at: [479, 475], width: 36, align: :center
           text_box I18n.t('services.sheets_context.dc20.martial'), at: [521, 475], width: 36, align: :center
@@ -33,7 +33,7 @@ module SheetsContext
           fill_color '000000'
           text_box character.speeds['ground'].to_s, at: [314, 495], width: 30, align: :center
           text_box character.save_dc.to_s, at: [356, 495], width: 30, align: :center
-          text_box "#{'+' if character.initiative.positive?}#{character.initiative}", at: [398, 495], width: 30, align: :center
+          text_box character.starting_movement.to_s, at: [398, 495], width: 30, align: :center
           text_box "#{'+' if character.attack.positive?}#{character.attack}", at: [440, 495], width: 30, align: :center
           text_box "#{'+' if character.spell_check.positive?}#{character.spell_check}", at: [482, 495], width: 30, align: :center
           text_box "#{'+' if character.martial_check.positive?}#{character.martial_check}", at: [524, 495], width: 30, align: :center
@@ -120,13 +120,13 @@ module SheetsContext
         private
 
         def heritage(character)
-          character.data.ancestries.map do |ancestry|
-            translate(::Dc20::Character.ancestry_info(ancestry)['name'])
+          Array(character.data.ancestries).map do |ancestry|
+            translate(::Dc20::Character.ancestry_info(ancestry)&.dig('name')) || ancestry
           end.join(' / ')
         end
 
         def classes(character)
-          translate(::Dc20::Character.class_info(character.main_class)['name'])
+          translate(::Dc20::Character.class_info(character.main_class)&.dig('name')) || character.main_class.to_s
         end
       end
     end

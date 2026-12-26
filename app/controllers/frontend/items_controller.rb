@@ -56,7 +56,7 @@ module Frontend
       when 'dnd5', 'dnd2024' then ::Item.dnd5.order(kind: :asc)
       when 'pathfinder2' then ::Item.pathfinder2.order(kind: :asc)
       when 'daggerheart' then ::Item.daggerheart.order(kind: :asc)
-      when 'dc20' then ::Item.dc20.order(kind: :asc)
+      when 'dc20' then ::Dc20::Item.current.order(kind: :asc)
       when 'fallout' then ::Item.fallout.order(kind: :asc)
       when 'cosmere' then ::Item.cosmere
       when 'nimble' then ::Item.nimble

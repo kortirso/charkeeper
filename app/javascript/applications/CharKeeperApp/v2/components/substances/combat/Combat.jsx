@@ -15,6 +15,9 @@ const TRANSLATION = {
     additional: 'Reserve',
     attacks: 'attacks',
     closeTag: 'Close tag description',
+    heavyHit: 'Heavy',
+    brutalHit: 'Brutal',
+    criticalHit: 'Critical',
     damage: 'Damage',
     empty: 'No attacks are available for this character.',
     feet: 'ft',
@@ -36,6 +39,9 @@ const TRANSLATION = {
     additional: 'Запасное',
     attacks: 'атак',
     closeTag: 'Закрыть описание тега',
+    heavyHit: 'Тяжёлое',
+    brutalHit: 'Жестокое',
+    criticalHit: 'Критическое',
     damage: 'Урон',
     empty: 'Для этого персонажа пока нет доступных атак.',
     feet: 'фт',
@@ -57,6 +63,9 @@ const TRANSLATION = {
     additional: 'Reserva',
     attacks: 'ataques',
     closeTag: 'Cerrar descripción de etiqueta',
+    heavyHit: 'Fuerte',
+    brutalHit: 'Golpe brutal',
+    criticalHit: 'Crítico',
     damage: 'Daño',
     empty: 'Este personaje no tiene ataques disponibles.',
     feet: 'ft',
@@ -212,9 +221,12 @@ export const Combat = (props) => {
       title: attack.name,
       command: `/check attack "${attack.name}"`,
       bonus: Number(attackBonus || 0),
+      initialAdvantage: attack.advantage,
       maxAdvantage: props.config?.maxAdvantage || 1,
       damage: damageScenario(attack)
     };
+
+    if (system === 'dc20') return { ...base, tags: attack.tags, dualWield: attack.dual_wield };
 
     if (system === 'cthulhu7') {
       return {
@@ -306,6 +318,14 @@ export const Combat = (props) => {
                 </Show>
                 <div class="combat-attack-stats">
                   <span><small>{i18n().damage}</small><strong>{damage(attack)}</strong></span>
+                  <Show when={provider() === 'dc20'}>
+                    <span><small>{i18n().heavyHit}</small><strong>{attack.heavy_damage}</strong></span>
+                    <span><small>{i18n().brutalHit}</small><strong>{attack.brutal_damage}</strong></span>
+                    <span><small>{i18n().criticalHit}</small><strong>{signed(attack.critical_bonus)}</strong></span>
+                    <Show when={attack.critical_on_brutal}>
+                      <span><small>{i18n().brutalHit} + {i18n().criticalHit}</small><strong>{attack.brutal_damage + attack.critical_on_brutal}</strong></span>
+                    </Show>
+                  </Show>
                   <Show when={attack.attacks}>
                     <span><small>{i18n().attacks}</small><strong>{attack.attacks}</strong></span>
                   </Show>

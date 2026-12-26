@@ -661,8 +661,34 @@
   @apply grid-cols-2 sm:grid-cols-4;
 }
 
-.character-stat-grid-derived {
-  @apply grid-cols-1 sm:grid-cols-3;
+.dc20-stat-grid {
+  @apply grid-cols-4;
+}
+
+.dc20-stat-grid .character-stat {
+  @apply min-w-0 gap-1 px-1;
+  overflow-wrap: anywhere;
+}
+
+.dc20-stat-grid .character-stat-title {
+  @apply min-h-8 justify-center text-xs leading-4 tracking-tight max-sm:font-sans sm:text-sm sm:leading-4;
+  hyphens: auto;
+}
+
+.dc20-stat-grid .character-stat strong {
+  @apply max-sm:text-base;
+}
+
+.dc20-stat-grid .character-stat small {
+  @apply text-xs text-muted;
+}
+
+.dc20-stat-grid.raised .character-stat {
+  @apply raised-panel;
+}
+
+.dc20-stat-grid.raised .character-stat-rollable:hover {
+  @apply bg-accent-soft;
 }
 
 .character-stat strong {
@@ -694,7 +720,7 @@
   @apply focus-visible:focus-outline;
 }
 
-.character-attribute-check:disabled, .character-attribute-save:disabled, .character-stat-grid-derived button:disabled {
+.character-attribute-check:disabled, .character-attribute-save:disabled {
   @apply cursor-default;
 }
 
@@ -729,6 +755,14 @@
 
 .character-attribute-controls {
   @apply flex items-center gap-2;
+}
+
+.dc20-save-editor {
+  @apply mt-2 flex w-full flex-col items-center gap-1 border-t border-border pt-2 text-xs text-muted;
+}
+
+.dc20-save-editor strong {
+  @apply min-w-5 text-sm text-foreground;
 }
 
 .character-attribute-input {
@@ -1704,7 +1738,7 @@
 }
 
 .character-resource-heading strong {
-  @apply text-sm font-medium text-foreground;
+  @apply whitespace-nowrap text-sm font-medium text-foreground;
 }
 
 .character-resource-track {
@@ -2512,6 +2546,14 @@
 
 .domain-card-summary {
   @apply grid grid-cols-1 gap-2 sm:grid-cols-3;
+}
+
+.domain-card-summary.dc20-spell-stats {
+  @apply grid-cols-2 lg:grid-cols-4;
+}
+
+.dc20-attack-options {
+  @apply grid gap-2 px-4 pt-3;
 }
 
 .domain-card-summary > div {

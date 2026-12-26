@@ -8,20 +8,20 @@ module Frontend
           add_talent: 'commands.characters_context.dc20.talents.add'
         ]
         include SerializeRelation
-        include SerializeResource
 
         before_action :find_character
         before_action :find_talent, only: %i[create]
         before_action :find_feat, only: %i[create]
 
         def index
+          rules = ::Dc20Context::TalentRules.new(@character)
           serialize_relation(
-            available_talents, ::Dc20::Characters::TalentSerializer, :talents, {}, { selected_talents: @selected_talents }
+            rules.available, ::Dc20::Characters::TalentSerializer, :talents, {}, { rules: rules }
           )
         end
 
         def create
-          case add_talent.call({ character: @character, talent: @talent, feat: @feat, additional: params[:additional] }.compact)
+          case add_talent.call(selection.merge(character: @character, talent: @talent, feat: @feat).compact)
           in { errors: errors, errors_list: errors_list } then unprocessable_response(errors, errors_list)
           else only_head_response
           end
@@ -34,23 +34,15 @@ module Frontend
         end
 
         def find_talent
-          @talent = ::Dc20::Feat.where(origin: 4).find(params.expect(:talent_id))
+          @talent = ::Dc20::Feat.where(origin: 'talent').find(params.expect(:talent_id))
         end
 
         def find_feat
-          @feat = ::Dc20::Feat.where(origin: 1).find_by(id: params[:talent_feature_id])
+          @feat = ::Dc20::Feat.find(params.expect(:talent_feature_id)) if params[:talent_feature_id].present?
         end
 
-        def available_talents
-          @selected_talents = @character.data.selected_talents.keys
-          selected_features = @character.feats.joins(:feat).where(feats: { origin: 1 }).pluck('feats.slug')
-
-          ::Dc20::Feat.where(origin: 4).select do |talent|
-            next false if talent.conditions['level'] > @character.data.level
-            next false if talent.info['required_features'] && (talent.info['required_features'] - selected_features).any?
-
-            true
-          end
+        def selection
+          params.permit(:additional, :paragon, picks: []).to_h.symbolize_keys
         end
       end
     end
