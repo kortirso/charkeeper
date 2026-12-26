@@ -39,7 +39,7 @@ module CharactersContext
 
       def validate_content(input)
         return if input[:default_ancestry]
-        return if ::Dc20::AncestrySelection.new(input[:ancestry_feats]).valid?
+        return if ::Dc20Context::AncestrySelection.new(input[:ancestry_feats]).valid?
 
         [I18n.t('validation_error')]
       end

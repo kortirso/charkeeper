@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Проверяет повышение уровня, ранги навыков и ремёсел, а также иммунитеты к состояниям.
   class Allocation
     def initialize(input)
       @input = input

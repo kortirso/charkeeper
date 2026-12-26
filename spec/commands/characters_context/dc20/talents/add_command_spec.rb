@@ -103,7 +103,7 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     expect(sheet.spell_filter['extra_sources']).to eq %w[arcane]
     expect(sheet.spell_filter['bonus_schools']).to eq %w[invocation elemental nullification]
     expect(sheet.combat_expertise).to include('focuses')
-    expect(Dc20::TalentRules.new(character)).not_to be_eligible(scholar)
+    expect(Dc20Context::TalentRules.new(character)).not_to be_eligible(scholar)
   end
 
   it 'counts repeated expansion modifiers but creates one link', :aggregate_failures do
@@ -159,15 +159,15 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     subclass_ranks('paragon')
     2.times { advance(subclass: 'paragon') }
     expect(character.reload.data.trade_points).to eq 4
-    expect(character.data.remaining_paragon).to eq 1
+    expect(character.decorator(simple: true).remaining_paragon).to eq 1
     expect(learn(novice, feat: stance, paragon: true)).to have_key(:errors)
     multiclass('monk_stance')
     expect(learn(expanded_stances, paragon: true)).to have_key(:errors)
     expect(learn(grit, paragon: true)).to have_key(:result)
     expect(learn(expansion, paragon: true)).to have_key(:errors)
-    expect(character.reload.data.remaining_talents).to eq 2
+    expect(character.reload.decorator(simple: true).remaining_talents).to eq 2
     advance_to(character, 10)
-    expect(character.reload.data.remaining_paragon).to eq 2
+    expect(character.reload.decorator(simple: true).remaining_paragon).to eq 2
     expect(character.decorator.features.pluck(:slug)).to include('adept_paragon', 'expert_paragon', 'master_paragon')
   end
 
@@ -218,7 +218,7 @@ describe CharactersContext::Dc20::Talents::AddCommand do
     advance_to(character, 6)
     before = character.reload.decorator.health['max']
     2.times { expect(learn(expanded_boon, picks: ['improve_pact_spell'], additional: true)).to have_key(:result) }
-    expect(character.reload.data.pact_boons).to match_array(%w[pact_spell pact_armor])
+    expect(character.reload.decorator(simple: true).pact_boons).to match_array(%w[pact_spell pact_armor])
     expect(character.decorator.health['max']).to eq before + 6
     expect(character.decorator.features.pluck(:slug)).to include('pact_spell', 'pact_armor', 'improved_pact_spell')
   end

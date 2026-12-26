@@ -76,7 +76,7 @@ module CharactersContext
 
         def trait_selection(counts)
           traits = ::Dc20::Feat.wild_form_traits.where(slug: counts.keys).index_by(&:slug)
-          ::Dc20::TraitSelection.new(counts, traits, free_trait: 'natural_weapon')
+          ::Dc20Context::TraitSelection.new(counts, traits, free_trait: 'natural_weapon')
         end
 
         def valid_traits?(counts, selection)

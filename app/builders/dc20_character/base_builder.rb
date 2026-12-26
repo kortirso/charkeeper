@@ -3,7 +3,7 @@
 module Dc20Character
   class BaseBuilder
     def call(result:)
-      bonuses = ::Dc20::AncestrySelection.bonuses(result[:ancestry_features])
+      bonuses = ::Dc20Context::AncestrySelection.bonuses(result[:ancestry_features])
       result.merge({
         classes: {},
         ancestries: result[:ancestry_feats].keys,

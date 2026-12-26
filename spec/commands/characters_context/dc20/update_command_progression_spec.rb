@@ -111,7 +111,7 @@ describe CharactersContext::Dc20::UpdateCommand do
     subclass_feature('chaos', 'surge_of_chaos', bonuses: { spells: 1 })
     2.times { change(selected_features: { innate_power: 'ancestral_bloodline' }) }
     expect(pc.reload.data.ancestry_points).to eq 2
-    expect(Dc20::AncestrySelection.limit(pc.data)).to eq 3
+    expect(pc.decorator(simple: true).ancestry_limit).to eq 3
     2.times { advance_to(pc, 5) }
     expect(pc.reload.data.ancestry_points).to eq 6
     change(selected_features: { innate_power: 'awakening_event' }, subclass: 'chaos')

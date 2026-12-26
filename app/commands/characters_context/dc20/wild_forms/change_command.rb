@@ -151,7 +151,7 @@ module CharactersContext
           data.wild_form = active
           value = (current + amount).clamp(limits.fetch('death_threshold'), limits.fetch('max'))
           data.health = data.health.merge('current' => value)
-          ::Dc20::Health.enter_deaths_door(data, current)
+          ::Dc20Context::Health.enter_deaths_door(data, current)
         end
       end
     end

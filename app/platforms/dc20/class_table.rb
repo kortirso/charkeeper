@@ -25,7 +25,7 @@ module Dc20
     MARTIAL_TRAINING = %w[weapon light_armor heavy_armor shield].freeze
 
     def self.gains(level)
-      return Prestige.gains(level) if level > 10
+      return Dc20Context::Prestige.gains(level) if level > 10
 
       points = {}
       if [3, 5, 8, 10].include?(level)

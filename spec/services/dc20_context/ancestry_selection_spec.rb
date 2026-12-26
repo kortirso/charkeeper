@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-describe Dc20::AncestrySelection do
+describe Dc20Context::AncestrySelection do
   let(:create_command) { CharactersContext::Dc20::CreateCommand.new }
   let(:update_command) { CharactersContext::Dc20::UpdateCommand.new }
   let(:params) { { user: create(:user), name: 'Bea', main_class: 'druid' } }

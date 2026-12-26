@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Проверяет выбранные варианты черт и пересчитывает полученные за них очки при изменении выбора.
   class FeatureChoices
     POINTS = {
       'divine_domain' => { 'ancestral_domain' => [:ancestry_points, 2], 'knowledge_domain' => [:skill_points, 4] },
@@ -15,18 +16,19 @@ module Dc20
       spell_warder innate_power pact_boon improved_pact_armor aspect_of_the_trickster spell_school_initiate
     ].freeze
 
-    def self.valid_option?(feat, value, level:, ranks:, fire: false, data: nil)
-      options = feat.options_at(level, fire: fire, data: data)
+    def self.valid_option?(feat, value, level:, ranks:, fire: false, sheet: nil)
+      options = feat.options_at(level, fire: fire, sheet: sheet)
       return false unless options.is_a?(Hash)
       return options.key?(value) if SINGLE.include?(feat.slug)
 
-      limit = feat.choice_limit(level, ranks: ranks, bonus: data&.choice_bonus(feat.slug).to_i) || options.size
+      limit = feat.choice_limit(level, ranks: ranks, bonus: sheet&.choice_bonus(feat.slug).to_i) || options.size
       value.is_a?(Array) && value.size <= limit && value.uniq == value && (value - options.keys).empty?
     end
 
     def initialize(character, choices)
       @character = character
-      @previous = character.data.selected_features
+      @sheet = character.decorator(simple: true)
+      @previous = @sheet.selected_features
       @choices = choices.stringify_keys
     end
 
@@ -34,7 +36,7 @@ module Dc20
       changed = (LISTS + SINGLE + %w[keen_sense]).reject { |key| @choices[key] == @previous[key] }
       return true if changed.empty?
 
-      feats = Feat.where(id: @character.feats.select(:feat_id), slug: changed).index_by(&:slug)
+      feats = Dc20::Feat.where(id: @character.feats.select(:feat_id), slug: changed).index_by(&:slug)
       changed.all? { |key| valid_choice?(feats[key], @choices[key]) }
     end
 
@@ -60,8 +62,8 @@ module Dc20
       return false unless feat
 
       level = feat.choice_level(@character.data)
-      ranks = @character.data.ancestry_features.fetch(feat.slug, 1)
-      self.class.valid_option?(feat, value, level: level, ranks: ranks, data: @character.data)
+      ranks = @sheet.ancestry_features.fetch(feat.slug, 1)
+      self.class.valid_option?(feat, value, level: level, ranks: ranks, sheet: @sheet)
     end
   end
 end

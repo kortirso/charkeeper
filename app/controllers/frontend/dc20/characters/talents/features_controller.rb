@@ -20,7 +20,7 @@ module Frontend
           end
 
           def available_talents
-            ::Dc20::TalentRules.new(@character).multiclass_features
+            ::Dc20Context::TalentRules.new(@character).multiclass_features
           end
         end
       end

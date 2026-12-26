@@ -33,7 +33,7 @@ describe Frontend::Dc20::Characters::TalentsController do
       expect(row['history'].size).to eq 2
       post :create, params: params.merge(picks: %w[primal], additional: true)
       expect(response).to have_http_status :unprocessable_content
-      expect(user_character.reload.data.remaining_talents).to eq 0
+      expect(user_character.reload.decorator(simple: true).remaining_talents).to eq 0
     end
 
     it 'rejects a class master feature sent directly at level one', :aggregate_failures do
@@ -41,7 +41,7 @@ describe Frontend::Dc20::Characters::TalentsController do
       master = create(:dc20_feat, slug: 'master_monk', origin_value: 'monk', level: 9)
       post :create, params: credentials.merge(talent_id: talent.id, talent_feature_id: master.id)
       expect(response).to have_http_status :unprocessable_content
-      expect(user_character.reload.data.remaining_talents).to eq 2
+      expect(user_character.reload.decorator(simple: true).remaining_talents).to eq 2
       expect(user_character.feats.exists?(feat: master)).to be false
     end
   end

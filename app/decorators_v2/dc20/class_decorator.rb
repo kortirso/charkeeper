@@ -2,10 +2,11 @@
 
 module Dc20
   class ClassDecorator < ApplicationDecoratorV2
+    include TalentCalculations
+
     SPELL_SOURCES = { 'cleric' => 'divine', 'druid' => 'primal', 'wizard' => 'arcane' }.freeze
 
-    def call(result:, data:)
-      @data = data
+    def call(result:)
       @result = result
       stats = ClassTable.new(main_class).at(level)
       @result.merge!(resources(stats))
@@ -29,14 +30,14 @@ module Dc20
 
     def health_bonus
       might = modified_abilities['mig']
-      might + paths['martial'] + Prestige.health(level, might)
+      might + paths['martial'] + Dc20Context::Prestige.health(level, might)
     end
 
     def sorcerer_filter
       filter = spell_filter.slice('source')
       tags = []
-      if @data.sorcerous_origins.include?('awakening_event')
-        @result['spells'] += @data.improved_origin?('awakening_event') ? 4 : 2
+      if sorcerous_origins.include?('awakening_event')
+        @result['spells'] += improved_origin?('awakening_event') ? 4 : 2
         filter['origin_tags'] = spell_filter.fetch('origin_tags', [])
         tags.concat(filter['origin_tags'])
       end

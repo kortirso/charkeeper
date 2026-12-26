@@ -17,7 +17,7 @@ module Frontend
         end
 
         def ancestries
-          ::Dc20::AncestrySelection.saved(@character)
+          ::Dc20Context::AncestrySelection.saved(@character)
         end
       end
     end

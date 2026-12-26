@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Рассчитывает награды за уровни с 11-го по 20-й, прибавку к здоровью и число доступных эпических даров.
   module Prestige
     BOON_LEVELS = [15, 20].freeze
     SKILL_POINTS = { 11 => 1, 13 => 1, 15 => 2, 16 => 1, 18 => 1, 20 => 2 }.freeze

@@ -33,37 +33,38 @@ module CharactersContext
       end
 
       def filter_available_feats(character)
-        selected_feats = find_selected_feats(character)
-        feats(character).select(*REQUIRED_ATTRIBUTES).filter_map do |item|
-          filter_feat(item, character, selected_feats)
+        sheet = character.decorator(simple: true)
+        selected_feats = sheet.selected_features.values.flatten
+        feats(sheet).select(*REQUIRED_ATTRIBUTES).filter_map do |item|
+          filter_feat(item, sheet, selected_feats)
         end
       end
 
-      def filter_feat(item, character, selected_feats)
+      def filter_feat(item, sheet, selected_feats)
         conditions = item.conditions
-        return unless match_by_level?(item, character.data.level)
+        return unless match_by_level?(item, sheet.level)
 
-        return pact_feature(item, character.data) if item.slug.to_s.start_with?('improved_pact_')
+        return pact_feature(item, sheet) if item.slug.to_s.start_with?('improved_pact_')
 
-        choices = feature_choices(character.data, conditions['choice'], selected_feats)
+        choices = feature_choices(sheet, conditions['choice'], selected_feats)
         return unless match_by_selected_feats?(conditions['selected_feature'], choices)
-        return unless match_by_main_class?(conditions['main_class'], character)
+        return unless match_by_main_class?(conditions['main_class'], sheet)
 
         item
       end
 
-      def pact_feature(item, data)
+      def pact_feature(item, sheet)
         boon = item.conditions['selected_feature']
-        return item if data.improved_pacts.include?(boon)
+        return item if sheet.improved_pacts.include?(boon)
 
-        item if data.main_class == 'warlock' && data.selected_features['pact_boon'] == boon
+        item if sheet.main_class == 'warlock' && sheet.selected_features['pact_boon'] == boon
       end
 
-      def feature_choices(data, parent, selected)
+      def feature_choices(sheet, parent, selected)
         return selected unless parent
-        return data.pact_boons if parent == 'pact_boon'
+        return sheet.pact_boons if parent == 'pact_boon'
 
-        Array(data.selected_features[parent])
+        Array(sheet.selected_features[parent])
       end
 
       def match_by_level?(item, level)
@@ -79,24 +80,19 @@ module CharactersContext
         true
       end
 
-      def match_by_main_class?(condition, character)
+      def match_by_main_class?(condition, sheet)
         return true unless condition
 
-        character.data.main_class == condition
+        sheet.main_class == condition
       end
 
-      def find_selected_feats(character)
-        character.data.selected_features.values.flatten
-      end
-
-      def feats(character)
-        data = character.data
-        parents = data.selected_features.keys & ::Dc20::FeatureChoices::PARENTS
-        parents |= ['pact_boon'] if data.pact_boons.any?
-        ::Dc20::Feat.where(origin_value: [data.main_class, data.subclass, character.id].compact)
+      def feats(sheet)
+        parents = sheet.selected_features.keys & ::Dc20Context::FeatureChoices::PARENTS
+        parents |= ['pact_boon'] if sheet.pact_boons.any?
+        ::Dc20::Feat.where(origin_value: [sheet.main_class, sheet.subclass, sheet.parent.id].compact)
           .or(::Dc20::Feat.where("conditions->>'choice' IN (?)", parents))
           .or(
-            ::Dc20::Feat.where(origin: 'base_ancestry', origin_value: data.ancestries)
+            ::Dc20::Feat.where(origin: 'base_ancestry', origin_value: sheet.ancestries)
           ).where.not(origin: exclude_origins_from_remove)
       end
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Учитывает урон, лечение и кровотечение, добавляет истощение при падении здоровья до нуля или ниже.
   module Health
     module_function
 

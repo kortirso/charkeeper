@@ -14,9 +14,9 @@ module Frontend
         before_action :find_feat, only: %i[create]
 
         def index
-          rules = ::Dc20::TalentRules.new(@character)
+          rules = ::Dc20Context::TalentRules.new(@character)
           serialize_relation(
-            rules.available, ::Dc20::Characters::TalentSerializer, :talents, {}, { rules: rules, data: @character.data }
+            rules.available, ::Dc20::Characters::TalentSerializer, :talents, {}, { rules: rules }
           )
         end
 

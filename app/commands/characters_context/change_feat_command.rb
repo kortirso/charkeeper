@@ -56,7 +56,7 @@ module CharactersContext
       data = link.character.parent.data
       fire = data.subclass == 'phoenix' && data.level >= 3
       ranks = link.character.data.ancestry_features.fetch(link.feat.slug, 1)
-      return if ::Dc20::FeatureChoices.valid_option?(link.feat, value, level: data.level, ranks: ranks, fire: fire)
+      return if ::Dc20Context::FeatureChoices.valid_option?(link.feat, value, level: data.level, ranks: ranks, fire: fire)
 
       [I18n.t('validation_error')]
     end

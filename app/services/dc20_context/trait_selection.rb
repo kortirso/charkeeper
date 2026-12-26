@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Проверяет совместимость и число повторов черт происхождения или дикой формы, рассчитывает их стоимость.
   class TraitSelection
     def initialize(counts, traits, free_trait: nil)
       @free_trait = free_trait

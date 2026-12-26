@@ -84,7 +84,7 @@ class SyncDc20Catalog
       record.info = record.info.except('increase', 'rewrite', 'required_features', 'max', 'limit', 'feats')
     end
     record.info = record.info.merge(row.fetch('info'))
-    points = Dc20::AncestrySelection::TRADE_TRAITS + %w[attribute_increase skill_increase]
+    points = Dc20Context::AncestrySelection::TRADE_TRAITS + %w[attribute_increase skill_increase]
     record.info = record.info.except('increase') if record.origin == 'ancestry' && points.include?(record.slug)
   end
 

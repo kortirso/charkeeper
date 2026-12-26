@@ -54,7 +54,7 @@ module Dc20
 
     def available_boon?(data)
       return false if retired? || data.epic_boon_points <= 0 || data.level < conditions['level'].to_i
-      return false if data.epic_boons.size >= Prestige.boon_limit(data.level)
+      return false if data.epic_boons.size >= Dc20Context::Prestige.boon_limit(data.level)
 
       info['multiple'] || data.epic_boons.none? { |entry| entry['slug'] == slug }
     end
@@ -95,17 +95,17 @@ module Dc20
       limit + bonus if limit
     end
 
-    def options_at(level, fire: false, data: nil)
+    def options_at(level, fire: false, sheet: nil)
       return weapon_options(fire) if info['weapon_choice']
       return spell_options if info['spell_choice']
-      return base_options(data) if data && TALENT_EXPANSIONS.key?(slug)
+      return base_options(sheet) if sheet && TALENT_EXPANSIONS.key?(slug)
       return options unless info['option_levels']
 
       options.reject { |key, _| info['option_levels'][key].to_i > level }
     end
 
-    def base_options(data)
-      options&.except(*data.talent_picks(TALENT_EXPANSIONS.fetch(slug)))
+    def base_options(sheet)
+      options&.except(*sheet.talent_picks(TALENT_EXPANSIONS.fetch(slug)))
     end
     private :base_options
 

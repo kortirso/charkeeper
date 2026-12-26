@@ -6,7 +6,10 @@ module CharactersContext
       class AddCommand < BaseCommand
         ONLY_ADD_TYPE_FIELDS = %i[
           mig agi int cha attribute_saves.mig attribute_saves.agi attribute_saves.int attribute_saves.cha pd_base ad_base
-          starting_movement attack damage max_stamina_points max_mana_points maneuver_points max_health
+          save_advantages.mig save_advantages.agi save_advantages.int save_advantages.cha save_advantages.death
+          health.death_threshold death_save_bonus starting_movement speed_modifier jump attack damage melee_damage
+          spell_attack spell_check max_stamina_points max_mana_points stamina_spend_limit mana_spend_limit
+          maneuver_points max_health
         ].freeze
 
         # rubocop: disable-next Metrics/BlockLength
@@ -15,23 +18,7 @@ module CharactersContext
             required(:bonusable).filled(type_included_in?: [::Dc20::Character])
             required(:comment).filled(:string)
             optional(:value).hash do
-              optional(:mig).hash
-              optional(:agi).hash
-              optional(:int).hash
-              optional(:cha).hash
-              optional(:'attribute_saves.mig').hash
-              optional(:'attribute_saves.agi').hash
-              optional(:'attribute_saves.int').hash
-              optional(:'attribute_saves.cha').hash
-              optional(:pd_base).hash
-              optional(:ad_base).hash
-              optional(:starting_movement).hash
-              optional(:attack).hash
-              optional(:damage).hash
-              optional(:max_stamina_points).hash
-              optional(:max_mana_points).hash
-              optional(:maneuver_points).hash
-              optional(:max_health).hash
+              ONLY_ADD_TYPE_FIELDS.each { |field| optional(field).hash }
               optional(:spells).hash
               optional(:'speeds.ground').hash
               optional(:'speeds.swim').hash

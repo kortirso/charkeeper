@@ -55,9 +55,9 @@ module CharactersContext
           if rest == 'full'
             data.exhaustion_dc = 10
           elsif periods.positive?
-            ::Dc20::Health.change_condition(data, 'exhaustion', -periods)
+            ::Dc20Context::Health.change_condition(data, 'exhaustion', -periods)
           elsif rest == 'complete_long' && !data.first_rest_inactive && options[:might_save_failed]
-            ::Dc20::Health.change_condition(data, 'exhaustion', 1)
+            ::Dc20Context::Health.change_condition(data, 'exhaustion', 1)
             data.exhaustion_dc += 5
           end
           data.first_rest_inactive = rest == 'half_long' ? periods.positive? : nil
@@ -87,7 +87,7 @@ module CharactersContext
           refresh = RESTORE_REST_POINTS.include?(rest)
           remaining = data.rest_points.fetch('current')
           spent = refresh ? remaining : [requested, remaining].min
-          data.health = ::Dc20::Health.heal(data, sheet.health, amount: spent)
+          data.health = ::Dc20Context::Health.heal(data, sheet.health, amount: spent)
           data.rest_points = { 'current' => refresh ? sheet.rest_points['max'] : remaining - spent }
         end
 

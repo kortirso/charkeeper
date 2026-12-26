@@ -26,7 +26,7 @@ module CharactersContext
         def lock_time = 0
 
         def validate_content(input)
-          rules = ::Dc20::TalentRules.new(input[:character].reload)
+          rules = ::Dc20Context::TalentRules.new(input[:character].reload)
           [I18n.t('validation_error')] unless rules.valid?(input)
         end
 
@@ -47,16 +47,16 @@ module CharactersContext
         def record_choice(data, input)
           talent = input[:talent]
           picks = input.fetch(:picks, [])
-          data.talent_choices += [choice_details(data, input)]
+          data.talent_choices += [choice_details(input)]
           data.selected_talents = data.selected_talents.merge(talent.id => data.selected_talents[talent.id].to_i + 1)
           data.selected_additional_talents += 1 if input[:additional]
           apply_points(data, talent, picks)
         end
 
-        def choice_details(data, input)
+        def choice_details(input)
           talent = input[:talent]
           picks = input.fetch(:picks, [])
-          bonuses = ::Dc20::TalentOptions.new(data, talent).bonuses(picks)
+          bonuses = ::Dc20Context::TalentOptions.bonuses(talent, picks)
           choice = {
             'talent_id' => talent.id, 'slug' => talent.slug, 'picks' => picks, 'choice_bonus' => bonuses.presence,
             'paragon' => input[:paragon], 'additional' => input[:additional]

@@ -110,7 +110,7 @@ module CharactersContext
         return [I18n.t('validation_error')] unless valid_save_bonuses?(input[:save_bonuses])
         return [I18n.t('validation_error')] unless valid_subclass?(input) && valid_choices?(input)
 
-        return [I18n.t('validation_error')] unless ::Dc20::Allocation.new(input).valid?
+        return [I18n.t('validation_error')] unless ::Dc20Context::Allocation.new(input).valid?
         return [I18n.t('validation_error')] unless valid_path?(input, data)
         return [I18n.t('validation_error')] unless valid_maneuvers?(input)
 
@@ -157,13 +157,13 @@ module CharactersContext
       def valid_choices?(input)
         return true unless input.key?(:selected_features)
 
-        input[:choices] = ::Dc20::FeatureChoices.new(input[:character], input[:selected_features])
+        input[:choices] = ::Dc20Context::FeatureChoices.new(input[:character], input[:selected_features])
         input[:choices].valid?
       end
 
       def validate_ancestry(input)
         if input.key?(:ancestry_feats)
-          selection = ::Dc20::AncestrySelection.new(input[:ancestry_feats], character: input[:character])
+          selection = ::Dc20Context::AncestrySelection.new(input[:ancestry_feats], character: input[:character])
           return [I18n.t('validation_error')] unless selection.valid?
 
           input[:ancestry_points] = selection.remaining
@@ -245,8 +245,8 @@ module CharactersContext
       end
 
       def apply_trait_points(input, data, counts)
-        previous = ::Dc20::AncestrySelection.bonuses(data.ancestry_features)
-        ::Dc20::AncestrySelection.bonuses(counts).each do |points, amount|
+        previous = ::Dc20Context::AncestrySelection.bonuses(data.ancestry_features)
+        ::Dc20Context::AncestrySelection.bonuses(counts).each do |points, amount|
           input[points] = input.fetch(points, data[points]) + amount - previous.fetch(points)
         end
       end
@@ -260,7 +260,7 @@ module CharactersContext
 
       def prepare_health(input, data)
         if input[:healing]
-          input[:health] = ::Dc20::Health.heal(data, input[:character].decorator.health, **input.delete(:healing))
+          input[:health] = ::Dc20Context::Health.heal(data, input[:character].decorator.health, **input.delete(:healing))
         end
         return unless input.key?(:conditions_v2)
 
@@ -281,7 +281,7 @@ module CharactersContext
 
         health = data.wild_form ? input[:character].decorator.health : data.health
         data.conditions_v2 = input.delete(:conditions_v2) if data.wild_form
-        input[:health] = ::Dc20::Health.lose(health, loss)
+        input[:health] = ::Dc20Context::Health.lose(health, loss)
       end
 
       def prepare_mastery(input, data, kind)
@@ -344,7 +344,7 @@ module CharactersContext
         fields = input.except(:character, :avatar_file, :avatar_url, :file, :name)
         previous = character.data
         character.data = previous.attributes.merge(fields.deep_stringify_keys)
-        ::Dc20::Health.enter_deaths_door(character.data, previous.health.fetch('current')) if input[:health]
+        ::Dc20Context::Health.enter_deaths_door(character.data, previous.health.fetch('current')) if input[:health]
         initialize_health(character) if input.key?(:guide_step) && character.data.level == 1 && !character.data.wild_form
       end
 

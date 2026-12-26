@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Dc20Decorator < ApplicationDecoratorV2
+  include Dc20::TalentCalculations
+
   DAMAGE_GROUPS = {
     'physical' => %w[bludge pierce slash],
     'elemental' => %w[fire cold lightning poison corrosion],
@@ -23,7 +25,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     calculate_primary_modifiers
     calculate_primary_abilities
 
-    @result = Dc20::ClassDecorator.new.call(result: @result, data: @character.data)
+    @result = Dc20::ClassDecorator.new.call(result: @result)
 
     calculate_wild_form
     initialize_defenses
@@ -32,6 +34,22 @@ class Dc20Decorator < ApplicationDecoratorV2
     calculate_secondary_abilities
 
     self
+  end
+
+  def attribute_limit
+    3 + (level / 5) + attribute_limit_bonus
+  end
+
+  def next_prestige
+    return unless level.between?(10, 19) && modified_abilities
+
+    might = modified_abilities.fetch('mig')
+    hp = Dc20Context::Prestige.health(level + 1, might) - Dc20Context::Prestige.health(level, might)
+    Dc20Context::Prestige.gains(level + 1).merge(health: hp)
+  end
+
+  def ancestry_limit
+    Dc20Context::AncestrySelection.limit(self)
   end
 
   def wild_form_limits
@@ -218,10 +236,10 @@ class Dc20Decorator < ApplicationDecoratorV2
   end
 
   def apply_spell_talents
-    picks = @character.data.talent_picks('spell_scholar')
+    picks = talent_picks('spell_scholar')
     sources = picks & ::Dc20::Character.config.fetch('spell_lists').keys
     schools = picks - sources
-    schools |= @character.data.talent_picks('expanded_spell_school')
+    schools |= talent_picks('expanded_spell_school')
     return if picks.empty? && schools.empty? && !extra_spell_tags
 
     @result['spell_list'] |= sources
@@ -584,7 +602,7 @@ class Dc20Decorator < ApplicationDecoratorV2
   def pact_modifiers(feat, modifiers)
     boon = feat.conditions['selected_feature']
     free = main_class == 'warlock' && level >= 5 && selected_features['pact_boon'] == boon
-    copies = @character.data.improved_pacts.count(boon) + (free ? 1 : 0)
+    copies = improved_pacts.count(boon) + (free ? 1 : 0)
     Array.new([copies, 1].max, modifiers)
   end
 
@@ -730,10 +748,10 @@ class Dc20Decorator < ApplicationDecoratorV2
       tokens: feature.tokens,
       tokens_max: feature.tokens ? feature.feat.tokens['limit'] : nil,
       options: feature.feat.options_at(
-        choice_level, data: @character.data, fire: form_feature && subclass == 'phoenix' && level >= 3
+        choice_level, sheet: self, fire: form_feature && subclass == 'phoenix' && level >= 3
       ),
       max_selected: feature.feat.choice_limit(
-        choice_level, ranks: feature_counts.fetch(feature.feat.slug, 1), bonus: @character.data.choice_bonus(feature.feat.slug)
+        choice_level, ranks: feature_counts.fetch(feature.feat.slug, 1), bonus: choice_bonus(feature.feat.slug)
       ),
       amount: feature_counts[feature.feat.slug].to_i,
       modifiers: transform_modifiers(enabled_modifiers(feature))
@@ -746,7 +764,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     limit = formula.call(formula: feat.info['limit'], variables: final_formula_variables)
     return limit unless limit && feat.slug == 'spell_school_initiate'
 
-    limit + @character.data.talent_picks('expanded_spell_school').size
+    limit + talent_picks('expanded_spell_school').size
   end
 
   def feature_value(feature)

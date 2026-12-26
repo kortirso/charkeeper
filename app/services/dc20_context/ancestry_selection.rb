@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Проверяет выбор происхождений и их черт, рассчитывает остаток очков и бонусы персонажа.
   class AncestrySelection
     TRADE_TRAITS = %w[elf_trade_expertise dwarf_trade_expertise halfling_trade_expertise gnome_trade_expertise].freeze
 
@@ -12,8 +13,8 @@ module Dc20
       }
     end
 
-    def self.limit(data)
-      data&.sorcerous_origins&.include?('ancestral_bloodline') ? 3 : 2
+    def self.limit(sheet)
+      sheet&.sorcerous_origins&.include?('ancestral_bloodline') ? 3 : 2
     end
 
     def self.saved(character)
@@ -49,7 +50,7 @@ module Dc20
     private
 
     def valid_lists?
-      return false unless @selection.size.between?(1, self.class.limit(@character&.data))
+      return false unless @selection.size.between?(1, self.class.limit(@character&.decorator(simple: true)))
       return false unless @selection.values.all? { |slugs| slugs.is_a?(Array) && slugs.present? && slugs.all?(String) }
 
       @selection.all? { |ancestry, slugs| available?(ancestry, slugs) }
@@ -68,11 +69,11 @@ module Dc20
     end
 
     def traits
-      @traits ||= Feat.where(origin: 'ancestry', slug: counts.keys | saved_slugs).index_by(&:slug)
+      @traits ||= Dc20::Feat.where(origin: 'ancestry', slug: counts.keys | saved_slugs).index_by(&:slug)
     end
 
     def available?(ancestry, slugs)
-      return false unless Character.ancestries.key?(ancestry)
+      return false unless Dc20::Character.ancestries.key?(ancestry)
       return false if ancestry == 'beastborn' && !saved.key?(ancestry)
 
       slugs.all? { |slug| available_trait?(ancestry, traits[slug]) }

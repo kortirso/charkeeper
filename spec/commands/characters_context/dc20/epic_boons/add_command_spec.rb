@@ -64,7 +64,7 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
     %w[ancestry skill].each { |option| expect(take(:epic_talent, option: option)).to have_key(:result) }
     expect(pc.reload.data.epic_boons.pluck('option')).to eq %w[ancestry skill]
     expect(pc.data.epic_boon_points).to eq 0
-    expect(pc.data.remaining_talents).to eq 2
+    expect(pc.decorator(simple: true).remaining_talents).to eq 2
     expect(pc.data.ancestry_points).to eq 2
     expect(pc.data.skill_points).to eq 8
     expect(pc.feats.count).to eq 1
@@ -73,9 +73,9 @@ describe CharactersContext::Dc20::EpicBoons::AddCommand do
   it 'raises the recommended maximum with Epic Potential and applies Might twice', :aggregate_failures do
     prepare_bard(15, epic_boon_points: 1)
     stats = pc.data.abilities.merge('mig' => 7)
-    expect(pc.data.attribute_limit).to eq 6
+    expect(pc.decorator(simple: true).attribute_limit).to eq 6
     take(:epic_potential).fetch(:result)
-    expect(pc.data.attribute_limit).to eq 7
+    expect(pc.decorator(simple: true).attribute_limit).to eq 7
     expect(pc.data.attribute_points).to eq 13
     expect(update.call(character: pc, abilities: stats)).to have_key(:result)
     expect(pc.decorator.max_health).to eq 36

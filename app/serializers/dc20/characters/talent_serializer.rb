@@ -47,11 +47,7 @@ module Dc20
       def history
         return [] unless selected
 
-        context[:data].talent_choices.filter_map do |choice|
-          next unless choice['talent_id'] == object.id
-
-          choice_label(choice)
-        end
+        context[:rules].choices_for(object).filter_map { |choice| choice_label(choice) }
       end
 
       def choice_label(choice)
@@ -63,7 +59,8 @@ module Dc20
       def options
         return unless selection
 
-        ::Dc20::TalentOptions.new(context[:data], object).available.transform_values { |label| translate(label) }
+        choices = context[:rules] ? context[:rules].options_for(object).available : object.options
+        choices.transform_values { |label| translate(label) }
       end
     end
   end
