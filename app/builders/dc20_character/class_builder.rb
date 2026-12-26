@@ -3,7 +3,7 @@
 module Dc20Character
   class ClassBuilder
     def call(result:)
-      table = Dc20::ClassTable.new(result.fetch(:main_class))
+      table = Dc20Context::ClassTable.new(result.fetch(:main_class))
       stats = table.at(1)
       result.merge(
         combat_expertise: table.training,

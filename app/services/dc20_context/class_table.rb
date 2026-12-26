@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-module Dc20
+module Dc20Context
+  # Определяет владения и базовые ресурсы класса, а также награды за повышение уровня.
   class ClassTable
-    # Cumulative values for levels 1–10, before attributes, paths and features.
     MARTIAL = {
       hp: [9, 10, 12, 13, 15, 16, 18, 19, 21, 23],
       sp: [2, 2, 3, 3, 4, 4, 5, 5, 6, 7],
@@ -25,7 +25,7 @@ module Dc20
     MARTIAL_TRAINING = %w[weapon light_armor heavy_armor shield].freeze
 
     def self.gains(level)
-      return Dc20Context::Prestige.gains(level) if level > 10
+      return Prestige.gains(level) if level > 10
 
       points = {}
       if [3, 5, 8, 10].include?(level)

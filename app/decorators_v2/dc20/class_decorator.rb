@@ -8,7 +8,7 @@ module Dc20
 
     def call(result:)
       @result = result
-      stats = ClassTable.new(main_class).at(level)
+      stats = Dc20Context::ClassTable.new(main_class).at(level)
       @result.merge!(resources(stats))
       @result['spell_class'] = main_class if stats.key?(:spells)
       @result['spell_list'] = Array(SPELL_SOURCES[spell_class])

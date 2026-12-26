@@ -125,7 +125,7 @@ class Dc20Decorator < ApplicationDecoratorV2
 
   def training
     types = combat_expertise.map { |type| %w[light_shield heavy_shield].include?(type) ? 'shield' : type }
-    types |= Dc20::ClassTable::MARTIAL_TRAINING if paths['martial'].positive?
+    types |= Dc20Context::ClassTable::MARTIAL_TRAINING if paths['martial'].positive?
     types << 'focuses' if paths['spellcaster'].positive?
     types.uniq
   end
@@ -208,7 +208,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     @result['mana_points'] = mana_points.merge('max' => max_mana_points + (paths['spellcaster'] * 3))
     apply_spell_talents
     @result['spells'] = spells + paths['spellcaster']
-    @result['spells'] += 1 if paths['spellcaster'].positive? && Dc20::ClassTable::MARTIAL_CLASSES.include?(main_class)
+    @result['spells'] += 1 if paths['spellcaster'].positive? && Dc20Context::ClassTable::MARTIAL_CLASSES.include?(main_class)
     @result['health'] = health.merge(
       'max' => max_health,
       'bloodied' => (threshold_health / 2.0).ceil,

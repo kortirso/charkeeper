@@ -145,7 +145,7 @@ module CharactersContext
 
       def needs_spell_list?(data, paths)
         !data.spell_class && paths['spellcaster'] > data.paths['spellcaster'] &&
-          ::Dc20::ClassTable::MARTIAL_CLASSES.include?(data.main_class)
+          ::Dc20Context::ClassTable::MARTIAL_CLASSES.include?(data.main_class)
       end
 
       def valid_spell_class?(data, choice)
@@ -301,7 +301,7 @@ module CharactersContext
       end
 
       def apply_level_gains(input, data)
-        ::Dc20::ClassTable.gains(input[:level]).each do |key, amount|
+        ::Dc20Context::ClassTable.gains(input[:level]).each do |key, amount|
           input[key] = input.fetch(key, data[key]) + amount
         end
       end
@@ -350,7 +350,7 @@ module CharactersContext
 
       def initialize_health(character)
         data = character.data
-        base = ::Dc20::ClassTable.new(data.main_class).at(1).fetch(:hp)
+        base = ::Dc20Context::ClassTable.new(data.main_class).at(1).fetch(:hp)
         return unless data.health.fetch('current') == base && data.rest_points.fetch('current').zero?
 
         sheet = character.decorator

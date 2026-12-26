@@ -8,7 +8,8 @@ describe Frontend::CharactersController do
     let(:legacy) do
       {
         level: 4, main_class: 'barbarian', ancestries: ['beastborn'], conditions_v2: { invisible: 1 },
-        trade_knowledge: { 'Herbalism' => 'int' }, skill_levels: { animal: 2 }
+        trade_knowledge: { 'Herbalism' => 'int' }, skill_levels: { animal: 2 },
+        combat_expertise: %w[weapon light_shield heavy_shield], stamina_points: { current: 8 }
       }
     end
     let!(:character) { create(:dc20_character, user: user_session.user, data: legacy) }
@@ -21,6 +22,16 @@ describe Frontend::CharactersController do
       expect(response.parsed_body['characters']).to contain_exactly(
         include('provider' => 'dc20', 'id' => character.id, 'level' => 4, 'ancestries' => ['beastborn'])
       )
+    end
+
+    it 'reads legacy shield training and excess resources without migrating the character', :aggregate_failures do
+      get :show, params: { id: character.id, charkeeper_access_token: access_token }
+
+      sheet = response.parsed_body.fetch('character')
+      expect(sheet['combat_expertise']).to eq %w[weapon shield]
+      expect(sheet['stamina_points']).to include('current' => 8, 'max' => 3)
+      expect(sheet['save_bonuses']).to eq Dc20::CharacterData::BASE_SAVES
+      expect(Character.where(id: character.id).pick(:data)).to eq legacy.deep_stringify_keys
     end
 
     it 'uses the current skill and condition catalogs on cold and warm reads', :aggregate_failures do

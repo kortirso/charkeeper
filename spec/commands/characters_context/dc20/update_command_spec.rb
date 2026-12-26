@@ -186,13 +186,17 @@ describe CharactersContext::Dc20::UpdateCommand do
         pc.update!(data: {
           main_class: 'bard', skill_points: 0, skill_levels: { animal: 1, trickery: 1, medicine: 2, stealth: 1 },
           skill_expertise: %w[medicine], trade_knowledge: { medicine: 'cha' }, trade_levels: { medicine: 1 },
-          conditions_v2: { invisible: 1, bleeding: 2 }
+          conditions_v2: { invisible: 1, bleeding: 2 }, combat_expertise: %w[light_shield heavy_shield],
+          mana_points: { current: 40 }
         })
       end
 
       it 'keeps existing data and balances when editing other fields', :aggregate_failures do
         instance.call(character: pc, name: 'New name')
         expect(pc.reload.name).to eq 'New name'
+        expect(pc.data.combat_expertise).to eq %w[light_shield heavy_shield]
+        expect(pc.decorator.combat_expertise).to eq %w[shield]
+        expect(pc.data.mana_points['current']).to eq 40
         expect(pc.data.skill_points).to eq 0
         expect(pc.data.skill_expertise_points).to eq 0
         expect(pc.data.skill_levels).to include('medicine' => 2)
