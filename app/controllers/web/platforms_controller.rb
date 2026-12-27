@@ -6,6 +6,8 @@ module Web
 
     skip_before_action :authenticate
 
+    def dnd; end
+
     def pathfinder2; end
 
     def daggerheart; end

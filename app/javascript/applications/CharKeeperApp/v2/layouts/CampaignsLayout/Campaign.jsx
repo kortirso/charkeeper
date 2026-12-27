@@ -1,9 +1,9 @@
 import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
-import { Button, createSheet, Equipment, Notes, Select } from '../../components';
+import { Button, CharacterPdfLink, createSheet, Equipment, Notes, Select } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { localize, performResponse } from '../../helpers';
-import { fetchCharactersRequest } from '../CharactersLayout';
+import { fetchCharactersRequest } from '../CharactersLayout/api';
 import { CampaignRolls } from './CampaignRolls';
 import { fetchCampaignRequest, joinCampaignRequest, removeCampaignMemberRequest, removeCampaignRequest } from './api';
 
@@ -65,7 +65,6 @@ const TRANSLATION = {
 };
 
 const TABS = ['general', 'equipment', 'rolls', 'notes'];
-const PDF_PROVIDERS = ['daggerheart', 'dnd5', 'dnd2024', 'pathfinder2', 'dc20', 'cosmere'];
 
 export const Campaign = (props) => {
   const [campaign, setCampaign] = createSignal(undefined);
@@ -159,9 +158,7 @@ export const Campaign = (props) => {
                 {(member) =>
                   <li class="campaign-member">
                     <span>{member.name}</span>
-                    <Show when={!window.__TAURI_INTERNALS__ && PDF_PROVIDERS.includes(campaign().provider)}>
-                      <a class="campaign-pdf-link" href={`/${locale()}/characters/${member.character_id}.pdf`} target="_blank" rel="noopener noreferrer">PDF</a>
-                    </Show>
+                    <CharacterPdfLink id={member.character_id} provider={campaign().provider} name={member.name} />
                     <Show when={campaign().own}>
                       <Button variant="secondary" size="small" disabled={pending()} onClick={() => removeCharacter(member.id)}>{i18n().remove}</Button>
                     </Show>

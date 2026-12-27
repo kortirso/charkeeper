@@ -5,7 +5,7 @@
     <p class="mb-8 text-center text-lg"><%= t('web.welcome.index_v2.title2') %></p>
     <%= render 'controllers/web/shared/dashboard_links' %>
     <div class="mb-16">
-      <%= image_tag 'screenshots/general.webp', alt: 'charkeeper', width: 900, height: 544 %>
+      <%= image_tag 'screenshots/general.webp', alt: t('web.welcome.index_v2.screenshots.general'), width: 900, height: 476, class: 'rounded-xl shadow-xl' %>
     </div>
     <div class="max-w-5xl">
       <p class="text-lg mb-4"><%= t('web.welcome.index_v2.description3') %></p>
@@ -20,11 +20,21 @@
 <section class="w-full bg-cosmos px-8">
   <div class="max-w-7xl mx-auto py-8 lg:py-12 flex flex-col lg:flex-row gap-8 items-center">
     <div class="flex-1">
-      <%= image_tag 'screenshots/dnd.webp', alt: 'dnd', width: 624, height: 377 %>
+      <%= image_tag 'screenshots/dnd.webp', alt: t('web.welcome.index_v2.screenshots.dnd'), width: 624, height: 351, class: 'rounded-xl shadow-xl', loading: 'lazy' %>
     </div>
     <div class="flex-1 flex flex-col gap-2 items-center lg:items-start">
       <h2 class="text-2xl mb-2 lg:text-4xl text-center lg:text-left"><%= t('web.welcome.index_v2.ttrpgs') %></h2>
-      <p class="text-center lg:text-left"><%= t('web.welcome.index_v2.ttrpgs_desc', pathfinder: link_to('Pathfinder 2', '/platforms/pathfinder2', class: 'platform_link', rel: 'noopener noreferrer'), daggerheart: link_to('Daggerheart', '/platforms/daggerheart', class: 'platform_link', rel: 'noopener noreferrer'), cosmere: link_to('Cosmere RPG', '/platforms/cosmere', class: 'platform_link', rel: 'noopener noreferrer'), nimble: link_to('Nimble', '/platforms/nimble', class: 'platform_link', rel: 'noopener noreferrer'), dc20: link_to('DC20', '/platforms/dc20', class: 'platform_link', rel: 'noopener noreferrer'), fate: link_to('Fate', '/platforms/fate', class: 'platform_link', rel: 'noopener noreferrer'), cthulhu: link_to('Call of Cthulhu', '/platforms/cthulhu7', class: 'platform_link', rel: 'noopener noreferrer')).html_safe %></p>
+      <p class="text-center lg:text-left">
+        <%= t('web.welcome.index_v2.ttrpgs_desc',
+              dnd: link_to('D&D', platforms_dnd_path, class: 'platform_link'),
+              pathfinder: link_to('Pathfinder 2', platforms_pathfinder2_path, class: 'platform_link'),
+              daggerheart: link_to('Daggerheart', platforms_daggerheart_path, class: 'platform_link'),
+              cosmere: link_to('Cosmere RPG', platforms_cosmere_path, class: 'platform_link'),
+              nimble: link_to('Nimble', platforms_nimble_path, class: 'platform_link'),
+              dc20: link_to('DC20', platforms_dc20_path, class: 'platform_link'),
+              fate: link_to('Fate', platforms_fate_path, class: 'platform_link'),
+              cthulhu: link_to('Call of Cthulhu', platforms_cthulhu7_path, class: 'platform_link')).html_safe %>
+      </p>
       <p class="text-center lg:text-left"><%= t('web.welcome.index_v2.ttrpgs_desc3').html_safe %></p>
     </div>
   </div>
@@ -49,14 +59,14 @@
       </p>
     </div>
     <div class="flex-1">
-      <%= image_tag 'screenshots/apps.webp', alt: 'apps', width: 624, height: 364 %>
+      <%= image_tag 'screenshots/apps.webp', alt: t('web.welcome.index_v2.screenshots.apps'), width: 624, height: 422, loading: 'lazy' %>
     </div>
   </div>
 </section>
 <section class="w-full bg-cosmos px-8">
   <div class="max-w-7xl mx-auto py-8 lg:py-12 flex flex-col lg:flex-row gap-8 items-center">
     <div class="flex-1">
-      <%= image_tag 'screenshots/integrations.webp', alt: 'integrations', width: 624, height: 509 %>
+      <%= image_tag 'screenshots/integrations.webp', alt: t('web.welcome.index_v2.screenshots.integrations'), width: 624, height: 482, loading: 'lazy' %>
     </div>
     <div class="flex-1 flex flex-col items-center lg:items-start">
       <h2 class="text-2xl mb-4 lg:text-4xl text-center lg:text-left"><%= t('web.welcome.index_v2.integrations') %></h2>
@@ -77,14 +87,14 @@
       <p class="text-center lg:text-left"><%= t('web.welcome.index_v2.homebrews.feature_2') %></p>
     </div>
     <div class="flex-1">
-      <%= image_tag 'screenshots/homebrews.webp', alt: 'homebrews', width: 624, height: 397 %>
+      <%= image_tag 'screenshots/homebrews.webp', alt: t('web.welcome.index_v2.screenshots.homebrews'), width: 624, height: 232, class: 'rounded-xl shadow-xl', loading: 'lazy' %>
     </div>
   </div>
 </section>
 <section class="w-full bg-cosmos px-8">
   <div class="max-w-7xl mx-auto py-8 lg:py-12 flex flex-col lg:flex-row gap-8 items-center">
     <div class="flex-1">
-      <%= image_tag 'screenshots/open-source.webp', alt: 'open source', width: 624, height: 414 %>
+      <%= image_tag 'screenshots/open-source.webp', alt: t('web.welcome.index_v2.screenshots.open_source'), width: 624, height: 390, class: 'rounded-xl shadow-xl', loading: 'lazy' %>
     </div>
     <div class="flex-1 flex flex-col items-center lg:items-start">
       <h2 class="text-2xl mb-4 lg:text-4xl text-center lg:text-left"><%= t('web.welcome.index_v2.open_source') %></h2>

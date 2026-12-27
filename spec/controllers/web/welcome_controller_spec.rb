@@ -10,6 +10,12 @@ describe Web::WelcomeController do
       expect(response).to have_http_status :ok
     end
 
+    it 'links to the D&D character builder' do
+      get :index
+
+      expect(response.parsed_body.at_css('a[href="/platforms/dnd"]').text).to eq 'D&D'
+    end
+
     it 'renders canonical and localized alternate URLs' do
       get :index, params: { locale: :ru, close_cookie_banner: true }
 

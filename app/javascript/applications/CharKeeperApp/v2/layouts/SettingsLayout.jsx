@@ -173,7 +173,7 @@ export const SettingsLayout = (props) => {
             </For>
             <footer class="settings-footer">
               <Show when={host()}><p>{i18n().server} · {host()}</p></Show>
-              <p>{i18n().version} 0.5.19</p>
+              <p>{i18n().version} 1.0.0</p>
               <nav class="settings-links" aria-label={i18n().community}>
                 <For each={Object.entries(COMMUNITY_LINKS)}>
                   {([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}

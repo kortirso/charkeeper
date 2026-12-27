@@ -16,6 +16,7 @@ export * from './substances/overlays/Sheet';
 export * from './substances/character/Avatar';
 export * from './substances/character/Attributes';
 export * from './substances/character/KeyStats';
+export * from './substances/character/CharacterPdfLink';
 export * from './substances/character/CharacterSettings';
 export * from './substances/character/CharacterLanguages';
 export * from './substances/character/Resources';

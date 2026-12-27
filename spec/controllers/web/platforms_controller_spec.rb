@@ -1,6 +1,20 @@
 # frozen_string_literal: true
 
 describe Web::PlatformsController do
+  describe 'GET#dnd' do
+    render_views
+
+    %i[en ru es].each do |locale|
+      it "shows the character sheet and Wild Shape in #{locale}", :aggregate_failures do
+        get :dnd, params: { locale: locale }
+
+        expect(response).to have_http_status :ok
+        expect(response.parsed_body.text).to include(I18n.t('platforms.dnd.wild_shape', locale: locale, raise: true))
+        expect(response.parsed_body.css('[data-slider-item] img').size).to eq 7
+      end
+    end
+  end
+
   describe 'GET#pathfinder2' do
     it 'returns data' do
       get :pathfinder2

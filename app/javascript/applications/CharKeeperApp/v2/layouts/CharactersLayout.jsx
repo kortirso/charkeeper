@@ -5,10 +5,11 @@ import { DragDropProvider } from '@dnd-kit/solid';
 import {
   ContentLayout, NewCharacterForm, Pathfinder2, Daggerheart, Dnd5, Dnd2024, Fallout, Dc20, Nimble, Cosmere, Cthulhu7, Fate
 } from '../layouts';
-import { Button, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
+import { Button, CharacterPdfLink, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
 import { useAppLocale, useAppState } from '../context';
-import { DiceIcon } from '../assets';
-import { localize, apiRequest, options } from '../helpers';
+import { Close, DiceIcon } from '../assets';
+import { localize, performResponse } from '../helpers';
+import { createReorderRequest, fetchCharactersRequest, removeCharacterRequest } from './CharactersLayout/api';
 import { dndClassNames, dndDescription, useDndLocale } from './CharacterLayout/Dnd5/locale';
 import dc20Config from '../data/dc20.json';
 import falloutConfig from '../data/fallout.json';
@@ -16,24 +17,39 @@ import nimbleConfig from '../data/nimble.json';
 
 const TRANSLATION = {
   en: {
+    close: 'Close',
     closeRoll: 'Close roll panel',
     createCharacter: 'Create character',
+    deleteCharacter: 'Delete character',
+    confirmDelete: (name) => `Delete «${name}»? This cannot be undone.`,
+    cancel: 'Cancel',
+    delete: 'Delete',
     customRoll: 'Dice',
     noCharacters: 'You do not have any characters yet. Create one to start playing.',
     moreCharacters: 'You can create more characters without any limitations.',
     level: 'Level'
   },
   ru: {
+    close: 'Закрыть',
     closeRoll: 'Закрыть панель броска',
     createCharacter: 'Создать персонажа',
+    deleteCharacter: 'Удалить персонажа',
+    confirmDelete: (name) => `Удалить персонажа «${name}»? Это действие нельзя отменить.`,
+    cancel: 'Отмена',
+    delete: 'Удалить',
     customRoll: 'Кубы',
     noCharacters: 'У вас пока нет персонажей. Создайте первого, чтобы начать игру.',
     moreCharacters: 'Вы можете добавить еще персонажей без каких-либо ограничений.',
     level: 'Уровень'
   },
   es: {
+    close: 'Cerrar',
     closeRoll: 'Cerrar panel de tirada',
     createCharacter: 'Crear personaje',
+    deleteCharacter: 'Eliminar personaje',
+    confirmDelete: (name) => `¿Eliminar a «${name}»? Esta acción no se puede deshacer.`,
+    cancel: 'Cancelar',
+    delete: 'Eliminar',
     customRoll: 'Dados',
     noCharacters: 'Todavía no tienes personajes. Crea uno para empezar a jugar.',
     moreCharacters: 'Puedes crear más personajes sin ninguna limitación.',
@@ -41,30 +57,20 @@ const TRANSLATION = {
   }
 }
 
-export const fetchCharactersRequest = async (accessToken) => {
-  return await apiRequest({
-    url: '/frontend/characters.json',
-    options: options('GET', accessToken)
-  });
-}
-
-export const createReorderRequest = async (accessToken, payload) => {
-  return await apiRequest({
-    url: '/frontend/characters/reorder.json',
-    options: options('POST', accessToken, payload)
-  });
-}
-
 export const CharactersLayout = (props) => {
   const [characters, setCharacters] = createSignal(undefined);
   const [currentCharacter, setCurrentCharacter] = createSignal(null);
+  const [deletingCharacter, setDeletingCharacter] = createSignal();
+  const [deleting, setDeleting] = createSignal(false);
 
   const size = createWindowSize();
   const [locale] = useAppLocale();
   const dndLocale = useDndLocale();
   const [appState] = useAppState();
+
   const { openRoll, Roll } = createRoll();
   const { Sheet, openSheet, closeSheet } = createSheet();
+  const { Sheet: DeleteSheet, openSheet: openDelete, closeSheet: closeDelete } = createSheet();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
@@ -138,6 +144,24 @@ export const CharactersLayout = (props) => {
     setCharacters([character, ...characters()]);
     closeSheet();
   }
+
+  const confirmDelete = (character) => {
+    setDeletingCharacter(character);
+    openDelete();
+  };
+
+  const deleteCharacter = async () => {
+    if (deleting()) return;
+
+    const id = deletingCharacter().id;
+    setDeleting(true);
+    const result = await removeCharacterRequest(appState.accessToken, id);
+    setDeleting(false);
+    performResponse(result, () => {
+      setCharacters((items) => items.filter((item) => item.id !== id));
+      closeDelete();
+    });
+  };
 
   const updateCharacterHead = (updatedCharacter) => {
     const update = (character) => character && character.id === updatedCharacter.id
@@ -222,6 +246,21 @@ export const CharactersLayout = (props) => {
                       description={description(character)}
                       additional={additional(character)}
                       onClick={() => setCurrentCharacter(character)}
+                      actions={
+                        <div class="character-list-actions" onClick={(event) => event.stopPropagation()}>
+                          <CharacterPdfLink id={character.id} provider={character.provider} name={character.name} />
+                          <button
+                            type="button"
+                            class="character-list-delete"
+                            aria-label={`${i18n().deleteCharacter} «${character.name}»`}
+                            title={i18n().deleteCharacter}
+                            disabled={deleting()}
+                            onClick={() => confirmDelete(character)}
+                          >
+                            <Close size={24} />
+                          </button>
+                        </div>
+                      }
                     />
                   }
                 </For>
@@ -274,6 +313,19 @@ export const CharactersLayout = (props) => {
         <Sheet title={i18n().createCharacter}>
           <NewCharacterForm onCancel={closeSheet} onAddCharacter={addCharacter} />
         </Sheet>
+        <DeleteSheet title={i18n().deleteCharacter} closeLabel={i18n().close} padded>
+          <Show when={deletingCharacter()}>
+            {(character) => (
+              <div class="character-delete-confirmation">
+                <p>{i18n().confirmDelete(character().name)}</p>
+                <div class="form-actions">
+                  <Button variant="secondary" onClick={closeDelete}>{i18n().cancel}</Button>
+                  <Button variant="danger" disabled={deleting()} onClick={deleteCharacter}>{i18n().delete}</Button>
+                </div>
+              </div>
+            )}
+          </Show>
+        </DeleteSheet>
         <Roll character={currentCharacter()} closeLabel={i18n().closeRoll} />
       </div>
     </ContentLayout>

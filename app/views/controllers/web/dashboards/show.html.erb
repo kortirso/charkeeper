@@ -1,5 +1,8 @@
+<% content_for :tailwind_bundle, 'tailwind_v2' %>
+
 <%=
   js_component 'CharKeeperApp',
+               version: 'v2',
                access_token: @access_token,
                identities: @identities,
                oauth_links: @oauth_links.compact,

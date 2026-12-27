@@ -1,0 +1,21 @@
+<% content_for :title, t('platforms.dnd.layout_title') %>
+<% content_for :description, t('platforms.dnd.description') %>
+<% content_for :head, javascript_include_tag('application') %>
+<section id="head" class="w-full px-8">
+  <div class="max-w-7xl mx-auto pt-8 lg:pt-12 flex flex-col items-center">
+    <h1 class="mb-4 text-center font-medium! text-[40px]"><%= t('platforms.dnd.title') %></h1>
+    <p class="mb-8 text-center text-lg"><%= t('platforms.dnd.description') %></p>
+    <%= render 'controllers/web/shared/dashboard_links' %>
+  </div>
+  <p class="max-w-5xl mx-auto mb-4 text-center"><%= t('platforms.dnd.wild_shape') %></p>
+  <%
+    items = %w[creation abilities combat wild_shape spells equipment leveling].map do |screen|
+      {
+        image: image_url("platforms/dnd/#{screen}.webp"),
+        text: t("platforms.dnd.slides.#{screen}.text"),
+        alt: t("platforms.dnd.slides.#{screen}.alt")
+      }
+    end
+  %>
+  <%= render partial: 'slider', locals: { items: items } %>
+</section>

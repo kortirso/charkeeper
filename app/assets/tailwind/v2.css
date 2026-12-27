@@ -3152,7 +3152,39 @@
 }
 
 .character-item-box {
-  @apply stack-1 flex-1;
+  @apply stack-1 min-w-0 flex-1;
+}
+
+.character-list-actions {
+  @apply flex shrink-0 items-center gap-1;
+}
+
+.character-pdf-link {
+  @apply flex h-10 items-center rounded-lg px-2 text-sm text-accent underline;
+  @apply hover:bg-accent-soft focus-visible:focus-outline;
+}
+
+.character-list-delete {
+  @apply flex size-10 cursor-pointer items-center justify-center rounded-lg text-danger;
+  @apply enabled:hover:bg-danger/10 focus-visible:focus-outline disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@media (max-width: 480px) {
+  .collection-item:has(.character-list-actions) {
+    @apply gap-2 px-0;
+  }
+
+  .collection-item:has(.character-list-actions) > :is(svg, .collection-item-avatar) {
+    @apply size-12 object-cover;
+  }
+
+  .collection-item-title.big {
+    @apply line-clamp-2 break-words;
+  }
+}
+
+.character-delete-confirmation {
+  @apply stack-4 break-words;
 }
 
 .collection-item-title {
@@ -3348,10 +3380,6 @@
 
 .campaign-id {
   @apply break-all text-muted;
-}
-
-.campaign-pdf-link {
-  @apply px-2 text-sm text-accent underline focus-visible:focus-outline;
 }
 
 .campaign-roll {

@@ -1,5 +1,32 @@
 en:
   platforms:
+    dnd:
+      layout_title: "CharKeeper | D&D Character Builder"
+      title: D&D Character Builder
+      description: Build a character for D&D 2014 or 2024. Track hit points, prepare spells and roll dice directly from your character sheet.
+      wild_shape: In D&D 2024, switching a druid’s Wild Shape automatically updates ability scores, Armor Class and speed. The beast’s attacks replace the druid’s attacks on the sheet.
+      slides:
+        creation:
+          alt: Creating a D&D 2024 druid
+          text: Choose your species, background and class, or import a character from D&D Beyond.
+        abilities:
+          alt: Cleric abilities and saving throws
+          text: Check your modifiers and saving throws. Select an ability or skill to roll a check.
+        combat:
+          alt: Combat stats and hit points
+          text: Track damage, healing and temporary hit points alongside your Armor Class, initiative and speed.
+        wild_shape:
+          alt: Druid in wolf form
+          text: Mark the forms your druid knows and select one to use. Switch back to your natural form to restore your original stats.
+        spells:
+          alt: Prepared cleric spells
+          text: Prepare spells by level and check your spell attack bonus and save DC.
+        equipment:
+          alt: Equipment and coins
+          text: Move items between your hands, worn gear and backpack. The sheet tracks the total weight you carry.
+        leveling:
+          alt: Leveling up a cleric
+          text: Choose which class to advance and how many hit points to gain.
     daggerheart:
       layout_title: "Charkeeper | Daggerheart"
       description: Create and manage Daggerheart characters in Charkeeper
@@ -441,6 +468,13 @@ en:
   web:
     welcome:
       index_v2:
+        screenshots:
+          general: Ivan Rivzovich’s Pathfinder 2 abilities and combat resources
+          dnd: A D&D cleric’s character sheet and spellbook
+          apps: Goals, abilities and spells on mobile
+          integrations: An attack roll in CharKeeper and its result in Owlbear Rodeo
+          homebrews: Selecting additional books for D&D
+          open_source: CharKeeper repository on GitHub
         layout_title: "CharKeeper | Free character builder and interactive sheets"
         description: "CharKeeper - create and manage your characters and homebrews for various tabletop roleplaying games D&D, Daggerheart, DC20, Pathfinder, Fate, Fallout, mobile application available."
         title: Build and play TTRPG characters without character sheets
@@ -452,7 +486,7 @@ en:
         switch_ru: Switch to RU
         switch_eu: Switch to EU
         ttrpgs: Support for various tabletop rpgs
-        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: D&D 2014 and 2024, %{pathfinder}, %{daggerheart}, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} and Fallout 2d20. You can save your character data without limitations."
+        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: %{dnd} 2014 and 2024, %{pathfinder}, %{daggerheart}, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} and Fallout 2d20. You can save your character data without limitations."
         ttrpgs_desc2: 'Data for Pathfinder 2 is provided by <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: This is unofficial fan content, created and shared for non-commercial use.
         ttrpgs_desc4: "Cosmere RPG note: It has not been reviewed by Dragonsteel Entertainment, LLC or Brotherwise Games, LLC."

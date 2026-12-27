@@ -17,6 +17,7 @@ module Web
           send_data(
             SheetsContext::Pdf::Generate.new.call(character: @character),
             type: 'application/pdf',
+            disposition: params[:inline] == '1' ? 'inline' : 'attachment',
             filename: "#{@character.name}.pdf"
           )
         end

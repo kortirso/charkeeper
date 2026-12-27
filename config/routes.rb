@@ -437,6 +437,7 @@ Rails.application.routes.draw do
       end
 
       resource :dashboard, only: %i[show]
+      resource :dashboard_v1, only: %i[show]
       resource :dashboard_v2, only: %i[show]
       resource :homebrews, only: %i[show]
       resources :characters, only: %i[show]
@@ -446,6 +447,7 @@ Rails.application.routes.draw do
       end
 
       namespace :platforms do
+        get 'dnd'
         get 'pathfinder2'
         get 'daggerheart'
         get 'cosmere'

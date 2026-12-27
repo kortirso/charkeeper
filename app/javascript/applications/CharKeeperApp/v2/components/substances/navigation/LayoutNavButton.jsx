@@ -52,6 +52,7 @@ export const LayoutNavButton = (props) => {
         <Show when={props.description}><p class="collection-item-description">{props.description}</p></Show>
         <Show when={props.additional}><p class="collection-item-description">{props.additional}</p></Show>
       </div>
+      {props.actions}
     </div>
   );
 }

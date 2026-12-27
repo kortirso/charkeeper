@@ -1,5 +1,32 @@
 es:
   platforms:
+    dnd:
+      layout_title: "CharKeeper | Creador de personajes de D&D"
+      title: Creador de personajes de D&D
+      description: Crea un personaje para D&D 2014 o 2024. Lleva la cuenta de los puntos de golpe, prepara conjuros y tira los dados desde tu ficha.
+      wild_shape: En D&D 2024, al cambiar la Forma salvaje del druida, CharKeeper ajusta automáticamente sus características, clase de armadura y velocidad. Los ataques de la bestia sustituyen a los del druida.
+      slides:
+        creation:
+          alt: Creación de un druida de D&D 2024
+          text: Elige la especie, el trasfondo y la clase de tu personaje o impórtalo desde D&D Beyond.
+        abilities:
+          alt: Características y tiradas de salvación del clérigo
+          text: Consulta los modificadores y las tiradas de salvación. Selecciona una característica o habilidad para hacer una prueba.
+        combat:
+          alt: Estadísticas de combate y puntos de golpe
+          text: Registra el daño, la curación y los puntos de golpe temporales. Consulta la clase de armadura, la iniciativa y la velocidad.
+        wild_shape:
+          alt: Druida en forma de lobo
+          text: Marca las formas que conoce tu druida y elige una para transformarte. Recupera tus características originales al volver a tu forma natural.
+        spells:
+          alt: Conjuros preparados del clérigo
+          text: Prepara conjuros por nivel y consulta el bonificador de ataque de conjuro y la CD de salvación.
+        equipment:
+          alt: Equipo y monedas
+          text: Distribuye los objetos entre las manos, el equipo que llevas puesto y la mochila. La ficha calcula el peso total.
+        leveling:
+          alt: Subida de nivel del clérigo
+          text: Elige en qué clase subir de nivel y cuántos puntos de golpe ganar.
     daggerheart:
       layout_title: "Charkeeper | Daggerheart"
       description: Crea y gestiona personajes de Daggerheart en Charkeeper
@@ -441,6 +468,13 @@ es:
   web:
     welcome:
       index_v2:
+        screenshots:
+          general: Características y recursos de combate de Ivan Rivzovich en Pathfinder 2
+          dnd: Ficha y conjuros de un clérigo de D&D
+          apps: Objetivos, características y conjuros en el móvil
+          integrations: Tirada de ataque en CharKeeper y resultado en Owlbear Rodeo
+          homebrews: Selección de libros adicionales para D&D
+          open_source: Repositorio de CharKeeper en GitHub
         layout_title: "CharKeeper | Creador de personajes y hojas interactivas gratuitas"
         description: "CharKeeper: crea y gestiona tus personajes y creaciones propias para diversos juegos de rol de mesa como D&D, Daggerheart, DC20, Pathfinder, Fate y Fallout. También disponible aplicación móvil."
         title: Crea y juega con personajes de juegos de rol de mesa sin hojas de personaje
@@ -452,7 +486,7 @@ es:
         switch_ru: Cambiar a RU
         switch_eu: Cambiar a EU
         ttrpgs: Soporte para varios juegos de rol de mesa
-        ttrpgs_desc: "CharKeeper es compatible actualmente con varios sistemas de juego de mesa: D&D 2014 y 2024, %{pathfinder}, %{daggerheart}, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} y Fallout 2d20. Puedes guardar los datos de tu personaje sin limitaciones."
+        ttrpgs_desc: "CharKeeper es compatible actualmente con varios sistemas de juego de mesa: %{dnd} 2014 y 2024, %{pathfinder}, %{daggerheart}, %{fate}, %{dc20}, %{cosmere}, %{nimble}, %{cthulhu} y Fallout 2d20. Puedes guardar los datos de tu personaje sin limitaciones."
         ttrpgs_desc2: 'Data for Pathfinder 2 is provided by <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: This is unofficial fan content, created and shared for non-commercial use.
         ttrpgs_desc4: "Cosmere RPG note: It has not been reviewed by Dragonsteel Entertainment, LLC or Brotherwise Games, LLC."

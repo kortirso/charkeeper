@@ -295,7 +295,7 @@ body.web {
 }
 
 .slider-text {
-  @apply absolute bottom-0 w-full bg-dark-gunmetal/80 p-3 text-sm sm:p-4 sm:text-base;
+  @apply absolute bottom-0 w-full bg-dark-gunmetal/95 p-3 text-sm sm:p-4 sm:text-base;
 }
 
 .slider-button {
@@ -313,11 +313,14 @@ body.web {
 
 @media (max-width: 640px) {
   .slider {
-    position: static;
+    --slide-width: min(72vw, 20rem);
+
+    margin-inline: -2rem;
+    height: calc(var(--slide-width) * 1280 / 654 + 2rem);
   }
 
   .slider-item {
-    width: 72vw;
+    width: var(--slide-width);
   }
 
   .slider-item.prev {

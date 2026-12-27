@@ -349,9 +349,44 @@ pt-BR:
     characters:
       bonuses:
         need_update: Please update app version
+  platforms:
+    dnd:
+      layout_title: "CharKeeper | Ficha de personagem de D&D"
+      title: Ficha de personagem de D&D
+      description: Crie um personagem para D&D 2014 ou 2024. Acompanhe os pontos de vida, prepare magias e role os dados na ficha.
+      wild_shape: Em D&D 2024, ao mudar a Forma Selvagem do druida, o CharKeeper ajusta automaticamente os atributos, a classe de armadura e o deslocamento. Os ataques da fera substituem os do druida.
+      slides:
+        creation:
+          alt: Criação de um druida de D&D 2024
+          text: Escolha espécie, antecedente e classe ou importe um personagem do D&D Beyond.
+        abilities:
+          alt: Atributos e testes de resistência do clérigo
+          text: Consulte modificadores e testes de resistência. Selecione um atributo ou perícia para fazer um teste.
+        combat:
+          alt: Estatísticas de combate e pontos de vida
+          text: Registre dano, cura e pontos de vida temporários. Consulte a classe de armadura, a iniciativa e o deslocamento.
+        wild_shape:
+          alt: Druida em forma de lobo
+          text: Marque as formas conhecidas pelo druida e escolha a forma ativa. Volte à forma natural para restaurar os atributos originais.
+        spells:
+          alt: Magias preparadas do clérigo
+          text: Prepare magias por círculo e consulte o bônus de ataque mágico e a CD das magias.
+        equipment:
+          alt: Equipamento e moedas
+          text: Mova itens entre as mãos, o equipamento vestido e a mochila. A ficha calcula o peso total.
+        leveling:
+          alt: Aumento de nível do clérigo
+          text: Escolha a classe em que deseja subir de nível e quantos pontos de vida ganhar.
   web:
     welcome:
       index_v2:
+        screenshots:
+          general: Características e recursos de combate de Ivan Rivzovich em Pathfinder 2
+          dnd: Ficha e magias de um clérigo de D&D
+          apps: Objetivos, atributos e magias no celular
+          integrations: Jogada de ataque no CharKeeper e resultado no Owlbear Rodeo
+          homebrews: Seleção de livros adicionais para D&D
+          open_source: Repositório do CharKeeper no GitHub
         title: Interactive character sheets for any tabletop games in one place
         dashboard_link: Characters
         homebrews_link: Homebrews
@@ -359,7 +394,7 @@ pt-BR:
         switch_ru: Switch to RU
         switch_eu: Switch to EU
         ttrpgs: Support for various tabletop rpgs
-        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: D&D 2014 and 2024, Daggerheart, Pathfinder 2, Fate, DC20, Cosmere RPG, Nimble, Call of Cthulhu and Fallout 2d20. You can save your character data without limitations."
+        ttrpgs_desc: "CharKeeper currently supports various tabletop game systems: %{dnd} 2014 and 2024, Daggerheart, Pathfinder 2, Fate, DC20, Cosmere RPG, Nimble, Call of Cthulhu and Fallout 2d20. You can save your character data without limitations."
         ttrpgs_desc2: 'Data for Pathfinder 2 is provided by <a href="https://pf2.ru/" target="_blank" rel="noopener noreferrer" class="underline">Pathfinder 2E</a>.'
         ttrpgs_desc3: This is unofficial fan content, created and shared for non-commercial use.
         ttrpgs_desc4: "Cosmere RPG note: It has not been reviewed by Dragonsteel Entertainment, LLC or Brotherwise Games, LLC."
