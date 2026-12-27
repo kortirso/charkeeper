@@ -1,7 +1,7 @@
 import { createMemo, createResource, createSignal, For, Show } from 'solid-js';
 
 import { DiceIcon } from '../../../assets';
-import { Button, ChoiceFilters, Dc20Enhancements, Dc20Range, Input, Select, dc20PriceText } from '../../../components';
+import { Button, Checkbox, ChoiceFilters, Dc20Enhancements, Dc20Range, Input, Select, dc20PriceText } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, translate } from '../../../helpers';
 import config from '../../../data/dc20.json';
@@ -27,6 +27,7 @@ const TRANSLATION = {
     allSources: 'All sources',
     school: 'Spell school',
     allSchools: 'All schools',
+    showUnavailableTags: 'Show spells with unavailable tags',
     search: 'Search spells',
     spellClass: 'Spellcasting class',
     chooseSchools: 'Choose schools',
@@ -56,6 +57,7 @@ const TRANSLATION = {
     allSources: 'Все источники',
     school: 'Школа заклинаний',
     allSchools: 'Все школы',
+    showUnavailableTags: 'Показывать заклинания с недоступными тегами',
     search: 'Поиск заклинаний',
     spellClass: 'Заклинательный класс',
     chooseSchools: 'Выберите школы',
@@ -85,6 +87,7 @@ const TRANSLATION = {
     allSources: 'Todas las fuentes',
     school: 'Escuela de conjuros',
     allSchools: 'Todas las escuelas',
+    showUnavailableTags: 'Mostrar conjuros con etiquetas no disponibles',
     search: 'Buscar conjuros',
     spellClass: 'Clase lanzadora',
     chooseSchools: 'Elige escuelas',
@@ -101,15 +104,12 @@ const TRANSLATION = {
 
 const SCHOOL_COUNTS = { spellblade: 2, warlock: 3 };
 const CLASS_SOURCES = { cleric: 'divine', druid: 'primal', wizard: 'arcane' };
-const CLASS_TAGS = {
-  bard: ['embolden', 'enfeeble', 'healing', 'illusion', 'sound'],
-  spellblade: ['weapon', 'ward']
-};
 
 export const Dc20Spells = (props) => {
   const character = () => props.character;
 
   const [catalogOpen, setCatalogOpen] = createSignal(false);
+  const [showUnavailableTags, setShowUnavailableTags] = createSignal(false);
   const [catalogSource, setCatalogSource] = createSignal();
   const [catalogSchool, setCatalogSchool] = createSignal('');
   const [learnedSource, setLearnedSource] = createSignal('');
@@ -155,28 +155,32 @@ export const Dc20Spells = (props) => {
   const loading = () => catalog() === undefined || learned() === undefined;
   const learnedIds = createMemo(() => new Set((learned() || []).map((spell) => spell.spell_id)));
 
-  const availableSpells = createMemo(() => {
-    const allowedTags = filter().tags || CLASS_TAGS[spellClass()] || [];
-
-    return currentSpells().filter((spell) => (
-      (allowedSource() && spell.origin_value.includes(allowedSource()))
-      || filter().extra_sources?.some((key) => spell.origin_value.includes(key))
-      || filter().schools?.includes(spell.school)
-      || filter().bonus_schools?.includes(spell.school)
-      || spell.base_origin_values?.some((tag) => allowedTags.includes(tag))
-    ));
-  });
+  const allowedSchools = createMemo(() => new Set([...(filter().schools || []), ...(filter().bonus_schools || [])]));
+  const allowedTags = createMemo(() => new Set(filter().tags || []));
+  const matchesSource = (spell) => (
+    (allowedSource() && spell.origin_value.includes(allowedSource()))
+    || filter().extra_sources?.some((key) => spell.origin_value.includes(key))
+  );
+  const availableSpells = createMemo(() => currentSpells().filter((spell) => (
+    matchesSource(spell)
+    || allowedSchools().has(spell.school)
+    || spell.base_origin_values?.some((tag) => allowedTags().has(tag))
+  )));
 
   const availableSources = createMemo(() => new Set(defaultSource()
     ? [defaultSource()]
     : availableSpells().flatMap((spell) => spell.origin_value)));
 
-  const availableSchools = createMemo(() => new Set(availableSpells().map((spell) => spell.school)));
+  const availableSchools = createMemo(() => allowedSchools().size
+    ? allowedSchools()
+    : new Set(currentSpells().filter(matchesSource).map((spell) => spell.school)));
+
+  const catalogSpells = createMemo(() => allowedTags().size && !showUnavailableTags() ? availableSpells() : currentSpells());
 
   const visibleSpells = createMemo(() => {
     const browsing = catalogOpen();
     const pattern = browsing ? query().trim().toLocaleLowerCase() : '';
-    const spells = browsing ? currentSpells() : catalog() || [];
+    const spells = browsing ? catalogSpells() : catalog() || [];
     return spells.filter((spell) => (
       (browsing || learnedIds().has(spell.id))
       && (!source() || spell.origin_value.includes(source()))
@@ -346,6 +350,13 @@ export const Dc20Spells = (props) => {
             value={school()}
             onSelect={setSchool}
           />
+          <Show when={catalogOpen() && allowedTags().size > 0}>
+            <Checkbox
+              label={i18n().showUnavailableTags}
+              checked={showUnavailableTags()}
+              onChange={setShowUnavailableTags}
+            />
+          </Show>
         </div>
         <Show when={visibleSpells().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
           <div class="domain-card-list">

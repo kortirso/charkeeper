@@ -3093,7 +3093,7 @@
   @apply flex flex-col gap-1.5;
 }
 
-.dc20-ancestry-feature .checkbox-label {
+.dc20-ancestry-feature .checkbox-label, .dc20-ancestry-feature .dc20-ancestry-stepper span {
   @apply text-base font-medium;
 }
 

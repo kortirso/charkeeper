@@ -330,22 +330,43 @@ describe('DC20 character skills in v2', () => {
     assertNoErrors();
   });
 
-  it('shows Enchantment and schools with matching bard tags without a school selection step', () => {
+  it('filters bard spells by school or tag without granting an entire school for a matching tag', () => {
     prepareV2Dc20CharacterTest('Bard spells', { main_class: 'bard', spell_filter: { schools: ['divination'] } });
     const assertNoErrors = watchFrontendErrors();
-    cy.intercept('GET', '/frontend/dc20/spells.json*', {
-      spells: [
-        { id: '1', title: 'Charm', school: 'enchantment', origin_value: ['arcane'] },
-        { id: '2', title: 'Heal', school: 'invocation', origin_value: ['divine'], base_origin_values: ['healing'] },
-        { id: '3', title: 'Sight', school: 'divination', origin_value: ['arcane'] }
-      ]
-    });
+    cy.appFactories([
+      ['create', 'dc20_spell', { slug: 'charm', info: { school: 'enchantment' }, origin_values: ['fire'] }],
+      ['create', 'dc20_spell', { slug: 'heal', origin_value: 'divine', origin_values: ['light', 'healing'] }],
+      ['create', 'dc20_spell', { slug: 'echo', origin_value: 'primal', origin_values: ['sound'] }],
+      ['create', 'dc20_spell', { slug: 'flare', origin_value: 'divine', origin_values: ['fire'] }],
+      ['create', 'dc20_spell', { slug: 'sight', info: { school: 'divination' } }]
+    ]);
+    cy.appEval(`
+      pc = Dc20::Character.find_by!(name: 'Bard spells')
+      pc.feats.create!(feat: Dc20::Feat.find_by!(origin: 'spell', slug: 'flare'))
+      true
+    `);
     cy.contains('.character-tab', /^Spells$/).click();
+    cy.contains('summary', 'Flare').should('exist');
+    cy.contains('Show spells with unavailable tags').should('not.exist');
     cy.contains('button', 'Choose spells').click();
     cy.contains('Choose magical enhancements before rolling').should('not.exist');
-    cy.contains('.domain-filter', 'Enchantment').should('have.class', 'available');
-    cy.contains('.domain-filter', 'Invocation').should('have.class', 'available');
-    cy.contains('.domain-filter', 'Divination').should('not.have.class', 'available');
+    cy.get('[aria-label="Spell source"] .domain-filter.available').should('have.length', 3);
+    cy.get('[aria-label="Spell school"] .domain-filter.available').should('have.length', 1).and('have.text', 'Enchantment');
+    const toggle = () => cy.contains('label', 'Show spells with unavailable tags');
+    toggle().find('input').should('not.be.checked');
+    cy.get('.dc20-spell-summary').should('have.length', 3);
+    ['Charm', 'Heal', 'Echo'].forEach((title) => cy.contains('summary', title).should('exist'));
+    cy.contains('.domain-filter', 'Invocation').click();
+    cy.contains('.domain-filter', 'Divine').click();
+    cy.get('.dc20-spell-summary').should('have.length', 1).and('contain.text', 'Heal');
+    toggle().click();
+    cy.get('.dc20-spell-summary').should('have.length', 2);
+    cy.contains('summary', 'Flare').should('exist');
+    cy.contains('.domain-filter', 'Invocation').should('not.have.class', 'available');
+    toggle().click();
+    cy.contains('summary', 'Flare').should('not.exist');
+    cy.contains('button', 'Back to learned spells').click();
+    cy.contains('summary', 'Flare').should('exist');
     assertNoErrors();
   });
 
@@ -585,6 +606,7 @@ describe('DC20 character skills in v2', () => {
     ]);
     cy.contains('.character-tab', /^Spells$/).click();
     cy.contains('button', 'Choose spells').click();
+    cy.contains('Show spells with unavailable tags').should('not.exist');
     cy.contains('.domain-filter', 'Nullification').should('have.class', 'available').click();
     cy.contains('summary', 'Invisibility').should('not.exist');
     cy.contains('summary', 'Unholy Aura').click();
