@@ -2661,7 +2661,7 @@
 }
 
 .domain-card-description {
-  @apply text-sm leading-6 text-muted;
+  @apply text-sm leading-6;
 }
 
 .domain-card-description p + p {

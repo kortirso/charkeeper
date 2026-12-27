@@ -2,8 +2,7 @@ import { createMemo, createSignal } from 'solid-js';
 
 import { Edit } from '../../../assets';
 import {
-  CharacterHealth, CharacterKeyStats, CharacterResourceBar, CharacterResourceSection, CharacterResourceSlots,
-  Checkbox, createSheet, RestButton
+  CharacterHealth, CharacterKeyStats, CharacterResourceBar, CharacterResourceSection, Checkbox, createSheet, RestButton
 } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse, signed } from '../../../helpers';
@@ -165,11 +164,15 @@ export const NimbleResources = (props) => {
         onTemporaryIncrease={() => changeTemporaryHealth(1)}
       />
       <CharacterResourceSection>
-        <CharacterResourceSlots
+        <CharacterResourceBar
           label={i18n().wounds}
           value={props.character.wounds_spent}
           maximum={props.character.wounds_max}
-          onChange={(value) => updateCharacter({ wounds_spent: value })}
+          track={false}
+          decreaseLabel={i18n().decrease}
+          increaseLabel={i18n().increase}
+          onDecrease={props.character.wounds_spent > 0 ? () => updateCharacter({ wounds_spent: props.character.wounds_spent - 1 }) : undefined}
+          onIncrease={props.character.wounds_spent !== props.character.wounds_max ? () => updateCharacter({ wounds_spent: props.character.wounds_spent + 1 }) : undefined}
         />
         <CharacterResourceBar
           label={`${i18n().hitDice} (d${props.character.hit_die ?? '—'})`}

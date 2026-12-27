@@ -30,8 +30,7 @@ const TRANSLATION = {
     forget: 'Forget',
     roll: 'Roll',
     empty: 'No matching spells.',
-    loading: 'Loading spells…',
-    retry: 'Retry'
+    loading: 'Loading spells…'
   },
   ru: {
     dc: 'УС спасброска',
@@ -56,8 +55,7 @@ const TRANSLATION = {
     forget: 'Забыть',
     roll: 'Бросить',
     empty: 'Нет заклинаний с такими фильтрами.',
-    loading: 'Загружаем заклинания…',
-    retry: 'Повторить'
+    loading: 'Загружаем заклинания…'
   },
   es: {
     dc: 'CD de salvación',
@@ -82,8 +80,7 @@ const TRANSLATION = {
     forget: 'Olvidar',
     roll: 'Tirar',
     empty: 'No hay conjuros que coincidan.',
-    loading: 'Cargando conjuros…',
-    retry: 'Reintentar'
+    loading: 'Cargando conjuros…'
   }
 };
 
@@ -98,7 +95,9 @@ export const NimbleSpells = (props) => {
   const [locale] = useAppLocale();
   const [appState] = useAppState();
 
-  const [catalog, { refetch }] = createResource(
+  const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
+  const [catalog] = createResource(
     () => browsing() && locale(),
     async () => {
       const result = await apiRequest({
@@ -108,8 +107,6 @@ export const NimbleSpells = (props) => {
       return result?.spells || null;
     }
   );
-
-  const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const learned = () => props.character.learned_spells || {};
   const isLearned = (spell) => learned()[spell.origin_value]?.includes(spell.slug);
@@ -260,12 +257,7 @@ export const NimbleSpells = (props) => {
         </div>
       </Show>
       <Show when={!browsing() || !catalog.loading} fallback={<p class="loading">{i18n().loading}</p>}>
-        <Show when={!browsing() || catalog() !== null} fallback={
-          <div class="domain-card-toolbar">
-            <p role="alert">{i18n().loadError}</p>
-            <Button size="small" variant="secondary" onClick={() => refetch()}>{i18n().retry}</Button>
-          </div>
-        }>
+        <Show when={!browsing() || catalog() !== null}>
           <div class="domain-card-list">
             <For each={spells()} fallback={<p class="leveling-hint">{i18n().empty}</p>}>
               {(spell) =>
@@ -287,7 +279,7 @@ export const NimbleSpells = (props) => {
                       </Button>
                     </Show>
                   </header>
-                  <div class="domain-card-description" innerHTML={spell.description} /> {/* eslint-disable-line solid/no-innerhtml */}
+                  <div class="domain-card-description markdown-content" innerHTML={spell.description} /> {/* eslint-disable-line solid/no-innerhtml */}
                 </article>
               }
             </For>
