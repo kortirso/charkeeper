@@ -14,7 +14,7 @@ module CharactersContext
       private
 
       def do_prepare(input)
-        input[:data] = { guide_step: input[:skip_guide] ? nil : 1 }
+        input[:data] = { guide_step: 1 }
       end
 
       def do_persist(input)
