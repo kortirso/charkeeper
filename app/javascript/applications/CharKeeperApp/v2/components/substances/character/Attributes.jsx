@@ -90,8 +90,10 @@ export const CharacterAttributes = (props) => {
           onSave={saveChanges}
         />
       </SectionHeading>
-      <Show when={editing() && props.editorNotice}>
-        <div class="character-stat-editor-notice">{props.editorNotice(draft())}</div>
+      <Show when={editing() && props.editorNotice && props.editorNotice(draft())}>
+        {(notice) =>
+          <div class="character-stat-editor-notice">{notice()}</div>
+        }
       </Show>
       <Show when={editing() && props.preset}>
         <Button size="small" variant="secondary" onClick={() => setDraft({ ...props.preset.values })}>

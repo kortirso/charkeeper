@@ -37,6 +37,8 @@ export const Cthulhu7General = (props) => {
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
+  const newCharacter = createMemo(() => props.character.guide_step === 1);
+
   const items = createMemo(() => Object.entries(config.abilities).map(([slug, values]) => ({
     slug,
     name: localize(values.name, locale())
@@ -63,8 +65,8 @@ export const Cthulhu7General = (props) => {
         gridClass="character-stat-grid-eight"
         inputMode
         detailsFor={(slug) => `${Math.trunc(props.character.abilities[slug] / 2)} / ${Math.trunc(props.character.abilities[slug] / 5)}`}
-        editorNotice={(draft) => `${i18n().standardValuesLeft}: ${standardValuesLeft(draft)}`}
-        quickValues={STANDARD_VALUES}
+        editorNotice={(draft) => newCharacter() ? `${i18n().standardValuesLeft}: ${standardValuesLeft(draft)}` : null}
+        quickValues={newCharacter() ? STANDARD_VALUES : null}
         canSelectQuickValue={(value, slug, draft) => (
           Number(draft[slug]) === value || standardValueCount(draft, value, slug) < STANDARD_VALUE_LIMITS[value]
         )}

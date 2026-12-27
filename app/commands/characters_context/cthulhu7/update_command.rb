@@ -58,6 +58,10 @@ module CharactersContext
           input[key]&.transform_values!(&:to_i)
         end
 
+        if input.key?(:abilities) && input[:character].data.guide_step == 1
+          input[:guide_step] = nil
+        end
+
         if input.key?(:abilities) && input[:character].data.selected_skills.empty?
           input[:selected_skills] = { dodge: input.dig(:abilities, :dex) / 2, language: input.dig(:abilities, :edu) }
           input[:health] = (input.dig(:abilities, :con) + input.dig(:abilities, :siz)) / 10
