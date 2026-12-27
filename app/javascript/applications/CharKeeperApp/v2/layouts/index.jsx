@@ -1,4 +1,5 @@
 export * from './ContentLayout';
+export * from './SessionLayout';
 
 export * from './CampaignsLayout';
 export * from './CharactersLayout';

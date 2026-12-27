@@ -2,7 +2,7 @@ import { createMemo, createSignal } from 'solid-js';
 
 import { Button, createSheet } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
-import { localize, performResponse, writeToCache } from '../../helpers';
+import { localize, performResponse, standalone, writeToCache } from '../../helpers';
 import { removeProfileRequest } from './api';
 
 const TRANSLATION = {
@@ -43,7 +43,7 @@ export const DeleteProfileLayout = () => {
         function() {
           writeToCache('UserCredentials', null);
           setAccessToken(null);
-          window.location.assign('/');
+          if (!standalone) window.location.assign('/');
         }
       );
     } finally {

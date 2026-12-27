@@ -2,7 +2,7 @@ import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import { createConsumer } from '@rails/actioncable';
 
 import { useAppState } from '../../context';
-import { readFromCache } from '../../helpers';
+import { standalone } from '../../helpers';
 
 const ROLL_COLORS = {
   C28D23: 'hope',
@@ -23,22 +23,12 @@ export const CampaignRolls = (props) => {
   const [history, setHistory] = createSignal([]);
   const [appState] = useAppState();
 
-  onMount(async () => {
-    let disposed = false;
-    let consumer;
+  onMount(() => {
+    const host = standalone ? appState.rootHost : window.location.host;
+    const protocol = !standalone && window.location.protocol === 'http:' ? 'ws' : 'wss';
+    const consumer = createConsumer(`${protocol}://${host}/cable`);
+    onCleanup(() => consumer.disconnect());
 
-    onCleanup(() => {
-      disposed = true;
-      consumer?.disconnect();
-    });
-
-    const host = window.__TAURI_INTERNALS__
-      ? (await readFromCache('CharKeeperHost')) || appState.rootHost
-      : window.location.host;
-    if (disposed) return;
-
-    const protocol = window.location.protocol === 'http:' || host.startsWith('localhost:') ? 'ws' : 'wss';
-    consumer = createConsumer(`${protocol}://${host}/cable`);
     consumer.subscriptions.create(
       { channel: 'CampaignChannel', campaign_id: props.campaignId },
       {

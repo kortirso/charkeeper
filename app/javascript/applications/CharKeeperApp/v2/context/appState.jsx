@@ -1,22 +1,21 @@
-import { createContext, createEffect, onMount, useContext } from 'solid-js';
+import { createContext, createEffect, onCleanup, onMount, useContext } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
-import { readFromCache, writeToCache } from '../helpers';
+import { platform, readFromCache, readHost, standalone, writeToCache } from '../helpers';
 
 const AppStateContext = createContext();
 
 const CHARKEEPER_ACCESS_TOKEN = 'CharKeeperAccessToken';
 const COLOR_SCHEMA = 'ColorSchema';
-const SHOW_NAVIGATION = 'ShowNavigation';
+const COLOR_THEME = 'ColorTheme';
 const COLOR_SCHEMAS = ['light', 'dark'];
 
 const normalizeColorSchema = (value) => COLOR_SCHEMAS.includes(value) ? value : 'light';
 
 export const StateProvider = (props) => {
-  const initialColorSchema = props.colorSchema; // eslint-disable-line solid/reactivity
   const [appState, setAppState] = createStore({
     accessToken: props.accessToken, // eslint-disable-line solid/reactivity
-    colorSchema: normalizeColorSchema(initialColorSchema),
+    colorSchema: normalizeColorSchema(props.colorSchema), // eslint-disable-line solid/reactivity
     colorTheme: props.colorTheme || 'crimson', // eslint-disable-line solid/reactivity
     providerLocales: props.providerLocales || {}, // eslint-disable-line solid/reactivity
     isAdmin: props.isAdmin || false, // eslint-disable-line solid/reactivity
@@ -25,60 +24,57 @@ export const StateProvider = (props) => {
     identities: props.identities, // eslint-disable-line solid/reactivity
     oauthLinks: props.oauthLinks, // eslint-disable-line solid/reactivity
     oauthCredentials: props.oauthCredentials, // eslint-disable-line solid/reactivity
-    initialized: false,
+    initialized: !standalone,
     rootHost: props.host || 'charkeeper.org' // eslint-disable-line solid/reactivity
   });
 
-  const setStatusBarColor = async (value) => await window.__TAURI__.core.invoke('plugin:m3|bar_color', { color: value });
+  onMount(async () => {
+    if (!standalone) return;
 
-  const deviceInsets = async () => {
-    const result = await window.__TAURI__.core.invoke('plugin:m3|insets');
-    const bodyElement = document.getElementById('charkeeper_app_body');
-    bodyElement.style.paddingTop = `${result.adjustedInsetTop}px`;
-    bodyElement.style.paddingBottom = `${result.adjustedInsetBottom}px`;
-  }
+    const [accessToken, colorSchema, colorTheme, rootHost] = await Promise.all([
+      readFromCache(CHARKEEPER_ACCESS_TOKEN),
+      readFromCache(COLOR_SCHEMA),
+      readFromCache(COLOR_THEME),
+      readHost()
+    ]);
 
-  const readAccessTokenFromCache = async () => {
-    const stateValue = await readFromCache(CHARKEEPER_ACCESS_TOKEN);
-    if (stateValue === null || stateValue === undefined) {
-      return setAppState({ ...appState, initialized: true });
-    }
-
-    setAppState({ ...appState, accessToken: stateValue, initialized: true });
-  }
-
-  const readColorSchemaFromCache = async () => {
-    if (initialColorSchema) return;
-
-    const stateValue = await readFromCache(COLOR_SCHEMA);
-    setAppState('colorSchema', normalizeColorSchema(stateValue));
-  }
-
-  onMount(readColorSchemaFromCache);
-
-  createEffect(() => {
-    if (appState.accessToken !== undefined) return;
-
-    readAccessTokenFromCache();
+    setAppState({
+      accessToken: accessToken || null,
+      colorSchema: normalizeColorSchema(colorSchema),
+      colorTheme: colorTheme || 'crimson',
+      rootHost,
+      initialized: true
+    });
   });
 
   createEffect(() => {
-    if (!window.__TAURI_INTERNALS__) return;
+    if (!standalone) return;
 
-    if (appState.colorSchema === 'dark') {
-      setStatusBarColor('light');
-    } else {
-      setStatusBarColor('dark');
-    }
+    document.body.dataset.colorMode = appState.colorSchema;
+    if (platform !== 'android') return;
+
+    const color = appState.colorSchema === 'dark' ? 'light' : 'dark';
+    window.__TAURI__.core.invoke('plugin:m3|bar_color', { color }).catch(console.warn);
   });
 
-  createEffect(() => {
-    if (!window.__TAURI_INTERNALS__) return;
+  onMount(() => {
+    if (platform !== 'android') return;
 
-    const { platform } = window.__TAURI__.os;
-    if (platform() !== 'android') return;
+    const updateInsets = async () => {
+      try {
+        const insets = await window.__TAURI__.core.invoke('plugin:m3|insets');
+        for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+          const value = insets[`adjustedInset${side}`];
+          if (Number.isFinite(value)) document.body.style.setProperty(`--android-inset-${side.toLowerCase()}`, `${value}px`);
+        }
+      } catch (error) {
+        console.warn(error);
+      }
+    };
 
-    deviceInsets();
+    updateInsets();
+    window.addEventListener('resize', updateInsets);
+    onCleanup(() => window.removeEventListener('resize', updateInsets));
   });
 
   const store = [
@@ -86,12 +82,12 @@ export const StateProvider = (props) => {
     {
       changeUserInfo(payload) {
         if (payload.colorSchema) writeToCache(COLOR_SCHEMA, payload.colorSchema);
-        if (payload.showNavigation) writeToCache(SHOW_NAVIGATION, payload.showNavigation);
-        setAppState({ ...appState, ...payload });
+        if (payload.colorTheme) writeToCache(COLOR_THEME, payload.colorTheme);
+        setAppState(payload);
       },
       setAccessToken(value) {
-        writeToCache(CHARKEEPER_ACCESS_TOKEN, value);
-        setAppState({ ...appState, accessToken: value });
+        setAppState({ accessToken: value, unreadNotificationsCount: undefined });
+        return writeToCache(CHARKEEPER_ACCESS_TOKEN, value);
       },
       changeUnreadNotificationsCount(value) {
         setAppState({ ...appState, unreadNotificationsCount: value });

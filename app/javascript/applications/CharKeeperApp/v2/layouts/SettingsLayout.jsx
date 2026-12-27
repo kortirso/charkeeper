@@ -6,7 +6,7 @@ import { ContentLayout } from './ContentLayout';
 import { LayoutNavButton, BackToListButton, Button } from '../components';
 import { AuthenticationSettings, Avatar, Edit, LanguageSettings, List, MainSettings, Close } from '../assets';
 import { useAppLocale, useAppState } from '../context';
-import { localize, performResponse, readFromCache } from '../helpers';
+import { localize, performResponse, standalone } from '../helpers';
 
 import { DeleteProfileLayout } from './SettingsLayout/DeleteProfileLayout';
 import { FeedbackLayout } from './SettingsLayout/FeedbackLayout';
@@ -106,7 +106,6 @@ const COMMUNITY_LINKS = {
 
 export const SettingsLayout = (props) => {
   const [activeTab, setActiveTab] = createSignal(undefined);
-  const [host, setHost] = createSignal(undefined);
   const [signingOut, setSigningOut] = createSignal(false);
 
   const size = createWindowSize();
@@ -118,13 +117,7 @@ export const SettingsLayout = (props) => {
   const activeSetting = createMemo(() => SETTINGS.find((item) => item.key === activeTab()));
 
   createEffect(() => {
-    if (!window.__TAURI_INTERNALS__) return setHost(window.location.host);
-
-    readFromCache('CharKeeperHost').then((value) => setHost(value || appState.rootHost));
-  });
-
-  createEffect(() => {
-    if (appState.accessToken === undefined || appState.unreadNotificationsCount !== undefined) return;
+    if (!appState.accessToken || appState.unreadNotificationsCount !== undefined) return;
 
     fetchUnreadNotificationsRequest(appState.accessToken).then((result) => {
       if (result.unread !== undefined && appState.unreadNotificationsCount === undefined) {
@@ -147,7 +140,7 @@ export const SettingsLayout = (props) => {
         result,
         function() {
           setAccessToken(null);
-          window.location.assign('/');
+          if (!standalone) window.location.assign('/');
         }
       );
     } finally {
@@ -172,7 +165,7 @@ export const SettingsLayout = (props) => {
               }
             </For>
             <footer class="settings-footer">
-              <Show when={host()}><p>{i18n().server} · {host()}</p></Show>
+              <p>{i18n().server} · {standalone ? appState.rootHost : window.location.host}</p>
               <p>{i18n().version} 1.0.0</p>
               <nav class="settings-links" aria-label={i18n().community}>
                 <For each={Object.entries(COMMUNITY_LINKS)}>

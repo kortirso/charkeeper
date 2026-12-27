@@ -3,7 +3,7 @@ import { createSignal, createContext, useContext } from 'solid-js';
 const AppLocaleContext = createContext();
 
 export function LocaleProvider(props) {
-  const [locale, setLocale] = createSignal(props.locale || 'en'); // eslint-disable-line solid/reactivity
+  const [locale, setLocale] = createSignal(props.locale || navigator.language.split('-')[0] || 'en'); // eslint-disable-line solid/reactivity
 
   const store = [
     locale,

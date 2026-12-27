@@ -1,13 +1,10 @@
 export const readFromCache = async (key) => window.__TAURI_INTERNALS__ ? await readTauriStore(key) : localStorage.getItem(key);
 
 export const writeToCache = (key, value) => {
-  if (value === null) {
-    if (window.__TAURI_INTERNALS__ === undefined) localStorage.removeItem(key);
-    else updateTauriStore(key, null);
-  } else {
-    if (window.__TAURI_INTERNALS__ === undefined) localStorage.setItem(key, value);
-    else updateTauriStore(key, value);
-  }
+  if (window.__TAURI_INTERNALS__) return updateTauriStore(key, value);
+
+  if (value === null) localStorage.removeItem(key);
+  else localStorage.setItem(key, value);
 }
 
 export const readTauriStore = async (key) => {

@@ -5,7 +5,7 @@ import { ContentLayout } from '../layouts';
 import { LayoutNavButton, BackToListButton, Checkbox } from '../components';
 import { CosmereSystem, DaggerheartSystem, DndSystem, NimbleSystem, PathfinderSystem } from '../assets';
 import { useAppLocale, useAppState } from '../context';
-import { localize, apiRequest, options, performResponse } from '../helpers';
+import { localize, apiRequest, options, performResponse, standalone } from '../helpers';
 
 const TRANSLATION = {
   en: {
@@ -105,7 +105,7 @@ export const HomebrewsLayout = (props) => {
             </Show>
             <Show when={books()}>
               <div class="homebrews-content">
-                <p>{i18n().link} <a href={`https://${location.host}/homebrews`} class="homebrews-link" target="_blank" rel="noopener noreferrer">{i18n().here}</a></p>
+                <p>{i18n().link} <a href={`https://${standalone ? appState.rootHost : location.host}/homebrews`} class="homebrews-link" target="_blank" rel="noopener noreferrer">{i18n().here}</a></p>
                 <For each={books().filter((book) => book.provider === activeTab()).sort((a, b) => a.name.localeCompare(b.name))}>
                   {(book) =>
                     <Checkbox

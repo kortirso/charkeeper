@@ -1,6 +1,4 @@
-import { readFromCache } from '../helpers';
-
-const CHARKEEPER_HOST_CACHE_NAME = 'CharKeeperHost';
+import { platform, readHost, standalone } from './platform';
 
 export const isSuccessResponse = (response) => response.error === undefined && response.errors_list === undefined;
 
@@ -10,21 +8,8 @@ export const performResponse = (response, successCallback, errorCallback) => {
 };
 
 export const apiRequest = async ({ url, options }) => {
-  if (window.__TAURI_INTERNALS__) {
-    const { platform } = window.__TAURI__.os;
-    const platformData = `platform=${platform()}&version=1.0.0`;
-
-    const cacheValue = await readFromCache(CHARKEEPER_HOST_CACHE_NAME);
-    const base_host = cacheValue === null || cacheValue === undefined ? 'charkeeper.org' : cacheValue;
-
-    if (url.endsWith('.json')) url = `https://${base_host}${url}?${platformData}`;
-    else url = `https://${base_host}${url}&${platformData}`;
-  } else {
-    const platformData = `platform=web&version=1.0.0`;
-
-    if (url.endsWith('.json')) url = `${url}?${platformData}`;
-    else url = `${url}&${platformData}`;
-  }
+  if (standalone) url = `https://${await readHost()}${url}`;
+  url += `${url.includes('?') ? '&' : '?'}platform=${platform}&version=1.0.0`;
 
   return fetch(url, options)
     .then((response) => {
@@ -43,12 +28,7 @@ export const apiRequest = async ({ url, options }) => {
 }
 
 export const apiBlobRequest = async ({ url, options }) => {
-  if (window.__TAURI_INTERNALS__) {
-    const cacheValue = await readFromCache(CHARKEEPER_HOST_CACHE_NAME);
-    const base_host = cacheValue === null || cacheValue === undefined ? 'charkeeper.org' : cacheValue;
-
-    url = `https://${base_host}${url}`;
-  }
+  if (standalone) url = `https://${await readHost()}${url}`;
 
   return fetch(url, options)
     .then((response) => response.blob())
