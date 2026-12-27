@@ -272,36 +272,67 @@ const REFRESH_ICONS = {
 
 const GROUPS = {
   dnd5: [
-    ['personal', ['character']], ['race', ['race']], ['subrace', ['subrace']], ['class', ['class']], ['subclass', ['subclass']]
+    ['personal', ['character']],
+    ['race', ['race']],
+    ['subrace', ['subrace']],
+    ['class', ['class']],
+    ['subclass', ['subclass']]
   ],
   dnd2024: [
-    ['personal', ['character']], ['species', ['species']], ['legacy', ['legacy']], ['class', ['class']],
-    ['subclass', ['subclass']], ['feat', ['feat']]
+    ['personal', ['character']],
+    ['species', ['species']],
+    ['legacy', ['legacy']],
+    ['class', ['class']],
+    ['subclass', ['subclass']],
+    ['feat', ['feat']]
   ],
   pathfinder2: [
-    ['personal', ['character']], ['ancestry', ['ancestry', 'static_race', 'static_subrace', 'static_background']],
-    ['class', ['class', 'static_class', 'static_subclass']], ['general', ['general']], ['skill', ['skill']],
-    ['archetype', ['archetype']], ['companion', ['pet', 'familiar']]
+    ['personal', ['character']],
+    ['ancestry', ['ancestry', 'static_race', 'static_subrace', 'static_background']],
+    ['class', ['class', 'static_class', 'static_subclass']],
+    ['general', ['general']], ['skill', ['skill']],
+    ['archetype', ['archetype']],
+    ['companion', ['pet', 'familiar']]
   ],
   daggerheart: [
-    ['personal', ['character']], ['ancestry', ['ancestry']], ['community', ['community']], ['class', ['class']],
-    ['subclass', ['subclass']], ['domainCards', ['domain_card', 'parent']], ['equipment', ['equipment']],
-    ['mechanic', ['mechanic']], ['beastform', ['beastform']], ['transformation', ['transformation']],
+    ['personal', ['character']],
+    ['ancestry', ['ancestry']],
+    ['community', ['community']],
+    ['class', ['class']],
+    ['subclass', ['subclass']],
+    ['domainCards', ['domain_card', 'parent']],
+    ['equipment', ['equipment']],
+    ['mechanic', ['mechanic']],
+    ['beastform', ['beastform']],
+    ['transformation', ['transformation']],
     ['companion', ['companion']]
   ],
   dc20: [
-    ['personal', ['character']], ['ancestry', ['ancestry', 'base_ancestry']],
-    ['class', ['class', 'class_additional', 'class_flavor', 'talent']], ['epicBoons', ['epic_boon']], ['subclass', ['subclass', 'subclass_flavor']],
-    ['maneuver', ['maneuver']], ['wildForm', ['wild_form']]
+    ['personal', ['character']],
+    ['ancestry', ['ancestry', 'base_ancestry']],
+    ['class', ['class', 'class_additional', 'class_flavor']],
+    ['subclass', ['subclass', 'subclass_flavor']],
+    ['epicBoons', ['epic_boon']],
+    ['maneuver', ['maneuver']],
+    ['wildForm', ['wild_form']],
+    ['general', ['talent']]
   ],
   nimble: [
-    ['personal', ['character']], ['ancestry', ['ancestry']], ['class', ['class']], ['subclass', ['subclass']]
+    ['personal', ['character']],
+    ['ancestry', ['ancestry']],
+    ['class', ['class']],
+    ['subclass', ['subclass']]
   ],
   cosmere: [
-    ['personal', ['character']], ['ancestry', ['ancestry']], ['path', ['path', 'specialization']],
-    ['radiantPath', ['radiant_path']], ['surge', ['surge']]
+    ['personal', ['character']],
+    ['ancestry', ['ancestry']],
+    ['path', ['path', 'specialization']],
+    ['radiantPath', ['radiant_path']],
+    ['surge', ['surge']]
   ],
-  fallout: [['perks', ['general']]],
+  fallout: [
+    ['perks', ['general']]
+  ],
   cthulhu7: [
     ['personal', ['character']]
   ],

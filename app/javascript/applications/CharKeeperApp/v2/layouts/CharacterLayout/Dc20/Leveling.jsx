@@ -25,8 +25,6 @@ const TRANSLATION = {
     attribute_points: 'Attributes',
     skill_points: 'Skills',
     trade_points: 'Trades',
-    attributeLimit: 'Recommended attribute maximum',
-    masteryLimit: 'Mastery limit',
     maxLevel: 'Level 20 is the highest supported level.',
     useParagon: 'Use a Paragon talent',
     pick: 'Talent option',
@@ -78,8 +76,6 @@ const TRANSLATION = {
     attribute_points: 'Характеристики',
     skill_points: 'Навыки',
     trade_points: 'Ремёсла',
-    attributeLimit: 'Рекомендуемый максимум характеристики',
-    masteryLimit: 'Предел мастерства',
     maxLevel: 'Максимальный поддерживаемый уровень — 20.',
     useParagon: 'Использовать талант Эталона',
     pick: 'Вариант таланта',
@@ -131,8 +127,6 @@ const TRANSLATION = {
     attribute_points: 'Atributos',
     skill_points: 'Habilidades',
     trade_points: 'Oficios',
-    attributeLimit: 'Máximo de atributo recomendado',
-    masteryLimit: 'Límite de maestría',
     maxLevel: 'El nivel máximo disponible es 20.',
     useParagon: 'Usar talento de paragón',
     pick: 'Opción del talento',
@@ -475,8 +469,6 @@ export const Dc20Leveling = (props) => {
     <div class="leveling-form">
       <div class="leveling-summary">
         <div><span>{i18n().level}</span><strong>{character().level}</strong></div>
-        <div><span>{i18n().attributeLimit}</span><strong>{character().attribute_limit}</strong></div>
-        <div><span>{i18n().masteryLimit}</span><strong>{character().tier}</strong></div>
         <Show when={character().subclass}>
           <div>
             <span>{i18n().subclass}</span>

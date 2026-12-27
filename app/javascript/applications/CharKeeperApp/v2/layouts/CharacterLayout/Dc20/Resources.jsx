@@ -39,7 +39,7 @@ const TRANSLATION = {
     glideSpeed: 'Glide speed',
     startingMovement: 'Starting movement',
     stamina: 'Stamina',
-    spendLimit: 'Spend limit',
+    spendLimit: 'Limit',
     martialCheck: 'Martial',
     precisionDefense: 'Precision defense',
     speed: 'Speed',
@@ -78,7 +78,7 @@ const TRANSLATION = {
     glideSpeed: 'Скорость планирования',
     startingMovement: 'Стартовое движение',
     stamina: 'Выносливость',
-    spendLimit: 'Лимит расхода',
+    spendLimit: 'Лимит',
     martialCheck: 'Боевая проверка',
     precisionDefense: 'Точечная защита',
     speed: 'Скорость',
@@ -117,7 +117,7 @@ const TRANSLATION = {
     glideSpeed: 'Velocidad de planeo',
     startingMovement: 'Movimiento inicial',
     stamina: 'Aguante',
-    spendLimit: 'Límite de gasto',
+    spendLimit: 'Límite',
     martialCheck: 'Marcial',
     precisionDefense: 'Defensa de precisión',
     speed: 'Velocidad',
@@ -305,8 +305,7 @@ export const Dc20Resources = (props) => {
         <For each={resources()}>
           {([slug, label, values, limit]) =>
             <CharacterResourceBar
-              label={label}
-              hint={limit != null ? `${i18n().spendLimit}: ${limit}` : undefined}
+              label={limit ? `${label} (${i18n().spendLimit}: ${limit})` : label}
               value={values.current}
               maximum={values.max}
               decreaseLabel={i18n().decrease}

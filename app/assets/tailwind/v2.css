@@ -3094,7 +3094,7 @@
 }
 
 .dc20-ancestry-feature .checkbox-label, .dc20-ancestry-feature .dc20-ancestry-stepper span {
-  @apply text-base font-medium;
+  @apply text-base;
 }
 
 .dc20-ancestry-stepper {
