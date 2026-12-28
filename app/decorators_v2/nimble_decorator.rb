@@ -124,11 +124,36 @@ class NimbleDecorator < ApplicationDecoratorV2
     @result['skills'] = skip.include?(:skills) ? [] : generate_skills_payload
     @result['save_dc'] = 10 + key
     @result['inventory'] = 10 + modified_abilities['str']
-    @result['attacks'] =
-      skip.include?(:attacks) ? [] : ([unarmed_attack] + character_weapons.flat_map { |item| weapon_attacks(item) })
+    @result['attacks'] = attacks(skip)
     @result['features'] = skip.include?(:features) ? [] : apply_features
     @result['schools'] = %w[wind] if main_class == 'songweaver' && level == 1
     @result['spells'] = skip.include?(:spells) ? [] : apply_spells
+    @result['direbeast_forms'] = available_direbeast_forms
+  end
+
+  def attacks(skip)
+    return [] if skip.include?(:attacks)
+    return direbeast_forms[direbeast_form]['attacks'].flat_map { |item| weapon_attacks(item.symbolize_keys) } if direbeast_form
+
+    ([unarmed_attack] + character_weapons.flat_map { |item| weapon_attacks(item) })
+  end
+
+  def stormshifter?
+    main_class == 'stormshifter'
+  end
+
+  def direbeast_forms
+    @direbeast_forms ||= Config.data('nimble', 'direbeasts').select { |_, v| v['level'] <= level }
+  end
+
+  def available_direbeast_forms
+    return unless stormshifter?
+
+    direbeast_forms.transform_values do |v|
+      v = v.slice('name', 'description', 'level')
+      v['description'] = markdown.call(value: translate(v['description']), version: 0.5)
+      v
+    end
   end
 
   def unarmed_attack
@@ -162,24 +187,31 @@ class NimbleDecorator < ApplicationDecoratorV2
     [primary, alternative].map { |ability| calculate_attack(item, ability, suffix: ability.upcase) }
   end
 
-  def calculate_attack(item, ability, suffix: nil) # rubocop: disable Metrics/AbcSize
+  def calculate_attack(item, ability, suffix: nil) # rubocop: disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     tags =
       item.dig(:items_info, 'damage_type').split('/').index_with { |type| I18n.t("tags.nimble.weapon.title.#{type}") }
         .merge(item.dig(:items_info, 'tooltips').index_with { |type| I18n.t("tags.nimble.weapon.title.#{type}") })
     tags['2handed'] = I18n.t('tags.nimble.weapon.title.2handed') if item.dig(:items_info, 'burden') == 2
     tags['load'] = I18n.t('tags.nimble.weapon.title.load', value: item.dig(:items_info, 'load')) if item.dig(:items_info, 'load')
     {
-      name: [item[:name] || translate(item[:items_name]), suffix].compact.join(' · '),
+      name: [
+        item[:name].is_a?(Hash) ? translate(item[:name]) : (item[:name] || translate(item[:items_name])),
+        suffix
+      ].compact.join(' · '),
       range: item.fetch(:items_info).values_at('range', 'reach').compact.first,
       damage: item.dig(:items_info, 'damage'),
-      damage_bonus: modified_abilities[ability] + @bonuses["#{ability}-#{item.dig(:items_info, 'type')}"].to_i,
+      damage_bonus: ability == 'level' ? level : damage_bonus(ability, item),
       notes: item[:notes] || [],
       ready_to_use: item.dig(:states, 'hands').to_i.positive?,
-      critable: weapons.include?("#{item.dig(:items_info, 'type')}-#{ability}"),
+      critable: ability == 'level' || weapons.include?("#{item.dig(:items_info, 'type')}-#{ability}"),
       tags: tags,
       features: item[:items_info]['features']&.map { |item| markdown.call(value: translate(item), version: 0.5) } || [],
       modifiers: transform_modifiers(item[:items_modifiers]).merge(transform_modifiers(item[:modifiers]))
     }.compact
+  end
+
+  def damage_bonus(ability, item)
+    modified_abilities[ability] + @bonuses["#{ability}-#{item.dig(:items_info, 'type')}"].to_i
   end
 
   def find_modified_abilities

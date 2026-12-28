@@ -11,6 +11,8 @@ module CharactersContext
 
       # rubocop: disable-next Metrics/BlockLength
       use_contract do
+        Forms = Dry::Types['strict.string'].enum('harmless', 'fearsome', 'beast_of_pack', 'beast_of_nightmares')
+
         params do
           required(:character).filled(type?: ::Nimble::Character)
           optional(:subclass).filled(:string)
@@ -40,6 +42,7 @@ module CharactersContext
           optional(:selected_features).hash
           optional(:learned_spells).hash
           optional(:money).filled(:integer, gteq?: 0)
+          optional(:direbeast_form).maybe(Forms)
         end
       end
 
@@ -70,38 +73,13 @@ module CharactersContext
           input[:character].assign_attributes(input.slice(:name))
           input[:character].save!
 
-          add_feats(input) if input.key?(:level)
-          add_subclass_feats(input) if input.key?(:subclass)
-          refresh_feats.call(character: input[:character]) if input.key?(:selected_features)
+          if input.key?(:level) || input.key?(:subclass) || input.key?(:selected_features)
+            refresh_feats.call(character: input[:character])
+          end
         end
         upload_avatar(input)
 
         { result: input[:character] }
-      end
-
-      def add_feats(input)
-        feats_relation(input).each { |feat| add_feat.call({ character: input[:character], feat: feat }) }
-      end
-
-      def feats_relation(input)
-        data = input[:character].data
-        class_feats = ::Nimble::Feat.where(origin: :class, origin_value: data.main_class)
-        subclass_feats = ::Nimble::Feat.where(origin: :subclass, origin_value: ::Nimble::Character.subclass_origin(data.subclass))
-        result = data.subclass.present? ? class_feats.or(subclass_feats) : class_feats
-
-        result.current_printing.where("conditions ->> 'level' = ?", input[:level].to_s)
-      end
-
-      def add_subclass_feats(input)
-        subclass_feats_relation(input).each { |feat| add_feat.call({ character: input[:character], feat: feat }) }
-      end
-
-      def subclass_feats_relation(input)
-        data = input[:character].data
-        ::Nimble::Feat.current_printing.where(origin: :subclass, origin_value: ::Nimble::Character.subclass_origin(data.subclass))
-          .where("conditions ->> 'level' IN (?)", (1..data.level).map(&:to_s))
-          .where("conditions ->> 'selected_feature' IS NULL")
-          .order(Arel.sql("(conditions ->> 'level')::integer"))
       end
 
       def upload_avatar(input)

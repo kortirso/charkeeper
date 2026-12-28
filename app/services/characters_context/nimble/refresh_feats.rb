@@ -9,8 +9,6 @@ module CharactersContext
 
       def remove_redundant_feats(...); end
 
-      def remove_not_available_feats(...); end
-
       def exclude_origins_from_remove
         ::Nimble::Feat::SELECTABLE_ORIGINS
       end
@@ -56,7 +54,7 @@ module CharactersContext
         subclass = ::Nimble::Character.subclass_origin(data.subclass)
 
         ::Nimble::Feat.current_printing
-          .where(origin_value: [data.main_class, subclass, character.id].compact.uniq)
+          .where(origin_value: [data.ancestry, data.main_class, subclass, character.id].compact.uniq)
           .where.not(origin: exclude_origins_from_remove)
       end
     end
