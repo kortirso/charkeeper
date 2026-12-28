@@ -206,11 +206,16 @@
 }
 
 .character-identity {
-  @apply flex items-center gap-4;
+  @apply flex items-start md:items-center gap-4;
 }
 
 .character-identity-content {
-  @apply min-w-0 flex-1;
+  @apply relative flex-1;
+}
+
+.character-identity-actions {
+  @apply flex relative;
+  @apply md:absolute top-0 right-0;
 }
 
 .character-identity h1 {
