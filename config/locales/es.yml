@@ -114,6 +114,10 @@ es:
   changelogs:
     title: "Charkeeper | Registro de cambios"
     description: "Registro de cambios de Charkeeper"
+    '1000000':
+      dc20:
+        title1: 0.11 support
+        desc1: total rebuilding DC20 characters management for better support 0.11 rules
     '5003':
       nimble:
         title1: Core integration
