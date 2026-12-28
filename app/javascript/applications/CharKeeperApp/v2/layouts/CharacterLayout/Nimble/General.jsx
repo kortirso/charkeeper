@@ -1,5 +1,6 @@
-import { createMemo, For } from 'solid-js';
+import { createMemo, For, Show } from 'solid-js';
 
+import { NimbleDirebeasts } from '../../../layouts';
 import { CharacterAttributes, CharacterIdentity, CharacterSkills, Conditions } from '../../../components';
 import { useAppLocale } from '../../../context';
 import { localize } from '../../../helpers';
@@ -52,7 +53,6 @@ export const NimbleGeneral = (props) => {
 
   return (
     <CharacterIdentity {...props} description={props.character.names?.ancestry_name} additional={additional()}>
-      
       <CharacterAttributes
         character={props.character}
         title={i18n().abilities}
@@ -84,6 +84,9 @@ export const NimbleGeneral = (props) => {
         onSaved={props.onReplaceCharacter}
       />
       <Conditions character={props.character} field="conditions" onReloadCharacter={props.onReloadCharacter} />
+      <Show when={props.character.direbeast_forms}>
+        <NimbleDirebeasts character={props.character} onReplaceCharacter={props.onReplaceCharacter} />
+      </Show>
       <CharacterSkills character={props.character} config={config} onOpenRoll={props.onOpenRoll} onSaved={props.onReplaceCharacter} />
     </CharacterIdentity>
   );
