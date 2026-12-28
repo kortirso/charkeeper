@@ -6,7 +6,7 @@
 [subrepo]
 	remote = git@github.com:kortirso/charkeeper_solid_app.git
 	branch = main
-	commit = e923342a8265236b10fe8c52615ba5954ffaed71
+	commit = 2457ad2654e2c6a33cbfad7c603ba647fa6e9976
 	method = merge
 	cmdver = 0.4.9
-	parent = 2d49ddc5b1633e3f34684f01f28c7ff3f8b7a982
+	parent = 0007dd09d36a09304d7196e73b318b5524d0adb2
