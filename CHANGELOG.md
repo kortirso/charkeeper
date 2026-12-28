@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Modified
 - hiding abilities hints for old Cthulhu characters
+- rendering crit damage for PF2 characters
 
 ## [1.0.0] - 2026-12-28
 ### Added

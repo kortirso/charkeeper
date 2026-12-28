@@ -14,7 +14,6 @@ import { RollTotal } from './RollTotal';
 const TRANSLATION = {
   en: {
     burst: 'Additional burst targets',
-    critical: 'Critical damage',
     criticalMethod: 'Pathfinder critical damage',
     damage: 'Damage',
     doubleDice: 'Roll twice as many dice',
@@ -27,7 +26,6 @@ const TRANSLATION = {
   },
   ru: {
     burst: 'Дополнительные цели от очереди',
-    critical: 'Критический урон',
     criticalMethod: 'Критический урон Pathfinder',
     damage: 'Урон',
     doubleDice: 'Бросить вдвое больше кубов',
@@ -40,7 +38,6 @@ const TRANSLATION = {
   },
   es: {
     burst: 'Objetivos adicionales por ráfaga',
-    critical: 'Daño crítico',
     criticalMethod: 'Daño crítico de Pathfinder',
     damage: 'Daño',
     doubleDice: 'Tirar el doble de dados',
@@ -216,13 +213,12 @@ export const DamageRoll = (props) => {
             }
           </For>
           <Show when={!props.scenario.command || result()?.total !== undefined}>
-            <RollTotal result={displayedResult()} modifier={modifier()} label={displayedLabel()} />
-          </Show>
-          <Show when={isPathfinder() && criticalResult()}>
-            <div class="damage-critical-inline" aria-live="polite">
-              <small>{i18n().critical}</small>
-              <strong>{criticalResult().total}</strong>
-            </div>
+            <RollTotal
+              result={displayedResult()}
+              modifier={modifier()}
+              label={displayedLabel()}
+              pathfinderCrit={isPathfinder() && criticalResult() ? criticalResult().total : null}
+            />
           </Show>
         </section>
         <Show when={result()?.damage !== undefined}>
