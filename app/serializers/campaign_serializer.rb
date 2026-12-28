@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class CampaignSerializer < ApplicationSerializer
-  ATTRIBUTES = %i[id name provider characters own].freeze
+  ATTRIBUTES = %i[id name provider characters own pregens].freeze
 
   attributes(*ATTRIBUTES)
 
@@ -10,7 +10,8 @@ class CampaignSerializer < ApplicationSerializer
       {
         id: member.id,
         character_id: member.character.id,
-        name: member.character.name
+        name: member.character.name,
+        is_pregen: object.pregens && member.character.user_id == object.user_id
       }
     end
   end

@@ -222,8 +222,11 @@ module Charkeeper
     }
 
     register('commands.campaigns_context.add_campaign') { CampaignsContext::AddCampaignCommand.new }
+    register('commands.campaigns_context.change') { CampaignsContext::ChangeCommand.new }
     register('commands.campaigns_context.join_campaign') { CampaignsContext::JoinCampaignCommand.new }
     register('commands.campaigns_context.remove_campaign') { CampaignsContext::RemoveCampaignCommand.new }
+
+    register('commands.campaigns_context.characters.take') { CampaignsContext::Characters::TakeCommand.new }
 
     register('commands.campaigns_context.items.add') { CampaignsContext::Items::AddCommand.new }
     register('commands.campaigns_context.items.change') { CampaignsContext::Items::ChangeCommand.new }

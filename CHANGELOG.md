@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## Unreleased
 ### Added
 - separate direbeasts form for Nimble druid characters
+- changing ownership for pregen characters of campaigns
 
 ### Modified
 - hiding abilities hints for old Cthulhu characters

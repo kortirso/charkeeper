@@ -1,11 +1,14 @@
 import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
 
-import { Button, CharacterPdfLink, createSheet, Equipment, Notes, Select } from '../../components';
+import { Button, CharacterPdfLink, createSheet, Equipment, Notes, Select, Checkbox } from '../../components';
 import { useAppLocale, useAppState } from '../../context';
 import { localize, performResponse } from '../../helpers';
 import { fetchCharactersRequest } from '../CharactersLayout/api';
 import { CampaignRolls } from './CampaignRolls';
-import { fetchCampaignRequest, joinCampaignRequest, removeCampaignMemberRequest, removeCampaignRequest } from './api';
+import {
+  fetchCampaignRequest, joinCampaignRequest, removeCampaignMemberRequest, removeCampaignRequest, changeCampaignRequest,
+  takeCampaignCharacterRequest
+} from './api';
 
 const TRANSLATION = {
   en: {
@@ -24,7 +27,9 @@ const TRANSLATION = {
     remove: 'Remove',
     delete: 'Delete campaign',
     confirmDelete: 'Delete this campaign and its data?',
-    cancel: 'Cancel'
+    cancel: 'Cancel',
+    pregens: 'Players can choose pregen characters',
+    take: 'Take'
   },
   ru: {
     general: 'Основное',
@@ -42,7 +47,9 @@ const TRANSLATION = {
     remove: 'Убрать',
     delete: 'Удалить кампанию',
     confirmDelete: 'Удалить кампанию и её данные?',
-    cancel: 'Отмена'
+    cancel: 'Отмена',
+    pregens: 'Игроки могут выбирать подготовленных персонажей',
+    take: 'Взять'
   },
   es: {
     general: 'Resumen',
@@ -60,7 +67,9 @@ const TRANSLATION = {
     remove: 'Quitar',
     delete: 'Eliminar campaña',
     confirmDelete: '¿Eliminar esta campaña y sus datos?',
-    cancel: 'Cancelar'
+    cancel: 'Cancelar',
+    pregens: 'Los jugadores pueden elegir personajes pregen',
+    take: 'Llevar'
   }
 };
 
@@ -145,12 +154,32 @@ export const Campaign = (props) => {
     props.onDelete
   );
 
+  const changePregens = () => mutate(
+    () => changeCampaignRequest(appState.accessToken, props.id, { pregens: !campaign().pregens }), // eslint-disable-line solid/reactivity
+    () => setCampaign((current) => ({ ...current, pregens: !campaign().pregens })) // eslint-disable-line solid/reactivity
+  )
+
+  const takeCharacter = (id) => mutate(
+    () => takeCampaignCharacterRequest(appState.accessToken, props.id, id), // eslint-disable-line solid/reactivity
+    () => setCampaign((current) => ({
+      ...current,
+      characters: current.characters.map((member) => {
+        if (member.character_id !== id) return member;
+
+        return { ...member, is_pregen: false }
+      })
+    }))
+  );
+
   const renderGeneral = () => (
     <section class="campaign-detail">
       <Show when={campaign()} fallback={<div class="loading">…</div>}>
         <h1 class="campaign-title">{campaign().name}</h1>
         <p>{i18n().campaignId} <code class="campaign-id">{campaign().id}</code></p>
-        <Show when={canAccessTabs()} fallback={<p>{i18n().joinRequired}</p>}>
+        <Show when={campaign().own}>
+          <Checkbox label={i18n().pregens} checked={campaign().pregens} onChange={changePregens} />
+        </Show>
+        <Show when={canAccessTabs() || campaign()?.pregens} fallback={<p>{i18n().joinRequired}</p>}>
           <h2>{i18n().characters}</h2>
           <Show when={campaign().characters.length} fallback={<p class="empty-state">{i18n().noCharacters}</p>}>
             <ul class="gapped-column">
@@ -161,6 +190,9 @@ export const Campaign = (props) => {
                     <CharacterPdfLink id={member.character_id} provider={campaign().provider} name={member.name} />
                     <Show when={campaign().own}>
                       <Button variant="secondary" size="small" disabled={pending()} onClick={() => removeCharacter(member.id)}>{i18n().remove}</Button>
+                    </Show>
+                    <Show when={!campaign().own && member.is_pregen}>
+                      <Button variant="secondary" size="small" onClick={() => takeCharacter(member.character_id)}>{i18n().take}</Button>
                     </Show>
                   </li>
                 }
