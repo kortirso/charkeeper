@@ -23,25 +23,13 @@ describe Frontend::CampaignsController do
 
         expect(response).to have_http_status :ok
         expect(response.parsed_body['campaigns'].size).to eq 2
-        expect(response_values.keys).to contain_exactly('id', 'name', 'provider', 'own')
+        expect(response_values.keys).to contain_exactly('id', 'name', 'provider', 'own', 'pregens')
         expect(response.parsed_body['campaigns'].pluck('id')).to contain_exactly(campaign1.id, campaign2.id)
       end
     end
   end
 
   describe 'GET#show' do
-    it 'returns the DC20 character ID and name for the campaign sheet link', :aggregate_failures do
-      campaign = create(:campaign, provider: 'dc20', user: user_session.user)
-      character = create(:dc20_character)
-      member = create(:campaign_character, campaign: campaign, character: character)
-      get :show, params: { id: campaign.id, charkeeper_access_token: access_token }
-
-      expect(response.parsed_body.dig('campaign', 'provider')).to eq 'dc20'
-      expect(response.parsed_body.dig('campaign', 'characters')).to eq(
-        [{ 'id' => member.id, 'character_id' => character.id, 'name' => character.name }]
-      )
-    end
-
     context 'for logged users' do
       let!(:campaign) { create :campaign, :daggerheart }
 
@@ -54,10 +42,35 @@ describe Frontend::CampaignsController do
       end
 
       context 'for existing campaign' do
+        it 'returns error' do
+          get :show, params: { id: campaign.id, charkeeper_access_token: access_token }
+
+          expect(response).to have_http_status :not_found
+        end
+      end
+
+      context 'for own campaign' do
+        before { campaign.update!(user: user_session.user) }
+
         it 'renders campaign' do
           get :show, params: { id: campaign.id, charkeeper_access_token: access_token }
 
           expect(response).to have_http_status :ok
+        end
+      end
+
+      context 'when dc20 campaign' do
+        let!(:campaign) { create :campaign, provider: 'dc20', user: user_session.user }
+        let!(:character) { create :dc20_character }
+        let!(:member) { create :campaign_character, campaign: campaign, character: character }
+
+        it 'returns the DC20 character ID and name for the campaign sheet link', :aggregate_failures do
+          get :show, params: { id: campaign.id, charkeeper_access_token: access_token }
+
+          expect(response.parsed_body.dig('campaign', 'provider')).to eq 'dc20'
+          expect(response.parsed_body.dig('campaign', 'characters')).to eq(
+            [{ 'id' => member.id, 'character_id' => character.id, 'name' => character.name, 'is_pregen' => false }]
+          )
         end
       end
     end
@@ -109,7 +122,7 @@ describe Frontend::CampaignsController do
         it 'returns error' do
           delete :destroy, params: { id: campaign.id, charkeeper_access_token: access_token }
 
-          expect(response).to have_http_status :forbidden
+          expect(response).to have_http_status :not_found
         end
       end
 

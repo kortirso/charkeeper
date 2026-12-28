@@ -307,9 +307,10 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :campaigns, only: %i[index show create destroy] do
+    resources :campaigns, only: %i[index show create update destroy] do
       resources :notes, only: %i[index create update destroy], module: 'campaigns'
       resource :join, only: %i[show create destroy], module: :campaigns
+      resources :takes, only: %i[create], module: 'campaigns'
 
       scope ':provider' do
         resources :items, only: %i[index create update destroy], module: 'campaigns' do
