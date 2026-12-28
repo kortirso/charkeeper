@@ -1385,7 +1385,15 @@
 }
 
 .roll-tray-total strong {
-  @apply text-2xl font-medium text-foreground;
+  @apply flex items-end text-2xl font-medium text-foreground gap-2;
+}
+
+.roll-tray-total strong p {
+  @apply font-medium;
+}
+
+.roll-tray-total strong p.crit-label {
+  @apply text-sm font-light;
 }
 
 .roll-tray-total span {

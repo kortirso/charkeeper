@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
+import { createMemo, createSignal, For, onMount, Show, batch } from 'solid-js';
 
 import { Button, Input } from '../../../../components';
 import { useAppLocale, useAppState } from '../../../../context';
@@ -78,6 +78,7 @@ export const D20Roll = (props) => {
   const [appState] = useAppState();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const maxAdvantage = () => Number(props.scenario.maxAdvantage || 1);
   const allowsBonusDice = () => ['dnd5', 'dnd2024'].includes(props.scenario.provider);
   const allowsHelpDie = () => props.scenario.provider === 'dc20';
@@ -96,26 +97,26 @@ export const D20Roll = (props) => {
 
   const resetResult = () => setResult(undefined);
 
-  const changeMode = (value) => {
+  const changeMode = (value) => batch(() => {
     setMode(value);
     resetResult();
-  };
+  });
 
-  const changeAdditionalDice = (value) => {
+  const changeAdditionalDice = (value) => batch(() => {
     const nextValue = Math.min(Math.max(Number(value) || 1, 1), maxAdvantage());
     setAdditionalDice(nextValue);
     resetResult();
-  };
+  });
 
-  const changeSituationalBonus = (value) => {
+  const changeSituationalBonus = (value) => batch(() => {
     setSituationalBonus(Number(value));
     resetResult();
-  };
+  });
 
-  const addHelpDie = (type) => {
+  const addHelpDie = (type) => batch(() => {
     setHelpDie(type);
     resetResult();
-  };
+  });
 
   const calculateResult = (rolls) => {
     const checkRolls = allowsHelpDie() && helpDie() ? rolls.slice(0, -1) : rolls;
@@ -186,15 +187,15 @@ export const D20Roll = (props) => {
     setPending(false);
   };
 
-  const addBonusDie = (type) => {
+  const addBonusDie = (type) => batch(() => {
     setBonusDice((currentDice) => [...currentDice, type]);
     resetResult();
-  };
+  });
 
-  const removeBonusDie = (index) => {
+  const removeBonusDie = (index) => batch(() => {
     setBonusDice((currentDice) => currentDice.filter((_, dieIndex) => dieIndex !== index));
     resetResult();
-  };
+  });
 
   const rerollBonusDie = async (index) => {
     setPending(true);
