@@ -13,12 +13,13 @@ export const CharacterPdfLink = (props) => {
     <Show when={!standalone && PDF_PROVIDERS.includes(props.provider)}>
       <a
         class="character-pdf-link"
-        aria-label={`PDF · ${props.name}`}
+        onClick={() => props.onClick?.()}
+        aria-label={`${props.label || 'PDF'} · ${props.name}`}
         href={`/${pdfLocale()}/characters/${props.id}.pdf?inline=1`}
         target="_blank"
         rel="noopener noreferrer"
       >
-        PDF
+        {props.label || 'PDF'}
       </a>
     </Show>
   );

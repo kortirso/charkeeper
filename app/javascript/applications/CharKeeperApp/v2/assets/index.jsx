@@ -10,6 +10,7 @@ export * from './Close';
 export * from './CombatRest';
 export * from './Craft';
 export * from './DragHandle';
+export * from './Dots';
 export * from './Drink';
 export * from './DiceIcon';
 export * from './Edit';

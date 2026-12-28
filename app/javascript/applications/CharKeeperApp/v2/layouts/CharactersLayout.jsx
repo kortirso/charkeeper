@@ -5,9 +5,9 @@ import { DragDropProvider } from '@dnd-kit/solid';
 import {
   ContentLayout, NewCharacterForm, Pathfinder2, Daggerheart, Dnd5, Dnd2024, Fallout, Dc20, Nimble, Cosmere, Cthulhu7, Fate
 } from '../layouts';
-import { Button, CharacterPdfLink, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
+import { Button, CharacterListActions, createRoll, createSheet, LayoutNavButtonSortable } from '../components';
 import { useAppLocale, useAppState } from '../context';
-import { Close, DiceIcon } from '../assets';
+import { DiceIcon } from '../assets';
 import { localize, performResponse } from '../helpers';
 import { createReorderRequest, fetchCharactersRequest, removeCharacterRequest } from './CharactersLayout/api';
 import { dndClassNames, dndDescription, useDndLocale } from './CharacterLayout/Dnd5/locale';
@@ -247,19 +247,7 @@ export const CharactersLayout = (props) => {
                       additional={additional(character)}
                       onClick={() => setCurrentCharacter(character)}
                       actions={
-                        <div class="character-list-actions" onClick={(event) => event.stopPropagation()}>
-                          <CharacterPdfLink id={character.id} provider={character.provider} name={character.name} />
-                          <button
-                            type="button"
-                            class="character-list-delete"
-                            aria-label={`${i18n().deleteCharacter} «${character.name}»`}
-                            title={i18n().deleteCharacter}
-                            disabled={deleting()}
-                            onClick={() => confirmDelete(character)}
-                          >
-                            <Close size={24} />
-                          </button>
-                        </div>
+                        <CharacterListActions character={character} deleting={deleting()} onDelete={confirmDelete} />
                       }
                     />
                   }
