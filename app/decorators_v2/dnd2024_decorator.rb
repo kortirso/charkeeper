@@ -179,6 +179,8 @@ class Dnd2024Decorator < ApplicationDecoratorV2
     end
     @result['speed'] = [@result['speed'] - (conditions_v2['exhaustion'].to_i * 5), 0].max
 
+    # Keep granted movement modes distinct from the default half-speed values.
+    @result['movement_modes'] = speeds.keys | beast_config.fetch('speeds', {}).keys
     @result['speeds'] =
       DEFAULT_SPEEDS.index_with { speed / 2 }.merge(speeds).transform_values { |value| value.zero? ? speed : value }
     @result['speeds'].merge!(beast_config.fetch('speeds', {}))

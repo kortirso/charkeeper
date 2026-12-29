@@ -26,6 +26,15 @@ class DaggerheartDecorator < ApplicationDecoratorV2
     self
   end
 
+  # Vault cards need evaluated descriptions without contributing their modifiers.
+  def domain_cards
+    active = features.index_by { |feature| feature[:id] }
+    @character.domain_cards.map do |link|
+      payload = active[link.id] || feature_payload(link)
+      payload.merge(ready: link.ready_to_use, level: link.feat.conditions['level'], used_count: link.used_count)
+    end
+  end
+
   private
 
   def generate_basis_abilities

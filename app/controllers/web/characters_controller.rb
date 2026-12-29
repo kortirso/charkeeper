@@ -15,7 +15,7 @@ module Web
         end
         format.pdf do
           send_data(
-            SheetsContext::Pdf::Generate.new.call(character: @character),
+            character_pdf,
             type: 'application/pdf',
             disposition: params[:inline] == '1' ? 'inline' : 'attachment',
             filename: "#{@character.name}.pdf"
@@ -25,6 +25,14 @@ module Web
     end
 
     private
+
+    def character_pdf
+      if SheetsContextV2::Pdf::Generate.supports?(@character, version: params[:version])
+        SheetsContextV2::Pdf::Generate.new.call(character: @character, locale: params[:locale])
+      else
+        SheetsContext::Pdf::Generate.new.call(character: @character)
+      end
+    end
 
     def find_character
       @character = Character.find(params.expect(:id))
