@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Modified
 - PDF generating
 
+### Fixed
+- dropdowns for mobile screens
+
 ## [1.0.1] - 2026-12-28
 ### Added
 - separate direbeasts form for Nimble druid characters

@@ -2842,13 +2842,15 @@
 }
 
 .select-dropdown {
-  @apply absolute left-0 right-0 top-[calc(100%+0.375rem)] z-30 flex max-h-64 flex-col overflow-y-auto overscroll-contain;
+  @apply absolute left-0 right-0 top-[calc(100%)] z-30 flex flex-col overflow-y-auto overscroll-contain;
   @apply rounded-lg border border-border bg-surface-raised p-1 shadow-xl;
+  @apply max-h-30 sm:max-h-64;
 }
 
 .select-option {
-  @apply flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm text-foreground;
+  @apply flex min-h-8 sm:min-h-10 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-md px-3 text-left text-sm text-foreground;
   @apply hover:bg-accent-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus;
+  @apply py-1 sm:py-2;
 }
 
 .select-option-active {
