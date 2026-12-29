@@ -9,7 +9,7 @@ export const performResponse = (response, successCallback, errorCallback) => {
 
 export const apiRequest = async ({ url, options }) => {
   if (standalone) url = `https://${await readHost()}${url}`;
-  url += `${url.includes('?') ? '&' : '?'}platform=${platform}&version=1.0.1`;
+  url += `${url.includes('?') ? '&' : '?'}platform=${platform}&version=1.0.2`;
 
   return fetch(url, options)
     .then((response) => {

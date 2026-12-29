@@ -114,7 +114,7 @@ export const SettingsTab = () => {
             </p>
           </Show>
         </div>
-        <p class="py-3 px-4 dark:text-snow">{t('pages.settingsPage.version')} 1.0.1, 2026.12.28</p>
+        <p class="py-3 px-4 dark:text-snow">{t('pages.settingsPage.version')} 1.0.2, 2026.12.29</p>
       </div>
     </>
   );

@@ -12,7 +12,7 @@ export const performResponse = (response, successCallback, errorCallback) => {
 export const apiRequest = async ({ url, options }) => {
   if (window.__TAURI_INTERNALS__) {
     const { platform } = window.__TAURI__.os;
-    const platformData = `platform=${platform()}&version=1.0.1`;
+    const platformData = `platform=${platform()}&version=1.0.2`;
 
     const cacheValue = await readFromCache(CHARKEEPER_HOST_CACHE_NAME);
     const base_host = cacheValue === null || cacheValue === undefined ? 'charkeeper.org' : cacheValue;
@@ -20,7 +20,7 @@ export const apiRequest = async ({ url, options }) => {
     if (url.endsWith('.json')) url = `https://${base_host}${url}?${platformData}`;
     else url = `https://${base_host}${url}&${platformData}`;
   } else {
-    const platformData = `platform=web&version=1.0.1`;
+    const platformData = `platform=web&version=1.0.2`;
 
     if (url.endsWith('.json')) url = `${url}?${platformData}`;
     else url = `${url}&${platformData}`;
