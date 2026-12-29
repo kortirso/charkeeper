@@ -128,6 +128,12 @@ module Daggerheart
       1
     end
 
+    def domain_cards
+      feats.includes(:feat)
+        .where(feats: { origin: Daggerheart::Feat.origins.fetch('domain_card') })
+        .where.not(feats: { origin_value: '' })
+    end
+
     def selected_domains
       (
         (

@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { useAppLocale } from '../../../context';
 import { localize, standalone } from '../../../helpers';
 
-const PDF_PROVIDERS = ['daggerheart', 'dnd5', 'dnd2024', 'pathfinder2', 'dc20', 'cosmere'];
+const PDF_PROVIDERS = ['daggerheart', 'dnd5', 'dnd2024', 'pathfinder2', 'dc20', 'cosmere', 'nimble', 'cthulhu7', 'fate'];
 
 export const CharacterPdfLink = (props) => {
   const [locale] = useAppLocale();

@@ -63,7 +63,7 @@ module Frontend
         def spells
           return [] if params[:version].blank?
 
-          @character.feats.includes(:feat).where(feats: { origin: 7 }).where.not(feats: { origin_value: '' })
+          @character.domain_cards
         end
 
         def update_params
