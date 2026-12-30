@@ -3,8 +3,6 @@
 module ResourcesContext
   class RefreshCommand < BaseCommand
     use_contract do
-      config.messages.namespace = :resource
-
       params do
         required(:resource).filled(type?: ::Character::Resource)
         optional(:value).filled(:integer, gteq?: 0)

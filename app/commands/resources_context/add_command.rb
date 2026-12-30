@@ -7,17 +7,13 @@ module ResourcesContext
     ]
 
     use_contract do
-      config.messages.namespace = :resource
-
-      Directions = Dry::Types['strict.integer'].enum(0, 1)
+      Kinds = Dry::Types['strict.string'].enum('simple', 'bar', 'slots', 'binary')
 
       params do
         required(:resourceable).filled(type_included_in?: [::Character, ::Campaign])
-        required(:name).filled(:string, max_size?: 50)
-        optional(:reset_direction).filled(Directions)
-        optional(:max_value).filled(:integer, gteq?: 1)
-        optional(:resets).hash
-        optional(:description).filled(:string, max_size?: 1_000)
+        required(:name).filled(:string, max_size?: 25)
+        required(:max_value).filled(:integer, gteq?: 1)
+        optional(:kind).filled(Kinds)
       end
     end
 
@@ -25,8 +21,6 @@ module ResourcesContext
 
     def do_prepare(input)
       input[:name] = sanitize(input[:name])
-      input[:description] = sanitize(input[:description]) if input[:description]
-      input[:resets]&.transform_values!(&:to_i)
     end
 
     def do_persist(input)

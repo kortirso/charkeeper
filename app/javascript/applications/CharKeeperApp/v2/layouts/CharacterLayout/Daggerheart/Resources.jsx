@@ -9,12 +9,10 @@ import { updateCharacterAttributesRequest } from '../../../components/substances
 
 const TRANSLATION = {
   en: {
-    active: 'Available',
     armorSlots: 'Armor slots',
     decreaseDie: 'Decrease die',
     health: 'Wounds',
     hope: 'Hope',
-    inactive: 'Unavailable',
     increaseDie: 'Increase die',
     major: 'Major damage',
     majorDamage: 'Mark 2 wounds',
@@ -30,12 +28,10 @@ const TRANSLATION = {
     proficiency: 'Proficiency'
   },
   ru: {
-    active: 'Есть',
     armorSlots: 'Слоты брони',
     decreaseDie: 'Уменьшить кость',
     health: 'Раны',
     hope: 'Надежда',
-    inactive: 'Нет',
     increaseDie: 'Увеличить кость',
     major: 'Ощутимый урон',
     majorDamage: '2 раны',
@@ -51,12 +47,10 @@ const TRANSLATION = {
     proficiency: 'Мастерство'
   },
   es: {
-    active: 'Disponible',
     armorSlots: 'Ranuras de armadura',
     decreaseDie: 'Reducir dado',
     health: 'Heridas',
     hope: 'Esperanza',
-    inactive: 'No disponible',
     increaseDie: 'Aumentar dado',
     major: 'Daño mayor',
     majorDamage: 'Marca 2 heridas',
@@ -141,7 +135,11 @@ export const DaggerheartResources = (props) => {
     <>
       <CharacterKeyStats raised items={keyStats()} />
       <CharacterResourceSection
-        action={<RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />}
+        character={props.character}
+        onReplaceCharacter={props.onReplaceCharacter}
+        action={
+          <RestButton character={props.character} onReloadCharacter={props.onReloadCharacter} onReplaceCharacter={props.onReplaceCharacter} />
+        }
         settings={
           <div class="character-resource-settings">
             <Checkbox
@@ -189,8 +187,6 @@ export const DaggerheartResources = (props) => {
             label={i18n().rallyDie}
             die={rallyDie()}
             active={rallyActive()}
-            activeLabel={i18n().active}
-            inactiveLabel={i18n().inactive}
             minimum={6}
             maximum={8}
             decreaseLabel={i18n().decreaseDie}

@@ -301,7 +301,7 @@ export const Dc20Resources = (props) => {
           <Select label={i18n().bleedSpend} options={bleedOptions()} value={bleedSpend()} onChange={setBleedSpend} />
         </div>
       </Show>
-      <CharacterResourceSection>
+      <CharacterResourceSection character={props.character} onReplaceCharacter={props.onReplaceCharacter}>
         <For each={resources()}>
           {([slug, label, values, limit]) =>
             <CharacterResourceBar

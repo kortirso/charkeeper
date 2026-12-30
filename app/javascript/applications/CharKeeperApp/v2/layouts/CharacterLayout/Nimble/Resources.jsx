@@ -163,7 +163,7 @@ export const NimbleResources = (props) => {
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}
         onTemporaryIncrease={() => changeTemporaryHealth(1)}
       />
-      <CharacterResourceSection>
+      <CharacterResourceSection character={props.character} onReplaceCharacter={props.onReplaceCharacter}>
         <CharacterResourceBar
           label={i18n().wounds}
           value={props.character.wounds_spent}

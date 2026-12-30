@@ -37,6 +37,13 @@ class DaggerheartDecorator < ApplicationDecoratorV2
 
   private
 
+  def find_resources
+    @character.resources.joins(:custom_resource)
+      .hashable_pluck(
+        :id, :value, 'custom_resources.name', 'custom_resources.max_value', 'custom_resources.id', 'custom_resources.kind'
+      )
+  end
+
   def generate_basis_abilities
     @result['tier'] = find_tier
   end
@@ -291,11 +298,6 @@ class DaggerheartDecorator < ApplicationDecoratorV2
     return 2 if level >= 2
 
     1
-  end
-
-  def find_resources
-    @character.resources.joins(:custom_resource)
-        .hashable_pluck(:id, :value, 'custom_resources.name', 'custom_resources.max_value')
   end
 
   def find_modified_traits

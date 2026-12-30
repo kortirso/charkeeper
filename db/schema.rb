@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_140116) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_125713) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -240,10 +240,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_140116) do
     t.string "name", null: false
     t.text "description"
     t.integer "max_value", default: 1, null: false
-    t.jsonb "resets", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "reset_direction", default: 0, null: false, comment: "0 - сброс к нулю, 1 - сброс к максимуму"
+    t.integer "kind", limit: 2, default: 1, null: false
     t.index ["resourceable_id", "resourceable_type"], name: "idx_on_resourceable_id_resourceable_type_718cca992a"
   end
 

@@ -11,7 +11,7 @@ module Dc20
                :starting_movement, :tier, :conditions, :attacks, :health, :path_points, :paths, :mana_points, :maneuvers,
                :maneuver_points, :stamina_points, :grit_points, :rest_points, :mana_spend_limit, :stamina_spend_limit,
                :cantrips, :spells, :talent_points, :epic_boon_points, :epic_boons, :attribute_limit, :spell_attack,
-               :next_prestige, :remaining_paragon, :remaining_talents,
+               :next_prestige, :remaining_paragon, :remaining_talents, :resources,
                :selected_talents, :subclass, :speeds, :jump, :size, :breath, :spell_list, :spell_check, :spell_class,
                :selected_additional_talents, :ancestry_points, :damages, :resistances, :conditions_v2, :abilities, :martial_check,
                :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms, :wild_form_limits,
@@ -26,7 +26,7 @@ module Dc20
              :martial_check, :spell_attack, :combat_expertise, :spell_filter, :wild_form_available, :wild_form, :wild_forms,
              :wild_form_limits, :untrained_equipment, :equipment_penalty, :focus_properties, :save_points, :save_advantages,
              :death_save_bonus, :condition_immunities, :attribute_limit, :ancestry_limit, :next_prestige,
-             :remaining_paragon, :remaining_talents, to: :decorator
+             :remaining_paragon, :remaining_talents, :resources, to: :decorator
     delegate :id, :created_at, :data, to: :object
     delegate :money, :epic_boons, :save_bonuses, :guide_step, :selected_talents, :subclass, :selected_additional_talents,
              :ancestry_points, :abilities, :attribute_points, :classes, :ancestries, :conditions, :conditions_v2,

@@ -8,11 +8,12 @@ module Nimble
                :skill_points, :modified_abilities, :initiative, :size, :abilities, :armor, :speed, :health, :wounds_max, :money,
                :wounds_spent, :languages, :attacks, :features, :hit_die_max, :hit_die_spent, :hit_die, :saves, :subclass,
                :conditions, :separate_shield, :shield, :key_points, :secondary_points, :keys, :schools, :mana_max, :mana_spent,
-               :spell_level, :spells, :utility_spells_limit, :learned_spells, :save_dc, :names, :direbeast_forms, :direbeast_form
+               :spell_level, :spells, :utility_spells_limit, :learned_spells, :save_dc, :names, :direbeast_forms, :direbeast_form,
+               :resources
 
     delegate :skills, :modified_abilities, :initiative, :armor, :shield, :speed, :wounds_max, :attacks, :features, :hit_die_max,
              :hit_die_spent, :hit_die, :saves, :keys, :schools, :mana_max, :spell_level, :spells, :utility_spells_limit, :save_dc,
-             :direbeast_forms, to: :decorator
+             :direbeast_forms, :resources, to: :decorator
     delegate :data, to: :object
     delegate :level, :guide_step, :ancestry, :main_class, :skill_points, :abilities, :health, :wounds_spent, :languages, :size,
              :subclass, :conditions, :separate_shield, :key_points, :secondary_points, :mana_spent, :learned_spells, :money,

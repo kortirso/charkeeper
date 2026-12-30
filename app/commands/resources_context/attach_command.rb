@@ -3,8 +3,6 @@
 module ResourcesContext
   class AttachCommand < BaseCommand
     use_contract do
-      config.messages.namespace = :resource
-
       params do
         required(:character).filled(type?: ::Character)
         required(:custom_resource).filled(type?: ::CustomResource)

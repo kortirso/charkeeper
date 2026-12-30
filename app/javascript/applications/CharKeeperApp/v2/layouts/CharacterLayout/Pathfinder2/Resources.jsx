@@ -113,7 +113,7 @@ export const Pathfinder2Resources = (props) => {
         onTemporaryDecrease={Number(health().temp || 0) > 0 ? () => changeTemporaryHealth(-1) : undefined}
         onTemporaryIncrease={() => changeTemporaryHealth(1)}
       />
-      <CharacterResourceSection>
+      <CharacterResourceSection character={props.character} onReplaceCharacter={props.onReplaceCharacter}>
         <CharacterResourceSlots
           label={i18n().dying}
           value={props.character.dying_condition_value || 0}

@@ -33,11 +33,19 @@ class NimbleDecorator < ApplicationDecoratorV2
     calculate_modifiers
     apply_modifiers
     calculate_secondary_abilities(skip)
+    @result['resources'] = find_resources
 
     self
   end
 
   private
+
+  def find_resources
+    @character.resources.joins(:custom_resource)
+      .hashable_pluck(
+        :id, :value, 'custom_resources.name', 'custom_resources.max_value', 'custom_resources.id', 'custom_resources.kind'
+      )
+  end
 
   def calculate_primary_modifiers
     modifiers.each do |modifier|

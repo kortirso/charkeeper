@@ -10,14 +10,12 @@ import { changeCharacterHealthRequest, updateCharacterAttributesRequest } from '
 
 const TRANSLATION = {
   en: {
-    active: 'Available',
     bardic: 'Bardic inspiration',
     decreaseDie: 'Decrease die',
     deathFailure: 'Death failures',
     deathSuccess: 'Death successes',
     heroic: 'Heroic inspiration',
     hitDice: 'Hit dice',
-    inactive: 'Unavailable',
     increaseDie: 'Increase die',
     showBardic: 'Show Bardic inspiration',
     armorClass: 'Armor class',
@@ -30,14 +28,12 @@ const TRANSLATION = {
     swimSpeed: 'Swim speed'
   },
   ru: {
-    active: 'Есть',
     bardic: 'Бардовское вдохновение',
     decreaseDie: 'Уменьшить кость',
     deathFailure: 'Провалы при смерти',
     deathSuccess: 'Успехи при смерти',
     heroic: 'Героическое вдохновение',
     hitDice: 'Кости здоровья',
-    inactive: 'Нет',
     increaseDie: 'Увеличить кость',
     showBardic: 'Показывать бардовское вдохновение',
     armorClass: 'Класс брони',
@@ -50,14 +46,12 @@ const TRANSLATION = {
     swimSpeed: 'Скорость плавания'
   },
   es: {
-    active: 'Disponible',
     bardic: 'Inspiración bárdica',
     decreaseDie: 'Reducir dado',
     deathFailure: 'Fallos de muerte',
     deathSuccess: 'Éxitos de muerte',
     heroic: 'Inspiración heroica',
     hitDice: 'Dados de golpe',
-    inactive: 'No disponible',
     increaseDie: 'Aumentar dado',
     showBardic: 'Mostrar inspiración bárdica',
     armorClass: 'Clase de armadura',
@@ -74,18 +68,17 @@ const TRANSLATION = {
 const SETTINGS_CACHE_NAME = 'DndStaticSettings';
 
 export const DndResources = (props) => {
-  const [locale] = useAppLocale();
-  const [appState] = useAppState();
-
   const [bardicDie, setBardicDie] = createSignal(6);
   const [showBardic, setShowBardic] = createSignal(true);
+
+  const [locale] = useAppLocale();
+  const [appState] = useAppState();
 
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const health = () => props.character.health || {};
   const deathSaves = () => props.character.death_saving_throws || {};
-  const bardicActive = () => props.character.bardic_inspiration !== null
-    && props.character.bardic_inspiration !== undefined;
+  const bardicActive = () => props.character.bardic_inspiration !== null && props.character.bardic_inspiration !== undefined;
 
   createEffect(() => {
     if (bardicActive()) setBardicDie(props.character.bardic_inspiration);
@@ -188,6 +181,8 @@ export const DndResources = (props) => {
         onTemporaryIncrease={() => changeTemporaryHealth(1)}
       />
       <CharacterResourceSection
+        character={props.character}
+        onReplaceCharacter={props.onReplaceCharacter}
         settings={
           <div class="character-resource-settings">
             <Checkbox
@@ -213,8 +208,6 @@ export const DndResources = (props) => {
         <CharacterToggleResource
           label={i18n().heroic}
           active={props.character.heroic_inspiration}
-          activeLabel={i18n().active}
-          inactiveLabel={i18n().inactive}
           onToggle={(value) => updateCharacter({ heroic_inspiration: value })}
         />
         <Show when={showBardic()}>
@@ -222,8 +215,6 @@ export const DndResources = (props) => {
             label={i18n().bardic}
             die={bardicDie()}
             active={bardicActive()}
-            activeLabel={i18n().active}
-            inactiveLabel={i18n().inactive}
             minimum={6}
             maximum={12}
             decreaseLabel={i18n().decreaseDie}

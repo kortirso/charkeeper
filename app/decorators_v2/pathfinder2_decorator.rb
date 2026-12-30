@@ -19,7 +19,7 @@ class Pathfinder2Decorator < ApplicationDecoratorV2
   FAMILIAR_FEATS = %w[animal_accomplice leshy_familiar familiar].freeze
   ANIMAL_FEATS = %w[druid_animal_companion ranger_animal_companion].freeze
 
-  def call(character:, simple: false, version: nil)
+  def call(character:, simple: false, version: nil) # rubocop: disable Metrics/AbcSize
     @character = character
     @version = version
     @result = character.data.attributes
@@ -41,6 +41,7 @@ class Pathfinder2Decorator < ApplicationDecoratorV2
 
     @result['features'] = apply_features
     @result['formatted_static_spells'] = format_static_spells
+    @result['resources'] = find_resources
     @result =
       @result.except('selected_features', 'defense_gear', 'base_spell_attack', 'base_spell_dc', 'available_features_slugs')
 
@@ -48,6 +49,13 @@ class Pathfinder2Decorator < ApplicationDecoratorV2
   end
 
   private
+
+  def find_resources
+    @character.resources.joins(:custom_resource)
+      .hashable_pluck(
+        :id, :value, 'custom_resources.name', 'custom_resources.max_value', 'custom_resources.id', 'custom_resources.kind'
+      )
+  end
 
   def generate_basis # rubocop: disable Metrics/AbcSize
     @result['name'] = @character.name
