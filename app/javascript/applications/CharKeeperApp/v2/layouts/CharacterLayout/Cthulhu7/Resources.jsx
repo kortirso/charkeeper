@@ -63,7 +63,7 @@ export const Cthulhu7Resources = (props) => {
         onDamage={(value) => changeValue('health', -value, props.character.health_max)}
         onHeal={Number(props.character.health || 0) < Number(props.character.health_max || 0) ? (value) => changeValue('health', value, props.character.health_max) : undefined}
       />
-      <CharacterResourceSection>
+      <CharacterResourceSection character={props.character} onReplaceCharacter={props.onReplaceCharacter}>
         <For each={resources()}>
           {([slug, label, value, maximum]) =>
             <CharacterResourceBar

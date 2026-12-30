@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show, batch } from 'solid-js';
 
 import { Button, ConditionCard, Input, SectionHeading, Select } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
@@ -116,11 +116,14 @@ export const Pathfinder2Damages = (props) => {
   const [damageType, setDamageType] = createSignal();
   const [value, setValue] = createSignal(1);
   const [pending, setPending] = createSignal(false);
+
   const [locale] = useAppLocale();
   const [appState] = useAppState();
+
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
 
   const manual = () => props.character.damage_reduction || {};
+
   const effects = createMemo(() => Object.entries(props.character.total_damage_reduction || {}).flatMap(([type, impacts]) =>
     Object.entries(impacts).map(([kind, total]) => ({
       type,
@@ -129,17 +132,19 @@ export const Pathfinder2Damages = (props) => {
       value: manual()[kind]?.[type]
     }))
   ));
+
   const types = createMemo(() => Object.fromEntries(
     Object.entries(i18n().damages).filter(([type]) => !Object.hasOwn(manual()[impact()] || {}, type))
   ));
+
   const effectName = ({ kind, type }) => `${i18n().impacts[kind] || kind} · ${i18n().damages[type] || type}`;
 
-  const start = () => {
+  const start = () => batch(() => {
     setImpact('resistance');
     setDamageType(undefined);
     setValue(1);
     setAdding(true);
-  };
+  });
 
   const update = async (reductions, closeForm = false) => {
     if (pending()) return;
@@ -157,6 +162,11 @@ export const Pathfinder2Damages = (props) => {
       setPending(false);
     }
   };
+
+  const selectImpact = (kind) => batch(() => {
+    setImpact(kind);
+    if (Object.hasOwn(manual()[kind] || {}, damageType())) setDamageType(undefined);
+  });
 
   const change = (kind, type, next, closeForm = false) => update({
     ...manual(),
@@ -181,10 +191,7 @@ export const Pathfinder2Damages = (props) => {
       </SectionHeading>
       <Show when={adding()}>
         <div class="inset-panel damage-form">
-          <Select label={i18n().impact} options={i18n().impacts} value={impact()} disabled={pending()} onChange={(kind) => {
-            setImpact(kind);
-            if (Object.hasOwn(manual()[kind] || {}, damageType())) setDamageType(undefined);
-          }} />
+          <Select label={i18n().impact} options={i18n().impacts} value={impact()} disabled={pending()} onChange={selectImpact} />
           <Select label={i18n().impactType} options={types()} value={damageType()} onChange={setDamageType} disabled={pending()} searchable />
           <Show when={impact() !== 'immune'}>
             <Input type="number" min="1" label={i18n().impactValue} value={value()} disabled={pending()} onInput={(next) => setValue(Math.max(1, Number.parseInt(next, 10) || 1))} />
@@ -198,7 +205,7 @@ export const Pathfinder2Damages = (props) => {
       <div class="conditions-list damage-list">
         <Show when={effects().length > 0} fallback={<p class="empty-state">{i18n().empty}</p>}>
           <For each={effects()}>
-            {(effect) => (
+            {(effect) =>
               <ConditionCard
                 title={effectName(effect)}
                 value={effect.kind === 'immune' ? undefined : (effect.value ?? effect.total)}
@@ -212,7 +219,7 @@ export const Pathfinder2Damages = (props) => {
                   <span class="condition-description">{i18n().effective} · {effect.total}</span>
                 </Show>
               </ConditionCard>
-            )}
+            }
           </For>
         </Show>
       </div>

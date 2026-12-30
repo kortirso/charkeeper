@@ -1743,15 +1743,19 @@
 }
 
 .character-resource {
-  @apply flex min-h-20 flex-col justify-center raised-panel p-3;
+  @apply flex min-h-20 flex-col raised-panel p-3;
 }
 
 .character-resource-heading {
-  @apply flex items-center justify-between gap-3 text-xs text-muted;
+  @apply flex items-center justify-between;
 }
 
-.character-resource-heading strong {
-  @apply whitespace-nowrap text-sm font-medium text-foreground;
+.character-resource-heading-title {
+  @apply text-sm text-muted;
+}
+
+.character-resource-heading-value {
+  @apply whitespace-nowrap text-sm font-medium text-foreground flex items-center gap-2;
 }
 
 .character-resource-track {
@@ -1782,7 +1786,7 @@
   @apply mt-3 flex justify-end gap-2;
 }
 
-.character-resource-controls button {
+.character-resource-control {
   @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-lg text-foreground;
   @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
 }
@@ -1803,12 +1807,12 @@
   @apply mt-3 flex flex-wrap gap-1.5;
 }
 
-.character-resource-slots button {
+.character-resource-slots button, .character-resource-toggle {
   @apply size-5 cursor-pointer rounded border border-border bg-canvas;
   @apply hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-default;
 }
 
-.character-resource-slots button.active {
+.character-resource-slots button.active, .character-toggle-resource button.active {
   @apply border-accent bg-accent;
 }
 
@@ -1816,72 +1820,16 @@
   @apply border-border bg-border opacity-50;
 }
 
-.character-toggle-resource {
-  @apply flex-row items-center justify-between gap-3;
-}
-
-.character-toggle-resource > span, .character-die-resource > span {
-  @apply text-xs text-muted;
-}
-
-.character-toggle-resource > button {
-  @apply min-w-16 cursor-pointer rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
-}
-
-.character-toggle-resource > button.active {
-  @apply border-accent bg-accent-soft text-accent;
-}
-
 .character-die-resource {
   @apply gap-3;
 }
 
-.character-die-resource > div {
-  @apply flex items-center justify-center gap-2;
-}
-
-.character-die-resource > div > button:not(.character-die-toggle) {
-  @apply flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-lg text-foreground;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-35;
-}
-
-.character-die-toggle {
-  @apply flex min-w-20 cursor-pointer flex-col items-center rounded-lg border border-border bg-canvas px-3 py-1.5 text-lg text-muted;
-  @apply hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus;
-}
-
-.character-die-toggle small {
-  @apply text-[10px] uppercase tracking-wide;
-}
-
-.character-die-toggle.active {
-  @apply border-accent bg-accent-soft text-accent;
+.character-die-resource-buttons {
+  @apply mt-3 flex items-center justify-end gap-2;
 }
 
 .character-resource-stats {
   @apply flex flex-wrap gap-2;
-}
-
-.character-resource-stat {
-  @apply flex min-w-24 flex-1 items-center justify-between gap-3 canvas-panel px-3 py-2;
-}
-
-.character-resource-stat span {
-  @apply text-xs text-muted;
-}
-
-.character-resource-stat strong {
-  @apply text-lg font-medium text-foreground;
-}
-
-.character-resource-stat > button {
-  @apply flex w-full cursor-pointer items-center justify-between gap-3 text-left;
-  @apply hover:text-accent focus-visible:focus-outline;
-}
-
-.character-resource-stat.interactive {
-  @apply border border-accent/30;
 }
 
 .character-health-actions {
@@ -2926,13 +2874,21 @@
   @apply text-base;
 }
 
-.sheet-close-button {
+.sheet-close-button, .remove-resource-button {
   @apply ml-auto flex size-10 cursor-pointer items-center justify-center rounded-lg bg-transparent text-muted;
   @apply hover:bg-accent-soft hover:text-foreground focus-visible:focus-outline;
 }
 
 .sheet-close-button span {
   @apply text-3xl leading-none;
+}
+
+.remove-resource-button {
+  @apply size-6!;
+}
+
+..remove-resource-button span {
+  @apply leading-none;
 }
 
 .sheet-content {

@@ -21,11 +21,19 @@ class CosmereDecorator < ApplicationDecoratorV2
     @result['movement'] = modify_by_armor(movement)
     @result['features'] = apply_features
     @result['singer_forms'] = find_available_singer_forms
+    @result['resources'] = find_resources
 
     self
   end
 
   private
+
+  def find_resources
+    @character.resources.joins(:custom_resource)
+      .hashable_pluck(
+        :id, :value, 'custom_resources.name', 'custom_resources.max_value', 'custom_resources.id', 'custom_resources.kind'
+      )
+  end
 
   def generate_basis
     @result['name'] = @character.name

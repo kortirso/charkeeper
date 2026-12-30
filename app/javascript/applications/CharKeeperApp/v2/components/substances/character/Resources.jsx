@@ -1,9 +1,12 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, For, Show, Switch, Match, batch } from 'solid-js';
 
 import { Edit } from '../../../assets';
-import { Button, createSheet, Input, SectionHeading } from '../../../components';
-import { useAppLocale } from '../../../context';
-import { localize } from '../../../helpers';
+import { Button, createSheet, Input, SectionHeading, Select } from '../../../components';
+import { useAppLocale, useAppState } from '../../../context';
+import { localize, performResponse } from '../../../helpers';
+import {
+  createCharacterCustomResourceRequest, updateCharacterResourceRequest, removeCharacterCustomResourceRequest
+} from '../../../components/substances/character/api';
 
 const TRANSLATION = {
   en: {
@@ -16,7 +19,19 @@ const TRANSLATION = {
     save: 'Save',
     increase: 'Increase',
     resources: 'Resources',
-    temporaryHealth: 'Temporary health'
+    temporaryHealth: 'Temporary health',
+    addResource: 'Add resource',
+    name: 'Resource name',
+    maxValue: 'Max value',
+    kind: 'Kind',
+    cancel: 'Cancel',
+    add: 'Add',
+    kinds: {
+      simple: 'Simple',
+      bar: 'With bar',
+      slots: 'With slots',
+      binary: 'Toggle'
+    }
   },
   ru: {
     amount: 'Величина изменения здоровья',
@@ -28,7 +43,19 @@ const TRANSLATION = {
     save: 'Сохранить',
     increase: 'Увеличить',
     resources: 'Ресурсы',
-    temporaryHealth: 'Временное здоровье'
+    temporaryHealth: 'Временное здоровье',
+    addResource: 'Добавить ресурс',
+    name: 'Название ресурса',
+    maxValue: 'Макс значение',
+    kind: 'Тип',
+    cancel: 'Отмена',
+    add: 'Добавить',
+    kinds: {
+      simple: 'Простой',
+      bar: 'С полосой',
+      slots: 'Со слотами',
+      binary: 'Переключатель'
+    }
   },
   es: {
     amount: 'Cantidad de cambio de salud',
@@ -40,7 +67,19 @@ const TRANSLATION = {
     save: 'Guardar',
     increase: 'Aumentar',
     resources: 'Recursos',
-    temporaryHealth: 'Salud temporal'
+    temporaryHealth: 'Salud temporal',
+    addResource: 'Añadir recurso',
+    name: 'Nombre del recurso',
+    maxValue: 'Valor máximo',
+    kind: 'Amable',
+    cancel: 'Cancelar',
+    add: 'Añadir',
+    kinds: {
+      simple: 'Simple',
+      bar: 'Con barra',
+      slots: 'Con ranuras',
+      binary: 'Alternar'
+    }
   }
 };
 
@@ -57,11 +96,16 @@ const progress = (value, maximum) => {
 export const CharacterResourceBar = (props) => (
   <article class="character-resource" classList={{ interactive: Boolean(props.controls || props.onDecrease || props.onIncrease) }}>
     <div class="character-resource-heading">
-      <span>{props.label}</span>
-      <strong>
+      <span class="character-resource-heading-title">{props.label}</span>
+      <span class="character-resource-heading-value">
         {props.value ?? '—'}
         <Show when={present(props.maximum)}> / {props.maximum}</Show>
-      </strong>
+        <Show when={props.onRemove}>
+          <button class="remove-resource-button" type="button" aria-label="Close" onClick={() => props.onRemove()}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </Show>
+      </span>
     </div>
     <Show when={props.hint}><small>{props.hint}</small></Show>
     <Show when={present(props.maximum) && props.track !== false}>
@@ -77,8 +121,8 @@ export const CharacterResourceBar = (props) => (
     </Show>
     <Show when={props.controls || props.onDecrease || props.onIncrease}>
       <div class="character-resource-controls">
-        <button type="button" disabled={!props.onDecrease} aria-label={`${props.decreaseLabel}: ${props.label}`} onClick={() => props.onDecrease?.()}>−</button>
-        <button type="button" disabled={!props.onIncrease} aria-label={`${props.increaseLabel}: ${props.label}`} onClick={() => props.onIncrease?.()}>+</button>
+        <button class="character-resource-control" type="button" disabled={!props.onDecrease} aria-label={`${props.decreaseLabel}: ${props.label}`} onClick={() => props.onDecrease?.()}>−</button>
+        <button class="character-resource-control" type="button" disabled={!props.onIncrease} aria-label={`${props.increaseLabel}: ${props.label}`} onClick={() => props.onIncrease?.()}>+</button>
       </div>
     </Show>
   </article>
@@ -91,8 +135,15 @@ export const CharacterResourceSlots = (props) => (
   >
     <Show when={!props.compact}>
       <div class="character-resource-heading">
-        <span>{props.label}</span>
-        <strong>{props.value ?? 0} / {props.maximum ?? 0}</strong>
+        <span class="character-resource-heading-title">{props.label}</span>
+        <span class="character-resource-heading-value">
+          {props.value ?? 0} / {props.maximum ?? 0}
+          <Show when={props.onRemove}>
+            <button class="remove-resource-button" type="button" aria-label="Close" onClick={() => props.onRemove()}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </Show>
+        </span>
       </div>
     </Show>
     <div class="character-resource-slots">
@@ -120,70 +171,55 @@ export const CharacterResourceSlots = (props) => (
 
 export const CharacterToggleResource = (props) => (
   <article class="character-resource character-toggle-resource">
-    <span>{props.label}</span>
-    <button
-      type="button"
-      classList={{ active: props.active }}
-      aria-pressed={props.active}
-      onClick={() => props.onToggle?.(!props.active)}
-    >
-      {props.active ? props.activeLabel : props.inactiveLabel}
-    </button>
+    <div class="character-resource-heading">
+      <span class="character-resource-heading-title">{props.label}</span>
+      <span class="character-resource-heading-value">
+        <button
+          type="button"
+          class="character-resource-toggle"
+          classList={{ active: props.active }}
+          aria-pressed={props.active}
+          onClick={() => props.onToggle?.(!props.active)}
+        />
+        <Show when={props.onRemove}>
+          <button class="remove-resource-button" type="button" aria-label="Close" onClick={() => props.onRemove()}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </Show>
+      </span>
+    </div>
+    {props.children}
   </article>
 );
 
 export const CharacterDieResource = (props) => (
-  <article class="character-resource character-die-resource">
-    <span>{props.label}</span>
-    <div>
+  <CharacterToggleResource {...props}>
+    <div class="character-die-resource-buttons">
       <button
         type="button"
+        class="character-resource-control"
         disabled={Number(props.die) <= Number(props.minimum)}
         aria-label={props.decreaseLabel}
         onClick={() => props.onChangeDie?.(Number(props.die) - Number(props.step || 2))}
       >−</button>
-      <button
-        type="button"
-        class="character-die-toggle"
-        classList={{ active: props.active }}
-        aria-pressed={props.active}
-        onClick={() => props.onToggle?.(!props.active)}
-      >
+      <p>
         d{props.die}
-        <small>{props.active ? props.activeLabel : props.inactiveLabel}</small>
-      </button>
+      </p>
       <button
         type="button"
+        class="character-resource-control"
         disabled={Number(props.die) >= Number(props.maximum)}
         aria-label={props.increaseLabel}
         onClick={() => props.onChangeDie?.(Number(props.die) + Number(props.step || 2))}
       >+</button>
     </div>
-  </article>
-);
-
-export const CharacterResourceStat = (props) => (
-  <article class="character-resource-stat" classList={{ interactive: Boolean(props.onClick) }}>
-    <Show
-      when={props.onClick}
-      fallback={
-        <>
-          <span>{props.label}</span>
-          <strong>{props.value ?? '—'}</strong>
-        </>
-      }
-    >
-      <button type="button" aria-label={props.label} onClick={() => props.onClick?.()}>
-        <span>{props.label}</span>
-        <strong>{props.value ?? '—'}</strong>
-      </button>
-    </Show>
-  </article>
+  </CharacterToggleResource>
 );
 
 const MaximumHealth = (props) => {
   const [maximum, setMaximum] = createSignal('');
   const [pending, setPending] = createSignal(false);
+
   const { Sheet, openSheet, closeSheet } = createSheet();
 
   const edit = () => {
@@ -224,12 +260,13 @@ const MaximumHealth = (props) => {
 };
 
 export const CharacterHealth = (props) => {
-  const [locale] = useAppLocale();
   const [amount, setAmount] = createSignal(1);
 
-  const i18n = () => localize(TRANSLATION, locale());
-  const label = () => props.label || i18n().health;
+  const [locale] = useAppLocale();  
 
+  const i18n = () => localize(TRANSLATION, locale());
+
+  const label = () => props.label || i18n().health;
   const value = () => Math.max(1, Number(amount()) || 1);
 
   return (
@@ -296,18 +333,175 @@ export const CharacterHealth = (props) => {
 };
 
 export const CharacterResourceSection = (props) => {
+  const [adding, setAdding] = createSignal(false);
+  const [pending, setPending] = createSignal(false);
+  const [name, setName] = createSignal('');
+  const [value, setValue] = createSignal(1);
+  const [kind, setKind] = createSignal('simple')
+
   const [locale] = useAppLocale();
+  const [appState] = useAppState();
 
   const i18n = () => localize(TRANSLATION, locale());
+
+  const start = () => batch(() => {
+    setName('');
+    setValue(1);
+    setKind('simple');
+    setAdding(true);
+  });
+
+  const add = async () => {
+    if (pending()) return;
+
+    setPending(true);
+    const payload = { name: name(), max_value: value(), kind: kind() };
+    try {
+      const result = await createCharacterCustomResourceRequest(appState.accessToken, props.character.id, { resource: payload });
+      performResponse(
+        result,
+        function() { // eslint-disable-line solid/reactivity
+          setAdding(false);
+          props.onReplaceCharacter({
+            ...props.character,
+            resources: [...(props.character.resources || []), result.custom_resource]
+          });
+        }
+      );
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const changeResourceValue = async (resource, value) => {
+    if (pending()) return;
+
+    setPending(true);
+    try {
+      const result = await updateCharacterResourceRequest(
+        appState.accessToken, props.character.id, resource.id, { value: value }
+      );
+      performResponse(
+        result,
+        function() { // eslint-disable-line solid/reactivity
+          props.onReplaceCharacter({
+            ...props.character,
+            resources: props.character.resources.map((item) => {
+              if (item.id !== resource.id) return item;
+
+              return { ...item, value: value }
+            })
+          });
+        }
+      );
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const removeResource = async (resource) => {
+    if (pending()) return;
+
+    setPending(true);
+    try {
+      const result = await removeCharacterCustomResourceRequest(
+        appState.accessToken, props.character.id, resource.custom_resources_id
+      );
+      performResponse(
+        result,
+        function() { // eslint-disable-line solid/reactivity
+          props.onReplaceCharacter({
+            ...props.character,
+            resources: props.character.resources.filter((item) => item.id !== resource.id)
+          });
+        }
+      );
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
     <section class="character-resource-section">
       <SectionHeading title={props.label || i18n().resources}>
-        {props.action}
+        <div class="flex gap-2">
+          {props.action}
+          <Show when={!adding()}>
+            <Button size="small" variant="secondary" disabled={pending()} onClick={start}>{i18n().addResource}</Button>
+          </Show>
+        </div>
       </SectionHeading>
-      {props.settings}
-      {props.before}
-      <div class="character-resource-grid">{props.children}</div>
+      <Show
+        when={adding()}
+        fallback={
+          <>
+            {props.settings}
+            {props.before}
+            <div class="character-resource-grid">
+              {props.children}
+              <Show when={props.character?.resources}>
+                <For each={props.character.resources}>
+                  {(resource) =>
+                    <Switch
+                      fallback={
+                        <CharacterResourceBar
+                          track={false}
+                          label={resource.custom_resources_name}
+                          value={resource.value}
+                          maximum={resource.custom_resources_max_value}
+                          onDecrease={resource.value > 0 ? () => changeResourceValue(resource, resource.value - 1) : undefined}
+                          onIncrease={resource.value < resource.custom_resources_max_value ? () => changeResourceValue(resource, resource.value + 1) : undefined}
+                          onRemove={() => removeResource(resource)}
+                        />
+                      }
+                    >
+                      <Match when={resource.custom_resources_kind === 'bar'}>
+                        <CharacterResourceBar
+                          label={resource.custom_resources_name}
+                          value={resource.value}
+                          maximum={resource.custom_resources_max_value}
+                          onDecrease={resource.value > 0 ? () => changeResourceValue(resource, resource.value - 1) : undefined}
+                          onIncrease={resource.value < resource.custom_resources_max_value ? () => changeResourceValue(resource, resource.value + 1) : undefined}
+                          onRemove={() => removeResource(resource)}
+                        />
+                      </Match>
+                      <Match when={resource.custom_resources_kind === 'slots'}>
+                        <CharacterResourceSlots
+                          label={resource.custom_resources_name}
+                          value={resource.value}
+                          maximum={resource.custom_resources_max_value}
+                          onChange={(value) => changeResourceValue(resource, value)}
+                          onRemove={() => removeResource(resource)}
+                        />
+                      </Match>
+                      <Match when={resource.custom_resources_kind === 'binary'}>
+                        <CharacterToggleResource
+                          label={resource.custom_resources_name}
+                          active={resource.value === 1}
+                          activeLabel={i18n().active}
+                          inactiveLabel={i18n().inactive}
+                          onToggle={() => changeResourceValue(resource, resource.value === 1 ? 0 : 1)}
+                          onRemove={() => removeResource(resource)}
+                        />
+                      </Match>
+                    </Switch>
+                  }
+                </For>
+              </Show>
+            </div>
+          </>
+        }
+      >
+        <div class="inset-panel damage-form">
+          <Input label={i18n().name} value={name()} onInput={setName} required />
+          <Input type="number" min="1" label={i18n().maxValue} value={value()} disabled={pending()} onInput={(next) => setValue(Math.max(1, Number.parseInt(next, 10) || 1))} />
+          <Select label={i18n().kind} options={i18n().kinds} value={kind()} onSelect={setKind} />
+          <div class="form-actions">
+            <Button size="small" variant="ghost" disabled={pending()} onClick={() => setAdding(false)}>{i18n().cancel}</Button>
+            <Button size="small" disabled={pending()} onClick={add}>{i18n().add}</Button>
+          </div>
+        </div>
+      </Show>
     </section>
   );
 };

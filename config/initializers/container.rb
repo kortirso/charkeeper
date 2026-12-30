@@ -235,7 +235,6 @@ module Charkeeper
     register('commands.channels_context.add_channel') { ChannelsContext::AddChannelCommand.new }
 
     register('commands.resources_context.add') { ResourcesContext::AddCommand.new }
-    register('commands.resources_context.change') { ResourcesContext::ChangeCommand.new }
     register('commands.resources_context.attach') { ResourcesContext::AttachCommand.new }
     register('commands.resources_context.refresh') { ResourcesContext::RefreshCommand.new }
 

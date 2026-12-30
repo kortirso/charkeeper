@@ -103,8 +103,8 @@ Rails.application.routes.draw do
     end
     resources :characters, only: %i[index show destroy] do
       resources :notes, only: %i[index create update destroy], module: 'characters'
-      resources :resources, only: %i[create update destroy], module: 'characters'
-      resources :custom_resources, only: %i[index create update destroy], module: 'characters'
+      resources :resources, only: %i[update], module: 'characters'
+      resources :custom_resources, only: %i[create destroy], module: 'characters'
       resources :reset, only: %i[create], module: 'characters'
 
       scope ':provider' do

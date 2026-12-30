@@ -32,6 +32,7 @@ class Dc20Decorator < ApplicationDecoratorV2
     calculate_modifiers
     apply_modifiers
     calculate_secondary_abilities
+    @result['resources'] = find_resources
 
     self
   end
@@ -60,6 +61,13 @@ class Dc20Decorator < ApplicationDecoratorV2
   end
 
   private
+
+  def find_resources
+    @character.resources.joins(:custom_resource)
+      .hashable_pluck(
+        :id, :value, 'custom_resources.name', 'custom_resources.max_value', 'custom_resources.id', 'custom_resources.kind'
+      )
+  end
 
   def generate_basis_abilities
     @result['name'] = @character.name
