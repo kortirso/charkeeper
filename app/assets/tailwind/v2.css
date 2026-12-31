@@ -1807,19 +1807,6 @@
   @apply mt-3 flex flex-wrap gap-1.5;
 }
 
-.character-resource-slots button, .character-resource-toggle {
-  @apply size-5 cursor-pointer rounded border border-border bg-canvas;
-  @apply hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-default;
-}
-
-.character-resource-slots button.active, .character-toggle-resource button.active {
-  @apply border-accent bg-accent;
-}
-
-.character-resource-slots button.disabled {
-  @apply border-border bg-border opacity-50;
-}
-
 .character-die-resource {
   @apply gap-3;
 }
@@ -2730,7 +2717,7 @@
   @apply mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface;
 }
 
-.checkbox-control::after, .select-option-checkbox::after {
+.checkbox-control:not(.filled)::after, .select-option-checkbox::after {
   content: '';
   width: 0.35rem;
   height: 0.65rem;

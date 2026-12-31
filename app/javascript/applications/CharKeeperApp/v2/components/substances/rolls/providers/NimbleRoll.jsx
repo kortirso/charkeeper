@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, onMount, Show } from 'solid-js';
+import { createMemo, createSignal, For, onMount, Show, batch } from 'solid-js';
 
 import { Button, Checkbox, Input } from '../../../../components';
 import { useAppLocale, useAppState } from '../../../../context';
@@ -66,46 +66,49 @@ export const NimbleRoll = (props) => {
 
   const [locale] = useAppLocale();
   const [appState] = useAppState();
+
   const i18n = createMemo(() => localize(TRANSLATION, locale()));
+
   const modes = createMemo(() => [
     { value: 'disadvantage', label: i18n().disadvantage },
     { value: 'normal', label: i18n().normal },
     { value: 'advantage', label: i18n().advantage }
   ]);
+
   const resultDice = createMemo(() => {
     if (!result()) return [];
     return result().primary_rolls ? ['primary_rolls', 'crit_rolls', 'vicious_rolls', 'secondary_rolls'].flatMap((key) => result()[key] || []) : result().rolls || [];
   });
 
-  const changeMode = (value) => {
+  const changeMode = (value) => batch(() => {
     setMode(value);
     setResult(undefined);
-  };
+  });
 
-  const changeSituationalBonus = (value) => {
+  const changeSituationalBonus = (value) => batch(() => {
     setSituationalBonus(Number(value));
     setResult(undefined);
-  };
+  });
 
-  const changeCriticalBonus = (value) => {
+  const changeCriticalBonus = (value) => batch(() => {
     setCriticalBonus(Math.max(Number(value), 0));
     setResult(undefined);
-  };
+  });
 
-  const changePrimaryBonus = (value) => {
+  const changePrimaryBonus = (value) => batch(() => {
     setPrimaryBonus(Number(value));
     setResult(undefined);
-  };
+  });
 
-  const changeCanCrit = (value) => {
+  const changeCanCrit = (value) => batch(() => {
     setCanCrit(value);
     setResult(undefined);
-  };
+  });
 
-  const changeCanMiss = (value) => {
+  const changeCanMiss = (value) => batch(() => {
     setCanMiss(value);
     setResult(undefined);
-  };
+  });
 
   const performRoll = async () => {
     setPending(true);

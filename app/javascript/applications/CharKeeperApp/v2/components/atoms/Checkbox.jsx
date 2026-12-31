@@ -1,8 +1,8 @@
-import { createUniqueId, splitProps } from 'solid-js';
+import { createUniqueId, splitProps, Show } from 'solid-js';
 
 export const Checkbox = (props) => {
   const [local, rest] = splitProps(props, [
-    'checked', 'class', 'classList', 'controlClass', 'disabled', 'id', 'label', 'onChange', 'onToggle'
+    'checked', 'class', 'classList', 'controlClass', 'disabled', 'id', 'label', 'onChange', 'onToggle', 'filled'
   ]);
 
   const generatedId = createUniqueId();
@@ -28,10 +28,12 @@ export const Checkbox = (props) => {
         disabled={local.disabled}
         onChange={onChange}
       />
-      <span class={['checkbox-control', local.controlClass].filter(Boolean).join(' ')} aria-hidden="true" />
-      <span class="checkbox-content">
-        <span class="checkbox-label">{local.label}</span>
-      </span>
+      <span class={['checkbox-control', local.controlClass, local.filled ? 'filled' : ''].filter(Boolean).join(' ')} aria-hidden="true" />
+      <Show when={local.label}>
+        <span class="checkbox-content">
+          <span class="checkbox-label">{local.label}</span>
+        </span>
+      </Show>
     </label>
   );
 };

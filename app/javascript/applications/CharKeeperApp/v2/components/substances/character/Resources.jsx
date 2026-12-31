@@ -1,7 +1,7 @@
 import { createSignal, For, Show, Switch, Match, batch } from 'solid-js';
 
 import { Edit } from '../../../assets';
-import { Button, createSheet, Input, SectionHeading, Select } from '../../../components';
+import { Button, createSheet, Input, SectionHeading, Select, Checkbox } from '../../../components';
 import { useAppLocale, useAppState } from '../../../context';
 import { localize, performResponse } from '../../../helpers';
 import {
@@ -154,12 +154,10 @@ export const CharacterResourceSlots = (props) => (
           const increaseDisabled = () => !active() && props.canIncrease === false;
 
           return (
-            <button
-              type="button"
-              classList={{ active: active(), disabled: disabled() || increaseDisabled() }}
+            <Checkbox
+              filled
+              checked={active()}
               disabled={disabled() || increaseDisabled() || !props.onChange}
-              aria-label={`${props.label}: ${index() + 1}`}
-              aria-pressed={active()}
               onClick={() => props.onChange?.(active() && index() + 1 === Number(props.value || 0) ? index() : index() + 1)}
             />
           );
@@ -174,11 +172,9 @@ export const CharacterToggleResource = (props) => (
     <div class="character-resource-heading">
       <span class="character-resource-heading-title">{props.label}</span>
       <span class="character-resource-heading-value">
-        <button
-          type="button"
-          class="character-resource-toggle"
-          classList={{ active: props.active }}
-          aria-pressed={props.active}
+        <Checkbox
+          filled
+          checked={props.active}
           onClick={() => props.onToggle?.(!props.active)}
         />
         <Show when={props.onRemove}>
