@@ -5,11 +5,16 @@ require 'open3'
 describe 'Translations coverage' do # rubocop: disable RSpec/DescribeClass
   # Interface texts (i18n files and TRANSLATION constants of components) must be translated for these locales.
   translated_interfaces = %w[es]
-  # Systems are added here once all their game data is translated to the locale.
-  translated_game_data = {
-    'es' => %w[cthulhu7]
-  }
   apps_path = 'app/javascript/applications'
+  # Game data files of systems are added here once they are translated to the locale, each pattern must match some files.
+  translated_game_data = {
+    'es' => [
+      'config/settings/cthulhu7/*.json',
+      "#{apps_path}/CharKeeperApp/v1/data/cthulhu7.json",
+      "#{apps_path}/CharKeeperApp/v2/data/cthulhu7.json",
+      'config/settings/fate/*.json'
+    ]
+  }
 
   # Values spelled the same in the locale, they are not missing translations.
   let(:same_values) do
@@ -83,12 +88,12 @@ describe 'Translations coverage' do # rubocop: disable RSpec/DescribeClass
     end
   end
 
-  translated_game_data.each do |locale, providers|
-    providers.each do |provider|
-      data_files = Rails.root.glob("config/settings/#{provider}/*.json")
-      data_files << Rails.root.join("#{apps_path}/CharKeeperApp/data/#{provider}.json")
+  translated_game_data.each do |locale, patterns|
+    patterns.each do |pattern|
+      data_files = Rails.root.glob(pattern)
+      raise "Can not find game data #{pattern}" if data_files.empty?
 
-      data_files.select(&:exist?).each do |file|
+      data_files.each do |file|
         it "translates game data #{file.relative_path_from(Rails.root)} to #{locale}" do
           missing = untranslated(JSON.parse(file.read), locale).map { |path| "#{file.basename} > #{path}" }
 

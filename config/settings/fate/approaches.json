@@ -1,8 +1,8 @@
 {
-  "careful": { "name": { "en": "Careful", "ru": "Аккуратно" } },
-  "clever": { "name": { "en": "Clever", "ru": "Умно" } },
-  "flashy": { "name": { "en": "Flashy", "ru": "Дерзко" } },
-  "forceful": { "name": { "en": "Forceful", "ru": "Мощно" } },
-  "quick": { "name": { "en": "Quick", "ru": "Быстро" } },
-  "sneaky": { "name": { "en": "Sneaky", "ru": "Скрытно" } }
+  "careful": { "name": { "en": "Careful", "ru": "Аккуратно", "es": "Cauto" } },
+  "clever": { "name": { "en": "Clever", "ru": "Умно", "es": "Ingenioso" } },
+  "flashy": { "name": { "en": "Flashy", "ru": "Дерзко", "es": "Llamativo" } },
+  "forceful": { "name": { "en": "Forceful", "ru": "Мощно", "es": "Vigoroso" } },
+  "quick": { "name": { "en": "Quick", "ru": "Быстро", "es": "Rápido" } },
+  "sneaky": { "name": { "en": "Sneaky", "ru": "Скрытно", "es": "Furtivo" } }
 }
