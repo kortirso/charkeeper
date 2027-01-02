@@ -32,7 +32,7 @@ module Frontend
     private
 
     def characters
-      current_user.characters.parents.order(position: :asc, created_at: :desc).map do |character|
+      current_user.characters.parents.in_list_order.map do |character|
         set_current_provider(character.type)
         set_locale
         serializer(character.type).new(context: { simple: true }, only: serialize_fields(character.type)).serialize(character)

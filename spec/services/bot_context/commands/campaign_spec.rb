@@ -82,6 +82,17 @@ describe BotContext::Commands::Campaign do
         expect(service_call[:result]).not_to be_blank
       end
     end
+
+    context 'with several campaigns' do
+      before do
+        create :campaign, :daggerheart, user: user, name: 'New'
+        create :campaign, :daggerheart, user: user, name: 'Old', created_at: 1.day.ago
+      end
+
+      it 'returns campaigns in order of creation' do
+        expect(service_call[:result].pluck(:name)).to eq %w[Old New]
+      end
+    end
   end
 
   context 'for remove command' do

@@ -26,6 +26,7 @@ class Character < ApplicationRecord
   has_many :channels, through: :campaigns
 
   scope :parents, -> { where(parent_id: nil) }
+  scope :in_list_order, -> { order(position: :asc, created_at: :desc, id: :asc) }
 
   scope :dnd, -> { where(type: %w[Dnd5::Character Dnd2024::Character]) }
   scope :dnd5, -> { where(type: 'Dnd5::Character') }
