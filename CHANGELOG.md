@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - custom resources for all systems
 - spanish translations for fate skills and approaches
+- spanish translations for nimble game data
 
 ### Modified
 - translations coverage spec checks game data of both app versions

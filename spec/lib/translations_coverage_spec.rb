@@ -12,7 +12,10 @@ describe 'Translations coverage' do # rubocop: disable RSpec/DescribeClass
       'config/settings/cthulhu7/*.json',
       "#{apps_path}/CharKeeperApp/v1/data/cthulhu7.json",
       "#{apps_path}/CharKeeperApp/v2/data/cthulhu7.json",
-      'config/settings/fate/*.json'
+      'config/settings/fate/*.json',
+      'config/settings/nimble/*.json',
+      "#{apps_path}/CharKeeperApp/v1/data/nimble.json",
+      "#{apps_path}/CharKeeperApp/v2/data/nimble.json"
     ]
   }
 
@@ -22,7 +25,7 @@ describe 'Translations coverage' do # rubocop: disable RSpec/DescribeClass
       'es' => [
         'Base', 'Call of Cthulhu 7', 'Cosmere', 'Daggerheart', 'Fallout 2D20', 'Fate', 'General', 'Homebrew', 'Material',
         'Mental', 'min', 'Nimble', 'Pathfinder 2', 'Personal', 'Ritual', 'Verbal', 'Homebrews', 'Normal', 'Mediocre',
-        'Familiar', 'Avatar', 'Simple'
+        'Familiar', 'Avatar', 'Simple', 'Invisible', 'Bunbun', 'Goblin', 'Kobold', 'Celestial', 'Wyrdling', 'INT', 'Infernal'
       ]
     }
   end

@@ -1,12 +1,12 @@
 {
-  "arcana": { "name": { "en": "Arcana", "ru": "Магия" }, "ability": "int" },
-  "examination": { "name": { "en": "Examination", "ru": "Анализ" }, "ability": "int" },
-  "finesse": { "name": { "en": "Finesse", "ru": "Искусность" }, "ability": "dex" },
-  "influence": { "name": { "en": "Influence", "ru": "Влияние" }, "ability": "wil" },
-  "insight": { "name": { "en": "Insight", "ru": "Проницательность" }, "ability": "wil" },
-  "lore": { "name": { "en": "Lore", "ru": "Знания" }, "ability": "int" },
-  "might": { "name": { "en": "Might", "ru": "Мощь" }, "ability": "str" },
-  "naturecraft": { "name": { "en": "Naturecraft", "ru": "Природа" }, "ability": "wil" },
-  "perception": { "name": { "en": "Perception", "ru": "Внимательность" }, "ability": "wil" },
-  "stealth": { "name": { "en": "Stealth", "ru": "Скрытность" }, "ability": "dex" }
+  "arcana": { "name": { "en": "Arcana", "ru": "Магия", "es": "Arcanos" }, "ability": "int" },
+  "examination": { "name": { "en": "Examination", "ru": "Анализ", "es": "Examinación" }, "ability": "int" },
+  "finesse": { "name": { "en": "Finesse", "ru": "Искусность", "es": "Precisión" }, "ability": "dex" },
+  "influence": { "name": { "en": "Influence", "ru": "Влияние", "es": "Influencia" }, "ability": "wil" },
+  "insight": { "name": { "en": "Insight", "ru": "Проницательность", "es": "Perspicacia" }, "ability": "wil" },
+  "lore": { "name": { "en": "Lore", "ru": "Знания", "es": "Conocimiento" }, "ability": "int" },
+  "might": { "name": { "en": "Might", "ru": "Мощь", "es": "Vigor" }, "ability": "str" },
+  "naturecraft": { "name": { "en": "Naturecraft", "ru": "Природа", "es": "Naturaleza" }, "ability": "wil" },
+  "perception": { "name": { "en": "Perception", "ru": "Внимательность", "es": "Percepción" }, "ability": "wil" },
+  "stealth": { "name": { "en": "Stealth", "ru": "Скрытность", "es": "Sigilo" }, "ability": "dex" }
 }
