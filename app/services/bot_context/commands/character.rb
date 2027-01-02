@@ -24,7 +24,7 @@ module BotContext
       def fetch_characters(data)
         {
           type: 'list',
-          result: data[:user].characters.pluck(:name),
+          result: data[:user].characters.parents.in_list_order.pluck(:name),
           errors: nil
         }
       end
@@ -32,7 +32,7 @@ module BotContext
       def join_campaign(name, data, source)
         return unless source.in?(TELEGRAM_SOURCES)
 
-        character = data[:user].characters.find_by(name: name)
+        character = data[:user].characters.parents.in_list_order.find_by(name: name)
         return unless character
 
         external_id = data.dig(:raw_message, :chat, :id)

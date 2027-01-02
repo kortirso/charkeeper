@@ -26,6 +26,14 @@ describe Frontend::CampaignsController do
         expect(response_values.keys).to contain_exactly('id', 'name', 'provider', 'own', 'pregens')
         expect(response.parsed_body['campaigns'].pluck('id')).to contain_exactly(campaign1.id, campaign2.id)
       end
+
+      it 'returns campaigns in order of creation' do
+        campaign2.update!(created_at: 1.day.ago)
+
+        get :index, params: { charkeeper_access_token: access_token }
+
+        expect(response.parsed_body['campaigns'].pluck('id')).to eq [campaign2.id, campaign1.id]
+      end
     end
   end
 

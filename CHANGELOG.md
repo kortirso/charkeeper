@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - custom resources for all systems
 
+### Fixed
+- order of campaigns and their characters in lists
+- bots list characters in the same order as the app
+- bots do not list wild forms and summons as characters and do not join them to campaigns
+
 ## [1.0.2] - 2026-12-29
 ### Modified
 - PDF generating

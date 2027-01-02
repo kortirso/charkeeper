@@ -49,6 +49,29 @@ describe BotContext::Commands::Character do
         expect(service_call[:result]).not_to be_blank
       end
     end
+
+    context 'with several characters' do
+      before do
+        create :character, :daggerheart, user: user, name: 'Old', created_at: 1.day.ago
+        create :character, :daggerheart, user: user, name: 'New'
+        create :character, :daggerheart, user: user, name: 'Second', position: 2
+        create :character, :daggerheart, user: user, name: 'First', position: 1
+      end
+
+      it 'returns characters in the same order as in the app' do
+        expect(service_call[:result]).to eq %w[First Second New Old]
+      end
+    end
+
+    context 'with child character' do
+      let!(:character) { create :character, user: user }
+
+      before { create :dc20_wild_form, user: user, parent: character }
+
+      it 'returns only parent character' do
+        expect(service_call[:result]).to eq [character.name]
+      end
+    end
   end
 
   context 'for joinCampaign command' do
@@ -85,6 +108,16 @@ describe BotContext::Commands::Character do
 
         it 'attaches character to campaign' do
           expect { service_call }.to change(Campaign::Character, :count).by(1)
+        end
+
+        context 'with name of child character' do
+          let(:arguments) { %w[joinCampaign Wolf] }
+
+          before { create :dc20_wild_form, user: user, parent: character, name: 'Wolf' }
+
+          it 'does not find character' do
+            expect(service_call).to be_nil
+          end
         end
 
         context 'with unmatched providers' do

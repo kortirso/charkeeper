@@ -13,7 +13,8 @@ module Frontend
     before_action :find_campaign_for_show, only: %i[show]
 
     def index
-      serialize_relation(campaigns, ::CampaignSerializer, :campaigns, { except: %i[characters] }, { user: current_user })
+      relation = campaigns.in_list_order
+      serialize_relation(relation, ::CampaignSerializer, :campaigns, { except: %i[characters] }, { user: current_user })
     end
 
     def show

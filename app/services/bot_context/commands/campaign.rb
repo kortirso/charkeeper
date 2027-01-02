@@ -47,7 +47,7 @@ module BotContext
       def fetch_campaigns(data)
         {
           type: 'list',
-          result: data[:user].campaigns.hashable_pluck(:name, :provider),
+          result: data[:user].campaigns.in_list_order.hashable_pluck(:name, :provider),
           errors: nil
         }
       end
