@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - custom resources for all systems
 
+### Fixed
+- rolling items by loot tables for DH characters
+
 ## [1.0.2] - 2026-12-29
 ### Modified
 - PDF generating
