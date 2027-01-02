@@ -1,121 +1,121 @@
 {
   "sizes": {
-    "small": { "name": { "en": "Small", "ru": "Маленький" } },
-    "medium": { "name": { "en": "Medium", "ru": "Средний" } },
-    "large": { "name": { "en": "Large", "ru": "Большой" } }
+    "small": { "name": { "en": "Small", "ru": "Маленький", "es": "Pequeño" } },
+    "medium": { "name": { "en": "Medium", "ru": "Средний", "es": "Mediano" } },
+    "large": { "name": { "en": "Large", "ru": "Большой", "es": "Grande" } }
   },
   "ancestries": {
-    "human": { "name": { "en": "Human", "ru": "Человек" }, "size": ["medium"] },
-    "dwarf": { "name": { "en": "Dwarf", "ru": "Дварф" }, "size": ["medium"] },
-    "elf": { "name": { "en": "Elf", "ru": "Эльф" }, "size": ["medium"] },
-    "halfling": { "name": { "en": "Halfling", "ru": "Полурослик" }, "size": ["small"] },
-    "gnome": { "name": { "en": "Gnome", "ru": "Гном" }, "size": ["small"] },
-    "bunbun": { "name": { "en": "Bunbun", "ru": "Крольчонок" }, "size": ["small"] },
-    "dragonborn": { "name": { "en": "Dragonborn", "ru": "Драконорожденный" }, "size": ["medium"] },
-    "fiendkin": { "name": { "en": "Fiendkin", "ru": "Демонорожденный" }, "size": ["medium"] },
-    "goblin": { "name": { "en": "Goblin", "ru": "Гоблин" }, "size": ["small"] },
-    "kobold": { "name": { "en": "Kobold", "ru": "Кобольд" }, "size": ["small"] },
-    "orc": { "name": { "en": "Orc", "ru": "Орк" }, "size": ["medium"] },
-    "birdfolk": { "name": { "en": "Birdfolk", "ru": "Птицелюд" }, "size": ["small", "medium"] },
-    "celestial": { "name": { "en": "Celestial", "ru": "Небесный" }, "size": ["medium"] },
-    "crystalborn": { "name": { "en": "Crystalborn", "ru": "Кристаллорожденный" }, "size": ["medium"] },
-    "dryad": { "name": { "en": "Dryad", "ru": "Дриада" }, "size": ["small", "medium"] },
-    "shroomling": { "name": { "en": "Shroomling", "ru": "Грибныш" }, "size": ["small", "medium"] },
-    "half_giant": { "name": { "en": "Half-Giant", "ru": "Полувеликан" }, "size": ["large"] },
-    "minotaur": { "name": { "en": "Minotaur", "ru": "Минотавр" }, "size": ["medium"] },
-    "beastfolk": { "name": { "en": "Beastfolk", "ru": "Зверолюд" }, "size": ["medium"] },
-    "oozeling": { "name": { "en": "Oozeling", "ru": "Слизень" }, "size": ["small", "medium"] },
-    "construct": { "name": { "en": "Construct", "ru": "Конструкт" }, "size": ["small", "medium"] },
-    "planarbeing": { "name": { "en": "Planarbeing", "ru": "Планарный" }, "size": ["medium"] },
-    "ratfolk": { "name": { "en": "Ratfolk", "ru": "Крысолюд" }, "size": ["small"] },
-    "stoatling": { "name": { "en": "Stoatling", "ru": "Горностай" }, "size": ["small"] },
-    "turtlefolk": { "name": { "en": "Turtlefolk", "ru": "Черепахолюд" }, "size": ["small", "medium"] },
-    "wyrdling": { "name": { "en": "Wyrdling", "ru": "Вирдлинг" }, "size": ["small"] }
+    "human": { "name": { "en": "Human", "ru": "Человек", "es": "Humano" }, "size": ["medium"] },
+    "dwarf": { "name": { "en": "Dwarf", "ru": "Дварф", "es": "Enano" }, "size": ["medium"] },
+    "elf": { "name": { "en": "Elf", "ru": "Эльф", "es": "Elfo" }, "size": ["medium"] },
+    "halfling": { "name": { "en": "Halfling", "ru": "Полурослик", "es": "Mediano" }, "size": ["small"] },
+    "gnome": { "name": { "en": "Gnome", "ru": "Гном", "es": "Gnomo" }, "size": ["small"] },
+    "bunbun": { "name": { "en": "Bunbun", "ru": "Крольчонок", "es": "Bunbun" }, "size": ["small"] },
+    "dragonborn": { "name": { "en": "Dragonborn", "ru": "Драконорожденный", "es": "Dracónido" }, "size": ["medium"] },
+    "fiendkin": { "name": { "en": "Fiendkin", "ru": "Демонорожденный", "es": "Vástago infernal" }, "size": ["medium"] },
+    "goblin": { "name": { "en": "Goblin", "ru": "Гоблин", "es": "Goblin" }, "size": ["small"] },
+    "kobold": { "name": { "en": "Kobold", "ru": "Кобольд", "es": "Kobold" }, "size": ["small"] },
+    "orc": { "name": { "en": "Orc", "ru": "Орк", "es": "Orco" }, "size": ["medium"] },
+    "birdfolk": { "name": { "en": "Birdfolk", "ru": "Птицелюд", "es": "Hombre ave" }, "size": ["small", "medium"] },
+    "celestial": { "name": { "en": "Celestial", "ru": "Небесный", "es": "Celestial" }, "size": ["medium"] },
+    "crystalborn": { "name": { "en": "Crystalborn", "ru": "Кристаллорожденный", "es": "Nacido del cristal" }, "size": ["medium"] },
+    "dryad": { "name": { "en": "Dryad", "ru": "Дриада", "es": "Dríade" }, "size": ["small", "medium"] },
+    "shroomling": { "name": { "en": "Shroomling", "ru": "Грибныш", "es": "Honguito" }, "size": ["small", "medium"] },
+    "half_giant": { "name": { "en": "Half-Giant", "ru": "Полувеликан", "es": "Semigigante" }, "size": ["large"] },
+    "minotaur": { "name": { "en": "Minotaur", "ru": "Минотавр", "es": "Minotauro" }, "size": ["medium"] },
+    "beastfolk": { "name": { "en": "Beastfolk", "ru": "Зверолюд", "es": "Hombre bestia" }, "size": ["medium"] },
+    "oozeling": { "name": { "en": "Oozeling", "ru": "Слизень", "es": "Cieno" }, "size": ["small", "medium"] },
+    "construct": { "name": { "en": "Construct", "ru": "Конструкт", "es": "Constructo" }, "size": ["small", "medium"] },
+    "planarbeing": { "name": { "en": "Planarbeing", "ru": "Планарный", "es": "Ser planar" }, "size": ["medium"] },
+    "ratfolk": { "name": { "en": "Ratfolk", "ru": "Крысолюд", "es": "Hombre rata" }, "size": ["small"] },
+    "stoatling": { "name": { "en": "Stoatling", "ru": "Горностай", "es": "Armiño" }, "size": ["small"] },
+    "turtlefolk": { "name": { "en": "Turtlefolk", "ru": "Черепахолюд", "es": "Hombre tortuga" }, "size": ["small", "medium"] },
+    "wyrdling": { "name": { "en": "Wyrdling", "ru": "Вирдлинг", "es": "Wyrdling" }, "size": ["small"] }
   },
   "classes": {
     "berserker": {
-      "name": { "en": "Berserker", "ru": "Берсерк" },
+      "name": { "en": "Berserker", "ru": "Берсерк", "es": "Bersérker" },
       "subclasses": {
-        "mountainheart": { "name": { "en": "Path of The Mountainheart", "ru": "Путь горного сердца" } },
-        "red_mist": { "name": { "en": "Path of The Red Mist", "ru": "Путь пылающей ярости" } }
+        "mountainheart": { "name": { "en": "Path of The Mountainheart", "ru": "Путь горного сердца", "es": "Senda del corazón de la montaña" } },
+        "red_mist": { "name": { "en": "Path of The Red Mist", "ru": "Путь пылающей ярости", "es": "Senda de la niebla roja" } }
       }
     },
     "cheat": {
-      "name": { "en": "Cheat", "ru": "Подлец" },
+      "name": { "en": "Cheat", "ru": "Подлец", "es": "Tramposo" },
       "subclasses": {
-        "silent_blade": { "name": { "en": "Tools of the Silent Blade", "ru": "Инструменты бесшумного клинка" } },
-        "scoundrel": { "name": { "en": "Tools of the Scoundrel", "ru": "Инструменты подлеца" } }
+        "silent_blade": { "name": { "en": "Tools of the Silent Blade", "ru": "Инструменты бесшумного клинка", "es": "Herramientas de la hoja silenciosa" } },
+        "scoundrel": { "name": { "en": "Tools of the Scoundrel", "ru": "Инструменты подлеца", "es": "Herramientas del canalla" } }
       }
     },
     "commander": {
-      "name": { "en": "Commander", "ru": "Командир" },
+      "name": { "en": "Commander", "ru": "Командир", "es": "Comandante" },
       "subclasses": {
-        "bulwark": { "name": { "en": "Champion of the Bulwark", "ru": "Чемпион защиты" } },
-        "vanguard": { "name": { "en": "Champion of the Vanguard", "ru": "Чемпион авангарда" } }
+        "bulwark": { "name": { "en": "Champion of the Bulwark", "ru": "Чемпион защиты", "es": "Campeón del baluarte" } },
+        "vanguard": { "name": { "en": "Champion of the Vanguard", "ru": "Чемпион авангарда", "es": "Campeón de la vanguardia" } }
       }
     },
     "hunter": {
-      "name": { "en": "Hunter", "ru": "Охотник" },
+      "name": { "en": "Hunter", "ru": "Охотник", "es": "Cazador" },
       "subclasses": {
-        "shadowpath": { "name": { "en": "Keeper of the Shadowpath", "ru": "Хранитель теневого пути" } },
-        "wild_heart": { "name": { "en": "Keeper of the Wild Heart", "ru": "Хранитель дикого сердца" } }
+        "shadowpath": { "name": { "en": "Keeper of the Shadowpath", "ru": "Хранитель теневого пути", "es": "Guardián de la senda sombría" } },
+        "wild_heart": { "name": { "en": "Keeper of the Wild Heart", "ru": "Хранитель дикого сердца", "es": "Guardián del corazón salvaje" } }
       }
     },
     "zephyr": {
-      "name": { "en": "Zephyr", "ru": "Зефир" },
+      "name": { "en": "Zephyr", "ru": "Зефир", "es": "Zéfiro" },
       "subclasses": {
-        "pain": { "name": { "en": "Way of Pain", "ru": "Путь боли" } },
-        "flame": { "name": { "en": "Way of Flame", "ru": "Путь пламени" } }
+        "pain": { "name": { "en": "Way of Pain", "ru": "Путь боли", "es": "Camino del dolor" } },
+        "flame": { "name": { "en": "Way of Flame", "ru": "Путь пламени", "es": "Camino de la llama" } }
       }
     },
     "mage": {
-      "name": { "en": "Mage", "ru": "Маг" },
+      "name": { "en": "Mage", "ru": "Маг", "es": "Mago" },
       "subclasses": {
-        "control": { "name": { "en": "Invoker of Control", "ru": "Приносящий порядок" } },
-        "chaos": { "name": { "en": "Invoker of Chaos", "ru": "Приносящий хаос" } }
+        "control": { "name": { "en": "Invoker of Control", "ru": "Приносящий порядок", "es": "Invocador del control" } },
+        "chaos": { "name": { "en": "Invoker of Chaos", "ru": "Приносящий хаос", "es": "Invocador del caos" } }
       }
     },
     "oathsworn": {
-      "name": { "en": "Oathsworn", "ru": "Поборник" },
+      "name": { "en": "Oathsworn", "ru": "Поборник", "es": "Adalid" },
       "subclasses": {
-        "vengeance": { "name": { "en": "Oath of Vengeance", "ru": "Клятва мести" } },
-        "refuge": { "name": { "en": "Oath of Refuge", "ru": "Клятва убежища" } }
+        "vengeance": { "name": { "en": "Oath of Vengeance", "ru": "Клятва мести", "es": "Juramento de venganza" } },
+        "refuge": { "name": { "en": "Oath of Refuge", "ru": "Клятва убежища", "es": "Juramento de refugio" } }
       }
     },
     "shadowmancer": {
-      "name": { "en": "Shadowmancer", "ru": "Тенемант" },
+      "name": { "en": "Shadowmancer", "ru": "Тенемант", "es": "Umbramante" },
       "subclasses": {
-        "red_dragon": { "name": { "en": "Pact of the Red Dragon", "ru": "Договор красного дракона" } },
-        "abyssal_depths": { "name": { "en": "Pact of the Abyssal Depths", "ru": "Договор бездны" } }
+        "red_dragon": { "name": { "en": "Pact of the Red Dragon", "ru": "Договор красного дракона", "es": "Pacto del dragón rojo" } },
+        "abyssal_depths": { "name": { "en": "Pact of the Abyssal Depths", "ru": "Договор бездны", "es": "Pacto de las profundidades abisales" } }
       }
     },
     "shepherd": {
-      "name": { "en": "Shepherd", "ru": "Пастырь" },
+      "name": { "en": "Shepherd", "ru": "Пастырь", "es": "Pastor" },
       "subclasses": {
-        "mercy": { "name": { "en": "Luminary of Mercy", "ru": "Светило милосердия" } },
-        "malice": { "name": { "en": "Luminary of Malice", "ru": "Светило злобы" } }
+        "mercy": { "name": { "en": "Luminary of Mercy", "ru": "Светило милосердия", "es": "Lumbrera de la misericordia" } },
+        "malice": { "name": { "en": "Luminary of Malice", "ru": "Светило злобы", "es": "Lumbrera de la malicia" } }
       }
     },
     "songweaver": {
-      "name": { "en": "Songweaver", "ru": "Менестрель" },
+      "name": { "en": "Songweaver", "ru": "Менестрель", "es": "Tejesones" },
       "subclasses": {
-        "snark": { "name": { "en": "Herald of Snark", "ru": "Вестник насмешки" } },
-        "courage": { "name": { "en": "Herald of Courage", "ru": "Вестник храбрости" } }
+        "snark": { "name": { "en": "Herald of Snark", "ru": "Вестник насмешки", "es": "Heraldo del sarcasmo" } },
+        "courage": { "name": { "en": "Herald of Courage", "ru": "Вестник храбрости", "es": "Heraldo del valor" } }
       }
     },
     "stormshifter": {
-      "name": { "en": "Stormshifter", "ru": "Буревестник" },
+      "name": { "en": "Stormshifter", "ru": "Буревестник", "es": "Tempestario" },
       "subclasses": {
-        "sky_storm": { "name": { "en": "Circle of Sky & Storm", "ru": "Круг неба и бури" } },
-        "fang_claw": { "name": { "en": "Circle of Fang & Claw", "ru": "Круг клыка и когтя" } }
+        "sky_storm": { "name": { "en": "Circle of Sky & Storm", "ru": "Круг неба и бури", "es": "Círculo del cielo y la tormenta" } },
+        "fang_claw": { "name": { "en": "Circle of Fang & Claw", "ru": "Круг клыка и когтя", "es": "Círculo del colmillo y la garra" } }
       }
     }
   },
   "abilities": {
-    "str": { "name": { "en": "Strength", "ru": "Сила", "es": "Fuerza" }, "shortName": { "en": "STR", "ru": "СИЛ" } },
-    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость", "es": "Destreza" }, "shortName": { "en": "DEX", "ru": "ЛОВ" } },
-    "int": { "name": { "en": "Intelligence", "ru": "Интеллект" }, "shortName": { "en": "INT", "ru": "ИНТ" } },
-    "wil": { "name": { "en": "Will", "ru": "Воля" }, "shortName": { "en": "WIL", "ru": "ВОЛ" } }
+    "str": { "name": { "en": "Strength", "ru": "Сила", "es": "Fuerza" }, "shortName": { "en": "STR", "ru": "СИЛ", "es": "FUE" } },
+    "dex": { "name": { "en": "Dexterity", "ru": "Ловкость", "es": "Destreza" }, "shortName": { "en": "DEX", "ru": "ЛОВ", "es": "DES" } },
+    "int": { "name": { "en": "Intelligence", "ru": "Интеллект", "es": "Inteligencia" }, "shortName": { "en": "INT", "ru": "ИНТ", "es": "INT" } },
+    "wil": { "name": { "en": "Will", "ru": "Воля", "es": "Voluntad" }, "shortName": { "en": "WIL", "ru": "ВОЛ", "es": "VOL" } }
   },
   "languages": {
     "common": { "name": { "en": "Common", "ru": "Общий", "es": "Común" } },
@@ -123,19 +123,19 @@
     "elvish": { "name": { "en": "Elvish", "ru": "Эльфийский", "es": "Élfico" } },
     "goblin": { "name": { "en": "Goblin", "ru": "Гоблинский", "es": "Goblin" } },
     "infernal": { "name": { "en": "Infernal", "ru": "Инфернальный", "es": "Infernal" } },
-    "draconic": { "name": { "en": "Draconic", "ru": "Драконий", "es": "Draconico" } },
-    "thieves_cunt": { "name": { "en": "Thieves Cant", "ru": "Воровской жаргон" } },
-    "celestial": { "name": { "en": "Celestial", "ru": "Небесный" } },
-    "primordial": { "name": { "en": "Primordial", "ru": "Изначальный" } },
-    "deep_speak": { "name": { "en": "Deep Speak", "ru": "Глубинный" } }
+    "draconic": { "name": { "en": "Draconic", "ru": "Драконий", "es": "Dracónico" } },
+    "thieves_cunt": { "name": { "en": "Thieves Cant", "ru": "Воровской жаргон", "es": "Jerga de ladrones" } },
+    "celestial": { "name": { "en": "Celestial", "ru": "Небесный", "es": "Celestial" } },
+    "primordial": { "name": { "en": "Primordial", "ru": "Изначальный", "es": "Primigenio" } },
+    "deep_speak": { "name": { "en": "Deep Speak", "ru": "Глубинный", "es": "Habla profunda" } }
   },
   "schools": {
-    "fire": { "name": { "en": "Fire", "ru": "Огонь" } },
-    "ice": { "name": { "en": "Ice", "ru": "Лёд" } },
-    "lightning": { "name": { "en": "Lightning", "ru": "Электричество" } },
-    "radiant": { "name": { "en": "Radiant", "ru": "Свет" } },
-    "necrotic": { "name": { "en": "Necrotic", "ru": "Некромантия" } },
-    "wind": { "name": { "en": "Wind", "ru": "Ветер" } }
+    "fire": { "name": { "en": "Fire", "ru": "Огонь", "es": "Fuego" } },
+    "ice": { "name": { "en": "Ice", "ru": "Лёд", "es": "Hielo" } },
+    "lightning": { "name": { "en": "Lightning", "ru": "Электричество", "es": "Relámpago" } },
+    "radiant": { "name": { "en": "Radiant", "ru": "Свет", "es": "Radiante" } },
+    "necrotic": { "name": { "en": "Necrotic", "ru": "Некромантия", "es": "Necrótico" } },
+    "wind": { "name": { "en": "Wind", "ru": "Ветер", "es": "Viento" } }
   },
   "armorSkills": {
     "cloth": { "name": { "en": "Cloth armor", "ru": "Тканевый доспех", "es": "Armadura de tela" } },

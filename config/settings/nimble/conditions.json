@@ -1,129 +1,147 @@
 {
   "blinded": {
-    "name": {"en": "Blind", "ru": "Ослеплён"},
+    "name": {"en": "Blind", "ru": "Ослеплён", "es": "Cegado"},
     "description": {
       "en": "Can't see. Attacks against you have advantage, and your attacks have disadvantage.",
-      "ru": "Не можете видеть. Атаки против вас имеют преимущество, а ваши атаки — помеху."
+      "ru": "Не можете видеть. Атаки против вас имеют преимущество, а ваши атаки — помеху.",
+      "es": "No puedes ver. Los ataques contra ti tienen ventaja y tus ataques tienen desventaja."
     }
   },
   "charmed": {
     "selectable": false,
-    "name": { "en": "Charmed", "ru": "Очарован" },
+    "name": { "en": "Charmed", "ru": "Очарован", "es": "Hechizado" },
     "description": {
       "en": "Sees the charmer as an ally. Charmer has advantage on social interaction with you.",
-      "ru": "Видите очаровывателя как союзника. Очаровыватель имеет примущество при социальном взаимодействии с вами."
+      "ru": "Видите очаровывателя как союзника. Очаровыватель имеет примущество при социальном взаимодействии с вами.",
+      "es": "Ves a quien te ha hechizado como un aliado. Esa criatura tiene ventaja en las interacciones sociales contigo."
     }
   },
   "dazed": {
-    "name": { "en": "Dazed", "ru": "Потрясён" },
+    "name": { "en": "Dazed", "ru": "Потрясён", "es": "Atontado" },
     "description": {
       "en": "Lose 1 action.",
-      "ru": "Теряете 1 действие."
+      "ru": "Теряете 1 действие.",
+      "es": "Pierdes 1 acción."
     }
   },
   "frightened": {
-    "name": { "en": "Frightened", "ru": "Устрашён" },
+    "name": { "en": "Frightened", "ru": "Устрашён", "es": "Asustado" },
     "description": {
       "en": "Disadvantage on rolls when source of fear is nearby, speed halved when moving closer to it.",
-      "ru": "Помеха на броски, когда источник страха рядом; скорость снижается в 2 раза, если двигаться в сторону страха."
+      "ru": "Помеха на броски, когда источник страха рядом; скорость снижается в 2 раза, если двигаться в сторону страха.",
+      "es": "Desventaja en las tiradas cuando la fuente del miedo está cerca; tu velocidad se reduce a la mitad al acercarte a ella."
     }
   },
   "grappled": {
-    "name": { "en": "Grappled/Restrained", "ru": "Схвачен/Обездвижен" },
+    "name": { "en": "Grappled/Restrained", "ru": "Схвачен/Обездвижен", "es": "Apresado/Retenido" },
     "description": {
       "en": "Cannot move. Attacks against you have advantage.",
-      "ru": "Не можете двигаться. Атаки против вас имеют преимущество."
+      "ru": "Не можете двигаться. Атаки против вас имеют преимущество.",
+      "es": "No puedes moverte. Los ataques contra ti tienen ventaja."
     }
   },
   "hampered": {
-    "name": { "en": "Hampered", "ru": "В затруднении" },
+    "name": { "en": "Hampered", "ru": "В затруднении", "es": "Entorpecido" },
     "description": {
       "en": "Any creature with their actions or movement reduced.",
-      "ru": "Любое существо, чьи действия или передвижения ограничены."
+      "ru": "Любое существо, чьи действия или передвижения ограничены.",
+      "es": "Cualquier criatura con sus acciones o su movimiento reducidos."
     }
   },
   "incapacitated": {
-    "name": { "en": "Incapacitated", "ru": "Шокирован" },
+    "name": { "en": "Incapacitated", "ru": "Шокирован", "es": "Incapacitado" },
     "description": {
       "en": "Can't do anything. Attacks against you have advantage, and melee attacks that hit, crit.",
-      "ru": "Не можете ничего сделать. Атаки против вас имеют преимущество, любое попадание становится критическим."
+      "ru": "Не можете ничего сделать. Атаки против вас имеют преимущество, любое попадание становится критическим.",
+      "es": "No puedes hacer nada. Los ataques contra ti tienen ventaja y los ataques cuerpo a cuerpo que impactan son críticos."
     }
   },
   "invisible": {
-    "name": { "en": "Invisible", "ru": "Невидим" },
+    "name": { "en": "Invisible", "ru": "Невидим", "es": "Invisible" },
     "description": {
       "en": "Cannot be seen. Your attacks have advantage, and attacks against you have disadvantage",
-      "ru": "Не можете быть увиденным. Ваши атаки имеют преимущество, атаки противника против вас - помеху."
+      "ru": "Не можете быть увиденным. Ваши атаки имеют преимущество, атаки противника против вас - помеху.",
+      "es": "No pueden verte. Tus ataques tienen ventaja y los ataques contra ti tienen desventaja."
     }
   },
   "petrified": {
-    "name": { "en": "Petrified", "ru": "Окаменевший" },
+    "name": { "en": "Petrified", "ru": "Окаменевший", "es": "Petrificado" },
     "description": {
       "en": "Incapacitated. You have all benefits and drawbacks of being a rock.",
-      "ru": "Вы шокированы. Вы получаете все преимущества и недостатки от того, что вы теперь камень."
+      "ru": "Вы шокированы. Вы получаете все преимущества и недостатки от того, что вы теперь камень.",
+      "es": "Estás incapacitado. Tienes todos los beneficios e inconvenientes de ser una roca."
     }
   },
   "poisoned": {
-    "name": {"en": "Poisoned", "ru": "Отравлен"},
+    "name": {"en": "Poisoned", "ru": "Отравлен", "es": "Envenenado"},
     "description": {
       "en": "Disadvantage on rolls. Healing typically ends this condition.",
-      "ru": "Помеха на броски. Обычно исцеление снимает это состояние."
+      "ru": "Помеха на броски. Обычно исцеление снимает это состояние.",
+      "es": "Desventaja en las tiradas. Normalmente, la curación pone fin a este estado."
     }
   },
   "prone": {
-    "name": { "en": "Prone", "ru": "Лежащий ничком" },
+    "name": { "en": "Prone", "ru": "Лежащий ничком", "es": "Derribado" },
     "description": {
       "en": "Movement costs twice as much, and disadvantage on attacks. Melee attacks against you have advantage, ranged - disadvantage. Spend 3 spaces of your speed to stand up.",
-      "ru": "Движение стоит в 2 раза больше; вы получаете помеху на атаки. Рукопашные атаки против вас имеют преимущество, дистанционные - помеху. Потратьте 3 квадрата вашей скорости, чтобы встать."
+      "ru": "Движение стоит в 2 раза больше; вы получаете помеху на атаки. Рукопашные атаки против вас имеют преимущество, дистанционные - помеху. Потратьте 3 квадрата вашей скорости, чтобы встать.",
+      "es": "El movimiento cuesta el doble y tienes desventaja en los ataques. Los ataques cuerpo a cuerpo contra ti tienen ventaja; los ataques a distancia, desventaja. Gasta 3 casillas de tu velocidad para levantarte."
     }
   },
   "riding": {
-    "name": { "en": "Riding", "ru": "Езда верхом" },
+    "name": { "en": "Riding", "ru": "Езда верхом", "es": "Montado" },
     "description": {
       "en": "You move with the creature you are riding. Any attacks that miss you, strike them.",
-      "ru": "Вы двигаетесь вместе с существом, на котором вы скачете. Атаки, которые промахиваются по вам - попадают по скакуну."
+      "ru": "Вы двигаетесь вместе с существом, на котором вы скачете. Атаки, которые промахиваются по вам - попадают по скакуну.",
+      "es": "Te mueves con la criatura que montas. Los ataques que fallan contra ti golpean a tu montura."
     }
   },
   "slowed": {
-    "name": { "en": "Slowed", "ru": "Замедлен" },
+    "name": { "en": "Slowed", "ru": "Замедлен", "es": "Ralentizado" },
     "description": {
       "en": "Speed halved during your next turn.",
-      "ru": "Ваша скорость снижается в 2 раза на вашем следующем ходу."
+      "ru": "Ваша скорость снижается в 2 раза на вашем следующем ходу.",
+      "es": "Tu velocidad se reduce a la mitad durante tu próximo turno."
     }
   },
   "taunted": {
-    "name": { "en": "Taunted", "ru": "Спровоцирован" },
+    "name": { "en": "Taunted", "ru": "Спровоцирован", "es": "Provocado" },
     "description": {
       "en": "Disadvantage on attacks except againts the most recent taunter.",
-      "ru": "Вы получаете помеху на атаки против всех противников, кроме текущего провокатора."
+      "ru": "Вы получаете помеху на атаки против всех противников, кроме текущего провокатора.",
+      "es": "Desventaja en los ataques, excepto contra quien te haya provocado más recientemente."
     }
   },
   "silenced": {
-    "name": {"en": "Silenced", "ru": "Немота"},
+    "name": {"en": "Silenced", "ru": "Немота", "es": "Silenciado"},
     "description": {
       "en": "You cannot cast spells or use abilities that require speech.",
-      "ru": "Вы не можете накладывать заклинания и применять способности, требующие речи."
+      "ru": "Вы не можете накладывать заклинания и применять способности, требующие речи.",
+      "es": "No puedes lanzar conjuros ni usar capacidades que requieran hablar."
     }
   },
   "empowered": {
-    "name": {"en": "Empowered", "ru": "Усилен"},
+    "name": {"en": "Empowered", "ru": "Усилен", "es": "Potenciado"},
     "description": {
       "en": "Your attacks deal X extra damage for the duration specified by the effect.",
-      "ru": "Ваши атаки наносят на X больше урона. Длительность и величину задаёт эффект."
+      "ru": "Ваши атаки наносят на X больше урона. Длительность и величину задаёт эффект.",
+      "es": "Tus ataques infligen X puntos de daño adicionales durante el tiempo que indique el efecto."
     }
   },
   "weakened": {
-    "name": {"en": "Weakened", "ru": "Ослаблен"},
+    "name": {"en": "Weakened", "ru": "Ослаблен", "es": "Debilitado"},
     "description": {
       "en": "Your attacks deal X less damage for the duration specified by the effect.",
-      "ru": "Ваши атаки наносят на X меньше урона. Длительность и величину задаёт эффект."
+      "ru": "Ваши атаки наносят на X меньше урона. Длительность и величину задаёт эффект.",
+      "es": "Tus ataques infligen X puntos de daño menos durante el tiempo que indique el efecto."
     }
   },
   "deafened": {
-    "name": {"en": "Deafened", "ru": "Оглушён"},
+    "name": {"en": "Deafened", "ru": "Оглушён", "es": "Ensordecido"},
     "description": {
       "en": "You cannot hear.",
-      "ru": "Вы ничего не слышите."
+      "ru": "Вы ничего не слышите.",
+      "es": "No puedes oír."
     }
   }
 }
