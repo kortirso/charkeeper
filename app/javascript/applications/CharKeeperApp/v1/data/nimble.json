@@ -92,8 +92,8 @@
     "shepherd": {
       "name": { "en": "Shepherd", "ru": "Пастырь", "es": "Pastor" },
       "subclasses": {
-        "mercy": { "name": { "en": "Luminary of Mercy", "ru": "Светило милосердия", "es": "Luminaria de la misericordia" } },
-        "malice": { "name": { "en": "Luminary of Malice", "ru": "Светило злобы", "es": "Luminaria de la malicia" } }
+        "mercy": { "name": { "en": "Luminary of Mercy", "ru": "Светило милосердия", "es": "Lumbrera de la misericordia" } },
+        "malice": { "name": { "en": "Luminary of Malice", "ru": "Светило злобы", "es": "Lumbrera de la malicia" } }
       }
     },
     "songweaver": {

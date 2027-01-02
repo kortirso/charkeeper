@@ -14,7 +14,7 @@
     "description": {
       "en": "Transform into any Large beast. Gain **DEX+LVL** temp HP (until Beastshift ends).\n\n**Speak with animals** You can speak with animals.\n\n**Fearsome** Whenever you *Interpose* or *Defend*, you may spend 1 mana to force them to reroll the attack.",
       "ru": "Превратитесь в любое крупное чудовище. Получите **DEX+LVL** временных ОЗ (пока не закончится превращение в зверя).\n\n**Разговор с животными** Вы можете разговаривать с животными.\n\n**Устрашающий** Каждый раз, когда вы *вмешиваетесь* или *защищаетесь*, вы можете потратить 1 ману, чтобы заставить противника перебросить атаку.",
-      "es": "Transfórmate en cualquier bestia Grande. Obtienes **DES+NIV** PG temporales (hasta que termine la transformación en bestia).\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Aterradora** Cada vez que te *interpongas* o te *defiendas*, puedes gastar 1 de maná para obligar al atacante a repetir la tirada de ataque."
+      "es": "Transfórmate en cualquier bestia de tamaño Grande. Obtienes **DES+NIV** PG temporales (hasta que termine la transformación en bestia).\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Aterradora** Cada vez que te *interpongas* o te *defiendas*, puedes gastar 1 de maná para obligar al atacante a repetir la tirada de ataque."
     },
     "level": 2,
     "attacks": [
@@ -40,7 +40,7 @@
     "description": {
       "en": "Transform into a Medium beast. Gain +**DEX** speed.\n\n**Speak with animals** You can speak with animals.\n\n**Supercharge** Spend up to WIL mana for +1d8 lightning damage per mana spent on next **Thunderfang** (you take this damage on a miss).",
       "ru": "Превратитесь в зверя среднего размера. Вы получаете +**DEX** к скорости.\n\n**Разговор с животными** Вы можете разговаривать с животными.\n\n**Сверхзаряд** Потратьте до WIL маны на +1d8 урона молнией за каждую потраченную ману на следующий **Громовой клык** (вы получаете этот урон при промахе).",
-      "es": "Transfórmate en una bestia Mediana. Obtienes +**DES** de velocidad.\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Sobrecarga** Gasta hasta VOL de maná: tu próximo **Colmillo atronador** inflige +1d8 de daño de relámpago por cada punto de maná gastado (si fallas, recibes tú este daño)."
+      "es": "Transfórmate en una bestia de tamaño Mediano. Obtienes +**DES** de velocidad.\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Sobrecarga** Gasta hasta VOL de maná: tu próximo **Colmillo atronador** inflige +1d8 de daño de relámpago por cada punto de maná gastado (si fallas, recibes tú este daño)."
     },
     "level": 3,
     "attacks": [
@@ -66,7 +66,7 @@
     "description": {
       "en": "Transform into any Tiny beast or insect.\n\n**Speak with animals** You can speak with animals.\n\n**Silent But Deadly** Speed 2. You cannot *Defend* or *Interpose*. Attackers cannot target you until you become conspicuous.",
       "ru": "Превратитесь в любое крошечное существо или насекомое.\n\n**Разговор с животными** Вы можете разговаривать с животными.\n\n**Тихий, но смертоносный** Скорость 2. Вы не можете *защищаться* или *вмешиваться*. Нападающие не могут атаковать вас, пока вы не станете заметны.",
-      "es": "Transfórmate en cualquier bestia o insecto Diminuto.\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Silenciosa pero letal** Velocidad 2. No puedes *defenderte* ni *interponerte*. Los atacantes no pueden elegirte como objetivo hasta que llames la atención."
+      "es": "Transfórmate en cualquier bestia o insecto de tamaño Diminuto.\n\n**Hablar con los animales** Puedes hablar con los animales.\n\n**Silenciosa pero letal** Velocidad 2. No puedes *defenderte* ni *interponerte*. Los atacantes no pueden elegirte como objetivo hasta que llames la atención."
     },
     "level": 4,
     "attacks": [
